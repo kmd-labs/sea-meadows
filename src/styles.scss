@@ -1,2 +1,75 @@
 @use "variables" as *;
 @use "base";
+
+// ── MapLibre: markers and controls themed with design tokens ────────────────
+// (markers are created by MapService outside Angular's view encapsulation)
+
+.site-marker {
+  padding: 3px 10px;
+  border: 1px solid color("btn-play-border");
+  border-radius: radius("pill");
+  background: color("panel-bg-heavy");
+  color: color("text-bright");
+  font-family: var(--font-family);
+  font-size: font-size("xs");
+  font-weight: font-weight("semibold");
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 14px color("shadow-panel");
+  transition: background transition("fast"), transform transition("fast");
+
+  &:hover,
+  &:focus-visible {
+    background: color("accent");
+    color: color("on-accent");
+    outline: none;
+  }
+}
+
+.maplibregl-map {
+  font-family: var(--font-family);
+}
+
+.maplibregl-ctrl-top-right {
+  top: calc(var(--header-offset-top, 16px) + 52px);
+  right: calc(var(--header-offset-x, 16px) - 10px);
+
+  @include respond-to("mobile") {
+    display: none;
+  }
+}
+
+.maplibregl-ctrl-group {
+  @include glass-panel;
+  border-radius: radius("sm") !important;
+  overflow: hidden;
+
+  button + button {
+    border-top-color: color("line") !important;
+  }
+
+  button .maplibregl-ctrl-icon {
+    filter: var(--map-ctrl-icon-filter, none);
+  }
+}
+
+:root[data-theme="dark"] {
+  --map-ctrl-icon-filter: invert(1);
+}
+
+.maplibregl-ctrl-attrib.maplibregl-compact {
+  background: color("panel-bg");
+  color: color("text-dim");
+}
+
+.maplibregl-ctrl-attrib a {
+  color: color("text-dim");
+}
+
+.maplibregl-ctrl-bottom-right {
+  // keep the attribution above the dock on small screens
+  @include respond-to("mobile") {
+    bottom: auto;
+    top: calc(var(--header-offset-top, 16px) + 48px);
+  }
+}

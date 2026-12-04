@@ -1,0 +1,44 @@
+import { Injectable, computed, signal } from '@angular/core';
+import { BalticStats, SiteData, SiteId } from './data.types';
+
+export const SITE_IDS: SiteId[] = ['puck', 'fehmarn', 'vainameri'];
+export const YEARS = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
+
+/** Resolves an asset path against `<base href>` so it stays correct under `/sea-meadows/` on GitHub Pages. */
+export function assetUrl(path: string): string {
+  return new URL(path, document.baseURI).href;
+}
+
+/** Loads the static data produced by `tools/pipeline` (site.json per site, Baltic statistics). */
+@Injectable({ providedIn: 'root' })
+export class DataService {
+  readonly sites = signal<Partial<Record<SiteId, SiteData>>>({});
+  readonly baltic = signal<BalticStats | null>(null);
+  readonly ready = computed(() => SITE_IDS.every(id => this.sites()[id]) && this.baltic() !== null);
+  readonly error = signal<string | null>(null);
+
+  async load(): Promise<void> {
+    try {
+      const [sites, baltic] = await Promise.all([
+        Promise.all(SITE_IDS.map(id => this.json<SiteData>(`assets/data/sites/${id}/site.json`))),
+        this.json<BalticStats>('assets/data/baltic/stats.json')
+      ]);
+      const map: Partial<Record<SiteId, SiteData>> = {};
+      sites.forEach(s => (map[s.id] = s));
+      this.sites.set(map);
+      this.baltic.set(baltic);
+    } catch (e) {
+      this.error.set(String(e));
+    }
+  }
+
+  siteAsset(id: SiteId, file: string): string {
+    return assetUrl(`assets/data/sites/${id}/${file}`);
+  }
+
+  private async json<T>(path: string): Promise<T> {
+    const r = await fetch(assetUrl(path), { cache: 'no-cache' });
+    if (!r.ok) throw new Error(`${path}: ${r.status}`);
+    return (await r.json()) as T;
+  }
+}
