@@ -3,3 +3,10 @@ node_modules/
 .angular/
 .DS_Store
 *.log
+
+# dane surowe i pośrednie pipeline'u
+data/raw/
+data/work/
+__pycache__/
+*.pyc
+.venv/
