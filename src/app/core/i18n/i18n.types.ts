@@ -57,9 +57,13 @@ export interface Dict {
     holasCharophytes: string;
     subbasins: string;
     frames: string;
+    s2Visible: string;
+    s2Often: string;
+    s2Sometimes: string;
   };
   layerHints: {
     potential: string;
+    s2Visible: string;
     holasZostera: string;
     holasCharophytes: string;
     subbasins: string;
@@ -125,6 +129,8 @@ export interface Dict {
     holasC: string;
     hub: string;
     ofCells: string;
+    s2: string;
+    s2Photic: string;
   };
   method: {
     siteTitle: string;
@@ -133,6 +139,9 @@ export interface Dict {
     balticTitle: string;
     balticSteps: string[];
     balticLimits: string;
+    s2Title: string;
+    s2Steps: string[];
+    s2Limits: string;
     terms: { term: string; def: string }[];
   };
   sources: { title: string; intro: string; items: SourceItem[] };

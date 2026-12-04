@@ -90,6 +90,10 @@ export interface SubbasinStats {
   holas_zostera_in_potential: number;
   holas_charophyte_cells: number;
   holas_charophyte_in_potential: number;
+  /** seabed signal in Sentinel-2 (s2_baltic.py); absent until that step has run */
+  s2_visible_km2?: number;
+  s2_visible_in_photic_km2?: number;
+  s2_observed_km2?: number;
 }
 
 export interface BalticStats {
@@ -99,4 +103,5 @@ export interface BalticStats {
   colors: Record<string, [number, number, number, number]>;
   subbasins: SubbasinStats[];
   validation: Record<'zostera' | 'charophytes', { observed_cells: number; observed_in_potential: number }>;
+  s2?: { years: number[]; visible_km2: number; photic_km2: number; photic_with_signal_km2: number };
 }

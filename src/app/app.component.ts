@@ -226,6 +226,7 @@ export class AppComponent implements AfterViewInit {
     const on = this.state.balticLayers();
     const rows: { id: BalticLayer; label: string; hint: string; swatch: string | null }[] = [
       { id: 'potential', label: t.legend.potential, hint: t.layerHints.potential, swatch: null },
+      { id: 's2Visible', label: t.legend.s2Visible, hint: t.layerHints.s2Visible, swatch: null },
       { id: 'holasZostera', label: t.legend.holasZostera, hint: t.layerHints.holasZostera, swatch: MAP_COLORS.holasZostera },
       { id: 'holasCharophytes', label: t.legend.holasCharophytes, hint: t.layerHints.holasCharophytes, swatch: MAP_COLORS.holasCharophytes },
       { id: 'subbasins', label: t.legend.subbasins, hint: t.layerHints.subbasins, swatch: null },

@@ -36,7 +36,8 @@ export const MAP_COLORS = {
   loss: '#f47230',
   bare: '#decdaa',
   nodata: '#a0a0a0',
-  frame: '#d37400'
+  frame: '#d37400',
+  s2: '#f0b400'
 } as const;
 
 /** [relief layer, hillshade layer, source], drawn bottom to top. */
@@ -254,6 +255,13 @@ export class MapService {
       attribution: 'HELCOM (Protect Baltic predictors, HOLAS 3, sub-basins 2022)'
     });
     m.addLayer({ id: 'potential', type: 'raster', source: 'potential', paint: { 'raster-resampling': 'nearest', 'raster-opacity': 0.92 } });
+    m.addSource('s2-visible', {
+      type: 'raster',
+      url: 'pmtiles://' + assetUrl('assets/data/baltic/s2_visible.pmtiles'),
+      tileSize: 256,
+      attribution: 'Contains modified Copernicus Sentinel data 2022–2026'
+    });
+    m.addLayer({ id: 's2-visible', type: 'raster', source: 's2-visible', layout: { visibility: 'none' }, paint: { 'raster-resampling': 'nearest' } });
 
     m.addSource('holas-zostera', { type: 'geojson', data: assetUrl('assets/data/baltic/holas_zostera.geojson') });
     m.addLayer({ id: 'holas-zostera-fill', type: 'fill', source: 'holas-zostera', paint: { 'fill-color': MAP_COLORS.holasZostera, 'fill-opacity': 0.12 } });
@@ -316,6 +324,7 @@ export class MapService {
     const baltic = this.state.view() === 'baltic';
     const l = this.state.balticLayers();
     this.setVis('potential', baltic && l.potential);
+    this.setVis('s2-visible', baltic && l.s2Visible);
     this.setVis('holas-zostera-fill', baltic && l.holasZostera);
     this.setVis('holas-zostera-line', baltic && l.holasZostera);
     this.setVis('holas-charophytes-fill', baltic && l.holasCharophytes);

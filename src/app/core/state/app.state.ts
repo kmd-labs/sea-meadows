@@ -3,7 +3,7 @@ import { SiteId } from '../data/data.types';
 
 export type View = 'baltic' | 'sites';
 export type SiteLayer = 'cls' | 'rgb' | 'chg' | 'periods';
-export type BalticLayer = 'potential' | 'holasZostera' | 'holasCharophytes' | 'subbasins' | 'frames';
+export type BalticLayer = 'potential' | 's2Visible' | 'holasZostera' | 'holasCharophytes' | 'subbasins' | 'frames';
 
 /** Single source of truth for what the map shows. */
 @Injectable({ providedIn: 'root' })
@@ -14,6 +14,7 @@ export class AppState {
   readonly siteLayer = signal<SiteLayer>('cls');
   readonly balticLayers = signal<Record<BalticLayer, boolean>>({
     potential: true,
+    s2Visible: false,
     holasZostera: true,
     holasCharophytes: false,
     subbasins: true,

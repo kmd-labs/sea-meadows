@@ -44,10 +44,14 @@ export const EN: Dict = {
     holasZostera: 'Zostera observed (HOLAS 3)',
     holasCharophytes: 'charophytes observed (HOLAS 3)',
     subbasins: 'HELCOM sub-basins',
-    frames: '20×20 km analysis frames'
+    frames: '20×20 km analysis frames',
+    s2Visible: 'Seabed visible from orbit',
+    s2Often: 'in at least half of the Augusts 2022–2026',
+    s2Sometimes: 'in some Augusts'
   },
   layerHints: {
     potential: 'Photic zone with soft seabed, in HELCOM HUB definitions',
+    s2Visible: 'Light reflected by the seabed in Sentinel-2 August scenes 2022–2026',
     holasZostera: '1 km cells with observations 2016–2021',
     holasCharophytes: '1 km cells with observations 2016–2021',
     subbasins: '17 HELCOM sub-basins 2022; click one for figures',
@@ -112,7 +116,9 @@ export const EN: Dict = {
     holasZ: 'Zostera observations (HOLAS 3) in potential',
     holasC: 'Charophyte observations (HOLAS 3) in potential',
     hub: 'Zostera by HUB substrate',
-    ofCells: 'of {n} 1 km cells'
+    ofCells: 'of {n} 1 km cells',
+    s2: 'Seabed visible from orbit (Sentinel-2)',
+    s2Photic: 'Share of the photic seabed visible from orbit'
   },
   method: {
     siteTitle: 'Yearly 20×20 km analyses (Sentinel-2)',
@@ -138,6 +144,15 @@ export const EN: Dict = {
     ],
     balticLimits:
       'This maps conditions, not occurrence: a meadow could grow here but need not. The model leaves out wave exposure, ice scour, pressures (pollution, anchoring, dredging) and colonisation history. Secchi depth and salinity come from time-averaged Copernicus reanalyses, and the substrate from a predictive model. A 250 m grid misses narrow coastal strips.',
+    s2Title: 'Seabed visible from orbit (Sentinel-2)',
+    s2Steps: [
+      'Data: one August Sentinel-2 L2A scene per MGRS tile per year 2022–2026 (the least cloudy one), read at 160 m and merged on the HELCOM 250 m grid.',
+      'Reference: in each scene, the median green and red reflectance of cloud-free sea deeper than 25 m in the same tile, i.e. optically deep water.',
+      'Seabed signal: green at least 30% above deep water, rising more than twice as much as red (water absorbs red, so light reflected by the seabed through a few metres of water is green, while turbidity and haze raise both bands), on seabed no deeper than 30 m. Surface blooms (red-edge above red) and clouds with a 320 m margin are masked.',
+      'Map: “visible” where the signal appears in at least half of the years with data (minimum two); “occasionally” where it appears in fewer years. The sub-basin card compares this with the modelled photic zone.'
+    ],
+    s2Limits:
+      'An indicator, not a measurement: turbid water and phytoplankton below the surface can mimic a seabed signal, and dark seabed (dense vegetation, mud) can hide it. Tiles without deep water have no reference. At 160–250 m, narrow coastal strips are lost.',
     terms: [
       { term: 'HELCOM', def: 'The Helsinki Commission, governing body of the Convention on the Protection of the Marine Environment of the Baltic Sea Area.' },
       { term: 'HUB', def: 'HELCOM Underwater Biotope and habitat classification: a hierarchical classification of Baltic seabed habitats (zone, substrate, biotic structures, dominant taxa).' },

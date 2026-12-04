@@ -31,6 +31,15 @@ export type InfoKind = 'method-baltic' | 'method-sites' | 'sources';
             }
           </ol>
           <p class="limits">{{ sites ? t.method.siteLimits : t.method.balticLimits }}</p>
+          @if (!sites) {
+            <h3>{{ t.method.s2Title }}</h3>
+            <ol>
+              @for (step of t.method.s2Steps; track $index) {
+                <li>{{ step }}</li>
+              }
+            </ol>
+            <p class="limits">{{ t.method.s2Limits }}</p>
+          }
           <h3>{{ t.glossary }}</h3>
           <dl>
             @for (d of t.method.terms; track d.term) {

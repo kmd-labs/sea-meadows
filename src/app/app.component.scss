@@ -231,6 +231,10 @@
   height: 10px;
   border-radius: 2px;
   align-self: center;
+
+  &--faint {
+    opacity: 0.45;
+  }
 }
 
 .legend {
@@ -273,7 +277,7 @@
     flex-direction: column;
     gap: 4px;
 
-    &:first-child {
+    &:nth-child(-n + 2) {
       grid-column: 1 / -1;
     }
   }

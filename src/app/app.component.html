@@ -197,6 +197,12 @@
                     <li><i class="sw" [style.background]="c.hard"></i>{{ t.legend.hard }}</li>
                   </ul>
                 }
+                @if (row.id === 's2Visible') {
+                  <ul class="legend legend--sub" [class.legend--off]="!row.on">
+                    <li><i class="sw" [style.background]="c.s2"></i>{{ t.legend.s2Often }}</li>
+                    <li><i class="sw sw--faint" [style.background]="c.s2"></i>{{ t.legend.s2Sometimes }}</li>
+                  </ul>
+                }
               </div>
             }
           </div>

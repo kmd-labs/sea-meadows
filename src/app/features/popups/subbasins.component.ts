@@ -49,6 +49,17 @@ import { fmt } from '../../shared/format';
             <div class="card__value">–</div>
           }
         </div>
+        @if (s.s2_visible_km2 !== undefined) {
+          <div class="card__tile">
+            <div class="card__label"><span class="swatch" [style.background]="c.s2"></span>{{ t.subCard.s2 }}</div>
+            <div class="card__value">{{ fmt(s.s2_visible_km2, 0, l) }} <small>km²</small></div>
+          </div>
+          <div class="card__tile">
+            <div class="card__label"><span class="swatch" [style.background]="c.s2"></span>{{ t.subCard.s2Photic }}</div>
+            <div class="card__value">{{ fmt(pct(s.s2_visible_in_photic_km2 ?? 0, s.photic_km2), 0, l) }}%</div>
+            <div class="card__bar"><span [style.width.%]="pct(s.s2_visible_in_photic_km2 ?? 0, s.photic_km2)" [style.background]="c.s2"></span></div>
+          </div>
+        }
       </div>
       @if (hub().length) {
         <div class="hub">

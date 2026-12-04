@@ -44,10 +44,14 @@ export const PL: Dict = {
     holasZostera: 'Zostera obserwowana (HOLAS 3)',
     holasCharophytes: 'ramienice obserwowane (HOLAS 3)',
     subbasins: 'podakweny HELCOM',
-    frames: 'ramki analiz 20×20 km'
+    frames: 'ramki analiz 20×20 km',
+    s2Visible: 'Dno widoczne z orbity',
+    s2Often: 'w co najmniej połowie sierpni 2022–2026',
+    s2Sometimes: 'w niektórych sierpniach'
   },
   layerHints: {
     potential: 'Strefa fotyczna z dnem miękkim, w definicjach HELCOM HUB',
+    s2Visible: 'Światło odbite od dna w sierpniowych scenach Sentinel-2 2022–2026',
     holasZostera: 'Komórki 1 km z obserwacjami 2016–2021',
     holasCharophytes: 'Komórki 1 km z obserwacjami 2016–2021',
     subbasins: '17 podakwenów HELCOM 2022; kliknij, by zobaczyć liczby',
@@ -112,7 +116,9 @@ export const PL: Dict = {
     holasZ: 'Obserwacje Zostery (HOLAS 3) w potencjale',
     holasC: 'Obserwacje ramienic (HOLAS 3) w potencjale',
     hub: 'Zostera wg podłoża HUB',
-    ofCells: 'z {n} komórek 1 km'
+    ofCells: 'z {n} komórek 1 km',
+    s2: 'Dno widoczne z orbity (Sentinel-2)',
+    s2Photic: 'Część dna fotycznego widoczna z orbity'
   },
   method: {
     siteTitle: 'Analizy roczne 20×20 km (Sentinel-2)',
@@ -138,6 +144,15 @@ export const PL: Dict = {
     ],
     balticLimits:
       'To mapa warunków, nie występowania: łąka może tu rosnąć, ale nie musi. Model pomija ekspozycję na falowanie, zdzieranie dna przez lód, presje (zanieczyszczenia, kotwiczenie, pogłębianie) i historię zasiedlenia. Secchi i zasolenie pochodzą z reanaliz Copernicus, uśrednione w czasie, a podłoże z modelu predykcyjnego. Rozdzielczość 250 m nie oddaje wąskich pasów przybrzeżnych.',
+    s2Title: 'Dno widoczne z orbity (Sentinel-2)',
+    s2Steps: [
+      'Dane: jedna sierpniowa scena Sentinel-2 L2A na kafel MGRS na rok 2022–2026 (najmniej zachmurzona), odczytana w 160 m i złożona na siatce HELCOM 250 m.',
+      'Odniesienie: w każdej scenie mediana odbicia w paśmie zielonym i czerwonym bezchmurnego morza głębszego niż 25 m w tym samym kaflu, czyli wody optycznie głębokiej.',
+      'Sygnał dna: zielone co najmniej o 30% powyżej głębokiej wody i rosnące ponad dwa razy bardziej niż czerwone (woda pochłania czerwień, więc światło odbite od dna przez kilka metrów wody jest zielone, a mętność i zamglenie podnoszą oba pasma), na dnie nie głębszym niż 30 m. Zakwity przy powierzchni (red-edge powyżej czerwieni) i chmury z marginesem 320 m są maskowane.',
+      'Mapa: „widoczne”, gdzie sygnał występuje w co najmniej połowie lat z danymi (minimum dwóch), „czasem”, gdzie w mniejszej liczbie lat. Karta podakwenu porównuje to z modelowaną strefą fotyczną.'
+    ],
+    s2Limits:
+      'To wskaźnik, nie pomiar: mętna woda i fitoplankton pod powierzchnią mogą udawać sygnał dna, a ciemne dno (gęsta roślinność, muł) może go ukryć. Kafle bez głębokiej wody nie mają odniesienia. W rozdzielczości 160–250 m giną wąskie pasy przybrzeżne.',
     terms: [
       { term: 'HELCOM', def: 'Komisja Helsińska, organ Konwencji o ochronie środowiska morskiego obszaru Morza Bałtyckiego.' },
       { term: 'HUB', def: 'HELCOM Underwater Biotope and habitat classification: hierarchiczna klasyfikacja siedlisk dna Bałtyku (strefa, podłoże, struktury biotyczne, dominujące taksony).' },
