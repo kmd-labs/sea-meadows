@@ -1,0 +1,130 @@
+{
+ "sites": [
+  {
+   "id": "puck",
+   "tile": "34UCF",
+   "epsg": 32634,
+   "x0": 332560,
+   "y0": 6055380,
+   "name": {
+    "pl": "Zatoka Pucka",
+    "en": "Puck Bay"
+   },
+   "country": "PL",
+   "note": {
+    "pl": "Wewnętrzna Zatoka Pucka z płyciznami Chałupy–Kuźnica i Ryfem Mew; stary spot z hand-offu leży w środku.",
+    "en": "Inner Puck Bay with the Chałupy–Kuźnica shallows and the Seagull Reef (Ryf Mew); the hand-off spot sits inside."
+   },
+   "size_m": 20000,
+   "res_m": 10,
+   "bbox_wgs84": [
+    18.39526,
+    54.61805,
+    18.71621,
+    54.80388
+   ],
+   "corners_wgs84": [
+    [
+     18.395256,
+     54.797602
+    ],
+    [
+     18.706086,
+     54.803878
+    ],
+    [
+     18.716206,
+     54.624285
+    ],
+    [
+     18.406745,
+     54.61805
+    ]
+   ]
+  },
+  {
+   "id": "fehmarn",
+   "tile": "32UPF",
+   "epsg": 32632,
+   "x0": 624920,
+   "y0": 6023360,
+   "name": {
+    "pl": "Fehmarn – Zatoka Kilońska",
+    "en": "Fehmarn – Kiel Bight"
+   },
+   "country": "DE",
+   "note": {
+    "pl": "Orther Reede, cieśnina Fehmarnsund i wybrzeże Heiligenhafen: rozległe piaszczyste płycizny z łąkami Zostery.",
+    "en": "Orther Reede, Fehmarnsund and the Heiligenhafen coast: wide sandy shallows with Zostera meadows."
+   },
+   "size_m": 20000,
+   "res_m": 10,
+   "bbox_wgs84": [
+    10.92167,
+    54.33746,
+    11.23887,
+    54.5224
+   ],
+   "corners_wgs84": [
+    [
+     10.930097,
+     54.522397
+    ],
+    [
+     11.238867,
+     54.517073
+    ],
+    [
+     11.229093,
+     54.337464
+    ],
+    [
+     10.921669,
+     54.342753
+    ]
+   ]
+  },
+  {
+   "id": "vainameri",
+   "tile": "34VFL",
+   "epsg": 32634,
+   "x0": 620220,
+   "y0": 6503280,
+   "name": {
+    "pl": "Väinameri",
+    "en": "Väinameri"
+   },
+   "country": "EE",
+   "note": {
+    "pl": "Środkowe Väinameri między Muhu a ujściem zatoki Matsalu; rynna Suur väin daje odniesienie ciemnej wody.",
+    "en": "Central Väinameri between Muhu and the mouth of Matsalu Bay; the Suur väin trench provides the dark-water reference."
+   },
+   "size_m": 20000,
+   "res_m": 10,
+   "bbox_wgs84": [
+    23.07192,
+    58.64707,
+    23.42877,
+    58.83258
+   ],
+   "corners_wgs84": [
+    [
+     23.082631,
+     58.832582
+    ],
+    [
+     23.428767,
+     58.826533
+    ],
+    [
+     23.416285,
+     58.647073
+    ],
+    [
+     23.071924,
+     58.65308
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,813 @@
+{
+ "id": "vainameri",
+ "name": {
+  "pl": "Väinameri",
+  "en": "Väinameri"
+ },
+ "note": {
+  "pl": "Środkowe Väinameri między Muhu a ujściem zatoki Matsalu; rynna Suur väin daje odniesienie ciemnej wody.",
+  "en": "Central Väinameri between Muhu and the mouth of Matsalu Bay; the Suur väin trench provides the dark-water reference."
+ },
+ "country": "EE",
+ "tile": "34VFL",
+ "epsg": 32634,
+ "corners": [
+  [
+   23.082631,
+   58.832582
+  ],
+  [
+   23.428767,
+   58.826533
+  ],
+  [
+   23.416285,
+   58.647073
+  ],
+  [
+   23.071924,
+   58.65308
+  ]
+ ],
+ "bbox": [
+  23.07192,
+  58.64707,
+  23.42877,
+  58.83258
+ ],
+ "size_km": 20.0,
+ "zone_ha": 31239.7,
+ "threshold": {
+  "main": 0.6,
+  "lo": 0.5,
+  "hi": 0.7,
+  "p90_min": 0.2
+ },
+ "contrast_min": 1.75,
+ "contrast_median": 2.19,
+ "reliability": "low_contrast",
+ "good_years": [
+  2017,
+  2018,
+  2019,
+  2021,
+  2022,
+  2023,
+  2025,
+  2026
+ ],
+ "refs": {
+  "deep_depth_m": -15,
+  "deep_px": 10086,
+  "bright_px": 27229,
+  "bright_depth_median_m": -2.11
+ },
+ "years": {
+  "2017": {
+   "date": "2017-08-14",
+   "scene_id": "S2B_34VFL_20170814_0_L2A",
+   "reason": "okno 08-01..08-31, czysta płycizna >= 80%, najwyższy kontrast dna",
+   "quality": "good",
+   "contrast": 2.13,
+   "clear_shallow": 0.971,
+   "coverage": 97.1,
+   "brightness": 0.084,
+   "valid_ha": 30337.7,
+   "sav_ha": 21199.1,
+   "sav_lo": 18837.7,
+   "sav_hi": 23537.4,
+   "sav_pct": 67.9,
+   "depth_profile": [
+    {
+     "bin": [
+      0,
+      2
+     ],
+     "zone_ha": 2504.4,
+     "sav_pct": 80.8
+    },
+    {
+     "bin": [
+      2,
+      4
+     ],
+     "zone_ha": 7513.2,
+     "sav_pct": 74.2
+    },
+    {
+     "bin": [
+      4,
+      6
+     ],
+     "zone_ha": 14253.2,
+     "sav_pct": 58.2
+    },
+    {
+     "bin": [
+      6,
+      8
+     ],
+     "zone_ha": 5487.0,
+     "sav_pct": 75.9
+    },
+    {
+     "bin": [
+      8,
+      10
+     ],
+     "zone_ha": 486.5,
+     "sav_pct": 98.3
+    }
+   ],
+   "sav_depth_p95": 7.6
+  },
+  "2018": {
+   "date": "2018-08-03",
+   "scene_id": "S2B_34VFL_20180803_0_L2A",
+   "reason": "okno 08-01..08-31, czysta płycizna >= 80%, najwyższy kontrast dna",
+   "quality": "good",
+   "contrast": 3.0,
+   "clear_shallow": 0.938,
+   "coverage": 92.7,
+   "brightness": 0.032,
+   "valid_ha": 28966.1,
+   "sav_ha": 27005.3,
+   "sav_lo": 25878.6,
+   "sav_hi": 27802.4,
+   "sav_pct": 86.4,
+   "depth_profile": [
+    {
+     "bin": [
+      0,
+      2
+     ],
+     "zone_ha": 1837.0,
+     "sav_pct": 60.4
+    },
+    {
+     "bin": [
+      2,
+      4
+     ],
+     "zone_ha": 6748.4,
+     "sav_pct": 86.9
+    },
+    {
+     "bin": [
+      4,
+      6
+     ],
+     "zone_ha": 14261.4,
+     "sav_pct": 89.2
+    },
+    {
+     "bin": [
+      6,
+      8
+     ],
+     "zone_ha": 5524.0,
+     "sav_pct": 87.3
+    },
+    {
+     "bin": [
+      8,
+      10
+     ],
+     "zone_ha": 502.4,
+     "sav_pct": 96.6
+    }
+   ],
+   "sav_depth_p95": 7.5
+  },
+  "2019": {
+   "date": "2019-08-04",
+   "scene_id": "S2B_34VFL_20190804_1_L2A",
+   "reason": "okno 08-01..08-31, czysta płycizna >= 80%, najwyższy kontrast dna",
+   "quality": "good",
+   "contrast": 2.81,
+   "clear_shallow": 0.912,
+   "coverage": 90.6,
+   "brightness": 0.111,
+   "valid_ha": 28305.7,
+   "sav_ha": 27856.9,
+   "sav_lo": 25957.7,
+   "sav_hi": 28789.3,
+   "sav_pct": 89.2,
+   "depth_profile": [
+    {
+     "bin": [
+      0,
+      2
+     ],
+     "zone_ha": 2399.1,
+     "sav_pct": 71.8
+    },
+    {
+     "bin": [
+      2,
+      4
+     ],
+     "zone_ha": 7164.4,
+     "sav_pct": 87.1
+    },
+    {
+     "bin": [
+      4,
+      6
+     ],
+     "zone_ha": 12717.9,
+     "sav_pct": 89.7
+    },
+    {
+     "bin": [
+      6,
+      8
+     ],
+     "zone_ha": 5464.5,
+     "sav_pct": 98.1
+    },
+    {
+     "bin": [
+      8,
+      10
+     ],
+     "zone_ha": 486.6,
+     "sav_pct": 97.7
+    }
+   ],
+   "sav_depth_p95": 7.5
+  },
+  "2020": {
+   "date": "2020-08-27",
+   "scene_id": "S2A_34VFL_20200827_1_L2A",
+   "reason": "okno 08-01..08-31, czysta płycizna >= 80%, najwyższy kontrast dna",
+   "quality": "atypical",
+   "contrast": 2.25,
+   "clear_shallow": 0.898,
+   "coverage": 88.1,
+   "brightness": 0.471,
+   "valid_ha": 27514.8,
+   "sav_ha": 5229.7,
+   "sav_lo": 3477.5,
+   "sav_hi": 7160.3,
+   "sav_pct": 16.7,
+   "depth_profile": [
+    {
+     "bin": [
+      0,
+      2
+     ],
+     "zone_ha": 1868.9,
+     "sav_pct": 18.5
+    },
+    {
+     "bin": [
+      2,
+      4
+     ],
+     "zone_ha": 6434.4,
+     "sav_pct": 17.4
+    },
+    {
+     "bin": [
+      4,
+      6
+     ],
+     "zone_ha": 13264.1,
+     "sav_pct": 16.4
+    },
+    {
+     "bin": [
+      6,
+      8
+     ],
+     "zone_ha": 5343.9,
+     "sav_pct": 14.9
+    },
+    {
+     "bin": [
+      8,
+      10
+     ],
+     "zone_ha": 502.4,
+     "sav_pct": 27.5
+    }
+   ],
+   "sav_depth_p95": 7.7
+  },
+  "2021": {
+   "date": "2021-08-20",
+   "scene_id": "S2B_34VFL_20210820_1_L2A",
+   "reason": "okno 08-01..08-31, czysta płycizna >= 80%, najwyższy kontrast dna",
+   "quality": "good",
+   "contrast": 2.05,
+   "clear_shallow": 1.0,
+   "coverage": 100.0,
+   "brightness": 0.19,
+   "valid_ha": 31239.7,
+   "sav_ha": 17085.6,
+   "sav_lo": 13076.1,
+   "sav_hi": 20691.0,
+   "sav_pct": 54.7,
+   "depth_profile": [
+    {
+     "bin": [
+      0,
+      2
+     ],
+     "zone_ha": 2712.8,
+     "sav_pct": 61.2
+    },
+    {
+     "bin": [
+      2,
+      4
+     ],
+     "zone_ha": 7732.9,
+     "sav_pct": 65.8
+    },
+    {
+     "bin": [
+      4,
+      6
+     ],
+     "zone_ha": 14611.3,
+     "sav_pct": 46.4
+    },
+    {
+     "bin": [
+      6,
+      8
+     ],
+     "zone_ha": 5572.2,
+     "sav_pct": 58.8
+    },
+    {
+     "bin": [
+      8,
+      10
+     ],
+     "zone_ha": 502.4,
+     "sav_pct": 38.0
+    }
+   ],
+   "sav_depth_p95": 7.2
+  },
+  "2022": {
+   "date": "2022-08-12",
+   "scene_id": "S2B_34VFL_20220812_0_L2A",
+   "reason": "okno 08-01..08-31, czysta płycizna >= 80%, najwyższy kontrast dna",
+   "quality": "good",
+   "contrast": 2.45,
+   "clear_shallow": 0.932,
+   "coverage": 92.2,
+   "brightness": 0.224,
+   "valid_ha": 28791.4,
+   "sav_ha": 10631.4,
+   "sav_lo": 8302.4,
+   "sav_hi": 13080.9,
+   "sav_pct": 34.0,
+   "depth_profile": [
+    {
+     "bin": [
+      0,
+      2
+     ],
+     "zone_ha": 1764.6,
+     "sav_pct": 54.5
+    },
+    {
+     "bin": [
+      2,
+      4
+     ],
+     "zone_ha": 6670.1,
+     "sav_pct": 50.9
+    },
+    {
+     "bin": [
+      4,
+      6
+     ],
+     "zone_ha": 14200.1,
+     "sav_pct": 27.4
+    },
+    {
+     "bin": [
+      6,
+      8
+     ],
+     "zone_ha": 5571.1,
+     "sav_pct": 25.8
+    },
+    {
+     "bin": [
+      8,
+      10
+     ],
+     "zone_ha": 502.4,
+     "sav_pct": 10.7
+    }
+   ],
+   "sav_depth_p95": 7.2
+  },
+  "2023": {
+   "date": "2023-08-15",
+   "scene_id": "S2A_34VFL_20230815_0_L2A",
+   "reason": "okno 08-01..08-31, czysta płycizna >= 80%, najwyższy kontrast dna",
+   "quality": "good",
+   "contrast": 2.13,
+   "clear_shallow": 0.984,
+   "coverage": 98.3,
+   "brightness": 0.192,
+   "valid_ha": 30717.2,
+   "sav_ha": 15451.5,
+   "sav_lo": 12908.1,
+   "sav_hi": 17882.7,
+   "sav_pct": 49.5,
+   "depth_profile": [
+    {
+     "bin": [
+      0,
+      2
+     ],
+     "zone_ha": 2706.8,
+     "sav_pct": 61.6
+    },
+    {
+     "bin": [
+      2,
+      4
+     ],
+     "zone_ha": 7627.5,
+     "sav_pct": 75.3
+    },
+    {
+     "bin": [
+      4,
+      6
+     ],
+     "zone_ha": 14200.1,
+     "sav_pct": 32.6
+    },
+    {
+     "bin": [
+      6,
+      8
+     ],
+     "zone_ha": 5572.2,
+     "sav_pct": 49.7
+    },
+    {
+     "bin": [
+      8,
+      10
+     ],
+     "zone_ha": 502.4,
+     "sav_pct": 66.0
+    }
+   ],
+   "sav_depth_p95": 7.5
+  },
+  "2024": {
+   "date": "2024-08-19",
+   "scene_id": "S2A_34VFL_20240819_0_L2A",
+   "reason": "okno 08-01..08-31, czysta płycizna >= 80%, najwyższy kontrast dna",
+   "quality": "turbid",
+   "contrast": 1.5,
+   "clear_shallow": 0.946,
+   "coverage": 93.9,
+   "brightness": 0.157,
+   "valid_ha": 29333.2,
+   "sav_ha": 19701.9,
+   "sav_lo": 17587.3,
+   "sav_hi": 21589.6,
+   "sav_pct": 63.1,
+   "depth_profile": [
+    {
+     "bin": [
+      0,
+      2
+     ],
+     "zone_ha": 2092.9,
+     "sav_pct": 86.1
+    },
+    {
+     "bin": [
+      2,
+      4
+     ],
+     "zone_ha": 7292.1,
+     "sav_pct": 77.5
+    },
+    {
+     "bin": [
+      4,
+      6
+     ],
+     "zone_ha": 14262.6,
+     "sav_pct": 59.7
+    },
+    {
+     "bin": [
+      6,
+      8
+     ],
+     "zone_ha": 5224.2,
+     "sav_pct": 46.6
+    },
+    {
+     "bin": [
+      8,
+      10
+     ],
+     "zone_ha": 361.1,
+     "sav_pct": 5.1
+    }
+   ],
+   "sav_depth_p95": 6.6
+  },
+  "2025": {
+   "date": "2025-08-04",
+   "scene_id": "S2C_34VFL_20250804_0_L2A",
+   "reason": "okno 08-01..08-31, czysta płycizna >= 80%, najwyższy kontrast dna",
+   "quality": "good",
+   "contrast": 2.38,
+   "clear_shallow": 1.0,
+   "coverage": 100.0,
+   "brightness": 0.274,
+   "valid_ha": 31239.7,
+   "sav_ha": 7027.1,
+   "sav_lo": 3473.6,
+   "sav_hi": 11664.0,
+   "sav_pct": 22.5,
+   "depth_profile": [
+    {
+     "bin": [
+      0,
+      2
+     ],
+     "zone_ha": 2712.8,
+     "sav_pct": 17.1
+    },
+    {
+     "bin": [
+      2,
+      4
+     ],
+     "zone_ha": 7732.9,
+     "sav_pct": 15.4
+    },
+    {
+     "bin": [
+      4,
+      6
+     ],
+     "zone_ha": 14611.3,
+     "sav_pct": 25.0
+    },
+    {
+     "bin": [
+      6,
+      8
+     ],
+     "zone_ha": 5572.2,
+     "sav_pct": 28.5
+    },
+    {
+     "bin": [
+      8,
+      10
+     ],
+     "zone_ha": 502.4,
+     "sav_pct": 15.9
+    }
+   ],
+   "sav_depth_p95": 7.5
+  },
+  "2026": {
+   "date": "2026-08-04",
+   "scene_id": "S2A_34VFL_20260804_1_L2A",
+   "reason": "okno 08-01..08-31, czysta płycizna >= 80%, najwyższy kontrast dna",
+   "quality": "good",
+   "contrast": 1.97,
+   "clear_shallow": 0.925,
+   "coverage": 91.8,
+   "brightness": 0.301,
+   "valid_ha": 28686.7,
+   "sav_ha": 8737.5,
+   "sav_lo": 7032.3,
+   "sav_hi": 10569.0,
+   "sav_pct": 28.0,
+   "depth_profile": [
+    {
+     "bin": [
+      0,
+      2
+     ],
+     "zone_ha": 2372.0,
+     "sav_pct": 23.3
+    },
+    {
+     "bin": [
+      2,
+      4
+     ],
+     "zone_ha": 7000.6,
+     "sav_pct": 17.4
+    },
+    {
+     "bin": [
+      4,
+      6
+     ],
+     "zone_ha": 13234.7,
+     "sav_pct": 41.5
+    },
+    {
+     "bin": [
+      6,
+      8
+     ],
+     "zone_ha": 5516.4,
+     "sav_pct": 12.3
+    },
+    {
+     "bin": [
+      8,
+      10
+     ],
+     "zone_ha": 490.4,
+     "sav_pct": 9.3
+    }
+   ],
+   "sav_depth_p95": 6.4
+  }
+ },
+ "changes": {
+  "2017-2018": {
+   "gain": 8061.1,
+   "loss": 2368.7,
+   "stable": 16517.9,
+   "net": 5692.4,
+   "compared_ha": 28064.1
+  },
+  "2018-2019": {
+   "gain": 2957.9,
+   "loss": 2447.5,
+   "stable": 20283.4,
+   "net": 510.4,
+   "compared_ha": 26038.2
+  },
+  "2019-2020": {
+   "gain": 163.2,
+   "loss": 17647.1,
+   "stable": 4132.8,
+   "net": -17483.9,
+   "compared_ha": 24583.3
+  },
+  "2020-2021": {
+   "gain": 12168.3,
+   "loss": 1888.5,
+   "stable": 2717.6,
+   "net": 10279.8,
+   "compared_ha": 27514.8
+  },
+  "2021-2022": {
+   "gain": 3280.5,
+   "loss": 8581.1,
+   "stable": 6517.7,
+   "net": -5300.6,
+   "compared_ha": 28791.4
+  },
+  "2022-2023": {
+   "gain": 8423.0,
+   "loss": 4742.9,
+   "stable": 4986.6,
+   "net": 3680.1,
+   "compared_ha": 28269.0
+  },
+  "2023-2024": {
+   "gain": 7882.6,
+   "loss": 3732.4,
+   "stable": 10277.8,
+   "net": 4150.2,
+   "compared_ha": 28810.7
+  },
+  "2024-2025": {
+   "gain": 2128.8,
+   "loss": 13653.8,
+   "stable": 4845.8,
+   "net": -11524.9,
+   "compared_ha": 29333.2
+  },
+  "2025-2026": {
+   "gain": 6220.9,
+   "loss": 4634.2,
+   "stable": 1802.5,
+   "net": 1586.7,
+   "compared_ha": 28686.7
+  }
+ },
+ "periods": {
+  "early": [
+   2018,
+   2019,
+   2020
+  ],
+  "late": [
+   2024,
+   2025,
+   2026
+  ],
+  "stable": 1547.3,
+  "gain": 1179.1,
+  "loss": 25352.6
+ },
+ "trend": {
+  "years": [
+   2017,
+   2018,
+   2019,
+   2021,
+   2022,
+   2023,
+   2025,
+   2026
+  ],
+  "spearman_rho": -0.86,
+  "p": 0.007,
+  "theil_sen_pp_per_year": -6.97,
+  "early_mean_ha": 27431.1,
+  "late_mean_ha": 7882.3,
+  "clarity_rho": 0.48
+ },
+ "robust": {
+  "rho": {
+   "blue": 0.97,
+   "red": 0.81
+  },
+  "blue": {
+   "2017": 76.6,
+   "2018": 86.7,
+   "2019": 76.6,
+   "2020": 20.3,
+   "2021": 64.3,
+   "2022": 30.2,
+   "2023": 44.2,
+   "2024": 66.1,
+   "2025": 23.4,
+   "2026": 34.7
+  },
+  "red": {
+   "2017": 70.1,
+   "2018": 86.1,
+   "2019": 67.3,
+   "2020": 30.7,
+   "2021": 47.2,
+   "2022": 49.4,
+   "2023": 51.5,
+   "2024": 78.7,
+   "2025": 44.4,
+   "2026": 61.5
+  }
+ },
+ "assets": {
+  "rgb": {
+   "2017": "rgb_2017.webp",
+   "2018": "rgb_2018.webp",
+   "2019": "rgb_2019.webp",
+   "2020": "rgb_2020.webp",
+   "2021": "rgb_2021.webp",
+   "2022": "rgb_2022.webp",
+   "2023": "rgb_2023.webp",
+   "2024": "rgb_2024.webp",
+   "2025": "rgb_2025.webp",
+   "2026": "rgb_2026.webp"
+  },
+  "cls": {
+   "2017": "cls_2017.png",
+   "2018": "cls_2018.png",
+   "2019": "cls_2019.png",
+   "2020": "cls_2020.png",
+   "2021": "cls_2021.png",
+   "2022": "cls_2022.png",
+   "2023": "cls_2023.png",
+   "2024": "cls_2024.png",
+   "2025": "cls_2025.png",
+   "2026": "cls_2026.png"
+  },
+  "chg": {
+   "2017-2018": "chg_2017_2018.png",
+   "2018-2019": "chg_2018_2019.png",
+   "2019-2020": "chg_2019_2020.png",
+   "2020-2021": "chg_2020_2021.png",
+   "2021-2022": "chg_2021_2022.png",
+   "2022-2023": "chg_2022_2023.png",
+   "2023-2024": "chg_2023_2024.png",
+   "2024-2025": "chg_2024_2025.png",
+   "2025-2026": "chg_2025_2026.png"
+  },
+  "periods": "periods.png"
+ }
+}
