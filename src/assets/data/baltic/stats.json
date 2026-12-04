@@ -1,0 +1,370 @@
+{
+ "cell_km2": 0.0625,
+ "photic_k": 2.5,
+ "zostera": {
+  "salinity_min": 6.0,
+  "depth_min": 1.0,
+  "depth_max": 8.0
+ },
+ "classes": {
+  "1": "zostera",
+  "2": "rooted",
+  "3": "photic_hard"
+ },
+ "colors": {
+  "1": [
+   0,
+   184,
+   148,
+   235
+  ],
+  "2": [
+   0,
+   138,
+   23,
+   200
+  ],
+  "3": [
+   150,
+   140,
+   120,
+   120
+  ]
+ },
+ "subbasins": [
+  {
+   "sid": 1,
+   "code": "SEA-001",
+   "name": "Kattegat",
+   "water_km2": 22635.9,
+   "photic_km2": 16208.3,
+   "zostera_km2": 2848.2,
+   "rooted_km2": 13134.8,
+   "photic_hard_km2": 204.9,
+   "zostera_by_hub": {
+    "AA.J1B7": 2646.4,
+    "AA.H1B7": 95.1,
+    "AA.I1B7": 106.6
+   },
+   "holas_zostera_cells": 5613,
+   "holas_zostera_in_potential": 3028,
+   "holas_charophyte_cells": 1208,
+   "holas_charophyte_in_potential": 1178
+  },
+  {
+   "sid": 2,
+   "code": "SEA-002",
+   "name": "Great Belt",
+   "water_km2": 10302.3,
+   "photic_km2": 9572.5,
+   "zostera_km2": 2538.0,
+   "rooted_km2": 7023.8,
+   "photic_hard_km2": 10.8,
+   "zostera_by_hub": {
+    "AA.J1B7": 2504.0,
+    "AA.H1B7": 33.3,
+    "AA.I1B7": 0.7
+   },
+   "holas_zostera_cells": 8689,
+   "holas_zostera_in_potential": 6299,
+   "holas_charophyte_cells": 2467,
+   "holas_charophyte_in_potential": 2455
+  },
+  {
+   "sid": 3,
+   "code": "SEA-003",
+   "name": "The Sound",
+   "water_km2": 901.9,
+   "photic_km2": 851.4,
+   "zostera_km2": 240.2,
+   "rooted_km2": 604.0,
+   "photic_hard_km2": 7.2,
+   "zostera_by_hub": {
+    "AA.J1B7": 235.2,
+    "AA.H1B7": 1.2,
+    "AA.I1B7": 3.8
+   },
+   "holas_zostera_cells": 986,
+   "holas_zostera_in_potential": 705,
+   "holas_charophyte_cells": 207,
+   "holas_charophyte_in_potential": 207
+  },
+  {
+   "sid": 4,
+   "code": "SEA-004",
+   "name": "Kiel Bay",
+   "water_km2": 3580.6,
+   "photic_km2": 3393.4,
+   "zostera_km2": 404.0,
+   "rooted_km2": 2988.6,
+   "photic_hard_km2": 0.8,
+   "zostera_by_hub": {
+    "AA.J1B7": 401.8,
+    "AA.H1B7": 2.2,
+    "AA.I1B7": 0.0
+   },
+   "holas_zostera_cells": 1436,
+   "holas_zostera_in_potential": 1061,
+   "holas_charophyte_cells": 229,
+   "holas_charophyte_in_potential": 229
+  },
+  {
+   "sid": 5,
+   "code": "SEA-005",
+   "name": "Bay of Mecklenburg",
+   "water_km2": 4623.9,
+   "photic_km2": 4310.4,
+   "zostera_km2": 752.8,
+   "rooted_km2": 3557.4,
+   "photic_hard_km2": 0.2,
+   "zostera_by_hub": {
+    "AA.J1B7": 752.5,
+    "AA.H1B7": 0.3,
+    "AA.I1B7": 0.0
+   },
+   "holas_zostera_cells": 1530,
+   "holas_zostera_in_potential": 1221,
+   "holas_charophyte_cells": 1062,
+   "holas_charophyte_in_potential": 1061
+  },
+  {
+   "sid": 6,
+   "code": "SEA-006",
+   "name": "Arkona Basin",
+   "water_km2": 17674.7,
+   "photic_km2": 9499.2,
+   "zostera_km2": 1843.8,
+   "rooted_km2": 7637.3,
+   "photic_hard_km2": 18.1,
+   "zostera_by_hub": {
+    "AA.J1B7": 1839.1,
+    "AA.H1B7": 3.4,
+    "AA.I1B7": 1.2
+   },
+   "holas_zostera_cells": 4851,
+   "holas_zostera_in_potential": 3835,
+   "holas_charophyte_cells": 3901,
+   "holas_charophyte_in_potential": 3894
+  },
+  {
+   "sid": 7,
+   "code": "SEA-007",
+   "name": "Bornholm Basin",
+   "water_km2": 41684.2,
+   "photic_km2": 9715.8,
+   "zostera_km2": 597.1,
+   "rooted_km2": 8913.1,
+   "photic_hard_km2": 205.6,
+   "zostera_by_hub": {
+    "AA.J1B7": 509.7,
+    "AA.H1B7": 69.4,
+    "AA.I1B7": 18.0
+   },
+   "holas_zostera_cells": 1884,
+   "holas_zostera_in_potential": 1368,
+   "holas_charophyte_cells": 2138,
+   "holas_charophyte_in_potential": 2064
+  },
+  {
+   "sid": 8,
+   "code": "SEA-008",
+   "name": "Gdansk Basin",
+   "water_km2": 5528.6,
+   "photic_km2": 1204.4,
+   "zostera_km2": 300.4,
+   "rooted_km2": 898.4,
+   "photic_hard_km2": 5.5,
+   "zostera_by_hub": {
+    "AA.J1B7": 300.1,
+    "AA.H1B7": 0.0,
+    "AA.I1B7": 0.3
+   },
+   "holas_zostera_cells": 1195,
+   "holas_zostera_in_potential": 659,
+   "holas_charophyte_cells": 422,
+   "holas_charophyte_in_potential": 407
+  },
+  {
+   "sid": 9,
+   "code": "SEA-009",
+   "name": "Eastern Gotland Basin",
+   "water_km2": 74788.8,
+   "photic_km2": 6927.3,
+   "zostera_km2": 814.6,
+   "rooted_km2": 5946.7,
+   "photic_hard_km2": 166.1,
+   "zostera_by_hub": {
+    "AA.J1B7": 739.9,
+    "AA.H1B7": 7.1,
+    "AA.I1B7": 67.6
+   },
+   "holas_zostera_cells": 2603,
+   "holas_zostera_in_potential": 1251,
+   "holas_charophyte_cells": 2004,
+   "holas_charophyte_in_potential": 1826
+  },
+  {
+   "sid": 10,
+   "code": "SEA-010",
+   "name": "Western Gotland Basin",
+   "water_km2": 34217.9,
+   "photic_km2": 5384.6,
+   "zostera_km2": 1039.2,
+   "rooted_km2": 3373.4,
+   "photic_hard_km2": 971.9,
+   "zostera_by_hub": {
+    "AA.J1B7": 693.5,
+    "AA.H1B7": 236.6,
+    "AA.I1B7": 109.2
+   },
+   "holas_zostera_cells": 5911,
+   "holas_zostera_in_potential": 3195,
+   "holas_charophyte_cells": 8620,
+   "holas_charophyte_in_potential": 7918
+  },
+  {
+   "sid": 11,
+   "code": "SEA-011",
+   "name": "Gulf of Riga",
+   "water_km2": 18533.8,
+   "photic_km2": 7713.1,
+   "zostera_km2": 1244.5,
+   "rooted_km2": 6372.8,
+   "photic_hard_km2": 95.8,
+   "zostera_by_hub": {
+    "AA.J1B7": 891.5,
+    "AA.H1B7": 240.1,
+    "AA.I1B7": 112.9
+   },
+   "holas_zostera_cells": 9978,
+   "holas_zostera_in_potential": 4473,
+   "holas_charophyte_cells": 12003,
+   "holas_charophyte_in_potential": 11904
+  },
+  {
+   "sid": 12,
+   "code": "SEA-012",
+   "name": "Northern Baltic Proper",
+   "water_km2": 32618.6,
+   "photic_km2": 3609.6,
+   "zostera_km2": 401.9,
+   "rooted_km2": 2509.6,
+   "photic_hard_km2": 698.1,
+   "zostera_by_hub": {
+    "AA.J1B7": 253.8,
+    "AA.H1B7": 6.2,
+    "AA.I1B7": 141.9
+   },
+   "holas_zostera_cells": 3303,
+   "holas_zostera_in_potential": 1783,
+   "holas_charophyte_cells": 8507,
+   "holas_charophyte_in_potential": 7276
+  },
+  {
+   "sid": 13,
+   "code": "SEA-013",
+   "name": "Gulf of Finland",
+   "water_km2": 29228.5,
+   "photic_km2": 6964.9,
+   "zostera_km2": 116.8,
+   "rooted_km2": 6100.2,
+   "photic_hard_km2": 748.0,
+   "zostera_by_hub": {
+    "AA.J1B7": 37.1,
+    "AA.H1B7": 7.6,
+    "AA.I1B7": 72.1
+   },
+   "holas_zostera_cells": 4016,
+   "holas_zostera_in_potential": 597,
+   "holas_charophyte_cells": 13454,
+   "holas_charophyte_in_potential": 12641
+  },
+  {
+   "sid": 14,
+   "code": "SEA-014",
+   "name": "Åland Sea",
+   "water_km2": 15755.6,
+   "photic_km2": 8125.2,
+   "zostera_km2": 94.0,
+   "rooted_km2": 5656.6,
+   "photic_hard_km2": 2374.6,
+   "zostera_by_hub": {
+    "AA.J1B7": 0.7,
+    "AA.H1B7": 11.8,
+    "AA.I1B7": 81.5
+   },
+   "holas_zostera_cells": 8983,
+   "holas_zostera_in_potential": 484,
+   "holas_charophyte_cells": 17586,
+   "holas_charophyte_in_potential": 15235
+  },
+  {
+   "sid": 15,
+   "code": "SEA-015",
+   "name": "Bothnian Sea",
+   "water_km2": 58888.9,
+   "photic_km2": 5797.3,
+   "zostera_km2": 0.0,
+   "rooted_km2": 4722.8,
+   "photic_hard_km2": 1074.6,
+   "zostera_by_hub": {
+    "AA.J1B7": 0.0,
+    "AA.H1B7": 0.0,
+    "AA.I1B7": 0.0
+   },
+   "holas_zostera_cells": 262,
+   "holas_zostera_in_potential": 0,
+   "holas_charophyte_cells": 13910,
+   "holas_charophyte_in_potential": 11948
+  },
+  {
+   "sid": 16,
+   "code": "SEA-016",
+   "name": "The Quark",
+   "water_km2": 7934.0,
+   "photic_km2": 3522.8,
+   "zostera_km2": 0.0,
+   "rooted_km2": 2978.0,
+   "photic_hard_km2": 544.8,
+   "zostera_by_hub": {
+    "AA.J1B7": 0.0,
+    "AA.H1B7": 0.0,
+    "AA.I1B7": 0.0
+   },
+   "holas_zostera_cells": 0,
+   "holas_zostera_in_potential": 0,
+   "holas_charophyte_cells": 11012,
+   "holas_charophyte_in_potential": 10464
+  },
+  {
+   "sid": 17,
+   "code": "SEA-017",
+   "name": "Bothnian Bay",
+   "water_km2": 31751.8,
+   "photic_km2": 7808.6,
+   "zostera_km2": 0.0,
+   "rooted_km2": 7153.4,
+   "photic_hard_km2": 655.2,
+   "zostera_by_hub": {
+    "AA.J1B7": 0.0,
+    "AA.H1B7": 0.0,
+    "AA.I1B7": 0.0
+   },
+   "holas_zostera_cells": 0,
+   "holas_zostera_in_potential": 0,
+   "holas_charophyte_cells": 26903,
+   "holas_charophyte_in_potential": 24319
+  }
+ ],
+ "validation": {
+  "zostera": {
+   "observed_cells": 75872,
+   "observed_in_potential": 32967
+  },
+  "charophytes": {
+   "observed_cells": 164171,
+   "observed_in_potential": 129579
+  }
+ },
+ "tiles": 4270
+}
