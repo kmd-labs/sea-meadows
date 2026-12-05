@@ -10,6 +10,32 @@ export interface SourceItem {
  * Every user-facing text of the application in one language.
  * Add new translation keys here first so TypeScript enforces parity across en.ts and pl.ts.
  */
+/** A photo in the introduction: what it shows (alt) and its caption. */
+export interface PrimerPhoto {
+  alt: string;
+  caption: string;
+}
+
+/** The pictures of the introduction: photos (credits in intro-figure.component.ts) and small charts. */
+export interface PrimerFigures {
+  /** Before the author's name. */
+  photoBy: string;
+  publicDomain: string;
+  cover: PrimerPhoto;
+  what: PrimerPhoto;
+  chara: PrimerPhoto;
+  why: PrimerPhoto;
+  pressures: PrimerPhoto;
+  /** Two cross-sections of a sloping seabed: clear and murky water. */
+  needs: { caption: string; aria: string; clear: string; murky: string; secchi: string; limit: string };
+  /** Bottom salinity down to 10 m, by sub-basin (in the order of intro-figure.component.ts). */
+  north: { caption: string; aria: string; band: string; basins: string[] };
+  /** How deep meadows reach on Denmark's open coasts, then and now. */
+  loss: { caption: string; aria: string; then: string; now: string };
+  /** Meadows in inner Puck Bay, km². */
+  recovery: { caption: string; aria: string; years: string[] };
+}
+
 /** One card of the introduction. */
 export interface PrimerSlide {
   id: 'cover' | 'what' | 'chara' | 'needs' | 'north' | 'why' | 'loss' | 'pressures' | 'recovery' | 'map';
@@ -323,6 +349,8 @@ export interface Dict {
     formatLead: string;
     formats: { cards: { kind: string; name: string; note: string }; scroll: { kind: string; name: string; note: string } };
     formatPick: string;
+    /** Beside the form chosen last time. */
+    formatCurrent: string;
     formatChange: string;
     close: string;
   };
@@ -350,6 +378,7 @@ export interface Dict {
     onMap: string;
     /** Under the first part of the scrolling story. */
     scrollHint: string;
+    figures: PrimerFigures;
     sourceLabel: string;
     carousel: string;
     slide: string;

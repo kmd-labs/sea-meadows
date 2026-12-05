@@ -1,17 +1,21 @@
-import { Component, DestroyRef, ElementRef, afterNextRender, computed, effect, inject, signal, untracked, viewChild, viewChildren } from '@angular/core';
+import { Component, DestroyRef, ElementRef, afterNextRender, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import {
   ArrowRight,
   ChartColumnBig,
+  ChevronDown,
   ChevronLeft,
   Droplet,
   ExternalLink,
   Fish,
+  GalleryHorizontalEnd,
   History,
   Layers,
   LucideAngularModule,
   Map as MapIcon,
   Palette,
   Satellite,
+  ScrollText,
   Shield,
   Sprout,
   Sun,
@@ -21,11 +25,12 @@ import {
 import { BreakpointService, ThemeService } from '@kmd/design-system';
 import { I18nService } from '../core/i18n/i18n.service';
 import { Dict, Lang, PrimerSlide } from '../core/i18n/i18n.types';
-import { LOOKS, Look, LookService } from '../core/look';
+import { FORMATS, IntroFormat, LOOKS, Look, LookService } from '../core/look';
 import { AppState } from '../core/state/app.state';
 import { assetUrl } from '../core/data/data.service';
 import { ScrollFadeDirective } from '../shared/scroll-fade.directive';
 import { EntryMap, EntryMapData, Insets, SCENE_ALL, Scene } from './entry-map';
+import { IntroFigureComponent, PHOTOS } from './intro-figure.component';
 
 /** The entry map, fetched once per visit. */
 let entryMap: Promise<EntryMapData> | null = null;
@@ -43,6 +48,11 @@ const FADE_MS = 280;
 const DIP_MS = 160;
 /** A swipe this long (px) turns the card. */
 const SWIPE_PX = 48;
+/** After the divider sweeps aside, the next step fades in (ms; as in the SCSS). */
+const SWEEP_MS = 650;
+
+/** The user asked for less motion. */
+const still = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Puck Bay, ringed on the card about the meadows' return. */
 const PUCK: [number, number] = [18.55, 54.72];
@@ -68,16 +78,17 @@ const KEYS = ['now', 'then', 'chara', 'cond', 'fresh'] as const;
 
 /**
  * The entry, at the start of every visit, as in kmd-labs/watershed. First the look: one map of the Baltic with its
- * seagrass meadows, split in two (Atlas on paper, Midnight in neon); each half is one button. Then, in the chosen look,
- * a short story about seagrass meadows in ten cards (what they are, charophytes, what they need, why none grow in the
- * north, why they matter, their loss, the pressures, their return, and what the map shows), each with its own scene on
- * the map beside it. Cards turn with the buttons, the dots, the arrow keys or a swipe. The app loads behind it meanwhile.
- * The view switcher opens the story again.
+ * seagrass meadows, split in two (Atlas on paper, Midnight in neon); each half is one button. Then the form of the
+ * introduction: ten cards in a carousel, or one scrolling story (as in a story map). Then, in the chosen look and form,
+ * a short story about seagrass meadows (what they are, charophytes, what they need, why none grow in the north, why
+ * they matter, their loss, the pressures, their return, and what the map shows); each part has its own scene on the map
+ * beside it. Cards turn with the buttons, the dots, the arrow keys or a swipe; the story's map changes as its parts
+ * cross the middle of the screen. The app loads behind it meanwhile. The view switcher opens the introduction again.
  */
 @Component({
   selector: 'app-entry',
   standalone: true,
-  imports: [LucideAngularModule, ScrollFadeDirective],
+  imports: [LucideAngularModule, NgTemplateOutlet, ScrollFadeDirective, IntroFigureComponent],
   templateUrl: './entry.component.html',
   styleUrl: './entry.component.scss',
   host: { '(document:keydown)': 'key($event)' }
@@ -93,7 +104,9 @@ export class EntryComponent {
   readonly icons = {
     arrow: ArrowRight,
     prev: ChevronLeft,
+    down: ChevronDown,
     mode: Palette,
+    formats: { cards: GalleryHorizontalEnd, scroll: ScrollText } as Record<IntroFormat, unknown>,
     close: X,
     link: ExternalLink,
     points: {
@@ -103,6 +116,11 @@ export class EntryComponent {
     views: { history: History, baltic: MapIcon, sites: Satellite, numbers: ChartColumnBig }
   };
   readonly looks = LOOKS;
+  readonly formats = FORMATS;
+  /** The cards with a photo (at their top; the other cards with a chart have it under their text). */
+  readonly photoIds = new Set(Object.keys(PHOTOS));
+  /** The story's cover: a photo over the whole screen. */
+  readonly cover = PHOTOS.cover!;
   readonly keys = KEYS;
   readonly viewKeys = ['history', 'baltic', 'sites', 'numbers'] as const;
   readonly step = computed(() => this.state.entry() ?? 'intro');
@@ -112,8 +130,7 @@ export class EntryComponent {
   private readonly paper = viewChild.required<ElementRef<HTMLCanvasElement>>('paper');
   private readonly night = viewChild.required<ElementRef<HTMLCanvasElement>>('night');
   private readonly glow = viewChild.required<ElementRef<HTMLCanvasElement>>('glow');
-  private readonly titles = viewChildren<ElementRef<HTMLElement>>('slideTitle');
-  private readonly slides = viewChildren<ElementRef<HTMLElement>>('slide');
+  private readonly story = viewChild<ElementRef<HTMLElement>>('story');
 
   /** The maps are drawn (they fade in). */
   readonly ready = signal(false);
@@ -125,7 +142,12 @@ export class EntryComponent {
   readonly leaving = signal(false);
   private readonly mapData = signal<EntryMapData | null>(null);
 
-  /** The card on screen, and how far a finger drags the cards (px). */
+  /** The form of the introduction: the last choice, the cards by default. */
+  readonly mode = computed<IntroFormat>(() => this.look.format() ?? 'cards');
+  /** How far the story has been scrolled (0–1), for the thin bar at the top. */
+  readonly storyProgress = signal(0);
+
+  /** The card on screen (or the part of the story at the middle), and how far a finger drags the cards (px). */
   readonly index = signal(0);
   readonly drag = signal(0);
   /** What the live region says after a card turns (not on the first card, which the dialog's name already says). */
@@ -140,35 +162,64 @@ export class EntryComponent {
       .replace('{n}', String(this.count()))
   );
 
-  /** The map beside the card: everything on the looks, the card's own scene on the story. */
+  /** The map beside the card: everything on the two choices, the card's own scene on the introduction. */
   readonly scene = computed<Scene>(() => {
-    if (this.step() === 'look') return SCENE_ALL;
+    if (this.step() !== 'intro') return SCENE_ALL;
     const p = this.i18n.t().primer;
     const s = p.slides[this.index()];
     return s ? SCENES[s.id](p) : SCENE_ALL;
   });
 
-  /** The layers that stand out in the scene, as a small legend under the card. */
-  readonly legend = computed(() => {
-    const s = this.scene();
+  /** The layers that stand out in a scene, as a small legend. */
+  private keysOf(s: Scene) {
     const names = this.i18n.t().primer.legend;
     return KEYS.filter(k => s[k] >= 1).map(k => ({ key: k, label: names[k] }));
+  }
+
+  /** The legend under the cards: the scene on screen. */
+  readonly legend = computed(() => this.keysOf(this.scene()));
+
+  /** The story's legends, one per part. */
+  readonly legends = computed(() => {
+    const p = this.i18n.t().primer;
+    return p.slides.map(s => this.keysOf(SCENES[s.id](p)));
   });
 
   /** Closing needs a choice of look at the start of a visit; afterwards it is always possible. */
-  readonly closable = computed(() => this.step() === 'intro' || this.state.entryDone());
+  readonly closable = computed(() => this.step() !== 'look' || this.state.entryDone());
 
-  /** Where the divider stands: leaning on the looks, aside (the chosen look fills the screen) on the story. */
+  /** Where the divider stands: leaning on the looks, aside (the chosen look fills the screen) afterwards. */
   readonly split = computed(() => {
-    if (this.step() === 'intro') return this.look.look() === 'classic' ? 100 : 0;
+    if (this.step() !== 'look') return this.look.look() === 'classic' ? 100 : 0;
     const lean = this.lean();
     return lean === 'classic' ? 58 : lean === 'midnight' ? 42 : 50;
   });
 
-  /** The logotype: the black one on the looks (it stands on paper), the theme's one on the story. */
+  /** The logotype: the black one on the looks (it stands on paper), the theme's one afterwards. */
   readonly logo = computed(() => (this.step() === 'look' ? 'assets/design-system/logo/kmd-black-orange.svg' : this.theme.logoSrc()));
 
   readonly langs = computed(() => this.i18n.langs.map(l => ({ l, label: l.toUpperCase(), name: this.i18n.dicts[l].langName })));
+
+  /** A small outline of the Baltic with a few meadows, for the previews of the two forms (a 100 × 100 viewBox). */
+  readonly mini = computed(() => {
+    const d = this.mapData();
+    if (!d?.sea.length) return null;
+    const ring = d.sea.reduce((a, r) => (r.length > a.length ? r : a));
+    const mx = (lng: number) => (lng + 180) / 360;
+    const my = (lat: number) => (1 - Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) / Math.PI) / 2;
+    const xs = ring.map(p => mx(p[0]));
+    const ys = ring.map(p => my(p[1]));
+    const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+    const k = 92 / Math.max(x1 - x0, y1 - y0);
+    const ox = (100 - (x1 - x0) * k) / 2;
+    const oy = (100 - (y1 - y0) * k) / 2;
+    const px = (lng: number) => +(ox + (mx(lng) - x0) * k).toFixed(1);
+    const py = (lat: number) => +(oy + (my(lat) - y0) * k).toFixed(1);
+    const step = Math.max(1, Math.round(ring.length / 220));
+    const path = ring.filter((_, i) => i % step === 0).map((p, i) => `${i ? 'L' : 'M'}${px(p[0])},${py(p[1])}`).join('') + 'Z';
+    const dots = d.now.filter((_, i) => i % 12 === 0).map(p => ({ x: px(p[0]), y: py(p[1]) }));
+    return { path, dots };
+  });
 
   private swipe: { id: number; x: number; y: number; on: boolean } | null = null;
 
@@ -199,7 +250,6 @@ export class EntryComponent {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(draw);
     });
-    const still = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     effect(() => {
       const d = this.mapData();
       this.scene();
@@ -221,6 +271,23 @@ export class EntryComponent {
         }, DIP_MS);
       });
     });
+    // the story: the part crossing a line across the screen picks the scene (the middle beside the map; lower down where
+    // the map stands above the text, on upright tablets and phones)
+    effect(onCleanup => {
+      const el = this.story()?.nativeElement;
+      const below = this.bp.tablet() && !this.bp.mobileLandscape();
+      if (!el) return;
+      const sheet = below && window.innerHeight > window.innerWidth;
+      const io = new IntersectionObserver(
+        entries => {
+          for (const e of entries) if (e.isIntersecting) this.index.set(Number((e.target as HTMLElement).dataset['i']));
+        },
+        { root: el, rootMargin: sheet ? '-72% 0px -27% 0px' : '-50% 0px -49% 0px' }
+      );
+      el.querySelectorAll('.story__card').forEach(c => io.observe(c));
+      onCleanup(() => io.disconnect());
+    });
+
     this.destroyRef.onDestroy(() => {
       resize.disconnect();
       cancelAnimationFrame(frame);
@@ -246,17 +313,63 @@ export class EntryComponent {
   pick(look: Look) {
     this.look.set(look);
     this.lean.set(null);
+    this.state.entry.set('format');
+    // the choice of form fades in after the divider has swept aside
+    setTimeout(() => this.focus('.format[aria-current="true"], .format'), SWEEP_MS);
+  }
+
+  /** The form of the introduction, from its first part. */
+  pickFormat(f: IntroFormat) {
+    this.look.setFormat(f);
     this.state.entry.set('intro');
-    // from the first card, also when the story was read before
     this.goTo(0, false);
-    // the story fades in after the divider has swept aside
-    setTimeout(() => this.titles()[0]?.nativeElement.focus({ preventScroll: true }), 650);
+    this.storyProgress.set(0);
+    setTimeout(() => {
+      const el = this.story()?.nativeElement;
+      if (el) el.scrollTop = 0;
+      this.focus(f === 'scroll' ? '.story .slide__title' : '.primer .slide__title');
+    }, 0);
   }
 
   toLooks() {
     this.state.entry.set('look');
     setTimeout(() => this.dialog().nativeElement.focus(), 0);
   }
+
+  toFormats() {
+    this.state.entry.set('format');
+    setTimeout(() => this.focus('.format[aria-current="true"], .format'), 0);
+  }
+
+  private focus(selector: string) {
+    (this.dialog().nativeElement.querySelector(selector) as HTMLElement | null)?.focus({ preventScroll: true });
+  }
+
+  onStoryScroll() {
+    const el = this.story()?.nativeElement;
+    if (!el) return;
+    const max = el.scrollHeight - el.clientHeight;
+    this.storyProgress.set(max > 0 ? Math.min(1, el.scrollTop / max) : 0);
+  }
+
+  /** The icon of a card's k-th point. */
+  pointIcon(id: PrimerSlide['id'], k: number) {
+    return this.icons.points[id]?.[k] ?? null;
+  }
+
+  /** The button on the story's cover: down to its first part. */
+  storyDown() {
+    const el = this.story()?.nativeElement;
+    const next = el?.querySelector<HTMLElement>('.story__step');
+    if (el && next) el.scrollTo({ top: next.offsetTop, behavior: still() ? 'auto' : 'smooth' });
+  }
+
+  /** The dialog's name: the looks, the forms, or the story's title. */
+  readonly dialogName = computed(() => {
+    const t = this.i18n.t();
+    const s = this.step();
+    return s === 'look' ? t.entry.lookNames.classic + ' / ' + t.entry.lookNames.midnight : s === 'format' ? t.entry.formatTitle : t.primer.slides[0].title;
+  });
 
   /** To card i (within the story); the live region names it. */
   goTo(i: number, say = true) {
@@ -265,7 +378,7 @@ export class EntryComponent {
     if (next === this.index() && say) return;
     this.index.set(next);
     // the card starts at its top
-    const el = this.slides()[next]?.nativeElement;
+    const el = this.dialog().nativeElement.querySelectorAll<HTMLElement>('.primer .slide')[next];
     if (el) el.scrollTop = 0;
     if (say) this.announce.set(`${this.progress()}: ${this.i18n.t().primer.slides[next].title}`);
   }
@@ -289,7 +402,8 @@ export class EntryComponent {
   key(e: KeyboardEvent) {
     if (this.state.entry() === null) return;
     if (e.key === 'Escape') return this.close();
-    if (this.step() !== 'intro' || e.altKey || e.ctrlKey || e.metaKey) return;
+    // the story scrolls as a page does; only the cards turn with the arrow keys
+    if (this.step() !== 'intro' || this.mode() !== 'cards' || e.altKey || e.ctrlKey || e.metaKey) return;
     const el = e.target instanceof Element ? e.target : null;
     if (el?.closest('input, textarea, select, [contenteditable="true"]')) return;
     if (e.key === 'ArrowRight') {

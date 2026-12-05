@@ -385,6 +385,7 @@ export const EN: Dict = {
       }
     },
     formatPick: 'Choose this form',
+    formatCurrent: 'current',
     formatChange: 'Change the introduction format',
     close: 'Close'
   },
@@ -523,6 +524,55 @@ export const EN: Dict = {
     goTo: 'Card {i}: {title}',
     onMap: 'On the map',
     scrollHint: 'Scroll down',
+    figures: {
+      photoBy: 'Photo:',
+      publicDomain: 'public domain',
+      cover: {
+        alt: 'A half-above, half-below water photo: under a calm surface, a dense seagrass meadow with long green leaves.',
+        caption: 'An eelgrass meadow just below the surface, Lilia beach in Plouguerneau (Brittany).'
+      },
+      what: {
+        alt: 'An underwater meadow: dense, narrow seagrass leaves rise from a sandy seabed under greenish water.',
+        caption: 'A seagrass (Zostera marina) meadow in Dzharylhach Bay on the Black Sea.'
+      },
+      chara: {
+        alt: 'A close-up of a charophyte underwater: pale branched stems with whorls of short branches on a sandy bottom.',
+        caption: 'The charophyte Chara tomentosa in a lake in Lithuania; it also grows in shallow Baltic bays.'
+      },
+      why: {
+        alt: 'A pipefish, a thin stick-like fish, among seagrass leaves.',
+        caption: 'A broad-nosed pipefish (Syngnathus typhle) in seagrass, Rab (Croatia); the same fish lives in Baltic meadows.'
+      },
+      pressures: {
+        alt: 'A satellite image of the Baltic: bright green streaks of a bloom swirl in dark water.',
+        caption: 'A phytoplankton bloom in the Baltic, 20 July 2025 (Landsat 9, NASA Earth Observatory).'
+      },
+      needs: {
+        caption: 'Diagram: a meadow reaches as deep as about 11% of the light does; the murkier the water, the shallower it ends.',
+        aria: 'Two cross-sections of the seabed: in clear water the meadow reaches about 8 m, in murky water about 4 m.',
+        clear: 'Clear water',
+        murky: 'Murky water',
+        secchi: 'Secchi disc seen at {m} m',
+        limit: 'about 11% of light · {m} m'
+      },
+      north: {
+        caption: 'Median bottom salinity down to 10 m (PSU) in HELCOM sub-basins; band: the limit for seagrass.',
+        aria: 'Bottom salinity falls from about 24 PSU in the Kattegat to about 2 PSU in the Bothnian Bay; seagrass needs about 5–6 PSU.',
+        band: 'limit for seagrass',
+        basins: ['Kattegat', 'Kiel Bay', 'Arkona Basin', 'Bornholm Basin', 'W. Gotland Basin', 'E. Gotland Basin', 'Bothnian Sea', 'The Quark', 'Gulf of Finland', 'Bothnian Bay']
+      },
+      loss: {
+        caption: 'How deep meadows reach on Denmark’s open coasts (Boström et al. 2014).',
+        aria: 'In 1880–1930 meadows reached 7 m on average, today 4.3–5.4 m.',
+        then: '1880–1930',
+        now: 'today'
+      },
+      recovery: {
+        caption: 'Meadows in inner Puck Bay, km² (Węsławski et al. 2013).',
+        aria: 'Meadows in inner Puck Bay: about 100 km² before the 1950s, 16 km² in 1987, about 48 km² in 2009.',
+        years: ['before 1950', '1987', '2009']
+      }
+    },
     sourceLabel: 'Sources',
     carousel: 'carousel',
     slide: 'card',

@@ -385,6 +385,7 @@ export const PL: Dict = {
       }
     },
     formatPick: 'Wybierz tę formę',
+    formatCurrent: 'obecna',
     formatChange: 'Zmień formę wstępu',
     close: 'Zamknij'
   },
@@ -523,6 +524,55 @@ export const PL: Dict = {
     goTo: 'Karta {i}: {title}',
     onMap: 'Na mapie',
     scrollHint: 'Przewiń w dół',
+    figures: {
+      photoBy: 'Fot.',
+      publicDomain: 'domena publiczna',
+      cover: {
+        alt: 'Zdjęcie pół nad wodą, pół pod wodą: pod spokojną powierzchnią gęsta łąka trawy morskiej o długich, zielonych liściach.',
+        caption: 'Łąka trawy morskiej tuż pod powierzchnią, plaża Lilia w Plouguerneau (Bretania).'
+      },
+      what: {
+        alt: 'Podwodna łąka: gęste, wąskie liście trawy morskiej wyrastają z piaszczystego dna, nad nimi zielonkawa woda.',
+        caption: 'Łąka trawy morskiej (Zostera marina) w zatoce Dżarylhacz na Morzu Czarnym.'
+      },
+      chara: {
+        alt: 'Zbliżenie ramienicy pod wodą: jasne, rozgałęzione łodyżki z okółkami krótkich ramion na piaszczystym dnie.',
+        caption: 'Ramienica Chara tomentosa w jeziorze na Litwie; ten gatunek rośnie też w płytkich zatokach Bałtyku.'
+      },
+      why: {
+        alt: 'Iglicznia, cienka ryba podobna do patyczka, wśród liści trawy morskiej.',
+        caption: 'Iglicznia (Syngnathus typhle) w trawie morskiej, wyspa Rab (Chorwacja); ta sama ryba żyje w łąkach Bałtyku.'
+      },
+      pressures: {
+        alt: 'Zdjęcie satelitarne Bałtyku: jasnozielone smugi zakwitu wirują w ciemnej wodzie.',
+        caption: 'Zakwit fitoplanktonu na Bałtyku, 20 lipca 2025 r. (Landsat 9, NASA Earth Observatory).'
+      },
+      needs: {
+        caption: 'Schemat: łąka sięga tam, gdzie dociera ok. 11% światła; im mętniejsza woda, tym płycej się kończy.',
+        aria: 'Dwa przekroje dna: w przejrzystej wodzie łąka sięga ok. 8 m, w mętnej ok. 4 m.',
+        clear: 'Przejrzysta woda',
+        murky: 'Mętna woda',
+        secchi: 'krążek widać na {m} m',
+        limit: 'ok. 11% światła · {m} m'
+      },
+      north: {
+        caption: 'Mediana zasolenia przy dnie do 10 m (PSU) w podakwenach HELCOM; pas: granica trawy morskiej.',
+        aria: 'Zasolenie przy dnie spada z ok. 24 PSU w Kattegacie do ok. 2 PSU w Zatoce Botnickiej; trawa morska potrzebuje ok. 5–6 PSU.',
+        band: 'granica trawy morskiej',
+        basins: ['Kattegat', 'Zatoka Kilońska', 'Basen Arkoński', 'Basen Bornholmski', 'Zach. Basen Gotlandzki', 'Wsch. Basen Gotlandzki', 'Morze Botnickie', 'Kvarken', 'Zatoka Fińska', 'Zatoka Botnicka']
+      },
+      loss: {
+        caption: 'Do jakiej głębokości sięgają łąki na otwartych wybrzeżach Danii (Boström i in. 2014).',
+        aria: 'W latach 1880–1930 łąki sięgały średnio 7 m, dziś 4,3–5,4 m.',
+        then: '1880–1930',
+        now: 'dziś'
+      },
+      recovery: {
+        caption: 'Łąki w wewnętrznej Zatoce Puckiej, km² (Węsławski i in. 2013).',
+        aria: 'Łąki w wewnętrznej Zatoce Puckiej: ok. 100 km² przed latami 50., 16 km² w 1987 r., ok. 48 km² w 2009 r.',
+        years: ['przed 1950', '1987', '2009']
+      }
+    },
     sourceLabel: 'Źródła',
     carousel: 'karuzela',
     slide: 'karta',
