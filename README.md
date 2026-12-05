@@ -11,6 +11,8 @@ The app has four views. The interface calls *Zostera marina* by its common name,
 
 The buttons of each map view sit next to the view switcher. **Key numbers** opens the headline figures of the view in a popup (the dock keeps only layers and legend) and links to the full figures page; a small (i) next to a layer, legend entry, divider tag or figure holds its longer description. Site names on the overview maps take the first side of their frame where they overlap nothing and stay on screen; a name with no room is hidden and shows on hover or focus. Polish figures follow Polish typography: no space in four-digit numbers (1256), a space from five digits up (13 791). The map is limited to the Baltic region: it cannot be zoomed out or panned beyond it, and seas far from the HELCOM area fade towards the land colour.
 
+Every visit starts with an entry screen, as in [watershed](https://kmd-labs.github.io/watershed/). First the look: one map of the Baltic and its seagrass, split down the middle into **Atlas** (the light theme, ink on paper) and **Midnight** (the dark theme, meadows glowing in neon); each half is a button, and the divider leans towards the half under the pointer. Then, in the chosen look, a short introduction to seagrass meadows (what they are, why they matter, what threatens them and what helps, with sources), and the way into the map. The look is saved under `sea-meadows.theme` and applied before the first paint; it can also be changed in the settings. The view switcher opens the introduction again. While the entry is open the app behind it is inert.
+
 Built with Angular 21 and MapLibre GL 6 on the [KMD design system](https://github.com/kmd-labs/design-system). It needs no tile servers: the basemap and the potential layer are PMTiles files under `src/assets/data/`.
 
 ## Run
@@ -48,6 +50,7 @@ Run the scripts in this order:
 | 13 | `noltei_fetch.py` | `baltic/zostera_noltei.geojson`: GBIF records of Zostera noltei since 2000 in the HELCOM area |
 | 14 | `then_now.py` | `baltic/zostera_then.geojson`, `baltic/zostera_now.geojson` and the `then_now` section of `baltic/stats.json` |
 | – | `potential_tiles.py [seagrass rooted hard]` | The three potential layers again from `data/work/baltic/potential_3035.tif`, without rerunning the model |
+| – | `entry_map.py` | `entry_map.json`: the small map of the entry screen (sea outline and the centres of the then-and-now squares); run after step 14 |
 | – | `focus_mask.py` | `baltic/focus_mask.geojson`: rings around the HELCOM area (20–280 km) that fade distant seas on the map |
 | – | `land_mask.py [site …]` | Makes land transparent in the true-colour images; `site_analysis.py` calls it, so run it alone only for frames analysed before |
 

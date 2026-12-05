@@ -1,0 +1,866 @@
+@use "sass:color";
+@use "variables" as *;
+
+// The entry follows kmd-labs/watershed: the same two looks side by side, the same divider, type and neon.
+// Both looks' grounds and inks, whatever the page's theme (the looks are shown side by side).
+$paper-ink: palette("neutral-900");
+$paper-note: palette("neutral-600");
+$paper-bg: palette("neutral-50");
+$night-bg: color.mix(midnight(950), #000000, 75%);
+$night-ink: midnight(50);
+$night-note: midnight(200);
+$neon-cyan: color.scale(color.change(palette("info-400"), $saturation: 100%), $lightness: 8%);
+$neon-blue: color.scale(color.change(palette("primary-400"), $saturation: 100%), $lightness: 6%);
+$neon-violet: color.scale(color.change(palette("purple-400"), $saturation: 100%), $lightness: 6%);
+$neon-green: #19f5aa;
+// The divider's lean and sweep.
+$move: 0.8s cubic-bezier(0.22, 0.8, 0.24, 1);
+
+// Full screen, above the splash (z-index 300), which waits behind it while the map loads.
+.entry {
+  --split: 50%;
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  overflow: hidden;
+  background: color("bg-deep");
+  color: color("text-main");
+  outline: none;
+  animation: entry-in 0.4s ease-out;
+  transition: opacity 0.28s ease;
+
+  // into the map: the entry fades onto it
+  &--leaving {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &__bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: spacing("lg") spacing("xl");
+    pointer-events: none;
+
+    > * {
+      pointer-events: auto;
+    }
+  }
+
+  &__logo {
+    display: block;
+    height: 20px;
+    width: auto;
+  }
+
+  &__tools {
+    display: flex;
+    align-items: center;
+    gap: spacing("xs");
+  }
+
+  &__langs {
+    display: flex;
+    padding: 2px;
+    border-radius: radius("pill");
+    background: color("btn-bg");
+    border: 1px solid color("line");
+  }
+
+  &__lang {
+    min-width: 34px;
+    height: calc(#{$control-height} - 6px);
+    padding: 0 spacing("xs");
+    border: 0;
+    border-radius: radius("pill");
+    background: transparent;
+    color: color("text-desc");
+    font: inherit;
+    font-size: font-size("xs");
+    font-weight: font-weight("semibold");
+    letter-spacing: 0.04em;
+    cursor: pointer;
+
+    &:hover {
+      color: color("text-bright");
+    }
+
+    &--on {
+      background: color("switcher-active-bg");
+      color: color("text-bright");
+    }
+
+    &:focus-visible {
+      outline: 2px solid color("accent");
+      outline-offset: 1px;
+    }
+  }
+
+  &__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: $control-height;
+    height: $control-height;
+    border: 1px solid color("line");
+    border-radius: radius("pill");
+    background: color("btn-bg");
+    color: color("text-main");
+    cursor: pointer;
+
+    &:hover {
+      background: color("btn-hover");
+    }
+
+    &:focus-visible {
+      outline: 2px solid color("accent");
+      outline-offset: 2px;
+    }
+  }
+}
+
+@keyframes entry-in {
+  from {
+    opacity: 0;
+  }
+}
+
+// On the looks the language switch (and close) stand on the night half.
+.entry--look .entry__langs,
+.entry--look .entry__close {
+  background: rgba(midnight(800), 0.7);
+  border-color: rgba($neon-cyan, 0.25);
+  color: $night-ink;
+}
+
+.entry--look .entry__lang {
+  color: $night-note;
+
+  &:hover,
+  &--on {
+    color: $night-ink;
+  }
+
+  &--on {
+    background: rgba($neon-cyan, 0.16);
+    box-shadow: 0 0 10px rgba($neon-cyan, 0.35);
+  }
+}
+
+// ─── the map (both steps) ────────────────────────────────────────────────────
+
+.atlas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: $paper-bg;
+
+  &__map {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition:
+      opacity 0.9s ease-out,
+      filter 0.6s ease,
+      transform 1s cubic-bezier(0.22, 0.8, 0.24, 1);
+    will-change: transform;
+  }
+
+  &--ready &__map {
+    opacity: 1;
+  }
+
+  &__night {
+    position: absolute;
+    inset: 0;
+    background: $night-bg;
+    clip-path: inset(0 0 0 var(--split));
+    transition:
+      clip-path $move,
+      filter 0.6s ease;
+  }
+
+  // the glow on a layer of its own: it lights up like a neon tube, then hums
+  &__glow {
+    mix-blend-mode: screen;
+  }
+
+  &--ready &__glow {
+    animation:
+      neon-on 1.8s linear 0.3s both,
+      neon-hum 5s ease-in-out 2.1s infinite;
+  }
+
+  &__divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--split);
+    z-index: 1;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba($neon-cyan, 0.85) 30%, rgba($neon-green, 0.85) 70%, transparent);
+    box-shadow:
+      0 0 8px rgba($neon-cyan, 0.7),
+      0 0 24px rgba($neon-green, 0.4);
+    transition:
+      left $move,
+      opacity 0.4s ease;
+    pointer-events: none;
+  }
+}
+
+// The half not pointed at steps back.
+.entry--lean-classic .atlas__night {
+  filter: brightness(0.55) saturate(0.75);
+}
+
+.entry--lean-midnight .atlas__map--paper {
+  filter: saturate(0.35) brightness(0.95);
+}
+
+// On the introduction the divider has swept aside and the map makes room for the text.
+.entry--intro .atlas__divider {
+  opacity: 0;
+}
+
+.entry--intro .atlas__map {
+  transform: translateX(22%) scale(1.06);
+}
+
+// ─── step 1: the looks ───────────────────────────────────────────────────────
+
+.halves {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  transition: opacity 0.3s ease;
+}
+
+.entry--intro .halves {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s ease,
+    visibility 0s linear 0.25s;
+}
+
+// Each half is one button: the whole half is the target.
+.half {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 48px;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    left $move,
+    width $move;
+
+  &:focus-visible {
+    outline: none;
+
+    .half__cta {
+      outline: 2px solid palette("warning-500");
+      outline-offset: 3px;
+    }
+  }
+
+  &--classic {
+    left: 0;
+    width: var(--split);
+    // a soft scrim keeps the words clear of the meadows
+    background: linear-gradient(to top, rgba($paper-bg, 0.95), rgba($paper-bg, 0) 34%);
+  }
+
+  &--midnight {
+    left: var(--split);
+    right: 0;
+    justify-content: flex-end;
+    text-align: right;
+    background: linear-gradient(to top, rgba($night-bg, 0.92), rgba($night-bg, 0) 34%);
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: spacing("xs");
+    max-width: 420px;
+  }
+
+  // what the look is, over its name: small spaced capitals
+  &__kind {
+    font-size: font-size("xs");
+    font-weight: font-weight("semibold");
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  &__name {
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  &__note {
+    margin-top: spacing("xxs");
+    font-size: font-size("md");
+    line-height: 1.5;
+  }
+
+  &__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: spacing("md");
+    margin-top: spacing("sm");
+  }
+
+  &--midnight &__foot {
+    justify-content: flex-end;
+  }
+
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: spacing("xs");
+    height: 40px;
+    padding: 0 spacing("lg") 0 spacing("xl");
+    border-radius: radius("pill");
+    font-size: font-size("sm");
+    font-weight: font-weight("semibold");
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    transition:
+      background 0.3s ease,
+      color 0.3s ease,
+      box-shadow 0.3s ease;
+
+    lucide-icon {
+      display: inline-flex;
+      transition: transform 0.3s ease;
+    }
+  }
+
+  &:hover &__cta lucide-icon,
+  &:focus-visible &__cta lucide-icon {
+    transform: translateX(3px);
+  }
+
+  &__now {
+    font-size: font-size("xxs");
+    font-style: normal;
+    font-weight: font-weight("semibold");
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  // Atlas: fine dark ink, light type
+  &--classic {
+    .half__kind {
+      color: palette("warning-700");
+    }
+
+    .half__name {
+      font-weight: 300;
+      color: $paper-ink;
+    }
+
+    .half__note,
+    .half__now {
+      color: $paper-note;
+    }
+
+    .half__cta {
+      border: 1px solid $paper-ink;
+      color: $paper-ink;
+    }
+
+    &:hover .half__cta,
+    &:focus-visible .half__cta {
+      background: $paper-ink;
+      color: palette("neutral-0");
+    }
+  }
+
+  // Midnight: a neon sign
+  &--midnight {
+    .half__kind {
+      color: $neon-cyan;
+      text-shadow: 0 0 10px rgba($neon-cyan, 0.6);
+    }
+
+    .half__name {
+      font-weight: 500;
+      color: $night-ink;
+      text-shadow:
+        0 0 2px rgba(#ffffff, 0.9),
+        0 0 8px rgba($neon-cyan, 0.95),
+        0 0 18px rgba($neon-cyan, 0.8),
+        0 0 36px rgba($neon-blue, 0.7),
+        0 0 72px rgba($neon-green, 0.4);
+    }
+
+    .half__note,
+    .half__now {
+      color: $night-note;
+    }
+
+    .half__cta {
+      border: 1px solid rgba($neon-cyan, 0.9);
+      color: $night-ink;
+      box-shadow:
+        0 0 10px rgba($neon-cyan, 0.45),
+        inset 0 0 10px rgba($neon-cyan, 0.25);
+      text-shadow: 0 0 8px rgba($neon-cyan, 0.8);
+    }
+
+    &:hover .half__cta,
+    &:focus-visible .half__cta {
+      background: rgba($neon-cyan, 0.16);
+      box-shadow:
+        0 0 18px rgba($neon-cyan, 0.75),
+        0 0 42px rgba($neon-green, 0.35),
+        inset 0 0 14px rgba($neon-cyan, 0.35);
+    }
+  }
+}
+
+.atlas--ready ~ .halves .half--midnight .half__name {
+  animation:
+    neon-on 1.8s linear 0.3s both,
+    neon-hum 5s ease-in-out 2.1s infinite;
+}
+
+// a neon tube coming on: a few flickers, then steady
+@keyframes neon-on {
+  0% {
+    opacity: 0;
+  }
+  7% {
+    opacity: 0.75;
+  }
+  11% {
+    opacity: 0.1;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  24% {
+    opacity: 0.3;
+  }
+  38%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes neon-hum {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.84;
+  }
+}
+
+// ─── step 2: the introduction ────────────────────────────────────────────────
+
+.primer {
+  position: absolute;
+  top: 68px;
+  bottom: 24px;
+  left: 48px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  width: min(560px, calc(46vw - 48px));
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0s linear 0.25s;
+
+  &__panel {
+    @include glass-panel;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-height: 100%;
+    border-radius: 18px;
+    overflow: hidden;
+  }
+
+  &__body {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 28px 32px 8px;
+    color: color("text-main");
+    font-size: font-size("sm");
+    line-height: 1.6;
+
+    // the cut edges fade while there is more to scroll (ScrollFadeDirective)
+    &[data-fade="end"] {
+      mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent);
+    }
+
+    &[data-fade="start"] {
+      mask-image: linear-gradient(to top, #000 calc(100% - 40px), transparent);
+    }
+
+    &[data-fade="both"] {
+      mask-image: linear-gradient(to bottom, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+  }
+
+  &__kicker {
+    font-size: font-size("xs");
+    font-weight: font-weight("semibold");
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: palette("warning-700");
+  }
+
+  &__title {
+    margin: 0 0 14px;
+    font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: color("text-bright");
+    text-wrap: balance;
+    outline: none;
+  }
+
+  &__lead {
+    font-size: font-size("md");
+    line-height: 1.55;
+    color: color("text-bright");
+  }
+
+  // the questions: short, the way an explainer asks them
+  &__h {
+    margin: 22px 0 8px;
+    font-size: font-size("md");
+    font-weight: font-weight("semibold");
+    color: color("text-bright");
+  }
+
+  &__map {
+    margin-top: 18px !important;
+    padding-top: 14px;
+    border-top: 1px solid color("line");
+    color: color("text-bright");
+  }
+
+  &__sources {
+    font-size: font-size("xs");
+    line-height: 1.5;
+    color: color("text-dim");
+  }
+
+  &__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: spacing("sm");
+    padding: 14px 32px 20px;
+    border-top: 1px solid color("line");
+  }
+
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: spacing("xs");
+    height: 42px;
+    padding: 0 spacing("lg") 0 spacing("xl");
+    border: 1px solid color("text-bright");
+    border-radius: radius("pill");
+    background: color("text-bright");
+    color: color("bg-deep");
+    font: inherit;
+    font-size: font-size("sm");
+    font-weight: font-weight("semibold");
+    cursor: pointer;
+    transition:
+      box-shadow 0.3s ease,
+      transform 0.2s ease;
+
+    lucide-icon {
+      display: inline-flex;
+      transition: transform 0.3s ease;
+    }
+
+    &:hover lucide-icon,
+    &:focus-visible lucide-icon {
+      transform: translateX(3px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid color("accent");
+      outline-offset: 3px;
+    }
+  }
+
+  &__mode {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 spacing("md");
+    border: 1px solid color("line");
+    border-radius: radius("pill");
+    background: color("btn-bg");
+    color: color("text-main");
+    font: inherit;
+    font-size: font-size("xs");
+    cursor: pointer;
+
+    &:hover {
+      background: color("btn-hover");
+    }
+
+    &:focus-visible {
+      outline: 2px solid color("accent");
+      outline-offset: 2px;
+    }
+  }
+}
+
+.entry--intro .primer {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.45s ease 0.45s,
+    transform 0.45s ease 0.45s,
+    visibility 0s linear 0s;
+}
+
+// three reasons, each with its own icon
+.why {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  &__icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--chart-a) 14%, transparent);
+    color: var(--chart-a);
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+
+    b {
+      color: color("text-bright");
+      font-weight: font-weight("semibold");
+    }
+  }
+}
+
+// Midnight: the same text, a touch of neon
+.entry--midnight .primer {
+  &__kicker {
+    color: $neon-cyan;
+    text-shadow: 0 0 10px rgba($neon-cyan, 0.5);
+  }
+
+  &__title {
+    font-weight: 500;
+    text-shadow:
+      0 0 6px rgba($neon-cyan, 0.45),
+      0 0 22px rgba($neon-blue, 0.35);
+  }
+
+  &__cta {
+    border-color: rgba($neon-cyan, 0.9);
+    background: rgba($neon-cyan, 0.12);
+    color: $night-ink;
+    box-shadow:
+      0 0 12px rgba($neon-cyan, 0.45),
+      inset 0 0 10px rgba($neon-cyan, 0.2);
+    text-shadow: 0 0 8px rgba($neon-cyan, 0.7);
+
+    &:hover,
+    &:focus-visible {
+      box-shadow:
+        0 0 20px rgba($neon-cyan, 0.75),
+        0 0 42px rgba($neon-green, 0.3),
+        inset 0 0 14px rgba($neon-cyan, 0.3);
+    }
+  }
+}
+
+.entry--midnight .why__icon {
+  background: rgba($neon-green, 0.12);
+  color: $neon-green;
+  box-shadow: 0 0 12px rgba($neon-green, 0.35);
+}
+
+// ─── breakpoints ─────────────────────────────────────────────────────────────
+
+@include respond-to("tablet") {
+  .half {
+    padding: 32px;
+  }
+
+  // the introduction over the lower part of the screen (it scrolls inside), the map above it
+  .primer {
+    top: max(68px, 30vh);
+    top: max(68px, 30dvh);
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    width: auto;
+    align-items: flex-end;
+  }
+
+  .entry--intro .atlas__map {
+    transform: translateY(-24%) scale(0.92);
+  }
+}
+
+@include respond-to("mobile") {
+  .entry__bar {
+    padding: spacing("md") spacing("lg");
+  }
+
+  // phones: the same left / right split, with smaller type
+  .half {
+    padding: 16px 14px 20px;
+
+    &__kind {
+      font-size: font-size("xxs");
+      letter-spacing: 0.12em;
+    }
+
+    &__name {
+      font-size: 2.25rem;
+    }
+
+    &__note {
+      font-size: font-size("xs");
+    }
+
+    &__foot {
+      gap: spacing("xs");
+    }
+
+    &__cta {
+      height: 34px;
+      padding: 0 spacing("sm") 0 spacing("md");
+      font-size: font-size("xs");
+    }
+  }
+
+  .primer {
+    top: max(64px, 26vh);
+    top: max(64px, 26dvh);
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+
+    &__body {
+      padding: 20px 18px 6px;
+    }
+
+    &__title {
+      font-size: 1.6rem;
+    }
+
+    &__lead {
+      font-size: font-size("sm");
+    }
+
+    &__foot {
+      padding: 12px 18px 14px;
+    }
+  }
+
+  .entry--intro .atlas__map {
+    transform: translateY(-30%) scale(0.86);
+  }
+}
+
+// phones held sideways: too low for a sheet, so the introduction stands on the left again, under the bar
+@include respond-to("mobile-landscape") {
+  .primer {
+    top: 60px;
+    right: auto;
+    bottom: 8px;
+    left: 8px;
+    width: min(480px, 58vw);
+    align-items: stretch;
+
+    &__body {
+      padding: 16px 20px 4px;
+    }
+
+    &__title {
+      font-size: 1.5rem;
+    }
+
+    &__foot {
+      padding: 10px 20px 12px;
+    }
+  }
+
+  .entry--intro .atlas__map {
+    transform: translateX(26%) scale(1.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entry,
+  .atlas__map,
+  .atlas__night,
+  .atlas__divider,
+  .half,
+  .halves,
+  .primer {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .atlas--ready .atlas__glow,
+  .atlas--ready ~ .halves .half--midnight .half__name {
+    animation: none;
+  }
+}

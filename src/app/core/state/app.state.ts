@@ -3,6 +3,8 @@ import { SiteId } from '../data/data.types';
 
 export type View = 'history' | 'baltic' | 'sites' | 'numbers';
 export type SiteLayer = 'cls' | 'rgb' | 'chg' | 'periods';
+/** The entry screen: the choice of look, then the introduction to seagrass meadows. */
+export type EntryStep = 'look' | 'intro';
 export type BalticLayer =
   | 'seagrass'
   | 'rooted'
@@ -41,6 +43,16 @@ export class AppState {
   readonly numbersAnchor = signal<string | null>(null);
   /** Position of the then-and-now divider, as a share of the map width. */
   readonly compareX = signal(0.5);
+
+  /** Every visit starts at the entry (as in kmd-labs/watershed); null once the map is on screen. */
+  readonly entry = signal<EntryStep | null>('look');
+  /** The entry has been passed once in this visit, so it may be closed without a choice. */
+  readonly entryDone = signal(false);
+
+  /** Opens the introduction to seagrass meadows again (from the view switcher). */
+  openPrimer() {
+    this.entry.set('intro');
+  }
 
   toggleBaltic(layer: BalticLayer, on: boolean) {
     this.balticLayers.update(s => ({ ...s, [layer]: on }));

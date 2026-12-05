@@ -66,5 +66,26 @@ export const SOURCES_COMMON: SourceItem[] = [
     label: 'Kuhwald et al. (2022): How can Sentinel-2 contribute to seagrass mapping in shallow, turbid Baltic Sea waters?',
     licence: 'Remote Sensing in Ecology and Conservation',
     url: 'https://oceanrep.geomar.de/id/eprint/54569/'
+  },
+  // cited in the introduction to seagrass meadows (entry screen)
+  {
+    label: 'Fourqurean et al. (2012): Seagrass ecosystems as a globally significant carbon stock',
+    licence: 'Nature Geoscience 5: 505–509',
+    url: 'https://doi.org/10.1038/ngeo1477'
+  },
+  {
+    label: 'Waycott et al. (2009): Accelerating loss of seagrasses across the globe threatens coastal ecosystems',
+    licence: 'PNAS 106: 12377–12381',
+    url: 'https://doi.org/10.1073/pnas.0905620106'
+  },
+  {
+    label: 'Węsławski et al. (2013): Habitat modelling limitations – Puck Bay, Baltic Sea – a case study (Puck Bay eelgrass area in the 1950s, 1987 after Kruk-Dowgiałło 1991, and 2009)',
+    licence: 'Oceanologia 55: 167–183',
+    url: 'https://doi.org/10.5697/oc.55-1.167'
+  },
+  {
+    label: 'Kanstinger et al. (2018): What is left? Macrophyte meadows and Atlantic herring (Clupea harengus) spawning sites in the Greifswalder Bodden, Baltic Sea',
+    licence: 'Estuarine, Coastal and Shelf Science 201: 72–81',
+    url: 'https://doi.org/10.1016/j.ecss.2016.03.004'
   }
 ];

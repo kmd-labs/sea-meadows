@@ -2,6 +2,8 @@
 @let l = i18n.lang();
 
 <main class="viewport" [class.viewport--numbers]="state.view() === 'numbers'">
+  <!-- the app, inert while the entry screen is over it -->
+  <div class="app" [inert]="state.entry() !== null">
   <app-splash></app-splash>
 
   <!-- Top HUD: brand + settings (left), view switcher (right) -->
@@ -49,7 +51,7 @@
           [value]="state.view()"
           [icon]="currentViewIcon()"
           [ariaLabel]="t.chooseView"
-          (valueChange)="state.view.set($event)">
+          (valueChange)="pickView($event)">
         </app-dropdown>
       </div>
     </div>
@@ -295,4 +297,10 @@
 
   <app-popup [closeAriaLabel]="t.close"></app-popup>
   <app-tooltip></app-tooltip>
+  </div>
+
+  <!-- Entry: every visit starts by choosing a look, then a short introduction to seagrass meadows -->
+  @if (state.entry() !== null) {
+    <app-entry></app-entry>
+  }
 </main>

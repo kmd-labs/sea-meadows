@@ -107,6 +107,11 @@
   }
 }
 
+// a wrapper only so the app can be made inert under the entry screen; no box of its own
+.app {
+  display: contents;
+}
+
 .stage {
   position: absolute;
   inset: 0;

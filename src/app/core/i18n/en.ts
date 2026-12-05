@@ -341,5 +341,43 @@ export const EN: Dict = {
   intro: {
     baltic: 'Where on the Baltic seabed are the conditions for underwater meadows? The map combines the photic zone, substrate and salinity following HELCOM HUB definitions.',
     sites: 'Yearly Sentinel-2 analysis (August) of a 20×20 km frame: where the seabed is darker than its bright state, there is vegetation.'
+  },
+  entry: {
+    lookNames: { classic: 'Atlas', midnight: 'Midnight' },
+    lookKinds: { classic: 'Light mode', midnight: 'Dark mode' },
+    lookNotes: {
+      classic: 'A light map: meadows like green ink on paper.',
+      midnight: 'A night map: meadows glowing in dark water.'
+    },
+    lookPick: 'Choose this mode',
+    lookCurrent: 'current',
+    lookChange: 'Change mode',
+    close: 'Close'
+  },
+  primer: {
+    view: 'About seagrass meadows',
+    kicker: 'Seagrass meadows of the Baltic',
+    title: 'Meadows you cannot see from the shore',
+    lead: 'A few metres below the surface, on sandy seabed, grow meadows of seagrass. They are not seaweed but flowering plants: they bloom and set seed underwater. In the Baltic they live at the edge of what they can bear, because the water is brackish and often murky too.',
+    whyTitle: 'Why do they matter?',
+    why: [
+      {
+        title: 'A carbon store',
+        text: 'They cover about 0.1–0.2% of the ocean floor, yet are estimated to bury about 10% of the organic carbon that settles in marine sediments each year.'
+      },
+      { title: 'A nursery for fish', text: 'Herring glue their eggs to plants on the seabed, and young fish hide among the leaves from predators.' },
+      {
+        title: 'Clearer water, calmer coasts',
+        text: 'The leaves slow waves and currents, the roots bind the sand, and the meadow locks nitrogen and phosphorus into the seabed.'
+      }
+    ],
+    threatTitle: 'What threatens them?',
+    threat:
+      'Above all, a lack of light. Nitrogen and phosphorus from fields and sewage feed algae that cloud the water and smother the seabed. Before the 1950s meadows covered most of inner Puck Bay (about 100 km²); by 1987 only 16 km² was left. Worldwide, close to 30% of known seagrass has disappeared since 1879.',
+    helpTitle: 'What can help?',
+    help: 'Meadows can come back: in 2009 Puck Bay had about 48 km² again. Cleaner water would do the most: the more light reaches the seabed, the deeper plants can grow. If the whole Baltic reached the water clarity set by HELCOM, our model gives charophytes and other rooted plants about {gain} km² more seabed with the conditions to grow. Sparing the seabed helps too: less dredging, anchoring and trawling.',
+    map: 'This map shows where seagrass grows in the Baltic today, where it grew in the past and where it has the conditions to grow.',
+    cta: 'See the map',
+    sources: 'Sources: Fourqurean et al. 2012, Waycott et al. 2009, Węsławski et al. 2013 (after Kruk-Dowgiałło 1991), Kanstinger et al. 2018; full references under Sources.'
   }
 };

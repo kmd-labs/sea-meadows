@@ -341,5 +341,43 @@ export const PL: Dict = {
   intro: {
     baltic: 'Gdzie na dnie Bałtyku są warunki dla łąk podwodnych? Mapa łączy strefę fotyczną, podłoże i zasolenie według definicji HELCOM HUB.',
     sites: 'Coroczna analiza Sentinel-2 (sierpień) dla ramki 20×20 km: gdzie dno jest ciemniejsze niż jego jasny stan, tam jest roślinność.'
+  },
+  entry: {
+    lookNames: { classic: 'Atlas', midnight: 'Midnight' },
+    lookKinds: { classic: 'Tryb jasny', midnight: 'Tryb ciemny' },
+    lookNotes: {
+      classic: 'Jasna mapa: łąki jak zielony tusz na papierze.',
+      midnight: 'Nocna mapa: łąki świecą w ciemnej wodzie.'
+    },
+    lookPick: 'Wybierz ten tryb',
+    lookCurrent: 'obecny',
+    lookChange: 'Zmień tryb',
+    close: 'Zamknij'
+  },
+  primer: {
+    view: 'O łąkach morskich',
+    kicker: 'Łąki morskie Bałtyku',
+    title: 'Łąki, których nie widać z brzegu',
+    lead: 'Kilka metrów pod powierzchnią, na piaszczystym dnie, rosną łąki trawy morskiej. To nie glony, lecz rośliny kwiatowe: kwitną i wydają nasiona pod wodą. W Bałtyku żyją na granicy swoich możliwości, bo woda jest tu słonawa, a często też mętna.',
+    whyTitle: 'Dlaczego są ważne?',
+    why: [
+      {
+        title: 'Magazyn węgla',
+        text: 'Zajmują ok. 0,1–0,2% dna oceanów, a według szacunków zakopują ok. 10% węgla organicznego, który co roku trafia do osadów morskich.'
+      },
+      { title: 'Żłobek dla ryb', text: 'Śledź przykleja ikrę do roślin dna, a młode ryby chowają się między liśćmi przed drapieżnikami.' },
+      {
+        title: 'Czystsza woda, spokojniejszy brzeg',
+        text: 'Liście wyhamowują fale i prądy, korzenie wiążą piasek, a łąka zatrzymuje w dnie azot i fosfor.'
+      }
+    ],
+    threatTitle: 'Co im zagraża?',
+    threat:
+      'Przede wszystkim brak światła. Azot i fosfor z pól i ścieków karmią glony, które mącą wodę i zarastają dno. Przed latami 50. łąki pokrywały większość wewnętrznej Zatoki Puckiej (ok. 100 km²), a w 1987 r. zostało ich 16 km². Na świecie od 1879 r. zniknęło blisko 30% znanych łąk.',
+    helpTitle: 'Co może pomóc?',
+    help: 'Łąki potrafią wracać: w 2009 r. w Zatoce Puckiej było ich znów ok. 48 km². Najwięcej da czystsza woda: im jaśniej przy dnie, tym głębiej mogą schodzić rośliny. Gdyby cały Bałtyk osiągnął przejrzystość wyznaczoną przez HELCOM, ramienicom i innym roślinom zakorzenionym przybyłoby według naszego modelu ok. {gain} km² dna z warunkami do wzrostu. Pomaga też oszczędzanie dna: mniej pogłębiania, kotwiczenia i trałowania.',
+    map: 'Ta mapa pokazuje, gdzie łąki morskie rosną w Bałtyku dziś, gdzie rosły dawniej i gdzie mają warunki, by rosnąć.',
+    cta: 'Zobacz mapę',
+    sources: 'Źródła: Fourqurean i in. 2012, Waycott i in. 2009, Węsławski i in. 2013 (za Kruk-Dowgiałło 1991), Kanstinger i in. 2018; pełne odnośniki w „Źródłach”.'
   }
 };

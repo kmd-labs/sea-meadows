@@ -274,4 +274,32 @@ export interface Dict {
   };
   sources: { title: string; intro: string; items: SourceItem[] };
   intro: { baltic: string; sites: string };
+  /** The entry screen every visit starts with: the look (as in kmd-labs/watershed), then the primer. */
+  entry: {
+    lookNames: { classic: string; midnight: string };
+    lookKinds: { classic: string; midnight: string };
+    lookNotes: { classic: string; midnight: string };
+    lookPick: string;
+    lookCurrent: string;
+    lookChange: string;
+    close: string;
+  };
+  /** A short introduction to seagrass meadows, after the choice of look (and from the view switcher). */
+  primer: {
+    /** Its entry in the view switcher. */
+    view: string;
+    kicker: string;
+    title: string;
+    lead: string;
+    whyTitle: string;
+    why: { title: string; text: string }[];
+    threatTitle: string;
+    threat: string;
+    helpTitle: string;
+    /** {gain}: km² more seabed with conditions for rooted plants at the HELCOM water clarity target. */
+    help: string;
+    map: string;
+    cta: string;
+    sources: string;
+  };
 }

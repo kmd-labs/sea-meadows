@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, DestroyRef, ElementRef, NgZone, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
-import { LucideAngularModule, LucideIconData, Settings, MapIcon, Satellite, Play, Pause, ChartLine, Table2, BookOpen, Library, Layers, ChartColumnBig, MapPin, ChevronLeft, ChevronRight, History, Gauge } from 'lucide-angular';
+import { LucideAngularModule, LucideIconData, Settings, MapIcon, Satellite, Play, Pause, ChartLine, Table2, BookOpen, Library, Layers, ChartColumnBig, MapPin, ChevronLeft, ChevronRight, History, Gauge, Sprout } from 'lucide-angular';
 import {
   BrandComponent,
   ButtonComponent,
@@ -37,6 +37,8 @@ import { NumbersComponent } from './features/numbers/numbers.component';
 import { KeyNumbersComponent, KeyNumbersKind } from './features/popups/key-numbers.component';
 import { InfoTipComponent } from './shared/info-tip.component';
 import { ScrollFadeDirective } from './shared/scroll-fade.directive';
+import { EntryComponent } from './entry/entry.component';
+import { LookService } from './core/look';
 
 const PLAY_MS = 1600;
 
@@ -56,6 +58,7 @@ const PLAY_MS = 1600;
     TooltipDirective,
     InfoTipComponent,
     ScrollFadeDirective,
+    EntryComponent,
     NumbersComponent
   ],
   templateUrl: './app.component.html',
@@ -69,6 +72,8 @@ export class AppComponent implements AfterViewInit {
   readonly splash = inject(SplashService);
   readonly seo = inject(SeoService);
   readonly theme = inject(ThemeService);
+  /** Applies the saved look at start (index.html did it before the first paint). */
+  private readonly look = inject(LookService);
   readonly data = inject(DataService);
   readonly state = inject(AppState);
   readonly map = inject(MapService);
@@ -111,10 +116,6 @@ export class AppComponent implements AfterViewInit {
       description:
         'Where could underwater meadows grow in the Baltic Sea, and what can they lock away? A habitat potential map in HELCOM HUB definitions, yearly Sentinel-2 analyses of ten meadow sites from the Kattegat to the Gulf of Finland, their validation, carbon and nutrient burial estimates, a HELCOM water clarity scenario and seagrass meadows then and now.'
     });
-    try {
-      const saved = localStorage.getItem('sea-meadows.theme');
-      if (saved === 'dark' || saved === 'light') this.theme.setMode(saved);
-    } catch {}
 
     // playback stops when the user leaves the yearly view
     effect(() => {
@@ -155,15 +156,22 @@ export class AppComponent implements AfterViewInit {
 
   // ── Header ────────────────────────────────────────────────────────────────
 
-  readonly viewOptions = computed<DropdownOption<View>[]>(() => {
+  /** The four views, and last the introduction to seagrass meadows (it opens over the current view). */
+  readonly viewOptions = computed<DropdownOption<View | 'intro'>[]>(() => {
     const t = this.i18n.t();
     return [
       { value: 'history', label: t.views.history, icon: History },
       { value: 'baltic', label: t.views.baltic, icon: MapIcon },
       { value: 'sites', label: t.views.sites, icon: Satellite },
-      { value: 'numbers', label: t.views.numbers, icon: ChartColumnBig }
+      { value: 'numbers', label: t.views.numbers, icon: ChartColumnBig },
+      { value: 'intro', label: t.primer.view, icon: Sprout }
     ];
   });
+
+  pickView(v: View | 'intro') {
+    if (v === 'intro') this.state.openPrimer();
+    else this.state.view.set(v);
+  }
   readonly currentViewIcon = computed(() => this.viewOptions().find(o => o.value === this.state.view())?.icon ?? MapIcon);
 
   /**
@@ -202,11 +210,7 @@ export class AppComponent implements AfterViewInit {
         langLabel: t.changeLanguage,
         languages: this.i18n.langs.map(id => ({ id, label: this.i18n.dicts[id].langName })),
         activeLang: this.i18n.lang(),
-        onThemeChange: (mode: 'light' | 'dark') => {
-          try {
-            localStorage.setItem('sea-meadows.theme', mode);
-          } catch {}
-        },
+        onThemeChange: (mode: 'light' | 'dark') => LookService.save(mode),
         onLangChange: (lang: string) => this.i18n.setLang(lang as Lang)
       },
       size: 'sm',

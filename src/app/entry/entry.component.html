@@ -1,0 +1,127 @@
+@let t = i18n.t();
+@let e = t.entry;
+@let p = t.primer;
+
+<div
+  #dialog
+  class="entry entry--{{ step() }}"
+  [class.entry--midnight]="look.midnight()"
+  [class.entry--leaving]="leaving()"
+  [class.entry--lean-classic]="step() === 'look' && lean() === 'classic'"
+  [class.entry--lean-midnight]="step() === 'look' && lean() === 'midnight'"
+  [style.--split]="split() + '%'"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-label]="step() === 'look' ? e.lookNames.classic + ' / ' + e.lookNames.midnight : p.title"
+  tabindex="-1">
+  <!-- One map of the Baltic: paper underneath, the night (and its glow) clipped to the right of the divider -->
+  <div #stage class="atlas" [class.atlas--ready]="ready()">
+    <canvas #paper class="atlas__map atlas__map--paper" aria-hidden="true"></canvas>
+    <div class="atlas__night" aria-hidden="true">
+      <canvas #night class="atlas__map"></canvas>
+      <canvas #glow class="atlas__map atlas__glow"></canvas>
+    </div>
+    <i class="atlas__divider" aria-hidden="true"></i>
+  </div>
+
+  <!-- Step 1, the look: each half of the screen is one button -->
+  <div class="halves" [inert]="step() !== 'look'">
+    @for (lk of looks; track lk) {
+      <button
+        type="button"
+        class="half half--{{ lk }}"
+        [attr.aria-label]="e.lookNames[lk] + ' — ' + e.lookKinds[lk] + '. ' + e.lookNotes[lk]"
+        [attr.aria-current]="look.look() === lk ? 'true' : null"
+        (mouseenter)="lean.set(lk)"
+        (mouseleave)="lean.set(null)"
+        (focus)="lean.set(lk)"
+        (blur)="lean.set(null)"
+        (click)="pick(lk)">
+        <span class="half__body">
+          <span class="half__kind">{{ e.lookKinds[lk] }}</span>
+          <span class="half__name">{{ e.lookNames[lk] }}</span>
+          <span class="half__note">{{ e.lookNotes[lk] }}</span>
+          <span class="half__foot">
+            <span class="half__cta">
+              <span>{{ e.lookPick }}</span>
+              <lucide-icon [img]="icons.arrow" [size]="15"></lucide-icon>
+            </span>
+            @if (look.look() === lk) {
+              <em class="half__now">{{ e.lookCurrent }}</em>
+            }
+          </span>
+        </span>
+      </button>
+    }
+  </div>
+
+  <!-- Step 2, the introduction to seagrass meadows, in the chosen look -->
+  <section class="primer" [inert]="step() !== 'intro'" aria-labelledby="primer-title">
+    <div class="primer__panel">
+      <div #body class="primer__body" scrollFade="y">
+        <p class="primer__kicker">{{ p.kicker }}</p>
+        <h1 #title id="primer-title" class="primer__title" tabindex="-1">{{ p.title }}</h1>
+        <p class="primer__lead">{{ p.lead }}</p>
+
+        <h2 class="primer__h">{{ p.whyTitle }}</h2>
+        <ul class="why">
+          @for (w of p.why; track w.title; let i = $index) {
+            <li class="why__item">
+              <span class="why__icon" aria-hidden="true"><lucide-icon [img]="icons.why[i]" [size]="18"></lucide-icon></span>
+              <span class="why__text">
+                <b>{{ w.title }}</b>
+                <span>{{ w.text }}</span>
+              </span>
+            </li>
+          }
+        </ul>
+
+        <h2 class="primer__h">{{ p.threatTitle }}</h2>
+        <p>{{ p.threat }}</p>
+
+        <h2 class="primer__h">{{ p.helpTitle }}</h2>
+        <p>{{ help() }}</p>
+
+        <p class="primer__map">{{ p.map }}</p>
+        <p class="primer__sources">{{ p.sources }}</p>
+      </div>
+
+      <div class="primer__foot">
+        <button type="button" class="primer__cta" (click)="enter()">
+          <span>{{ p.cta }}</span>
+          <lucide-icon [img]="icons.arrow" [size]="16"></lucide-icon>
+        </button>
+        <button type="button" class="primer__mode" (click)="toLooks()">
+          <lucide-icon [img]="icons.mode" [size]="14"></lucide-icon>
+          <span>{{ e.lookChange }}</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Logotype, language and (once a look is chosen) close -->
+  <div class="entry__bar">
+    <img class="entry__logo" [src]="logo()" alt="KMD" width="72" height="20" />
+    <div class="entry__tools">
+      <div class="entry__langs" role="group" [attr.aria-label]="t.changeLanguage">
+        @for (o of langs(); track o.l) {
+          <button
+            type="button"
+            class="entry__lang"
+            [class.entry__lang--on]="i18n.lang() === o.l"
+            [attr.aria-pressed]="i18n.lang() === o.l"
+            [attr.aria-label]="o.name"
+            [lang]="o.l"
+            (click)="setLang(o.l)">
+            {{ o.label }}
+          </button>
+        }
+      </div>
+      @if (closable()) {
+        <button type="button" class="entry__close" [attr.aria-label]="e.close" [title]="e.close" (click)="close()">
+          <lucide-icon [img]="icons.close" [size]="16"></lucide-icon>
+        </button>
+      }
+    </div>
+  </div>
+</div>
