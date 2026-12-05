@@ -407,6 +407,272 @@
     "cv": 0.67
    },
    "verdict": "weak"
+  },
+  "laeso": {
+   "years": [
+    2019,
+    2021,
+    2024,
+    2025,
+    2026
+   ],
+   "subbasin": "SEA-001",
+   "region": "west",
+   "potential_ha": {
+    "zostera": 27290.0,
+    "rooted": 8208.2
+   },
+   "holas_ha": 12609.3,
+   "holas": {
+    "cells_with": 398,
+    "cells_without": 401,
+    "mean_with": 4.0,
+    "mean_without": 2.2,
+    "auc": 0.671
+   },
+   "dark_ha": 7830.9,
+   "zone_ha": 19832.0,
+   "detected_ha": 169.0,
+   "holas_dark": {
+    "cells_with": 391,
+    "cells_without": 562,
+    "mean_with": 10.3,
+    "mean_without": 43.6,
+    "auc": 0.253
+   },
+   "gbif": {
+    "points": 0,
+    "in_zone": 0,
+    "hits": 0,
+    "in_shallow": 0,
+    "dark_hits": 0,
+    "in_deep": 0,
+    "other": 0,
+    "hit_rate": null,
+    "chance_rate": 2.0,
+    "dark_rate": null,
+    "dark_chance": 100.0,
+    "lift": null
+   },
+   "depth": {
+    "p95": 3.7,
+    "over_8m_pct": 0.0,
+    "photic_m": 30.6,
+    "over_photic_pct": 0.0
+   },
+   "substrate": {
+    "sand": 100.0,
+    "soft": 0.0,
+    "coarse": 0.0,
+    "hard": 0.0
+   },
+   "consistency": {
+    "min_pct": 1.3,
+    "max_pct": 5.0,
+    "cv": 0.4
+   },
+   "verdict": "partial"
+  },
+  "oresund": {
+   "years": [
+    2020,
+    2021,
+    2022,
+    2024,
+    2025
+   ],
+   "subbasin": "SEA-003",
+   "region": "west",
+   "potential_ha": {
+    "zostera": 4353.8,
+    "rooted": 18458.4
+   },
+   "holas_ha": 9597.6,
+   "holas": {
+    "cells_with": 50,
+    "cells_without": 10,
+    "mean_with": 22.0,
+    "mean_without": 5.0,
+    "auc": 0.838
+   },
+   "dark_ha": 3272.8,
+   "zone_ha": 809.5,
+   "detected_ha": 142.3,
+   "holas_dark": {
+    "cells_with": 150,
+    "cells_without": 37,
+    "mean_with": 80.4,
+    "mean_without": 80.4,
+    "auc": 0.528
+   },
+   "gbif": {
+    "points": 52,
+    "in_zone": 2,
+    "hits": 1,
+    "in_shallow": 20,
+    "dark_hits": 20,
+    "in_deep": 0,
+    "other": 30,
+    "hit_rate": 50.0,
+    "chance_rate": 27.2,
+    "dark_rate": 100.0,
+    "dark_chance": 99.5,
+    "lift": null
+   },
+   "depth": {
+    "p95": 4.5,
+    "over_8m_pct": 1.1,
+    "photic_m": 24.3,
+    "over_photic_pct": 0.0
+   },
+   "substrate": {
+    "sand": 91.0,
+    "soft": 0.1,
+    "coarse": 3.0,
+    "hard": 5.9
+   },
+   "consistency": {
+    "min_pct": 10.6,
+    "max_pct": 34.9,
+    "cv": 0.38
+   },
+   "verdict": "good"
+  },
+  "karlskrona": {
+   "years": [
+    2017,
+    2018,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "subbasin": "SEA-007",
+   "region": "east",
+   "potential_ha": {
+    "zostera": 7902.5,
+    "rooted": 7609.2
+   },
+   "holas_ha": 16675.4,
+   "holas": {
+    "cells_with": 537,
+    "cells_without": 15,
+    "mean_with": 57.0,
+    "mean_without": 69.1,
+    "auc": 0.305
+   },
+   "dark_ha": 658.4,
+   "zone_ha": 10657.2,
+   "detected_ha": 7431.9,
+   "holas_dark": {
+    "cells_with": 465,
+    "cells_without": 11,
+    "mean_with": 8.5,
+    "mean_without": 4.0,
+    "auc": 0.609
+   },
+   "gbif": {
+    "points": 390,
+    "in_zone": 193,
+    "hits": 165,
+    "in_shallow": 31,
+    "dark_hits": 14,
+    "in_deep": 0,
+    "other": 166,
+    "hit_rate": 85.5,
+    "chance_rate": 77.1,
+    "dark_rate": 45.2,
+    "dark_chance": 60.3,
+    "lift": 1.11
+   },
+   "depth": {
+    "p95": 9.1,
+    "over_8m_pct": 11.0,
+    "photic_m": 21.4,
+    "over_photic_pct": 0.0
+   },
+   "substrate": {
+    "sand": 33.1,
+    "soft": 44.7,
+    "coarse": 2.8,
+    "hard": 19.4
+   },
+   "consistency": {
+    "min_pct": 41.6,
+    "max_pct": 76.0,
+    "cv": 0.21
+   },
+   "verdict": "weak"
+  },
+  "gryt": {
+   "years": [
+    2017,
+    2019,
+    2020,
+    2021,
+    2023,
+    2024,
+    2026
+   ],
+   "subbasin": "SEA-010",
+   "region": "east",
+   "potential_ha": {
+    "zostera": 5778.6,
+    "rooted": 8694.8
+   },
+   "holas_ha": 12241.2,
+   "holas": {
+    "cells_with": 304,
+    "cells_without": 274,
+    "mean_with": 65.9,
+    "mean_without": 55.1,
+    "auc": 0.722
+   },
+   "dark_ha": 1361.5,
+   "zone_ha": 7771.8,
+   "detected_ha": 5995.7,
+   "holas_dark": {
+    "cells_with": 289,
+    "cells_without": 223,
+    "mean_with": 24.0,
+    "mean_without": 18.4,
+    "auc": 0.579
+   },
+   "gbif": {
+    "points": 579,
+    "in_zone": 350,
+    "hits": 342,
+    "in_shallow": 134,
+    "dark_hits": 91,
+    "in_deep": 9,
+    "other": 86,
+    "hit_rate": 97.7,
+    "chance_rate": 85.0,
+    "dark_rate": 67.9,
+    "dark_chance": 63.8,
+    "lift": 1.15
+   },
+   "depth": {
+    "p95": 9.5,
+    "over_8m_pct": 18.8,
+    "photic_m": 20.6,
+    "over_photic_pct": 0.0
+   },
+   "substrate": {
+    "sand": 9.7,
+    "soft": 48.3,
+    "coarse": 4.3,
+    "hard": 37.7
+   },
+   "consistency": {
+    "min_pct": 21.0,
+    "max_pct": 99.9,
+    "cv": 0.44
+   },
+   "verdict": "partial"
   }
  },
  "baltic": {

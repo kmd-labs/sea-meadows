@@ -1,11 +1,12 @@
 # Sea Meadows
 
-Where could underwater meadows grow in the Baltic Sea, how have six of them changed year by year, and what do they lock away?
+Where could underwater meadows grow in the Baltic Sea, how have ten of them changed year by year, and what do they lock away?
 
 The app has three views:
 
 - **Baltic potential.** A map of seabed conditions for meadows over the whole HELCOM area including the Kattegat, in HELCOM HUB definitions. It shows the photic zone (2.5 × Secchi depth), the substrate, and the salinity and depth window for *Zostera marina* (HUB biotopes …1B7: > 6 PSU, 1–8 m). HELCOM HOLAS 3 observations of Zostera and charophytes are shown as reference layers, and a Sentinel-2 layer shows where the seabed is visible from orbit in August.
-- **Yearly analyses.** One August Sentinel-2 scene per year, 2017–2026, for six 20×20 km frames: Horsens Fjord–Juelsminde (DK), Kiel Bight–Fehmarn (DE), Falsterbo–Höllviken (SE), Puck Bay (PL), Väinameri (EE) and Hanko–Tvärminne (FI). The method is the one from the Puck Bay hand-off report: the seabed counts as vegetated where it is at least 40% darker than its own bright state. The app shows a map per year, change maps, a period comparison (2018–2020 against 2024–2026), a chart and a data table. Under the timeline, cards show the yearly chart, what the vegetation buries a year and the validation verdict.
+- **Yearly analyses.** One August Sentinel-2 scene per year, 2017–2026, for ten 20×20 km frames: Horsens Fjord–Juelsminde (DK), Læsø (DK), Kiel Bight–Fehmarn (DE), Øresund–Ven (SE), Falsterbo–Höllviken (SE), Karlskrona archipelago (SE), St. Anna–Gryt archipelago (SE), Puck Bay (PL), Väinameri (EE) and Hanko–Tvärminne (FI). The last four added (Læsø, Øresund, Karlskrona, St. Anna–Gryt) were chosen where HELCOM HOLAS 3 confirms Zostera and the seabed is visible from orbit, one per sub-basin not yet covered. On the true-colour images land is transparent, so zoomed-in maps show the neutral basemap instead of fields and towns. The method is the one from the Puck Bay hand-off report: the seabed counts as vegetated where it is at least 40% darker than its own bright state. The app shows a map per year, change maps, a period comparison (2018–2020 against 2024–2026), a chart and a data table. Under the timeline, cards show the yearly chart, what the vegetation buries a year and the validation verdict.
+- On the Baltic map, **Zostera then and now** is a divider to drag: Zostera marina records before 2000 (GBIF) on the left, HELCOM HOLAS 3 on the right, both on the HELCOM 5 km grid. **Zostera noltei** records (GBIF) are a point layer on both maps.
 - **Meadows in numbers.** A scrollable page over the map: per-site growth charts, burial of CO₂, nitrogen and phosphorus (detected vegetation and all seabed with conditions for Zostera), the validation table, and a clean-water scenario: how much seabed would have conditions for meadows if every sub-basin reached the HELCOM water clarity threshold.
 
 Built with Angular 21 and MapLibre GL 6 on the [KMD design system](https://github.com/kmd-labs/design-system). It needs no tile servers: the basemap and the potential layer are PMTiles files under `src/assets/data/`.
@@ -41,6 +42,10 @@ Run the scripts in this order:
 | 9 | `clarity_scenario.py` | `baltic/clarity_gain.pmtiles` and the `clarity` section of `baltic/stats.json`: classes recomputed with Secchi depth × (HELCOM threshold / 2016–2021 average) per sub-basin |
 | 10 | `gbif_fetch.py` | GBIF records of *Zostera marina* (CC0 and CC BY 4.0 only, 2010 onwards) and their datasets, in `data/raw/gbif/` |
 | 11 | `validate.py` | `validation.json`: each frame against HOLAS 3 and GBIF, plus the potential map against GBIF; run after steps 5, 7 and 10 |
+| 12 | `holas_layers.py` | `baltic/holas_zostera.geojson` again, with HOLAS 3 squares at bottom salinity below 5 PSU marked `doubtful`; run after step 5 |
+| 13 | `noltei_fetch.py` | `baltic/zostera_noltei.geojson`: GBIF records of Zostera noltei since 2000 in the HELCOM area |
+| 14 | `then_now.py` | `baltic/zostera_then.geojson`, `baltic/zostera_now.geojson` and the `then_now` section of `baltic/stats.json` |
+| – | `land_mask.py [site …]` | Makes land transparent in the true-colour images; `site_analysis.py` calls it, so run it alone only for frames analysed before |
 
 Sites are defined in `tools/pipeline/sites.json` (MGRS tile, UTM origin, 20 km frame).
 
@@ -64,6 +69,8 @@ Sites are defined in `tools/pipeline/sites.json` (MGRS tile, UTM origin, 20 km f
   - Verdict: good, partial, weak or unverified, from AUC, GBIF lift, year-to-year spread and low contrast.
   - Main finding: the method follows changing vegetation on sand (Puck Bay, AUC 0.81) but misses meadows that are dense every year, because they never have a bright state.
 - **Burial.** Carbon from Röhr et al. (2016), Table 2: Danish rates for SEA-001 to SEA-005, Finnish rates further east. Nitrogen and phosphorus use the sediment N:C and P:C of Kindeberg et al. (2018). Burial is storage in the seabed, not a cut in the loads reaching the sea.
+- **HOLAS 3 is coarse.** HELCOM generalises the Zostera records of 2000–2021 to 5×5 km squares (EPSG:3035 grid, y origin offset by 2 km) and cuts them to depths under 10 m; for Estonia it adds modelled eelgrass. A square marks an area with records, not the meadow. Squares where even the saltiest part of the 1 km cell has bottom salinity below 5 PSU (Curonian, Vistula and Szczecin lagoons, eastern Gulf of Finland, Rügen lagoons; 4.5% of cells) are drawn dashed as doubtful.
+- **Then and now.** Records before 2000 are put on the same 5 km grid and cut to the area HOLAS 3 assesses, so both sides of the divider are alike. Records show presence only, and old surveys covered other places, so the comparison shows where Zostera was recorded, not a balance of losses.
 - **Clean-water scenario.** In the model, Zostera grows at 1–8 m. Wherever salinity allows it, light already reaches 8 m, so clearer water adds seabed for charophytes and other rooted plants, not for Zostera.
 
 ## Licences

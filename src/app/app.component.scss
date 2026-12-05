@@ -211,6 +211,16 @@
     flex: none;
     background: var(--sw, currentColor);
 
+    &[data-layer="noltei"] {
+      border-radius: 50%;
+      transform: scale(0.8);
+    }
+
+    // half old records, half HOLAS 3: the two sides of the divider
+    &[data-layer="compare"] {
+      background: linear-gradient(90deg, var(--sw) 50%, #ee7fac 50%);
+    }
+
     &[data-layer="frames"] {
       background: transparent;
       border: 2px solid var(--sw);
@@ -263,6 +273,100 @@
     background: transparent;
     border: 2px solid;
   }
+
+  &--dashed {
+    border-style: dashed;
+    opacity: 0.7;
+  }
+
+  &--dot {
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px #fff;
+  }
+}
+
+// ── Then and now: divider over the map ──────────────────────────────────────
+
+.swipe {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  z-index: 15;
+  width: 0;
+  pointer-events: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -1px;
+    width: 2px;
+    background: color("text-bright");
+    opacity: 0.75;
+    box-shadow: 0 0 6px color("shadow-heavy");
+  }
+
+  &__handle {
+    @include glass-panel;
+    position: absolute;
+    top: 42%;
+    left: 0;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 10px;
+    color: color("text-bright");
+    cursor: ew-resize;
+    pointer-events: auto;
+    touch-action: none;
+
+    &:focus-visible {
+      outline: 2px solid color("accent");
+      outline-offset: 2px;
+    }
+  }
+
+  &__tag {
+    @include glass-panel;
+    position: absolute;
+    top: calc(var(--header-offset-top, 16px) + 58px);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: radius("pill");
+    color: color("text-main");
+    font-size: 11.5px;
+    font-weight: font-weight("medium");
+    white-space: nowrap;
+
+    &--left {
+      right: 10px;
+    }
+
+    &--right {
+      left: 10px;
+    }
+
+    @include respond-to("mobile") {
+      top: calc(var(--header-offset-top, 16px) + 50px);
+      font-size: 10.5px;
+      padding: 3px 8px;
+    }
+  }
+}
+
+.main > .note {
+  margin: 0;
+  color: color("text-desc");
+  font-size: font-size("xs");
+  line-height: 1.45;
 }
 
 .kpis {

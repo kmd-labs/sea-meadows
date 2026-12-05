@@ -251,6 +251,174 @@
      59.74107
     ]
    ]
+  },
+  {
+   "id": "laeso",
+   "tile": "32VPJ",
+   "epsg": 32632,
+   "x0": 619050,
+   "y0": 6329780,
+   "name": {
+    "pl": "Læsø",
+    "en": "Læsø"
+   },
+   "country": "DK",
+   "note": {
+    "pl": "Płycizny wokół wyspy Læsø w Kattegacie: rozległe piaszczyste dno z łąkami Zostery potwierdzonymi w HELCOM HOLAS 3.",
+    "en": "Shallows around the island of Læsø in the Kattegat: wide sandy seabed with Zostera meadows confirmed in HELCOM HOLAS 3."
+   },
+   "size_m": 20000,
+   "res_m": 10,
+   "bbox_wgs84": [
+    10.96496,
+    57.09034,
+    11.30594,
+    57.2755
+   ],
+   "corners_wgs84": [
+    [
+     10.974514,
+     57.2755
+    ],
+    [
+     11.305942,
+     57.269856
+    ],
+    [
+     11.294783,
+     57.090336
+    ],
+    [
+     10.964956,
+     57.095942
+    ]
+   ]
+  },
+  {
+   "id": "oresund",
+   "tile": "33VUC",
+   "epsg": 32633,
+   "x0": 346060,
+   "y0": 6190690,
+   "name": {
+    "pl": "Sund – Ven",
+    "en": "Øresund – Ven"
+   },
+   "country": "SE",
+   "note": {
+    "pl": "Sund wokół wyspy Ven, od Landskrony po wybrzeże Zelandii: łąki Zostery po obu stronach cieśniny.",
+    "en": "The Sound around the island of Ven, from Landskrona to the Zealand coast: Zostera meadows on both sides of the strait."
+   },
+   "size_m": 20000,
+   "res_m": 10,
+   "bbox_wgs84": [
+    12.53039,
+    55.83717,
+    12.86089,
+    56.0227
+   ],
+   "corners_wgs84": [
+    [
+     12.530388,
+     56.016701
+    ],
+    [
+     12.850969,
+     56.022705
+    ],
+    [
+     12.86089,
+     55.84313
+    ],
+    [
+     12.541786,
+     55.837166
+    ]
+   ]
+  },
+  {
+   "id": "karlskrona",
+   "tile": "33VWC",
+   "epsg": 32633,
+   "x0": 532900,
+   "y0": 6209540,
+   "name": {
+    "pl": "Archipelag Karlskrony",
+    "en": "Karlskrona archipelago"
+   },
+   "country": "SE",
+   "note": {
+    "pl": "Archipelag Karlskrony w Blekinge: płytkie zatoki między wyspami z łąkami Zostery potwierdzonymi w HELCOM HOLAS 3.",
+    "en": "The Karlskrona archipelago in Blekinge: shallow bays between islands with Zostera meadows confirmed in HELCOM HOLAS 3."
+   },
+   "size_m": 20000,
+   "res_m": 10,
+   "bbox_wgs84": [
+    15.52793,
+    56.02817,
+    15.85279,
+    56.20965
+   ],
+   "corners_wgs84": [
+    [
+     15.530393,
+     56.20965
+    ],
+    [
+     15.852788,
+     56.207847
+    ],
+    [
+     15.848823,
+     56.028172
+    ],
+    [
+     15.527927,
+     56.029962
+    ]
+   ]
+  },
+  {
+   "id": "gryt",
+   "tile": "33VXE",
+   "epsg": 32633,
+   "x0": 601430,
+   "y0": 6465490,
+   "name": {
+    "pl": "Archipelag St. Anna – Gryt",
+    "en": "St. Anna – Gryt archipelago"
+   },
+   "country": "SE",
+   "note": {
+    "pl": "Archipelag Östergötlandu nad Bałtykiem Właściwym: łąki Zostery w osłoniętych zatokach, potwierdzone w HELCOM HOLAS 3.",
+    "en": "The Östergötland archipelago on the Baltic Proper: Zostera meadows in sheltered bays, confirmed in HELCOM HOLAS 3."
+   },
+   "size_m": 20000,
+   "res_m": 10,
+   "bbox_wgs84": [
+    16.7315,
+    58.31356,
+    17.08325,
+    58.49818
+   ],
+   "corners_wgs84": [
+    [
+     16.740333,
+     58.498181
+    ],
+    [
+     17.083253,
+     58.493072
+    ],
+    [
+     17.072684,
+     58.313561
+    ],
+    [
+     16.731501,
+     58.318634
+    ]
+   ]
   }
  ]
 }

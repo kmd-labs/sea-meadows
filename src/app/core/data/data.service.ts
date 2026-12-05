@@ -2,7 +2,8 @@ import { Injectable, computed, signal } from '@angular/core';
 import { BalticStats, SiteData, SiteId, Validation } from './data.types';
 
 /** West to east along the salinity gradient: Belt Sea and the Sound, then the Baltic Proper and the gulfs. */
-export const SITE_IDS: SiteId[] = ['horsens', 'fehmarn', 'falsterbo', 'puck', 'vainameri', 'hanko'];
+/** West to east, so the dropdown, the cards and the tables read along the coast. */
+export const SITE_IDS: SiteId[] = ['horsens', 'laeso', 'fehmarn', 'oresund', 'falsterbo', 'karlskrona', 'gryt', 'puck', 'vainameri', 'hanko'];
 export const YEARS = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
 
 /** Resolves an asset path against `<base href>` so it stays correct under `/sea-meadows/` on GitHub Pages. */
@@ -18,6 +19,8 @@ export class DataService {
   readonly validation = signal<Validation | null>(null);
   readonly ready = computed(() => SITE_IDS.every(id => this.sites()[id]) && this.baltic() !== null && this.validation() !== null);
   readonly error = signal<string | null>(null);
+  /** Zostera noltei records (GBIF) as [lon, lat]; optional, the map draws the same file. */
+  readonly noltei = signal<[number, number][]>([]);
 
   async load(): Promise<void> {
     try {
@@ -31,6 +34,9 @@ export class DataService {
       this.sites.set(map);
       this.baltic.set(baltic);
       this.validation.set(validation);
+      this.json<{ features: { geometry: { coordinates: [number, number] } }[] }>('assets/data/baltic/zostera_noltei.geojson')
+        .then(fc => this.noltei.set(fc.features.map(f => f.geometry.coordinates)))
+        .catch(() => undefined);
     } catch (e) {
       this.error.set(String(e));
     }

@@ -3,7 +3,16 @@ import { SiteId } from '../data/data.types';
 
 export type View = 'baltic' | 'sites' | 'numbers';
 export type SiteLayer = 'cls' | 'rgb' | 'chg' | 'periods';
-export type BalticLayer = 'potential' | 's2Visible' | 'clarity' | 'holasZostera' | 'holasCharophytes' | 'subbasins' | 'frames';
+export type BalticLayer =
+  | 'potential'
+  | 's2Visible'
+  | 'clarity'
+  | 'compare'
+  | 'holasZostera'
+  | 'noltei'
+  | 'holasCharophytes'
+  | 'subbasins'
+  | 'frames';
 
 /** Single source of truth for what the map shows. */
 @Injectable({ providedIn: 'root' })
@@ -16,7 +25,9 @@ export class AppState {
     potential: true,
     s2Visible: false,
     clarity: false,
+    compare: false,
     holasZostera: true,
+    noltei: true,
     holasCharophytes: false,
     subbasins: true,
     frames: true
@@ -26,9 +37,17 @@ export class AppState {
   readonly details = signal(typeof window === 'undefined' || window.innerWidth > 640);
   /** Section of the "in numbers" view to scroll to when it opens (set by links from the map views). */
   readonly numbersAnchor = signal<string | null>(null);
+  /** Position of the then-and-now divider, as a share of the map width. */
+  readonly compareX = signal(0.5);
 
   toggleBaltic(layer: BalticLayer, on: boolean) {
-    this.balticLayers.update(s => ({ ...s, [layer]: on }));
+    this.balticLayers.update(s => {
+      const next = { ...s, [layer]: on };
+      // the comparison draws HOLAS 3 itself on the right, over a clean map
+      if (layer === 'compare' && on) Object.assign(next, { potential: false, s2Visible: false, clarity: false, holasZostera: false });
+      if (layer !== 'compare' && on && ['potential', 's2Visible', 'clarity', 'holasZostera'].includes(layer)) next.compare = false;
+      return next;
+    });
   }
 
   openSite(id: SiteId) {

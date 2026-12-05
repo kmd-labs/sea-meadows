@@ -51,16 +51,21 @@ export const EN: Dict = {
     clarity: 'Light at HELCOM water clarity',
     clarityZostera: 'new conditions for Zostera',
     clarityRooted: 'new conditions for rooted plants',
-    clarityHard: 'new photic hard seabed'
+    clarityHard: 'new photic hard seabed',
+    holasDoubtful: 'HOLAS 3 squares where bottom salinity is below 5 PSU (doubtful)',
+    noltei: 'Zostera noltei records (GBIF)',
+    compare: 'Zostera then and now'
   },
   layerHints: {
     potential: 'Photic zone with soft seabed, in HELCOM HUB definitions',
     s2Visible: 'Light reflected by the seabed in Sentinel-2 August scenes 2022–2026',
-    holasZostera: '1 km cells with observations 2016–2021',
+    holasZostera: 'HELCOM generalises Zostera records from 2000–2021 to 5×5 km squares cut to depths under 10 m, so a square marks an area with records, not the meadow itself. Dashed: bottom salinity below 5 PSU, too fresh for Zostera marina.',
     holasCharophytes: '1 km cells with observations 2016–2021',
     subbasins: '17 HELCOM sub-basins 2022; click one for figures',
     frames: 'Click a frame to open its yearly analysis',
-    clarity: 'Seabed that would get enough light if each sub-basin reached the HELCOM summer Secchi threshold'
+    clarity: 'Seabed that would get enough light if each sub-basin reached the HELCOM summer Secchi threshold',
+    noltei: 'Dwarf eelgrass: GBIF records since 2000 (CC0 or CC BY 4.0, located to within 1 km). HELCOM publishes no map of this species.',
+    compare: 'Drag the divider: Zostera marina records before 2000 (GBIF) on the left, HELCOM HOLAS 3 (2016–2021) on the right, both on the HELCOM 5 km grid'
   },
   readout: {
     vegetation: 'Vegetation',
@@ -89,6 +94,12 @@ export const EN: Dict = {
     collapse: 'Hide details',
     expand: 'Show details'
   },
+  compare: {
+    left: 'Before 2000 · GBIF records',
+    right: '2016–2021 · HELCOM HOLAS 3',
+    handle: 'Drag to compare then and now',
+    summary: '{still} of {then} squares with Zostera records from {from}–1999 ({pct}%) have Zostera in HOLAS 3. Records show presence only: a square without a recent record is no proof of loss.'
+  },
   dock: {
     chart: 'Vegetated seabed',
     budget: 'Locked away a year',
@@ -103,9 +114,9 @@ export const EN: Dict = {
   numbers: {
     title: 'Meadows in numbers',
     intro:
-      'Six 20×20 km frames from the Belt Sea to the Gulf of Finland: how much seabed vegetation Sentinel-2 finds each August, what such a meadow can lock away in its sediment, how well the result holds up against independent data, and how much more seabed clean water would give to meadows.',
+      'Ten 20×20 km frames from the Kattegat to the Gulf of Finland: how much seabed vegetation Sentinel-2 finds each August, what such a meadow can lock away in its sediment, how well the result holds up against independent data, and how much more seabed clean water would give to meadows.',
     toc: { sites: 'Sites', budget: 'Capture', validation: 'Validation', clarity: 'Clean water' },
-    sitesTitle: 'Six sites, year by year',
+    sitesTitle: 'Ten sites, year by year',
     sitesIntro:
       'Vegetated seabed in the analysis zone of each frame, August 2017–2026. Filled points: reliable scenes, used for the trend. Hollow points: turbid or atypical scenes. Band: thresholds 0.5–0.7.',
     meanHa: 'mean of reliable years',
@@ -143,7 +154,7 @@ export const EN: Dict = {
       spread: 'Spread of years'
     },
     hints: {
-      holas: 'AUC: the chance that a 1 km cell with Zostera in HOLAS 3 shows more detected vegetation than a cell without (0.5 = chance, 1 = perfect). “–”: HOLAS 3 marks the whole zone as Zostera, so there is nothing to compare against.',
+      holas: 'AUC: the chance that a 1 km cell with Zostera in HOLAS 3 shows more detected vegetation than a cell without (0.5 = chance, 1 = perfect). HELCOM marks whole 5×5 km squares, so this is a coarse test. “–”: HOLAS 3 marks the whole zone as Zostera, so there is nothing to compare against.',
       gbif: 'Records within 10 m of detected vegetation, against the share of the zone where that would happen by chance.',
       dark: 'Seabed 0.5–6 m deep that is never bright, so the method cannot assess it: a permanent meadow, mud or stones. Area, and AUC against HOLAS 3 as above.',
       depth: 'Share of detected vegetation deeper than 8 m, the HUB depth limit for Zostera.',

@@ -51,16 +51,21 @@ export const PL: Dict = {
     clarity: 'Światło przy przejrzystości HELCOM',
     clarityZostera: 'nowe warunki dla Zostery',
     clarityRooted: 'nowe warunki dla roślin zakorzenionych',
-    clarityHard: 'nowe fotyczne dno twarde'
+    clarityHard: 'nowe fotyczne dno twarde',
+    holasDoubtful: 'kwadraty HOLAS 3 z zasoleniem dna poniżej 5 PSU (wątpliwe)',
+    noltei: 'Zostera drobna (Zostera noltei, GBIF)',
+    compare: 'Zostera dawniej i dziś'
   },
   layerHints: {
     potential: 'Strefa fotyczna z dnem miękkim, w definicjach HELCOM HUB',
     s2Visible: 'Światło odbite od dna w sierpniowych scenach Sentinel-2 2022–2026',
-    holasZostera: 'Komórki 1 km z obserwacjami 2016–2021',
+    holasZostera: 'HELCOM uogólnia rekordy Zostery z lat 2000–2021 do kwadratów 5×5 km przyciętych do głębokości poniżej 10 m, więc kwadrat oznacza obszar z rekordem, a nie samą łąkę. Linia przerywana: zasolenie dna poniżej 5 PSU, zbyt słodka woda dla Zostera marina.',
     holasCharophytes: 'Komórki 1 km z obserwacjami 2016–2021',
     subbasins: '17 podakwenów HELCOM 2022; kliknij, by zobaczyć liczby',
     frames: 'Kliknij ramkę, by przejść do analizy rocznej',
-    clarity: 'Dno, do którego dotarłoby dość światła, gdyby każdy podakwen osiągnął letni próg przejrzystości HELCOM (głębokość Secchiego)'
+    clarity: 'Dno, do którego dotarłoby dość światła, gdyby każdy podakwen osiągnął letni próg przejrzystości HELCOM (głębokość Secchiego)',
+    noltei: 'Zostera drobna: rekordy GBIF od 2000 r. (CC0 lub CC BY 4.0, położenie z dokładnością do 1 km). HELCOM nie publikuje mapy tego gatunku.',
+    compare: 'Przesuń linię: po lewej rekordy Zostera marina sprzed 2000 r. (GBIF), po prawej HELCOM HOLAS 3 (2016–2021), obie warstwy w siatce HELCOM 5 km'
   },
   readout: {
     vegetation: 'Roślinność',
@@ -89,6 +94,12 @@ export const PL: Dict = {
     collapse: 'Ukryj szczegóły',
     expand: 'Pokaż szczegóły'
   },
+  compare: {
+    left: 'Przed 2000 · rekordy GBIF',
+    right: '2016–2021 · HELCOM HOLAS 3',
+    handle: 'Przeciągnij, by porównać dawniej i dziś',
+    summary: '{still} z {then} kwadratów z rekordami Zostery z lat {from}–1999 ({pct}%) ma Zosterę w HOLAS 3. Rekordy mówią tylko o obecności: brak nowego rekordu w kwadracie nie dowodzi, że łąka zniknęła.'
+  },
   dock: {
     chart: 'Dno z roślinnością',
     budget: 'Zakopywane rocznie',
@@ -103,9 +114,9 @@ export const PL: Dict = {
   numbers: {
     title: 'Łąki w liczbach',
     intro:
-      'Sześć ramek 20×20 km od Bełtów po Zatokę Fińską: ile roślinności dennej Sentinel-2 widzi w każdym sierpniu, ile taka łąka może zatrzymać w osadzie, na ile wynik zgadza się z niezależnymi danymi i ile dna czysta woda oddałaby łąkom.',
+      'Dziesięć ramek 20×20 km od Kattegatu po Zatokę Fińską: ile roślinności dennej Sentinel-2 widzi w każdym sierpniu, ile taka łąka może zatrzymać w osadzie, na ile wynik zgadza się z niezależnymi danymi i ile dna czysta woda oddałaby łąkom.',
     toc: { sites: 'Lokalizacje', budget: 'Wychwyt', validation: 'Weryfikacja', clarity: 'Czysta woda' },
-    sitesTitle: 'Sześć lokalizacji rok po roku',
+    sitesTitle: 'Dziesięć lokalizacji rok po roku',
     sitesIntro:
       'Dno porośnięte roślinnością w strefie analizy każdej ramki, sierpnie 2017–2026. Pełne punkty: sceny wiarygodne, z których liczony jest trend. Puste punkty: sceny mętne lub nietypowe. Pasmo: progi 0,5–0,7.',
     meanHa: 'średnia z lat wiarygodnych',
@@ -143,7 +154,7 @@ export const PL: Dict = {
       spread: 'Rozrzut lat'
     },
     hints: {
-      holas: 'AUC: szansa, że komórka 1 km z Zosterą w HOLAS 3 ma więcej wykrytej roślinności niż komórka bez niej (0,5 = przypadek, 1 = idealnie). „–”: HOLAS 3 oznacza Zosterę w całej strefie, więc nie ma z czym porównać.',
+      holas: 'AUC: szansa, że komórka 1 km z Zosterą w HOLAS 3 ma więcej wykrytej roślinności niż komórka bez niej (0,5 = przypadek, 1 = idealnie). HELCOM zaznacza całe kwadraty 5×5 km, więc to zgrubny test. „–”: HOLAS 3 oznacza Zosterę w całej strefie, więc nie ma z czym porównać.',
       gbif: 'Rekordy w promieniu 10 m od wykrytej roślinności wobec udziału strefy, w którym zdarzyłoby się to przypadkiem.',
       dark: 'Dno na głębokości 0,5–6 m, które nigdy nie jest jasne, więc metoda go nie ocenia: stała łąka, muł albo kamienie. Powierzchnia i AUC wobec HOLAS 3 jak wyżej.',
       depth: 'Udział wykrytej roślinności głębiej niż 8 m, granicy głębokości HUB dla Zostery.',

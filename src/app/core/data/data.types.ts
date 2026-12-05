@@ -1,4 +1,14 @@
-export type SiteId = 'puck' | 'fehmarn' | 'vainameri' | 'horsens' | 'falsterbo' | 'hanko';
+export type SiteId =
+  | 'puck'
+  | 'fehmarn'
+  | 'vainameri'
+  | 'horsens'
+  | 'falsterbo'
+  | 'hanko'
+  | 'laeso'
+  | 'oresund'
+  | 'karlskrona'
+  | 'gryt';
 export type Quality = 'good' | 'turbid' | 'atypical' | 'clouds' | 'off_window';
 export type Lonlat = [number, number];
 
@@ -106,6 +116,20 @@ export interface BalticStats {
   s2?: { years: number[]; visible_km2: number; photic_km2: number; photic_with_signal_km2: number };
   /** water clarity scenario (clarity_scenario.py): HELCOM summer Secchi thresholds per sub-basin */
   clarity?: { source: string; tiles: string; subbasins: ClarityRow[] };
+  /** Zostera then and now (then_now.py): squares of the HELCOM 5 km grid with records before 2000 and in HOLAS 3 */
+  then_now?: ThenNow;
+}
+
+export interface ThenNow {
+  records: number;
+  records_in_area: number;
+  year_min: number;
+  year_max: number;
+  then_cells: number;
+  now_cells: number;
+  then_still_now: number;
+  then_still_pct: number | null;
+  grid_km: number;
 }
 
 export interface ClarityRow {

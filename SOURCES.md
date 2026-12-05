@@ -9,11 +9,13 @@ Only datasets whose licence lets anyone reuse them with attribution enter the pi
 | HELCOM HUB biotope fact sheets: AA, AA.J1, AA.J1B, AA.J1B7 (HELCOM Red List Biotope Expert Team) | Definitions and thresholds: photic zone = 2.5 × Secchi depth; Zostera biotopes salinity > 6 PSU, depth 1–8 m | Cited as published by HELCOM | <https://maps.helcom.fi/website/hub/PDF/AA.J1B7.pdf> |
 | HELCOM subbasins 2022 (level 2), 17 sub-basins | Extent of the Baltic potential map and per-sub-basin figures | "Data can be used freely given that the source (HELCOM) is cited." | [d4b6296c-fd19-462c-94d2-4c81b9313d77](https://metadata.helcom.fi/geonetwork/srv/api/records/d4b6296c-fd19-462c-94d2-4c81b9313d77) |
 | HELCOM / Protect Baltic predictors, 250 m: depth, mean Secchi depth, mean bottom salinity, substrate (sand, soft, coarse, hard) | Photic zone, substrate class and salinity of the Baltic potential model | "Data can be used freely given that the source (HELCOM) is cited." Origins: Baltic Sea Bathymetry Database, Copernicus Baltic Sea reanalyses, Swedish Maritime Authority | [d1830d19-ddd7-42c5-a9e7-335a2a7df4d8](https://metadata.helcom.fi/geonetwork/srv/api/records/d1830d19-ddd7-42c5-a9e7-335a2a7df4d8) |
-| HELCOM HOLAS 3 Dataset (2023): Zostera marina (EC_22) and charophyte (EC_23) distribution 2016–2021, 1 km | Reference layers on the map; check of the potential model | CC BY, cited as "HELCOM HOLAS 3 Dataset (2023)" | [0e879921-850a-4fd4-894f-90ce568a2b66](https://metadata.helcom.fi/geonetwork/srv/api/records/0e879921-850a-4fd4-894f-90ce568a2b66) |
+| HELCOM HOLAS 3 Dataset (2023): Zostera marina (EC_22) and charophyte (EC_23) distribution, 1 km raster of records 2000–2021 generalised by HELCOM to 5×5 km squares and cut to depths under 10 m | Reference layers on the map (squares at bottom salinity below 5 PSU drawn as doubtful); check of the potential model and of the frames; right side of "then and now" | CC BY, cited as "HELCOM HOLAS 3 Dataset (2023)" | [0e879921-850a-4fd4-894f-90ce568a2b66](https://metadata.helcom.fi/geonetwork/srv/api/records/0e879921-850a-4fd4-894f-90ce568a2b66) |
 | EMODnet Digital Bathymetry (DTM), 1/16′ | Basemap (Baltic detail and coarse context), depth of the 20×20 km frames | CC BY 4.0, EMODnet Bathymetry Consortium | <https://emodnet.ec.europa.eu/en/bathymetry> |
-| Copernicus Sentinel-2 L2A, Earth Search on AWS (Element 84), collection `sentinel-2-l2a` | Yearly analyses of the six frames; Baltic layer of the seabed visible from orbit (August 2022–2026) | Free and open, Copernicus legal notice: "Contains modified Copernicus Sentinel data 2017–2026" | <https://earth-search.aws.element84.com/v1> |
+| Copernicus Sentinel-2 L2A, Earth Search on AWS (Element 84), collection `sentinel-2-l2a` | Yearly analyses of the ten frames; Baltic layer of the seabed visible from orbit (August 2022–2026) | Free and open, Copernicus legal notice: "Contains modified Copernicus Sentinel data 2017–2026" | <https://earth-search.aws.element84.com/v1> |
 | HELCOM (2023) Water clarity, HELCOM core indicator report (HOLAS 3): good-status thresholds and 2016–2021 averages of summer Secchi depth per open-sea area | The clean-water scenario: Secchi depth scaled by threshold / average in each sub-basin | Cited as published by HELCOM | <https://indicators.helcom.fi/indicator/water-clarity/> |
 | GBIF occurrences of *Zostera marina* (taxon 2863967), 2010–2026, Baltic and Kattegat, coordinate uncertainty ≤ 100 m or not given; only records under CC0 1.0 or CC BY 4.0; environmental DNA datasets left out | Independent check of the yearly analyses and of the potential map | Per record: CC0 1.0 or CC BY 4.0. Datasets listed below | <https://www.gbif.org/species/2863967> |
+| GBIF occurrences of *Zostera noltei* (dwarf eelgrass, GBIF taxon 2863938), 2000–2026, HELCOM sub-basins with a 2 km buffer, coordinate uncertainty ≤ 1 km or not given; only records under CC0 1.0 or CC BY 4.0 | Point layer of Zostera noltei on both maps (HELCOM publishes no map of this species) | Per record: CC0 1.0 or CC BY 4.0. Datasets listed below | <https://www.gbif.org/species/2863938> |
+| GBIF occurrences of *Zostera marina* before 2000 (1806–1999), coordinate uncertainty ≤ 5 km or not given; only records under CC0 1.0 or CC BY 4.0 | "Zostera then and now": squares of the HELCOM 5 km grid with old records, cut to the area HOLAS 3 assesses (depth under 10 m) | Per record: CC0 1.0 or CC BY 4.0. Datasets listed below | <https://www.gbif.org/species/2863967> |
 
 Literature:
 
@@ -22,7 +24,7 @@ Literature:
 - Nitrogen and phosphorus: Kindeberg, Ørberg, Röhr, Holmer & Krause-Jensen (2018), *Sediment stocks of carbon, nitrogen, and phosphorus in Danish eelgrass meadows*, Frontiers in Marine Science 5: 474, <https://doi.org/10.3389/fmars.2018.00474>. The app uses their sediment N:C and P:C (109 and 17 g per 1013 g C).
 - Cross-check: Cole & Moksnes (2016), *Valuing multiple eelgrass ecosystem services in Sweden: fish production and uptake of carbon and nitrogen*, Frontiers in Marine Science 2: 121, <https://doi.org/10.3389/fmars.2015.00121>.
 
-### GBIF datasets
+### GBIF datasets: Zostera marina since 2010 (validation)
 
 The records the validation uses come from these datasets (records counted before the water and frame filters). The licence shown is the dataset's; for iNaturalist each record carries its own licence, and only CC0 and CC BY records were taken.
 
@@ -73,6 +75,70 @@ The records the validation uses come from these datasets (records counted before
 | Occurrence data from various smaller projects in Norway | NaturRestaurering AS | CC BY 4.0 | 1 | [10.15468/cuocad](https://doi.org/10.15468/cuocad) |
 | Botany (UPS) | Museum of Evolution, Uppsala University | CC0 1.0 | 1 | [10.15468/ufmslw](https://doi.org/10.15468/ufmslw) |
 | Notebook, general observations | Finnish Biodiversity Information Facility | CC BY 4.0 | 1 | [10.15468/4g56tp](https://doi.org/10.15468/4g56tp) |
+
+### GBIF datasets: Zostera noltei (map layer)
+
+| Dataset | Publisher | Dataset licence | Records | DOI |
+| :--- | :--- | :--- | ---: | :--- |
+| Artportalen | SLU Artdatabanken | CC0 1.0 | 170 | [10.15468/kllkyl](https://doi.org/10.15468/kllkyl) |
+| Atlas Flora Danica | Botanical Society of Denmark | CC BY 4.0 | 36 | [10.15468/jzwfql](https://doi.org/10.15468/jzwfql) |
+| NABU/naturgucker | naturgucker.de | CC BY 4.0 | 4 | [10.15468/uc1apo](https://doi.org/10.15468/uc1apo) |
+| Danish government nature monitoring portal "Danmarks Miljøportals Naturdatabase" | Styrelsen for Grøn Arealomlægning og Vandmiljø/The Danish Agency for Green Land Use and Aquatic Environment (SGAV) | CC BY 4.0 | 2 | [10.15468/ku2f82](https://doi.org/10.15468/ku2f82) |
+| University of Vienna, Institute for Botany - Herbarium WU | University of Vienna - Herbarium WU | CC BY 4.0 | 1 | [10.15468/tnj8wm](https://doi.org/10.15468/tnj8wm) |
+| Oskarshamn herbarium (OHN) | Biologiska museet i Oskarshamn | CC0 1.0 | 1 | [10.15468/u5wjib](https://doi.org/10.15468/u5wjib) |
+| iNaturalist Research-grade Observations | iNaturalist.org | CC BY-NC 4.0 | 1 | [10.15468/ab3s5x](https://doi.org/10.15468/ab3s5x) |
+| Species recordings from the Danish National Portal Arter.dk | Styrelsen for Grøn Arealomlægning og Vandmiljø/The Danish Agency for Green Land Use and Aquatic Environment (SGAV) | CC BY 4.0 | 1 | [10.15468/q3yy4u](https://doi.org/10.15468/q3yy4u) |
+| Herbarium GB, University of Gothenburg | University of Gothenburg | CC0 1.0 | 1 | [10.15468/asgd85](https://doi.org/10.15468/asgd85) |
+
+### GBIF datasets: Zostera marina before 2000 ("then and now")
+
+| Dataset | Publisher | Dataset licence | Records | DOI |
+| :--- | :--- | :--- | ---: | :--- |
+| Artportalen | SLU Artdatabanken | CC0 1.0 | 509 | [10.15468/kllkyl](https://doi.org/10.15468/kllkyl) |
+| SHARK - National marine environmental monitoring of Epibenthos in Sweden since 1992 | The Swedish Meteorological and Hydrological Institute | CC0 1.0 | 294 | [10.15468/j7qzfw](https://doi.org/10.15468/j7qzfw) |
+| Atlas Flora Danica | Botanical Society of Denmark | CC BY 4.0 | 152 | [10.15468/jzwfql](https://doi.org/10.15468/jzwfql) |
+| TUR Vascular plant collections of the Turku University, Herbarium generale | University of Turku - Biodiversity Unit | CC BY 4.0 | 93 | [10.15468/nsyt4y](https://doi.org/10.15468/nsyt4y) |
+| Vascular Plants, Field notes, Oslo (O) UiO | University of Oslo | CC BY 4.0 | 71 | [10.15468/w8gru5](https://doi.org/10.15468/w8gru5) |
+| Oskarshamn herbarium (OHN) | Biologiska museet i Oskarshamn | CC0 1.0 | 61 | [10.15468/u5wjib](https://doi.org/10.15468/u5wjib) |
+| SHARK - Regional marine environmental monitoring and monitoring projects of Epibenthos in Sweden since 1994 | The Swedish Meteorological and Hydrological Institute | CC0 1.0 | 49 | [10.15468/avttsr](https://doi.org/10.15468/avttsr) |
+| Vascular plant field notes, NTNU University Museum | Norwegian University of Science and Technology | CC BY 4.0 | 48 | [10.15468/kkb2x0](https://doi.org/10.15468/kkb2x0) |
+| Botany (UPS) | Museum of Evolution, Uppsala University | CC0 1.0 | 23 | [10.15468/ufmslw](https://doi.org/10.15468/ufmslw) |
+| Vascular Plant Herbarium, Oslo (O) UiO | University of Oslo | CC BY 4.0 | 23 | [10.15468/wtlymk](https://doi.org/10.15468/wtlymk) |
+| Kastikka Floristic Archives (H) | Finnish Museum of Natural History -  Botany and Mycology Unit | CC BY 4.0 | 19 | [10.15468/kasmwk](https://doi.org/10.15468/kasmwk) |
+| Herbarium of Umeå University (UME) | Umeå University | CC0 1.0 | 15 | [10.15468/gatdg4](https://doi.org/10.15468/gatdg4) |
+| Vascular plant herbarium TRH, NTNU University Museum | Norwegian University of Science and Technology | CC BY 4.0 | 14 | [10.15468/zrlqok](https://doi.org/10.15468/zrlqok) |
+| Vascular plant collections of the Botanical Museum, University of Oulu (OULU) | University of Oulu - Biodiversity Unit | CC BY 4.0 | 11 | [10.15468/2zbay3](https://doi.org/10.15468/2zbay3) |
+| Palaeobotanical Collections (PB), Swedish Museum of Natural History (NRM) | Swedish Museum of Natural History | CC BY 4.0 | 11 | [10.15468/y8mdvg](https://doi.org/10.15468/y8mdvg) |
+| Natural History Collections of the Faculty of Biology AMU | Adam Mickiewicz University in Poznań | CC BY 4.0 | 9 | [10.15468/54hgbz](https://doi.org/10.15468/54hgbz) |
+| NHMD Phycology Herbarium - static | Natural History Museum of Denmark | CC BY 4.0 | 8 | [10.15468/8oxxmx](https://doi.org/10.15468/8oxxmx) |
+| Norwegian Species Observation Service | Norwegian Biodiversity Information Centre | CC BY 4.0 | 8 | [10.15468/zjbzel](https://doi.org/10.15468/zjbzel) |
+| Kastikka Literature Sources | Finnish Museum of Natural History -  Botany and Mycology Unit | CC BY 4.0 | 8 | [10.15468/oynftu](https://doi.org/10.15468/oynftu) |
+| Vascular plant herbarium, The Arctic University Museum of Norway (TROM) | UiT The Arctic University of Norway | CC BY 4.0 | 8 | [10.15468/14epds](https://doi.org/10.15468/14epds) |
+| Vascular Plant Herbarium, UiB | University of Bergen | CC BY 4.0 | 5 | [10.15468/ofn0lf](https://doi.org/10.15468/ofn0lf) |
+| Vascular Plants, Field notes, Agder naturmuseum (KMN) UiA | University of Agder | CC BY 4.0 | 4 | [10.15468/gja4jo](https://doi.org/10.15468/gja4jo) |
+| Porvoo Museum / Vascular Plant Collections | Porvoo Museum | CC BY 4.0 | 4 | [10.15468/smnyn3](https://doi.org/10.15468/smnyn3) |
+| Danish government nature monitoring portal "Danmarks Miljøportals Naturdatabase" | Styrelsen for Grøn Arealomlægning og Vandmiljø/The Danish Agency for Green Land Use and Aquatic Environment (SGAV) | CC BY 4.0 | 4 | [10.15468/ku2f82](https://doi.org/10.15468/ku2f82) |
+| International Barcode of Life project (iBOL) | The International Barcode of Life Consortium | CC BY 4.0 | 3 | [10.15468/inygc6](https://doi.org/10.15468/inygc6) |
+| KUO Vascular plant collections | Kuopio Natural History Museum | CC BY 4.0 | 3 | [10.15468/bps4gh](https://doi.org/10.15468/bps4gh) |
+| Botanical Collections of the Åbo Akademi | University of Turku - Biodiversity Unit | CC BY 4.0 | 3 | [10.15468/mpsjrk](https://doi.org/10.15468/mpsjrk) |
+| Vascular plant herbarium (KMN) UiA | University of Agder | CC BY 4.0 | 2 | [10.15468/2g6i0v](https://doi.org/10.15468/2g6i0v) |
+| Herbarium Senckenbergianum (GLM) - Plantae | Senckenberg | CC BY 4.0 | 2 | [10.15468/1cvts9](https://doi.org/10.15468/1cvts9) |
+| Vascular Plant Herbarium (H): Herbarium Fennoscandicum | Finnish Museum of Natural History -  Botany and Mycology Unit | CC BY 4.0 | 2 | [10.15468/ekpyfw](https://doi.org/10.15468/ekpyfw) |
+| JYV - Vascular plant collections | Jyväskylä University Museum | CC BY 4.0 | 2 | [10.15468/jnr4w2](https://doi.org/10.15468/jnr4w2) |
+| The Vascular Plant Collection at the Staatliches Museum für Naturkunde Karlsruhe | Staatliche Naturwissenschaftliche Sammlungen Bayerns | CC BY 4.0 | 2 | [10.15468/9ysfv4](https://doi.org/10.15468/9ysfv4) |
+| The AAU Herbarium Database | Herbarium of the University of Aarhus | CC BY 4.0 | 1 | [10.15468/7uigwo](https://doi.org/10.15468/7uigwo) |
+| Botany registration database by Danish botanists | Botanical Garden & Museum, Natural History Museum of Denmark | CC BY 4.0 | 1 | [10.15468/hszvmx](https://doi.org/10.15468/hszvmx) |
+| Herbarium Berolinense, Berlin (B) | Botanic Garden and Botanical Museum Berlin | CC0 1.0 | 1 | [10.15468/dlwwhz](https://doi.org/10.15468/dlwwhz) |
+| Löydös Open Finnish Observation Database | Finnish Biodiversity Information Facility | CC BY 4.0 | 1 | [10.15468/8fzv2j](https://doi.org/10.15468/8fzv2j) |
+| Collections and observation data National Museum of Natural History Luxembourg | National Museum of Natural History Luxembourg | CC0 1.0 | 1 | [10.15468/s2iu7d](https://doi.org/10.15468/s2iu7d) |
+| Species recordings from the Danish National Portal Arter.dk | Styrelsen for Grøn Arealomlægning og Vandmiljø/The Danish Agency for Green Land Use and Aquatic Environment (SGAV) | CC BY 4.0 | 1 | [10.15468/q3yy4u](https://doi.org/10.15468/q3yy4u) |
+| The vascular plants collection (P) at the Herbarium of the Muséum national d'Histoire Naturelle (MNHN - Paris) | MNHN - Museum national d'Histoire naturelle | CC BY 4.0 | 1 | [10.15468/nc6rxy](https://doi.org/10.15468/nc6rxy) |
+| Meise Botanic Garden Herbarium (BR) | Meise Botanic Garden | CC BY 4.0 | 1 | [10.15468/wrthhx](https://doi.org/10.15468/wrthhx) |
+| Hatikka.fi observations | Finnish Biodiversity Information Facility | CC BY 4.0 | 1 | [10.15468/te1t6l](https://doi.org/10.15468/te1t6l) |
+| KUO Main vascular plant collection of Iisalmi Nature Museum | Kuopio Natural History Museum | CC BY 4.0 | 1 | [10.15468/rjnu9u](https://doi.org/10.15468/rjnu9u) |
+| Herbarium Dresdense | Botanischer Garten, TU Dresden | CC BY 4.0 | 1 | [10.15468/qwjw7w](https://doi.org/10.15468/qwjw7w) |
+| Royal Ontario Museum - Botany | Royal Ontario Museum | CC BY 4.0 | 1 | [10.5886/g7j6gct1](https://doi.org/10.5886/g7j6gct1) |
+| Plants (MNVS-BOTANY) of Musée de la nature du Valais | Swiss Natural History Collections - SwissNatColl | CC BY 4.0 | 1 | [10.15468/gdnvkw](https://doi.org/10.15468/gdnvkw) |
 
 ## Considered and not used
 

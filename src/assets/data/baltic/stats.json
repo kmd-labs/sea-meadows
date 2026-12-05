@@ -633,5 +633,16 @@
    }
   ],
   "tiles": "clarity_gain.pmtiles"
+ },
+ "then_now": {
+  "records": 1483,
+  "records_in_area": 1161,
+  "year_min": 1806,
+  "year_max": 1999,
+  "then_cells": 471,
+  "now_cells": 1256,
+  "then_still_now": 213,
+  "then_still_pct": 45.2,
+  "grid_km": 5.0
  }
 }

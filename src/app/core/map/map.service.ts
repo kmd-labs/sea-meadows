@@ -32,6 +32,10 @@ export const MAP_COLORS = {
   hard: '#968c78',
   holasZostera: '#ee7fac',
   holasCharophytes: '#6a4ce2',
+  /** Zostera noltei records (GBIF): same hue family as Zostera marina, darker, drawn as points */
+  noltei: '#b5179e',
+  /** then and now: records before 2000 (left of the divider); the right side is HOLAS 3 in holasZostera pink */
+  then: '#3b7de0',
   gain: '#257de0',
   loss: '#f47230',
   bare: '#decdaa',
@@ -129,6 +133,11 @@ export class MapService {
       this.i18n.lang();
       untracked(() => this.updateMarkers());
     });
+    effect(() => {
+      this.state.compareX();
+      this.state.balticLayers();
+      untracked(() => this.updateCompare());
+    });
   }
 
   init(container: HTMLElement, onSubbasin: (sid: number) => void, onReady?: () => void) {
@@ -161,6 +170,7 @@ export class MapService {
         this.updateSiteImages();
         this.updateMarkers();
         this.fly(this.state.view(), this.state.site(), true);
+        this.map!.on('move', () => this.updateCompare());
         this.map!.once('idle', () => this.zone.run(() => this.onReady?.()));
       });
     });
@@ -275,11 +285,28 @@ export class MapService {
     m.addLayer({ id: 'clarity-gain', type: 'raster', source: 'clarity-gain', layout: { visibility: 'none' }, paint: { 'raster-resampling': 'nearest' } });
 
     m.addSource('holas-zostera', { type: 'geojson', data: assetUrl('assets/data/baltic/holas_zostera.geojson') });
-    m.addLayer({ id: 'holas-zostera-fill', type: 'fill', source: 'holas-zostera', paint: { 'fill-color': MAP_COLORS.holasZostera, 'fill-opacity': 0.12 } });
-    m.addLayer({ id: 'holas-zostera-line', type: 'line', source: 'holas-zostera', paint: { 'line-color': MAP_COLORS.holasZostera, 'line-width': 1.4 } });
+    // squares where bottom salinity is below 5 PSU (too fresh for Zostera marina) are kept but drawn dashed and faint
+    const doubt: any = ['==', ['get', 'doubtful'], true];
+    m.addLayer({ id: 'holas-zostera-fill', type: 'fill', source: 'holas-zostera', paint: { 'fill-color': MAP_COLORS.holasZostera, 'fill-opacity': ['case', doubt, 0.03, 0.12] } });
+    m.addLayer({ id: 'holas-zostera-line', type: 'line', source: 'holas-zostera', filter: ['!', doubt], paint: { 'line-color': MAP_COLORS.holasZostera, 'line-width': 1.4 } });
+    m.addLayer({
+      id: 'holas-zostera-doubt',
+      type: 'line',
+      source: 'holas-zostera',
+      filter: doubt,
+      paint: { 'line-color': MAP_COLORS.holasZostera, 'line-width': 1.2, 'line-opacity': 0.55, 'line-dasharray': [1.5, 1.5] }
+    });
     m.addSource('holas-charophytes', { type: 'geojson', data: assetUrl('assets/data/baltic/holas_charophytes.geojson') });
     m.addLayer({ id: 'holas-charophytes-fill', type: 'fill', source: 'holas-charophytes', paint: { 'fill-color': MAP_COLORS.holasCharophytes, 'fill-opacity': 0.1 } });
     m.addLayer({ id: 'holas-charophytes-line', type: 'line', source: 'holas-charophytes', paint: { 'line-color': MAP_COLORS.holasCharophytes, 'line-width': 1.4, 'line-dasharray': [2, 1.5] } });
+
+    // then and now: both as squares of the HELCOM 5 km grid; the divider splits them by the longitude of each square's centre
+    m.addSource('zostera-then', { type: 'geojson', data: assetUrl('assets/data/baltic/zostera_then.geojson'), attribution: 'GBIF.org (Zostera marina, CC0 / CC BY 4.0)' });
+    m.addLayer({ id: 'zostera-then-fill', type: 'fill', source: 'zostera-then', layout: { visibility: 'none' }, paint: { 'fill-color': MAP_COLORS.then, 'fill-opacity': 0.55 } });
+    m.addLayer({ id: 'zostera-then-line', type: 'line', source: 'zostera-then', layout: { visibility: 'none' }, paint: { 'line-color': MAP_COLORS.then, 'line-width': 1 } });
+    m.addSource('zostera-now', { type: 'geojson', data: assetUrl('assets/data/baltic/zostera_now.geojson') });
+    m.addLayer({ id: 'zostera-now-fill', type: 'fill', source: 'zostera-now', layout: { visibility: 'none' }, paint: { 'fill-color': MAP_COLORS.holasZostera, 'fill-opacity': ['case', doubt, 0.15, 0.6] } });
+    m.addLayer({ id: 'zostera-now-line', type: 'line', source: 'zostera-now', layout: { visibility: 'none' }, paint: { 'line-color': MAP_COLORS.holasZostera, 'line-width': 1, 'line-opacity': ['case', doubt, 0.45, 1] } });
 
     // polygons only for clicking; the drawn lines are the sea borders between sub-basins (none along coasts)
     m.addSource('subbasins', { type: 'geojson', data: assetUrl('assets/data/baltic/subbasins.geojson') });
@@ -308,6 +335,19 @@ export class MapService {
     m.addSource('frames', { type: 'geojson', data: frames, attribution: 'Contains modified Copernicus Sentinel data 2017–2026' });
     m.addLayer({ id: 'frames-fill', type: 'fill', source: 'frames', paint: { 'fill-color': MAP_COLORS.frame, 'fill-opacity': 0.06 } });
     m.addLayer({ id: 'frames-line', type: 'line', source: 'frames', paint: { 'line-color': MAP_COLORS.frame, 'line-width': 2 } });
+
+    m.addSource('noltei', { type: 'geojson', data: assetUrl('assets/data/baltic/zostera_noltei.geojson'), attribution: 'GBIF.org (Zostera noltei, CC0 / CC BY 4.0)' });
+    m.addLayer({
+      id: 'noltei',
+      type: 'circle',
+      source: 'noltei',
+      paint: {
+        'circle-color': MAP_COLORS.noltei,
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 2.5, 9, 4.5, 13, 6],
+        'circle-stroke-color': '#ffffff',
+        'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 4, 0.5, 9, 1.2]
+      }
+    });
 
     m.on('click', 'frames-fill', (e: MapMouseEvent & { features?: any[] }) => {
       if (this.state.view() !== 'baltic') return;
@@ -339,6 +379,9 @@ export class MapService {
     this.setVis('clarity-gain', baltic && l.clarity);
     this.setVis('holas-zostera-fill', baltic && l.holasZostera);
     this.setVis('holas-zostera-line', baltic && l.holasZostera);
+    this.setVis('holas-zostera-doubt', baltic && l.holasZostera);
+    for (const id of ['zostera-then-fill', 'zostera-then-line', 'zostera-now-fill', 'zostera-now-line']) this.setVis(id, baltic && l.compare);
+    this.setVis('noltei', l.noltei && this.state.view() !== 'numbers');
     this.setVis('holas-charophytes-fill', baltic && l.holasCharophytes);
     this.setVis('holas-charophytes-line', baltic && l.holasCharophytes);
     this.setVis('subbasins-line', baltic && l.subbasins);
@@ -346,6 +389,20 @@ export class MapService {
     this.setVis('frames-fill', baltic && l.frames);
     this.setVis('frames-line', !baltic || l.frames);
     this.markers.forEach(mk => (mk.getElement().style.display = baltic && l.frames ? '' : 'none'));
+  }
+
+  /** Splits the then-and-now layers at the meridian under the divider (no rotation or pitch, so it is a meridian). */
+  private updateCompare() {
+    const m = this.map;
+    if (!m || !this.loaded || !this.state.balticLayers().compare) return;
+    const canvas = m.getCanvas();
+    const lng = m.unproject([this.state.compareX() * canvas.clientWidth, canvas.clientHeight / 2]).lng;
+    const left: any = ['<', ['get', 'cx'], lng];
+    const right: any = ['>=', ['get', 'cx'], lng];
+    m.setFilter('zostera-then-fill', left);
+    m.setFilter('zostera-then-line', left);
+    m.setFilter('zostera-now-fill', right);
+    m.setFilter('zostera-now-line', right);
   }
 
   /** Refit the current view after the dock changed height (details panel opened or closed). */
@@ -397,11 +454,13 @@ export class MapService {
       el.className = 'site-marker';
       el.textContent = s.name[lang];
       el.addEventListener('click', () => this.zone.run(() => this.state.openSite(id)));
-      // the three western frames sit close together: their labels go to different sides of the frame
+      // the western frames sit close together: their labels go to different sides of the frame
       const [w, so, e, n] = s.bbox;
-      const place: Record<string, { anchor: 'bottom' | 'top' | 'right' | 'bottom-right'; at: [number, number]; offset: [number, number] }> = {
-        horsens: { anchor: 'bottom-right', at: [w, n], offset: [-2, -2] },
-        falsterbo: { anchor: 'right', at: [w, (so + n) / 2], offset: [-6, 0] },
+      const place: Record<string, { anchor: 'bottom' | 'top' | 'left' | 'right' | 'bottom-right'; at: [number, number]; offset: [number, number] }> = {
+        horsens: { anchor: 'right', at: [w, (so + n) / 2], offset: [-6, 0] },
+        laeso: { anchor: 'right', at: [w, (so + n) / 2], offset: [-6, 0] },
+        oresund: { anchor: 'left', at: [e, (so + n) / 2], offset: [6, 0] },
+        falsterbo: { anchor: 'top', at: [(w + e) / 2, so], offset: [0, 4] },
         fehmarn: { anchor: 'top', at: [(w + e) / 2, so], offset: [0, 4] }
       };
       const p = place[id] ?? { anchor: 'bottom', at: [(w + e) / 2, n], offset: [0, -4] };

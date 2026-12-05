@@ -42,6 +42,29 @@
   <!-- Fullscreen map -->
   <section #stage class="stage" [attr.aria-label]="t.stageAriaLabel"></section>
 
+  <!-- Then and now: divider over the map; left of it records before 2000, right of it HOLAS 3 -->
+  @if (data.ready() && state.view() === 'baltic' && state.balticLayers().compare) {
+    <div class="swipe" [style.left.%]="state.compareX() * 100">
+      <span class="swipe__tag swipe__tag--left"><i class="sw" [style.background]="c.then"></i>{{ t.compare.left }}</span>
+      <span class="swipe__tag swipe__tag--right"><i class="sw" [style.background]="c.holasZostera"></i>{{ t.compare.right }}</span>
+      <button
+        type="button"
+        class="swipe__handle"
+        role="slider"
+        aria-orientation="horizontal"
+        [attr.aria-label]="t.compare.handle"
+        [attr.aria-valuenow]="Math.round(state.compareX() * 100)"
+        aria-valuemin="3"
+        aria-valuemax="97"
+        [appTooltip]="t.compare.handle"
+        (pointerdown)="startSwipe($event)"
+        (keydown)="swipeKey($event)">
+        <lucide-icon [img]="icons.left" [size]="14" aria-hidden="true"></lucide-icon>
+        <lucide-icon [img]="icons.right" [size]="14" aria-hidden="true"></lucide-icon>
+      </button>
+    </div>
+  }
+
   @if (data.ready()) {
     @switch (state.view()) {
       <!-- ── Baltic potential ─────────────────────────────────────────────── -->
@@ -86,9 +109,13 @@
               @if (balticLegend().length) {
                 <ul class="legend">
                   @for (item of balticLegend(); track item.label) {
-                    <li><i class="sw" [class.sw--faint]="item.faint" [class.sw--line]="item.line" [style.background]="item.line ? null : item.color" [style.border-color]="item.line ? item.color : null"></i>{{ item.label }}</li>
+                    <li><i class="sw" [class.sw--faint]="item.faint" [class.sw--line]="item.line" [class.sw--dashed]="item.line && item.faint" [class.sw--dot]="item.dot" [style.background]="item.line ? null : item.color" [style.border-color]="item.line ? item.color : null"></i>{{ item.label }}</li>
                   }
                 </ul>
+              }
+
+              @if (state.balticLayers().compare && compareSummary(); as cs) {
+                <p class="note">{{ cs }}</p>
               }
 
               @if (balticKpis(); as k) {
@@ -250,6 +277,9 @@
 
                 @if (state.siteLayer() !== 'rgb') {
                   <ul class="legend legend--right">
+                    @if (state.balticLayers().noltei && nolteiHere()) {
+                      <li><i class="sw sw--dot" [style.background]="c.noltei"></i>{{ t.legend.noltei }}</li>
+                    }
                     @switch (state.siteLayer()) {
                       @case ('cls') {
                         <li><i class="sw" [style.background]="c.sav"></i>{{ t.legend.sav }}</li>

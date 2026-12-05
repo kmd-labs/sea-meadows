@@ -64,6 +64,9 @@ export interface Dict {
     clarityZostera: string;
     clarityRooted: string;
     clarityHard: string;
+    holasDoubtful: string;
+    noltei: string;
+    compare: string;
   };
   layerHints: {
     potential: string;
@@ -73,6 +76,8 @@ export interface Dict {
     subbasins: string;
     frames: string;
     clarity: string;
+    noltei: string;
+    compare: string;
   };
   readout: {
     vegetation: string;
@@ -100,6 +105,12 @@ export interface Dict {
     numbers: string;
     collapse: string;
     expand: string;
+  };
+  compare: {
+    left: string;
+    right: string;
+    handle: string;
+    summary: string;
   };
   dock: {
     chart: string;
