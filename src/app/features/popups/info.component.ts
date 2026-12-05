@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { I18nService } from '../../core/i18n/i18n.service';
 
-export type InfoKind = 'method-baltic' | 'method-sites' | 'sources';
+export type InfoKind = 'method-history' | 'method-baltic' | 'method-sites' | 'sources';
 
 /** Method description (per view, with HELCOM terms) or the register of sources and licences. */
 @Component({
@@ -22,6 +22,14 @@ export type InfoKind = 'method-baltic' | 'method-sites' | 'sources';
               </li>
             }
           </ul>
+        }
+        @case ('method-history') {
+          <ol>
+            @for (step of t.method.historySteps; track $index) {
+              <li>{{ step }}</li>
+            }
+          </ol>
+          <p class="limits">{{ t.method.historyLimits }}</p>
         }
         @default {
           @let sites = kind() === 'method-sites';

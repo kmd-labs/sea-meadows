@@ -34,13 +34,12 @@ export interface Dict {
   appName: string;
   loading: string;
   loadError: string;
-  views: { baltic: string; sites: string; numbers: string };
+  views: { history: string; baltic: string; sites: string; numbers: string };
   siteAria: string;
   siteLayerAria: string;
   siteLayers: { cls: string; rgb: string; chg: string; periods: string };
   balticLayersAria: string;
   legend: {
-    potential: string;
     sav: string;
     bare: string;
     nodata: string;
@@ -66,10 +65,11 @@ export interface Dict {
     clarityHard: string;
     holasDoubtful: string;
     noltei: string;
-    compare: string;
   };
   layerHints: {
-    potential: string;
+    seagrass: string;
+    rooted: string;
+    hard: string;
     s2Visible: string;
     holasZostera: string;
     holasCharophytes: string;
@@ -77,7 +77,9 @@ export interface Dict {
     frames: string;
     clarity: string;
     noltei: string;
-    compare: string;
+    then: string;
+    now: string;
+    doubtful: string;
   };
   readout: {
     vegetation: string;
@@ -94,6 +96,8 @@ export interface Dict {
   };
   quality: { good: string; turbid: string; atypical: string; clouds: string; off_window: string };
   lowContrast: string;
+  /** Short flag for a low-contrast site; the full text (lowContrast) is in its info tip. */
+  siteFlag: string;
   buttons: {
     chart: string;
     data: string;
@@ -103,25 +107,52 @@ export interface Dict {
     play: string;
     pause: string;
     numbers: string;
-    collapse: string;
-    expand: string;
+    keyNumbers: string;
   };
   compare: {
     left: string;
     right: string;
     handle: string;
-    summary: string;
   };
   dock: {
     chart: string;
     budget: string;
     kpiPhotic: string;
     kpiZostera: string;
+    kpiRooted: string;
     kpiVisible: string;
     kpiClarity: string;
     summary: string;
     validation: string;
     perYear: string;
+  };
+  keyNumbers: {
+    title: string;
+    more: string;
+    subbasins: string;
+    validation: string;
+    thenSquares: string;
+    nowSquares: string;
+    still: string;
+    records: string;
+    oldest: string;
+    ofThen: string;
+    caveat: string;
+    tips: {
+      thenSquares: string;
+      nowSquares: string;
+      still: string;
+      records: string;
+      oldest: string;
+      photic: string;
+      zostera: string;
+      rooted: string;
+      visible: string;
+      clarity: string;
+      meanHa: string;
+      budget: string;
+      verdict: string;
+    };
   };
   numbers: {
     title: string;
@@ -228,6 +259,9 @@ export interface Dict {
     balticTitle: string;
     balticSteps: string[];
     balticLimits: string;
+    historyTitle: string;
+    historySteps: string[];
+    historyLimits: string;
     s2Title: string;
     s2Steps: string[];
     s2Limits: string;

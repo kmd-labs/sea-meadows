@@ -2,6 +2,7 @@ import { Injectable, NgZone, effect, inject, untracked } from '@angular/core';
 import {
   AttributionControl,
   ImageSource,
+  LngLat,
   LngLatBoundsLike,
   Map as MlMap,
   MapMouseEvent,
@@ -17,13 +18,25 @@ import { AppState } from '../state/app.state';
 import { DataService, SITE_IDS, assetUrl } from '../data/data.service';
 import { SiteId } from '../data/data.types';
 import { I18nService } from '../i18n/i18n.service';
+import { CompareOverlay } from './compare-overlay';
 
 /** MapLibre 6 resolves its worker next to `import.meta.url`; the bundle copies it here (angular.json). */
 const WORKER_ASSET_PATH = 'assets/maplibre/maplibre-gl-worker.mjs';
+/** The Baltic seen whole on phones, where the region below would be too small. */
 const BALTIC_BOUNDS: LngLatBoundsLike = [
   [9.0, 53.4],
   [30.5, 66.0]
 ];
+/** The map's region: the Baltic with the Kattegat, Skagerrak and the Scandinavian coast. The map cannot zoom out or pan
+ * beyond it fitted to the screen. */
+const REGION: [[number, number], [number, number]] = [
+  [2.0, 52.9],
+  [33.5, 67.2]
+];
+const mercX = (lng: number) => (lng + 180) / 360;
+const mercY = (lat: number) => (1 - Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) / Math.PI) / 2;
+const lngOf = (x: number) => x * 360 - 180;
+const latOf = (y: number) => (360 / Math.PI) * Math.atan(Math.exp(Math.PI * (1 - 2 * y))) - 90;
 
 /** Map colours that the categorical palette (validated with the dataviz validator) and the legend share. */
 export const MAP_COLORS = {
@@ -103,6 +116,7 @@ export class MapService {
   private map?: MlMap;
   private loaded = false;
   private markers: Marker[] = [];
+  private compare?: CompareOverlay;
   private onSubbasin?: (sid: number) => void;
   private onReady?: () => void;
 
@@ -134,9 +148,8 @@ export class MapService {
       untracked(() => this.updateMarkers());
     });
     effect(() => {
-      this.state.compareX();
-      this.state.balticLayers();
-      untracked(() => this.updateCompare());
+      const x = this.state.compareX();
+      untracked(() => this.compare?.setSplit(x));
     });
   }
 
@@ -150,9 +163,9 @@ export class MapService {
       this.map = new MlMap({
         container,
         style: this.buildStyle(this.theme.mode() === 'dark'),
-        bounds: BALTIC_BOUNDS,
+        bounds: REGION,
         fitBoundsOptions: { padding: this.padding() },
-        minZoom: 3.5,
+        minZoom: 2,
         maxZoom: 15,
         attributionControl: false,
         dragRotate: false,
@@ -166,11 +179,19 @@ export class MapService {
       this.map.on('load', () => {
         this.loaded = true;
         this.addDataLayers();
+        this.compare = new CompareOverlay(
+          this.map!,
+          { color: MAP_COLORS.then, fill: 0.5, line: 1, faintFill: 0.5, faintLine: 1 },
+          { color: MAP_COLORS.holasZostera, fill: 0.6, line: 1, faintFill: 0.15, faintLine: 0.45 }
+        );
+        this.compare.setSplit(this.state.compareX());
+        void this.compare.load(assetUrl('assets/data/baltic/zostera_then.geojson'), assetUrl('assets/data/baltic/zostera_now.geojson'));
         this.applyVisibility();
         this.updateSiteImages();
         this.updateMarkers();
+        this.constrain();
         this.fly(this.state.view(), this.state.site(), true);
-        this.map!.on('move', () => this.updateCompare());
+        this.map!.on('resize', () => this.constrain());
         this.map!.once('idle', () => this.zone.run(() => this.onReady?.()));
       });
     });
@@ -257,18 +278,48 @@ export class MapService {
       this.map.setPaintProperty(hillshade, 'hillshade-highlight-color', c.highlight);
     }
     this.map.setPaintProperty('subbasins-line', 'line-color', c.subbasin);
+    this.map.setPaintProperty('focus-mask', 'fill-color', c.land);
+  }
+
+  /** The map cannot zoom out beyond REGION fitted between the header and the dock, nor pan away from it. */
+  private constrain() {
+    const m = this.map;
+    if (!m) return;
+    const cam = m.cameraForBounds(REGION, { padding: this.padding() });
+    if (!cam?.center || cam.zoom === undefined) return;
+    const el = m.getCanvas();
+    const world = 512 * Math.pow(2, cam.zoom);
+    const c = LngLat.convert(cam.center);
+    const hw = (el.clientWidth / 2 / world) * 1.002;
+    const hh = (el.clientHeight / 2 / world) * 1.002;
+    const x = mercX(c.lng);
+    const y = mercY(c.lat);
+    m.setMaxBounds([
+      [lngOf(x - hw), latOf(y + hh)],
+      [lngOf(x + hw), latOf(y - hh)]
+    ]);
   }
 
   private addDataLayers() {
     const m = this.map!;
     const c = this.theme.mode() === 'dark' ? DARK : LIGHT;
-    m.addSource('potential', {
-      type: 'raster',
-      url: 'pmtiles://' + assetUrl('assets/data/baltic/potential.pmtiles'),
-      tileSize: 256,
-      attribution: 'HELCOM (Protect Baltic predictors, HOLAS 3, sub-basins 2022)'
+    // seas far from the HELCOM area fade towards the land colour in steps (tools/pipeline/focus_mask.py)
+    m.addSource('focus-mask', {
+      type: 'geojson',
+      data: assetUrl('assets/data/baltic/focus_mask.geojson'),
+      attribution: 'HELCOM (HOLAS 3, sub-basins 2022) · GBIF.org (Zostera marina, Zostera noltei; CC0 / CC BY 4.0)'
     });
-    m.addLayer({ id: 'potential', type: 'raster', source: 'potential', paint: { 'raster-resampling': 'nearest', 'raster-opacity': 0.92 } });
+    m.addLayer({ id: 'focus-mask', type: 'fill', source: 'focus-mask', paint: { 'fill-color': c.land, 'fill-opacity': 0.13, 'fill-antialias': false } });
+    // the potential classes as three layers (tools/pipeline/potential_tiles.py), so each can be switched on its own
+    for (const k of ['hard', 'rooted', 'seagrass'] as const) {
+      m.addSource(`potential-${k}`, {
+        type: 'raster',
+        url: 'pmtiles://' + assetUrl(`assets/data/baltic/potential_${k}.pmtiles`),
+        tileSize: 256,
+        attribution: 'HELCOM (Protect Baltic predictors, HOLAS 3, sub-basins 2022)'
+      });
+      m.addLayer({ id: `potential-${k}`, type: 'raster', source: `potential-${k}`, paint: { 'raster-resampling': 'nearest', 'raster-opacity': 0.92 } });
+    }
     m.addSource('s2-visible', {
       type: 'raster',
       url: 'pmtiles://' + assetUrl('assets/data/baltic/s2_visible.pmtiles'),
@@ -300,13 +351,7 @@ export class MapService {
     m.addLayer({ id: 'holas-charophytes-fill', type: 'fill', source: 'holas-charophytes', paint: { 'fill-color': MAP_COLORS.holasCharophytes, 'fill-opacity': 0.1 } });
     m.addLayer({ id: 'holas-charophytes-line', type: 'line', source: 'holas-charophytes', paint: { 'line-color': MAP_COLORS.holasCharophytes, 'line-width': 1.4, 'line-dasharray': [2, 1.5] } });
 
-    // then and now: both as squares of the HELCOM 5 km grid; the divider splits them by the longitude of each square's centre
-    m.addSource('zostera-then', { type: 'geojson', data: assetUrl('assets/data/baltic/zostera_then.geojson'), attribution: 'GBIF.org (Zostera marina, CC0 / CC BY 4.0)' });
-    m.addLayer({ id: 'zostera-then-fill', type: 'fill', source: 'zostera-then', layout: { visibility: 'none' }, paint: { 'fill-color': MAP_COLORS.then, 'fill-opacity': 0.55 } });
-    m.addLayer({ id: 'zostera-then-line', type: 'line', source: 'zostera-then', layout: { visibility: 'none' }, paint: { 'line-color': MAP_COLORS.then, 'line-width': 1 } });
-    m.addSource('zostera-now', { type: 'geojson', data: assetUrl('assets/data/baltic/zostera_now.geojson') });
-    m.addLayer({ id: 'zostera-now-fill', type: 'fill', source: 'zostera-now', layout: { visibility: 'none' }, paint: { 'fill-color': MAP_COLORS.holasZostera, 'fill-opacity': ['case', doubt, 0.15, 0.6] } });
-    m.addLayer({ id: 'zostera-now-line', type: 'line', source: 'zostera-now', layout: { visibility: 'none' }, paint: { 'line-color': MAP_COLORS.holasZostera, 'line-width': 1, 'line-opacity': ['case', doubt, 0.45, 1] } });
+    // then and now are not WebGL layers: CompareOverlay draws them on two canvases clipped at the divider
 
     // polygons only for clicking; the drawn lines are the sea borders between sub-basins (none along coasts)
     m.addSource('subbasins', { type: 'geojson', data: assetUrl('assets/data/baltic/subbasins.geojson') });
@@ -336,7 +381,7 @@ export class MapService {
     m.addLayer({ id: 'frames-fill', type: 'fill', source: 'frames', paint: { 'fill-color': MAP_COLORS.frame, 'fill-opacity': 0.06 } });
     m.addLayer({ id: 'frames-line', type: 'line', source: 'frames', paint: { 'line-color': MAP_COLORS.frame, 'line-width': 2 } });
 
-    m.addSource('noltei', { type: 'geojson', data: assetUrl('assets/data/baltic/zostera_noltei.geojson'), attribution: 'GBIF.org (Zostera noltei, CC0 / CC BY 4.0)' });
+    m.addSource('noltei', { type: 'geojson', data: assetUrl('assets/data/baltic/zostera_noltei.geojson') });
     m.addLayer({
       id: 'noltei',
       type: 'circle',
@@ -350,12 +395,12 @@ export class MapService {
     });
 
     m.on('click', 'frames-fill', (e: MapMouseEvent & { features?: any[] }) => {
-      if (this.state.view() !== 'baltic') return;
+      if (!this.overview()) return;
       const id = e.features?.[0]?.properties?.id as SiteId | undefined;
       if (id) this.zone.run(() => this.state.openSite(id));
     });
     m.on('click', 'subbasins-fill', (e: MapMouseEvent & { features?: any[] }) => {
-      if (this.state.view() !== 'baltic') return;
+      if (!this.overview()) return;
       if (m.queryRenderedFeatures(e.point, { layers: ['frames-fill'] }).length) return;
       const sid = Number(e.features?.[0]?.properties?.sid);
       if (sid && this.onSubbasin) this.zone.run(() => this.onSubbasin!(sid));
@@ -370,51 +415,43 @@ export class MapService {
     if (this.map?.getLayer(id)) this.map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
   }
 
+  /** The two whole-Baltic views: then and now, and the potential map. */
+  private overview() {
+    const v = this.state.view();
+    return v === 'history' || v === 'baltic';
+  }
+
   private applyVisibility() {
     if (!this.map || !this.loaded) return;
     const baltic = this.state.view() === 'baltic';
+    const overview = this.overview();
     const l = this.state.balticLayers();
-    this.setVis('potential', baltic && l.potential);
+    this.compare?.setVisible(this.state.view() === 'history');
+    this.setVis('potential-seagrass', baltic && l.seagrass);
+    this.setVis('potential-rooted', baltic && l.rooted);
+    this.setVis('potential-hard', baltic && l.hard);
     this.setVis('s2-visible', baltic && l.s2Visible);
     this.setVis('clarity-gain', baltic && l.clarity);
     this.setVis('holas-zostera-fill', baltic && l.holasZostera);
     this.setVis('holas-zostera-line', baltic && l.holasZostera);
     this.setVis('holas-zostera-doubt', baltic && l.holasZostera);
-    for (const id of ['zostera-then-fill', 'zostera-then-line', 'zostera-now-fill', 'zostera-now-line']) this.setVis(id, baltic && l.compare);
     this.setVis('noltei', l.noltei && this.state.view() !== 'numbers');
     this.setVis('holas-charophytes-fill', baltic && l.holasCharophytes);
     this.setVis('holas-charophytes-line', baltic && l.holasCharophytes);
-    this.setVis('subbasins-line', baltic && l.subbasins);
-    this.setVis('subbasins-fill', baltic && l.subbasins);
-    this.setVis('frames-fill', baltic && l.frames);
-    this.setVis('frames-line', !baltic || l.frames);
-    this.markers.forEach(mk => (mk.getElement().style.display = baltic && l.frames ? '' : 'none'));
-  }
-
-  /** Splits the then-and-now layers at the meridian under the divider (no rotation or pitch, so it is a meridian). */
-  private updateCompare() {
-    const m = this.map;
-    if (!m || !this.loaded || !this.state.balticLayers().compare) return;
-    const canvas = m.getCanvas();
-    const lng = m.unproject([this.state.compareX() * canvas.clientWidth, canvas.clientHeight / 2]).lng;
-    const left: any = ['<', ['get', 'cx'], lng];
-    const right: any = ['>=', ['get', 'cx'], lng];
-    m.setFilter('zostera-then-fill', left);
-    m.setFilter('zostera-then-line', left);
-    m.setFilter('zostera-now-fill', right);
-    m.setFilter('zostera-now-line', right);
-  }
-
-  /** Refit the current view after the dock changed height (details panel opened or closed). */
-  refit() {
-    this.fly(this.state.view(), this.state.site());
+    this.setVis('subbasins-line', overview && l.subbasins);
+    this.setVis('subbasins-fill', overview && l.subbasins);
+    this.setVis('frames-fill', overview && l.frames);
+    this.setVis('frames-line', !overview || l.frames);
+    this.markers.forEach(mk => (mk.getElement().style.display = overview && l.frames ? '' : 'none'));
   }
 
   private fly(view: string, site: SiteId, instant = false) {
     if (!this.map || !this.loaded || view === 'numbers') return;
     const opts = { padding: this.padding(), duration: instant ? 0 : 1400 };
-    if (view === 'baltic') {
-      this.map.fitBounds(BALTIC_BOUNDS, opts);
+    if (view === 'baltic' || view === 'history') {
+      // the zoom-out limit follows the dock of the view being opened
+      this.constrain();
+      this.map.fitBounds(window.innerWidth <= 640 ? BALTIC_BOUNDS : REGION, opts);
     } else {
       const b = this.data.sites()[site]?.bbox;
       if (b) this.map.fitBounds([[b[0], b[1]], [b[2], b[3]]], opts);

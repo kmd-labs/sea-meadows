@@ -42,6 +42,28 @@
   font-family: var(--font-family);
 }
 
+// then and now: two canvases over the map, one per side of the divider (see CompareOverlay)
+.compare-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+// info tips carry longer descriptions: wider, left-aligned, and above popups
+html app-tooltip.app-tooltip,
+html app-tooltip {
+  z-index: 130 !important;
+}
+
+html app-tooltip .ui-tooltip.ui-tooltip {
+  max-width: min(280px, calc(100vw - 24px));
+  text-align: left;
+  line-height: 1.45;
+  font-weight: font-weight("regular");
+}
+
 .maplibregl-ctrl-top-right {
   top: calc(var(--header-offset-top, 16px) + 52px);
   right: calc(var(--header-offset-x, 16px) - 10px);

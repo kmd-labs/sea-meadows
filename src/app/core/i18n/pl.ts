@@ -12,7 +12,7 @@ export const PL: Dict = {
   themeDark: 'Ciemny',
   changeLanguage: 'Język',
   chooseView: 'Wybierz widok',
-  stageAriaLabel: 'Mapa Morza Bałtyckiego z potencjałem łąk podwodnych',
+  stageAriaLabel: 'Mapa Morza Bałtyckiego: łąki morskie dawniej i dziś oraz potencjał łąk podwodnych',
 
   timelineLabel: 'Rok analizy',
   glossary: 'Pojęcia',
@@ -22,13 +22,12 @@ export const PL: Dict = {
   appName: 'Łąki podwodne',
   loading: 'Wczytywanie danych…',
   loadError: 'Nie udało się wczytać danych.',
-  views: { baltic: 'Potencjał Bałtyku', sites: 'Analizy roczne', numbers: 'Łąki w liczbach' },
+  views: { history: 'Łąki morskie dawniej i dziś', baltic: 'Potencjał Bałtyku', sites: 'Analizy roczne', numbers: 'Łąki w liczbach' },
   siteAria: 'Lokalizacja',
   siteLayerAria: 'Warstwa mapy',
   siteLayers: { cls: 'Roślinność', rgb: 'Zdjęcie', chg: 'Zmiana', periods: 'Okresy' },
   balticLayersAria: 'Warstwy mapy Bałtyku',
   legend: {
-    potential: 'Warunki dla łąk',
     sav: 'roślinność denna',
     bare: 'jasne dno',
     nodata: 'brak danych (chmury)',
@@ -38,34 +37,41 @@ export const PL: Dict = {
     periodsGain: 'częściej w 2024–2026',
     periodsLoss: 'rzadziej w 2024–2026',
     periodsStable: 'porośnięte w obu okresach',
-    zostera: 'warunki dla Zostery (HUB …1B7)',
-    rooted: 'warunki dla ramienic i innych roślin zakorzenionych (HUB …1B)',
-    hard: 'fotyczne dno twarde',
-    holasZostera: 'Zostera obserwowana (HOLAS 3)',
-    holasCharophytes: 'ramienice obserwowane (HOLAS 3)',
-    subbasins: 'podakweny HELCOM',
-    frames: 'ramki analiz 20×20 km',
+    zostera: 'Warunki dla łąk morskich',
+    rooted: 'Warunki dla ramienic',
+    hard: 'Fotyczne dno twarde',
+    holasZostera: 'Łąki morskie obserwowane (HOLAS 3)',
+    holasCharophytes: 'Ramienice obserwowane (HOLAS 3)',
+    subbasins: 'Podakweny HELCOM',
+    frames: 'Ramki analiz 20×20 km',
     s2Visible: 'Dno widoczne z orbity',
-    s2Often: 'w co najmniej połowie sierpni 2022–2026',
+    s2Often: 'w co najmniej połowie sierpni',
     s2Sometimes: 'w niektórych sierpniach',
     clarity: 'Światło przy przejrzystości HELCOM',
-    clarityZostera: 'nowe warunki dla Zostery',
+    clarityZostera: 'nowe warunki dla łąk morskich',
     clarityRooted: 'nowe warunki dla roślin zakorzenionych',
     clarityHard: 'nowe fotyczne dno twarde',
-    holasDoubtful: 'kwadraty HOLAS 3 z zasoleniem dna poniżej 5 PSU (wątpliwe)',
-    noltei: 'Zostera drobna (Zostera noltei, GBIF)',
-    compare: 'Zostera dawniej i dziś'
+    holasDoubtful: 'wątpliwe: za słodka woda',
+    noltei: 'Drobna trawa morska (GBIF)'
   },
   layerHints: {
-    potential: 'Strefa fotyczna z dnem miękkim, w definicjach HELCOM HUB. W Zatoce Botnickiej i we wschodniej części Zatoki Fińskiej woda jest za słodka dla Zostery: zieleń oznacza tam ramienice, rdestnice i inne rośliny zakorzenione.',
-    s2Visible: 'Światło odbite od dna w sierpniowych scenach Sentinel-2 2022–2026',
-    holasZostera: 'HELCOM uogólnia rekordy Zostery z lat 2000–2021 do kwadratów 5×5 km przyciętych do głębokości poniżej 10 m, więc kwadrat oznacza obszar z rekordem, a nie samą łąkę. Linia przerywana: zasolenie dna poniżej 5 PSU, zbyt słodka woda dla Zostera marina.',
-    holasCharophytes: 'HELCOM uogólnia rekordy ramienic z lat 2000–2021 do kwadratów 5×5 km przyciętych do głębokości poniżej 10 m. Na północ od Morza Alandzkiego, gdzie woda jest za słodka dla Zostery, to one tworzą łąki.',
-    subbasins: '17 podakwenów HELCOM 2022; kliknij, by zobaczyć liczby',
-    frames: 'Kliknij ramkę, by przejść do analizy rocznej',
-    clarity: 'Dno, do którego dotarłoby dość światła, gdyby każdy podakwen osiągnął letni próg przejrzystości HELCOM (głębokość Secchiego)',
-    noltei: 'Zostera drobna: rekordy GBIF od 2000 r. (CC0 lub CC BY 4.0, położenie z dokładnością do 1 km). HELCOM nie publikuje mapy tego gatunku.',
-    compare: 'Przesuń linię: po lewej rekordy Zostera marina sprzed 2000 r. (GBIF), po prawej HELCOM HOLAS 3 (rekordy 2000–2021), obie warstwy w siatce HELCOM 5 km'
+    seagrass:
+      'Fotyczne dno miękkie na głębokości 1–8 m, gdzie zasolenie przy dnie przekracza 6 PSU: warunki HELCOM HUB dla łąk morskich (…1B7). W Zatoce Botnickiej i we wschodniej części Zatoki Fińskiej ich nie ma: woda jest tam za słodka.',
+    rooted:
+      'Reszta fotycznego dna miękkiego, bez ograniczenia zasolenia: warunki dla ramienic, rdestnic i innych roślin zakorzenionych (HELCOM HUB …1B). W Zatoce Botnickiej i we wschodniej części Zatoki Fińskiej to one tworzą łąki; HOLAS 3 notuje tam ramienice.',
+    hard: 'Fotyczne dno skaliste, kamieniste lub głazowe (podłoże HELCOM A): miejsce raczej dla glonów niż roślin zakorzenionych.',
+    s2Visible: 'Światło odbite od dna w sierpniowych scenach Sentinel-2 2022–2026: wyraźnie tam, gdzie widać je w co najmniej połowie lat z danymi, blado tam, gdzie rzadziej.',
+    holasZostera:
+      'HELCOM uogólnia rekordy łąk morskich (trawy morskiej Zostera marina) z lat 2000–2021 do kwadratów 5×5 km przyciętych do głębokości poniżej 10 m, więc kwadrat oznacza obszar z rekordem, a nie samą łąkę. Linia przerywana: zasolenie dna poniżej 5 PSU, za słodka woda dla łąk morskich.',
+    holasCharophytes:
+      'HELCOM uogólnia rekordy ramienic z lat 2000–2021 do kwadratów 5×5 km przyciętych do głębokości poniżej 10 m. Na północ od Morza Alandzkiego, gdzie woda jest za słodka dla łąk morskich, to ramienice tworzą łąki.',
+    subbasins: '17 podakwenów HELCOM 2022; kliknij podakwen, by zobaczyć jego liczby.',
+    frames: 'Dziesięć ramek 20×20 km z coroczną analizą Sentinel-2; kliknij ramkę, by ją otworzyć.',
+    clarity: 'Dno, do którego dotarłoby dość światła, gdyby każdy podakwen osiągnął letni próg przejrzystości HELCOM (głębokość Secchiego).',
+    noltei: 'Drobna trawa morska (Zostera noltei), mniejsza krewniaczka trawy tworzącej łąki morskie: rekordy GBIF od 2000 r. (CC0 lub CC BY 4.0, położenie z dokładnością do 1 km). HELCOM nie publikuje mapy tego gatunku.',
+    then: 'Kwadraty siatki HELCOM 5×5 km z rekordami łąk morskich (trawy morskiej Zostera marina) sprzed 2000 r. z GBIF, na licencji CC0 lub CC BY 4.0 i z położeniem z dokładnością do 5 km. Przycięte do dna płytszego niż 10 m, które ocenia HOLAS 3, więc obie strony linii są porównywalne. Estonia wygląda na niemal pustą z powodu danych: prawie wszystkie jej dawne rekordy w GBIF mają licencję CC BY-NC, której ta aplikacja nie używa, a reszta ma położenie podane z dokładnością tylko ok. 7 km.',
+    now: 'HELCOM HOLAS 3: rekordy łąk morskich z lat 2000–2021, uogólnione przez HELCOM do tych samych kwadratów 5×5 km i przycięte do głębokości poniżej 10 m. Kwadrat oznacza obszar z rekordem, a nie samą łąkę. Dla Estonii HELCOM dodał model miejsc, gdzie łąki są prawdopodobne, więc kwadraty są tam gęstsze, niż dałyby same rekordy.',
+    doubtful: 'Zasolenie przy dnie poniżej 5 PSU to za słodka woda dla łąk morskich. Te kwadraty HOLAS 3, głównie w zalewach, to najpewniej skutek uogólnienia do 5 km, więc są narysowane blado.'
   },
   readout: {
     vegetation: 'Roślinność',
@@ -82,6 +88,7 @@ export const PL: Dict = {
   },
   quality: { good: 'dobra', turbid: 'mętna woda', atypical: 'nietypowa jasność', clouds: 'częściowo zachmurzona', off_window: 'scena spoza sierpnia' },
   lowContrast: 'Niski kontrast dna w tym miejscu (mediana {c}; Zatoka Pucka 6–7): różnice między latami zależą od stanu wody w scenie w tym samym stopniu co od roślinności. Liczby traktuj wyłącznie orientacyjnie.',
+  siteFlag: 'tylko orientacyjnie',
   buttons: {
     chart: 'Wykres',
     data: 'Dane',
@@ -91,25 +98,52 @@ export const PL: Dict = {
     play: 'Odtwórz',
     pause: 'Pauza',
     numbers: 'W liczbach',
-    collapse: 'Ukryj szczegóły',
-    expand: 'Pokaż szczegóły'
+    keyNumbers: 'Kluczowe liczby'
   },
   compare: {
     left: 'Przed 2000 · rekordy GBIF',
     right: '2000–2021 · HELCOM HOLAS 3',
-    handle: 'Przeciągnij, by porównać dawniej i dziś',
-    summary: '{still} z {then} kwadratów z rekordami Zostery z lat {from}–1999 ({pct}%) ma Zosterę w HOLAS 3. Rekordy mówią tylko o obecności: brak nowego rekordu w kwadracie nie dowodzi, że łąka zniknęła.'
+    handle: 'Przeciągnij, by porównać dawniej i dziś'
   },
   dock: {
     chart: 'Dno z roślinnością',
     budget: 'Zakopywane rocznie',
     kpiPhotic: 'Dno fotyczne',
-    kpiZostera: 'Warunki dla Zostery',
+    kpiZostera: 'Warunki dla łąk morskich',
+    kpiRooted: 'Warunki dla ramienic i roślin zakorzenionych',
     kpiVisible: 'Widoczne z orbity',
     kpiClarity: 'Więcej przy przejrzystości HELCOM',
     summary: 'średnio {ha} ha roślinności',
     validation: 'Weryfikacja',
     perYear: 'rocznie'
+  },
+  keyNumbers: {
+    title: 'Kluczowe liczby',
+    more: 'Wszystkie liczby w widoku „Łąki w liczbach”',
+    subbasins: 'Liczby dla każdego podakwenu',
+    validation: 'Jak działa weryfikacja',
+    thenSquares: 'Kwadraty z rekordami sprzed 2000 r.',
+    nowSquares: 'Kwadraty z łąkami morskimi w HOLAS 3',
+    still: 'Dawne kwadraty z łąkami także dziś',
+    records: 'Rekordy sprzed 2000 r.',
+    oldest: 'Najstarszy rekord',
+    ofThen: 'z {n}',
+    caveat: 'Rekordy mówią tylko o obecności: brak nowego rekordu w kwadracie nie dowodzi, że łąka zniknęła, a dawne badania obejmowały inne miejsca niż dzisiejszy monitoring. Estonii nie da się porównać: jej dawne rekordy nie mają otwartej licencji, a kwadraty HOLAS 3 obejmują model.',
+    tips: {
+      thenSquares: 'Kwadraty siatki HELCOM 5×5 km z co najmniej jednym rekordem łąk morskich sprzed 2000 r. z GBIF, przycięte do dna ocenianego przez HOLAS 3 (płytszego niż 10 m).',
+      nowSquares: 'Kwadraty z łąkami morskimi w HELCOM HOLAS 3 (rekordy 2000–2021), łącznie z bladymi, w wodzie za słodkiej dla łąk morskich.',
+      still: 'Kwadraty z dawnym rekordem, które mają łąki morskie także w HOLAS 3, i ich odsetek wśród wszystkich kwadratów z dawnymi rekordami.',
+      records: 'Rekordy łąk morskich sprzed 2000 r. z GBIF w ocenianych kwadratach: tylko CC0 lub CC BY 4.0, położenie z dokładnością do 5 km, bez próbek DNA środowiskowego.',
+      oldest: 'Rok najstarszego użytego rekordu GBIF.',
+      photic: 'Dno nie głębsze niż 2,5 × średnia głębokość Secchiego (strefa fotyczna HELCOM HUB „AA”), zsumowane dla 17 podakwenów HELCOM.',
+      zostera: 'Fotyczne dno miękkie na głębokości 1–8 m, gdzie zasolenie przy dnie przekracza 6 PSU: warunki HELCOM HUB dla łąk morskich (…1B7).',
+      rooted: 'Reszta fotycznego dna miękkiego: warunki dla ramienic, rdestnic i innych roślin zakorzenionych (HUB …1B), bez ograniczenia zasolenia.',
+      visible: 'Dno, którego odbite światło widać w sierpniowych scenach Sentinel-2 2022–2026 w co najmniej połowie lat z danymi.',
+      clarity: 'Dodatkowe dno z warunkami dla łąk, gdyby każdy podakwen osiągnął letni próg przejrzystości HELCOM. Kliknij, by zobaczyć scenariusz.',
+      meanHa: 'Dno porośnięte w strefie analizy przy progu 0,6, średnio z lat wiarygodnych 2017–2026.',
+      budget: 'Węgiel organiczny (jako CO₂), azot i fosfor, które roślinność wykryta przez Sentinel-2 zakopuje w osadzie w ciągu roku. Tempo środkowe; pod spodem zakres od wolnej do szybkiej sedymentacji.',
+      verdict: 'Na ile roślinność wykryta przez Sentinel-2 zgadza się z danymi, których metoda nie używała: HELCOM HOLAS 3 i rekordami GBIF.'
+    }
   },
   numbers: {
     title: 'Łąki w liczbach',
@@ -126,9 +160,9 @@ export const PL: Dict = {
     showOnMap: 'Pokaż na mapie',
     budgetTitle: 'Ile te łąki mogą zatrzymać w ciągu roku',
     budgetIntro:
-      'Węgiel organiczny (jako CO₂), azot i fosfor zakopywane w osadzie łąki. Tempo pochodzi z badań bałtyckich łąk trawy morskiej: łąki duńskie dla akwenów od Kattegatu po Zatokę Meklemburską, łąki fińskie od Basenu Arkońskiego na wschód. Kropka: wartość środkowa. Linia: zakres od wolnej do szybkiej sedymentacji.',
+      'Węgiel organiczny (jako CO₂), azot i fosfor zakopywane w osadzie łąki. Tempo pochodzi z badań bałtyckich łąk morskich: łąki duńskie dla akwenów od Kattegatu po Zatokę Meklemburską, łąki fińskie od Basenu Arkońskiego na wschód. Kropka: wartość środkowa. Linia: zakres od wolnej do szybkiej sedymentacji.',
     basisDetected: 'łąka wykryta przez Sentinel-2 (średnia z lat wiarygodnych)',
-    basisPotential: 'całe dno z warunkami dla Zostery w ramce',
+    basisPotential: 'całe dno z warunkami dla łąk morskich w ramce',
     co2: 'CO₂',
     n: 'Azot',
     p: 'Fosfor',
@@ -139,10 +173,10 @@ export const PL: Dict = {
     region: { west: 'tempo łąk duńskich', east: 'tempo łąk fińskich' },
     caveat:
       'Zakopanie w osadzie to magazyn w dnie, a nie zmniejszenie ładunku, który trafia do morza: część tych biogenów i tak osiadłaby gdzie indziej. Dla skali: Race For The Baltic chce do 2030 r. ograniczyć dopływ fosforu o 500 t rocznie. Traktuj liczby jako rząd wielkości.',
-    noPotential: 'brak dna z warunkami dla Zostery (zasolenie przy dnie poniżej 6 PSU)',
+    noPotential: 'brak dna z warunkami dla łąk morskich (zasolenie przy dnie poniżej 6 PSU)',
     validationTitle: 'Czy mapa pokazuje prawdziwe łąki?',
     validationIntro:
-      'Sentinel-2 widzi światło, nie rośliny. Każdą ramkę porównujemy z danymi, których metoda nie używała: obserwacjami Zostery HELCOM HOLAS 3 (rekordy 2000–2021 uogólnione do kwadratów 5 km, w rastrze 1 km) i rekordami Zostera marina z GBIF (CC0 lub CC BY, od 2010 r., położenie z dokładnością do 100 m). „Roślinność” oznacza tu dno porośnięte w co najmniej połowie lat wiarygodnych.',
+      'Sentinel-2 widzi światło, nie rośliny. Każdą ramkę porównujemy z danymi, których metoda nie używała: obserwacjami łąk morskich HELCOM HOLAS 3 (rekordy 2000–2021 uogólnione do kwadratów 5 km, w rastrze 1 km) i rekordami trawy morskiej Zostera marina z GBIF (CC0 lub CC BY, od 2010 r., położenie z dokładnością do 100 m). „Roślinność” oznacza tu dno porośnięte w co najmniej połowie lat wiarygodnych.',
     cols: {
       site: 'Lokalizacja',
       verdict: 'Ocena',
@@ -154,20 +188,20 @@ export const PL: Dict = {
       spread: 'Rozrzut lat'
     },
     hints: {
-      holas: 'AUC: szansa, że komórka 1 km z Zosterą w HOLAS 3 ma więcej wykrytej roślinności niż komórka bez niej (0,5 = przypadek, 1 = idealnie). HELCOM zaznacza całe kwadraty 5×5 km, więc to zgrubny test. „–”: HOLAS 3 oznacza Zosterę w całej strefie, więc nie ma z czym porównać.',
+      holas: 'AUC: szansa, że komórka 1 km z łąką morską w HOLAS 3 ma więcej wykrytej roślinności niż komórka bez niej (0,5 = przypadek, 1 = idealnie). HELCOM zaznacza całe kwadraty 5×5 km, więc to zgrubny test. „–”: HOLAS 3 oznacza łąkę morską w całej strefie, więc nie ma z czym porównać.',
       gbif: 'Rekordy w promieniu 10 m od wykrytej roślinności wobec udziału strefy, w którym zdarzyłoby się to przypadkiem.',
       dark: 'Dno na głębokości 0,5–6 m, które nigdy nie jest jasne, więc metoda go nie ocenia: stała łąka, muł albo kamienie. Powierzchnia i AUC wobec HOLAS 3 jak wyżej.',
-      depth: 'Udział wykrytej roślinności głębiej niż 8 m, granicy głębokości HUB dla Zostery.',
+      depth: 'Udział wykrytej roślinności głębiej niż 8 m, granicy głębokości HUB dla łąk morskich.',
       hard: 'Udział wykrytej roślinności na twardym lub gruboziarnistym podłożu HELCOM, gdzie ciemne plamy to raczej glony niż trawa morska.',
       spread: 'Najmniejszy i największy udział porośniętej strefy wśród lat wiarygodnych.'
     },
     verdict: { good: 'potwierdzone', partial: 'częściowo', weak: 'niepotwierdzone', unverified: 'brak odniesienia' },
     lessons:
-      'Co pokazuje weryfikacja: metoda wykrywa dno, które ciemnieje względem własnego jasnego stanu. Dobrze śledzi zmienną roślinność na piasku, jak w Zatoce Puckiej, ale gubi łąki gęste co roku: pozostają ciemne i wypadają poza strefę. Tam, gdzie HOLAS 3 pokazuje Zosterę w całej ramce, liczby roczne opisują zmianę, a nie zasięg łąki.',
+      'Co pokazuje weryfikacja: metoda wykrywa dno, które ciemnieje względem własnego jasnego stanu. Dobrze śledzi zmienną roślinność na piasku, jak w Zatoce Puckiej, ale gubi łąki gęste co roku: pozostają ciemne i wypadają poza strefę. Tam, gdzie HOLAS 3 pokazuje łąkę morską w całej ramce, liczby roczne opisują zmianę, a nie zasięg łąki.',
     balticTitle: 'Mapa Bałtyku wobec rekordów GBIF',
-    balticIntro: 'Gdzie na mapie potencjału wypada {n} rekordów Zostera marina z GBIF (od 2010 r., położenie z dokładnością do 1 km), wobec udziału każdej klasy w powierzchni morza.',
+    balticIntro: 'Gdzie na mapie potencjału wypada {n} rekordów łąk morskich (Zostera marina) z GBIF (od 2010 r., położenie z dokładnością do 1 km), wobec udziału każdej klasy w powierzchni morza.',
     balticRows: {
-      zostera: 'Warunki dla Zostery',
+      zostera: 'Warunki dla łąk morskich',
       rooted: 'Warunki dla roślin zakorzenionych',
       hard: 'Fotyczne dno twarde',
       deep: 'Poza strefą fotyczną',
@@ -177,20 +211,20 @@ export const PL: Dict = {
     balticArea: 'powierzchni morza',
     clarityTitle: 'Czysta woda to więcej łąk',
     clarityIntro:
-      'HELCOM wyznacza dla każdego akwenu otwartego morza letnią głębokość Secchiego oznaczającą dobry stan; w latach 2016–2021 spełnił ją tylko Kattegat. Gdyby każdy podakwen osiągnął swój próg, światło sięgałoby głębiej. Słupki: dno z warunkami dla łąk (Zostera i rośliny zakorzenione) teraz i przy progu.',
+      'HELCOM wyznacza dla każdego akwenu otwartego morza letnią głębokość Secchiego oznaczającą dobry stan; w latach 2016–2021 spełnił ją tylko Kattegat. Gdyby każdy podakwen osiągnął swój próg, światło sięgałoby głębiej. Słupki: dno z warunkami dla łąk (łąki morskie i rośliny zakorzenione) teraz i przy progu.',
     clarityNow: 'teraz',
     clarityTarget: 'przy progu HELCOM',
     clarityTotal: 'Cały Bałtyk: {now} → {target} km² dna z warunkami dla łąk (+{pct}%)',
-    clarityZostera: 'w tym warunki dla Zostery: {now} → {target} km²',
-    clarityCapture: 'Gdyby nowe dno dla Zostery porosła łąka, zakopywałaby ok. {co2} t CO₂, {n} t N i {p} t P rocznie (tempo środkowe).',
+    clarityZostera: 'w tym warunki dla łąk morskich: {now} → {target} km²',
+    clarityCapture: 'Gdyby całe nowe dno porosła łąka morska, zakopywałaby ok. {co2} t CO₂, {n} t N i {p} t P rocznie (tempo środkowe).',
     clarityNoZostera:
-      'Zostera nic tu nie zyskuje: w tym modelu rośnie na 1–8 m tam, gdzie zasolenie przy dnie przekracza 6, a wszędzie tam światło już dziś sięga 8 m. Czystsza woda daje dno ramienicom, rdestnicom i innym roślinom ukorzenionym. Ich tempo zakopywania na Bałtyku jest słabo zmierzone, więc nie podajemy liczby.',
+      'Łąki morskie nic tu nie zyskują: w tym modelu rosną na 1–8 m tam, gdzie zasolenie przy dnie przekracza 6, a wszędzie tam światło już dziś sięga 8 m. Czystsza woda daje dno ramienicom, rdestnicom i innym roślinom zakorzenionym. Ich tempo zakopywania na Bałtyku jest słabo zmierzone, więc nie podajemy liczby.',
     clarityFactor: 'Secchi ×{k}',
     clarityNote:
       'Scenariusz: głębokość Secchiego z predyktorów HELCOM pomnożona przez próg / średnią 2016–2021 danego podakwenu (HELCOM 2023, wskaźnik przejrzystości wody), a potem strefa fotyczna i klasy przeliczone jak na mapie potencjału. Progi dla otwartego morza zastosowane przy brzegu, więc wynik jest orientacyjny. Gdzie dokładnie: warstwa mapy „Światło przy przejrzystości HELCOM”.',
     coefTitle: 'Tempo i źródła',
     coefText:
-      'Węgiel: Röhr i in. 2016 (Biogeosciences 13:6139), tabela 2: 0,352 t C/ha/rok dla duńskich i 0,052 t C/ha/rok dla fińskich łąk trawy morskiej przy sedymentacji 2,02 mm/rok; zakresy dla 0,32–4,20 mm/rok. Azot i fosfor: to samo tempo zakopywania razy stosunek N:C i P:C w osadzie duńskich łąk, 109 i 17 g na 1013 g C (Kindeberg i in. 2018, Front. Mar. Sci. 5:474). Dla porównania Cole i Moksnes (2016) przyjęli 12,3 kg N/ha/rok dla łąk zachodniego wybrzeża Szwecji. CO₂ = C × 44/12.',
+      'Węgiel: Röhr i in. 2016 (Biogeosciences 13:6139), tabela 2: 0,352 t C/ha/rok dla duńskich i 0,052 t C/ha/rok dla fińskich łąk morskich przy sedymentacji 2,02 mm/rok; zakresy dla 0,32–4,20 mm/rok. Azot i fosfor: to samo tempo zakopywania razy stosunek N:C i P:C w osadzie duńskich łąk, 109 i 17 g na 1013 g C (Kindeberg i in. 2018, Front. Mar. Sci. 5:474). Dla porównania Cole i Moksnes (2016) przyjęli 12,3 kg N/ha/rok dla łąk zachodniego wybrzeża Szwecji. CO₂ = C × 44/12.',
     gbifCredit: 'Rekordy GBIF pochodzą z {n} zbiorów, tylko rekordy na licencji CC0 lub CC BY 4.0; próbki DNA środowiskowego są pominięte. Lista zbiorów w SOURCES.md.'
   },
   chart: {
@@ -221,26 +255,26 @@ export const PL: Dict = {
     code: 'Kod',
     name: 'Podakwen',
     photic: 'Fotyczne [km²]',
-    zostera: 'Zostera [km²]',
+    zostera: 'Łąki morskie [km²]',
     rooted: 'Zakorzenione [km²]',
-    holasZ: 'Zostera HOLAS 3',
+    holasZ: 'Łąki morskie HOLAS 3',
     holasC: 'Ramienice HOLAS 3',
     total: 'Razem',
     note: 'Powierzchnie warunków (potencjału) w km². Kolumny HOLAS 3: liczba komórek 1 km z obserwacjami i odsetek tych, które leżą w modelowanym potencjale.'
   },
   subCard: {
     photic: 'Dno fotyczne',
-    zostera: 'Warunki dla Zostery',
+    zostera: 'Warunki dla łąk morskich',
     rooted: 'Warunki dla ramienic i innych roślin zakorzenionych',
     hard: 'Fotyczne dno twarde',
-    holasZ: 'Obserwacje Zostery (HOLAS 3) w potencjale',
+    holasZ: 'Obserwacje łąk morskich (HOLAS 3) w potencjale',
     holasC: 'Obserwacje ramienic (HOLAS 3) w potencjale',
-    hub: 'Zostera wg podłoża HUB',
+    hub: 'Warunki dla łąk morskich wg podłoża HUB',
     ofCells: 'z {n} komórek 1 km',
     s2: 'Dno widoczne z orbity (Sentinel-2)',
     s2Photic: 'Część dna fotycznego widoczna z orbity',
     fresh:
-      'Za słodko dla Zostery: zasolenie przy dnie nie przekracza tu 6 PSU, progu HELCOM HUB dla łąk trawy morskiej. Łąki tworzą tu ramienice, rdestnice i inne rośliny zakorzenione; HOLAS 3 notuje je w {n} komórkach 1 km. Model pomija lód morski, który co zimę szoruje płytkie, odsłonięte brzegi, więc tam zawyża warunki.'
+      'Za słodko dla łąk morskich: zasolenie przy dnie nie przekracza tu 6 PSU, progu HELCOM HUB dla łąk trawy morskiej. Łąki tworzą tu ramienice, rdestnice i inne rośliny zakorzenione; HOLAS 3 notuje je w {n} komórkach 1 km. Model pomija lód morski, który co zimę szoruje płytkie, odsłonięte brzegi, więc tam zawyża warunki.'
   },
   method: {
     siteTitle: 'Analizy roczne 20×20 km (Sentinel-2)',
@@ -260,12 +294,22 @@ export const PL: Dict = {
       'Obszar: obszar Konwencji Helsińskiej z Kattegatem, w podziale na 17 podakwenów HELCOM 2022 (level 2). Siatka 250 m w ETRS89-LAEA (EPSG:3035), ta sama co predyktory HELCOM.',
       'Strefa fotyczna (HUB „AA, Baltic photic benthos”): dno nie głębsze niż 2,5 × średnia głębokość Secchiego, zgodnie z zaleceniem karty HUB. Głębokość i Secchi pochodzą z predyktorów HELCOM / Protect Baltic.',
       'Podłoże: klasa dominująca z predykcji HELCOM, czyli piasek (HUB J), osad miękki lub muł (H), osad gruboziarnisty (I) albo dno twarde (A).',
-      'Warunki dla Zostery (biotopy HUB …1B7, np. AA.J1B7): fotyczne dno miękkie, zasolenie przy dnie powyżej 6 PSU i głębokość 1–8 m. To progi z karty biotopu AA.J1B7.',
+      'Warunki dla łąk morskich (trawa morska Zostera marina; biotopy HUB …1B7, np. AA.J1B7): fotyczne dno miękkie, zasolenie przy dnie powyżej 6 PSU i głębokość 1–8 m. To progi z karty biotopu AA.J1B7.',
       'Warunki dla roślin zakorzenionych (HUB …1B, m.in. rdestnice, ramienice, Zannichellia, Ruppia): pozostałe fotyczne dno miękkie, bez ograniczenia zasolenia.',
-      'Sprawdzenie: odsetek komórek 1 km z obserwowaną Zosterą lub ramienicami (HELCOM HOLAS 3, rekordy 2000–2021), które zawierają modelowany potencjał.'
+      'Sprawdzenie: odsetek komórek 1 km z obserwowanymi łąkami morskimi lub ramienicami (HELCOM HOLAS 3, rekordy 2000–2021), które zawierają modelowany potencjał.'
     ],
     balticLimits:
       'To mapa warunków, nie występowania: łąka może tu rosnąć, ale nie musi. Model pomija ekspozycję na falowanie, zdzieranie dna przez lód, presje (zanieczyszczenia, kotwiczenie, pogłębianie) i historię zasiedlenia. Secchi i zasolenie pochodzą z reanaliz Copernicus, uśrednione w czasie, a podłoże z modelu predykcyjnego. Rozdzielczość 250 m nie oddaje wąskich pasów przybrzeżnych.',
+    historyTitle: 'Łąki morskie dawniej i dziś',
+    historySteps: [
+      'Dziś: HELCOM HOLAS 3 (2023), rekordy łąk morskich (trawy morskiej Zostera marina) z lat 2000–2021, które HELCOM uogólnił do kwadratów 5×5 km i przyciął do dna płytszego niż 10 m. Dla Estonii HELCOM dodaje modelowane łąki.',
+      'Dawniej: rekordy Zostera marina sprzed 2000 r. z GBIF, tylko na licencji CC0 1.0 lub CC BY 4.0, z położeniem z dokładnością do 5 km albo bez podanej niepewności; zbiory DNA środowiskowego są pominięte.',
+      'Obie warstwy trafiają na tę samą siatkę HELCOM 5×5 km (ETRS89-LAEA, EPSG:3035, początek przesunięty o 2 km, by pasował do kwadratów HOLAS 3) i są przycięte do tego samego dna płytszego niż 10 m.',
+      'Kwadraty, w których zasolenie przy dnie (predyktor HELCOM) nie przekracza 5 PSU, zostają, ale są blade: woda jest tam, głównie w zalewach, za słodka dla łąk morskich.',
+      'Linia pokazuje po lewej dawne rekordy, a po prawej HOLAS 3; obie warstwy są rysowane raz i tylko przycinane, gdy przesuwasz linię.'
+    ],
+    historyLimits:
+      'Rekordy mówią tylko o obecności. Dawnych badań było mniej i obejmowały inne miejsca niż dzisiejszy monitoring, więc mapa pokazuje, gdzie łąki morskie notowano, a nie bilans strat. Kwadrat 5 km oznacza obszar z rekordem, a nie samą łąkę. Estonii nie da się porównać wcale: 150 z jej 165 rekordów sprzed 2000 r. w GBIF ma licencję CC BY-NC (Estońskie Towarzystwo Przyrodników, zielnik Estońskiego Uniwersytetu Przyrodniczego), 14 z pozostałych 15 ma położenie podane z dokładnością tylko ok. 7 km, a jej kwadraty HOLAS 3 obejmują model łąk HELCOM.',
     s2Title: 'Dno widoczne z orbity (Sentinel-2)',
     s2Steps: [
       'Dane: jedna sierpniowa scena Sentinel-2 L2A na kafel MGRS na rok 2022–2026 (najmniej zachmurzona), odczytana w 160 m i złożona na siatce HELCOM 250 m.',
@@ -280,9 +324,9 @@ export const PL: Dict = {
       { term: 'HUB', def: 'HELCOM Underwater Biotope and habitat classification: hierarchiczna klasyfikacja siedlisk dna Bałtyku (strefa, podłoże, struktury biotyczne, dominujące taksony).' },
       { term: 'AA', def: 'Bałtycka strefa fotyczna: dno, do którego dociera dość światła do fotosyntezy. HUB zaleca wyznaczać ją jako 2,5 × głębokość Secchiego.' },
       { term: 'AA.J1B', def: 'Fotyczny piasek z roślinami zakorzenionymi (w tym ramienicami) pokrywającymi co najmniej 10% dna.' },
-      { term: 'AA.J1B7', def: 'Fotyczny piasek zdominowany przez trawę morską Zostera marina (co najmniej 50% biowolumenu roślin); zasolenie > 6 PSU, głębokość 1–8 m. Na Czerwonej Liście HELCOM: bliski zagrożenia (NT).' },
+      { term: 'AA.J1B7', def: 'Fotyczny piasek z łąką morską, zdominowany przez trawę morską Zostera marina (co najmniej 50% biowolumenu roślin); zasolenie > 6 PSU, głębokość 1–8 m. Na Czerwonej Liście HELCOM: bliski zagrożenia (NT).' },
       { term: 'Podakweny HELCOM', def: 'Podział Bałtyku na 17 jednostek oceny (scale 2) używany w raportach HOLAS.' },
-      { term: 'HOLAS 3', def: 'Trzecia holistyczna ocena stanu Bałtyku (2023), obejmująca dane z lat 2016–2021.' },
+      { term: 'HOLAS 3', def: 'Trzecia holistyczna ocena stanu Bałtyku (2023), obejmująca lata 2016–2021; jej mapy łąk morskich i ramienic korzystają z rekordów z lat 2000–2021.' },
       { term: 'Głębokość Secchiego', def: 'Głębokość, na której znika biały krążek opuszczany do wody; miara przejrzystości.' }
     ]
   },

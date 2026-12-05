@@ -23,6 +23,22 @@
     </div>
 
     <div class="header__right">
+      @if (actions().length) {
+        <div class="header__actions glass-panel">
+          @for (a of actions(); track a.id) {
+            <app-button
+              variant="ghost"
+              size="sm"
+              [iconOnly]="a.iconOnly || bp.tablet()"
+              [ariaLabel]="a.label"
+              [appTooltip]="a.iconOnly || bp.tablet() ? a.label : null"
+              (btnClick)="a.run()">
+              <lucide-icon [img]="a.icon" [size]="15" aria-hidden="true"></lucide-icon>
+              @if (!a.iconOnly && !bp.tablet()) { <span>{{ a.label }}</span> }
+            </app-button>
+          }
+        </div>
+      }
       <div class="header__view glass-panel">
         <app-dropdown
           variant="ghost"
@@ -43,8 +59,8 @@
   <section #stage class="stage" [attr.aria-label]="t.stageAriaLabel"></section>
 
   <!-- Then and now: divider over the map; left of it records before 2000, right of it HOLAS 3 -->
-  @if (data.ready() && state.view() === 'baltic' && state.balticLayers().compare) {
-    <div class="swipe" [style.left.%]="state.compareX() * 100">
+  @if (data.ready() && state.view() === 'history') {
+    <div class="swipe" [style.transform]="'translateX(' + state.compareX() * 100 + 'vw)'">
       <span class="swipe__tag swipe__tag--left"><i class="sw" [style.background]="c.then"></i>{{ t.compare.left }}</span>
       <span class="swipe__tag swipe__tag--right"><i class="sw" [style.background]="c.holasZostera"></i>{{ t.compare.right }}</span>
       <button
@@ -67,76 +83,63 @@
 
   @if (data.ready()) {
     @switch (state.view()) {
+      <!-- ── Seagrass then and now (main view) ──────────────────────────────── -->
+      @case ('history') {
+        <footer class="dock-wrap">
+          <div class="dock dock--baltic">
+            <div class="main glass-panel">
+              <div class="chips" role="group" [attr.aria-label]="t.balticLayersAria">
+                @for (row of historyToggles(); track row.id) {
+                  <span class="chip" [class.chip--on]="row.on">
+                    <button type="button" class="chip__btn" [attr.aria-pressed]="row.on" (click)="state.toggleBaltic(row.id, !row.on)">
+                      <span class="chip__sw" [attr.data-layer]="row.id" [style.--sw]="row.swatch"></span>
+                      {{ row.label }}
+                    </button>
+                    <app-info-tip [text]="row.hint" />
+                  </span>
+                }
+              </div>
+              <ul class="legend">
+                @for (item of historyLegend(); track item.label) {
+                  <li>
+                    <i class="sw" [class.sw--faint]="item.faint" [class.sw--line]="item.line" [class.sw--dashed]="item.line && item.faint" [style.background]="item.line ? null : item.color" [style.border-color]="item.line ? item.color : null"></i>
+                    {{ item.label }}
+                    @if (item.tip) { <app-info-tip [text]="item.tip" /> }
+                  </li>
+                }
+              </ul>
+            </div>
+          </div>
+        </footer>
+      }
+
       <!-- ── Baltic potential ─────────────────────────────────────────────── -->
       @case ('baltic') {
         <footer class="dock-wrap">
           <div class="dock dock--baltic">
-            <div class="toolbar">
-              <div class="actions glass-panel">
-                <app-button variant="ghost" size="sm" [iconOnly]="bp.mobile()" [ariaLabel]="t.buttons.numbers" (btnClick)="state.openNumbers('clarity')">
-                  <lucide-icon [img]="icons.numbers" [size]="15" aria-hidden="true"></lucide-icon>
-                  @if (!bp.mobile()) { <span>{{ t.buttons.numbers }}</span> }
-                </app-button>
-                <app-button variant="ghost" size="sm" [iconOnly]="bp.mobile()" [ariaLabel]="t.buttons.subbasins" (btnClick)="openSubbasins(null)">
-                  <lucide-icon [img]="icons.subbasins" [size]="15" aria-hidden="true"></lucide-icon>
-                  @if (!bp.mobile()) { <span>{{ t.buttons.subbasins }}</span> }
-                </app-button>
-                <app-button variant="ghost" size="sm" [iconOnly]="bp.mobile()" [ariaLabel]="t.buttons.method" (btnClick)="openInfo('method-baltic')">
-                  <lucide-icon [img]="icons.method" [size]="15" aria-hidden="true"></lucide-icon>
-                  @if (!bp.mobile()) { <span>{{ t.buttons.method }}</span> }
-                </app-button>
-                <app-button variant="ghost" size="sm" [iconOnly]="true" [ariaLabel]="t.buttons.sources" [appTooltip]="t.buttons.sources" (btnClick)="openInfo('sources')">
-                  <lucide-icon [img]="icons.sources" [size]="15" aria-hidden="true"></lucide-icon>
-                </app-button>
-              </div>
-            </div>
-
             <div class="main glass-panel">
               <div class="chips" role="group" [attr.aria-label]="t.balticLayersAria">
                 @for (row of balticToggles(); track row.id) {
-                  <button
-                    type="button"
-                    class="chip"
-                    [attr.aria-pressed]="row.on"
-                    [appTooltip]="row.hint"
-                    (click)="state.toggleBaltic(row.id, !row.on)">
-                    <span class="chip__sw" [attr.data-layer]="row.id" [style.--sw]="row.swatch"></span>
-                    {{ row.label }}
-                  </button>
+                  <span class="chip" [class.chip--on]="row.on">
+                    <button type="button" class="chip__btn" [attr.aria-pressed]="row.on" (click)="state.toggleBaltic(row.id, !row.on)">
+                      <span class="chip__sw" [attr.data-layer]="row.id" [style.--sw]="row.swatch"></span>
+                      {{ row.label }}
+                    </button>
+                    <app-info-tip [text]="row.hint" />
+                  </span>
                 }
               </div>
 
               @if (balticLegend().length) {
                 <ul class="legend">
                   @for (item of balticLegend(); track item.label) {
-                    <li><i class="sw" [class.sw--faint]="item.faint" [class.sw--line]="item.line" [class.sw--dashed]="item.line && item.faint" [class.sw--dot]="item.dot" [style.background]="item.line ? null : item.color" [style.border-color]="item.line ? item.color : null"></i>{{ item.label }}</li>
+                    <li>
+                      <i class="sw" [class.sw--faint]="item.faint" [class.sw--line]="item.line" [class.sw--dashed]="item.line && item.faint" [class.sw--dot]="item.dot" [style.background]="item.line ? null : item.color" [style.border-color]="item.line ? item.color : null"></i>
+                      {{ item.label }}
+                      @if (item.tip) { <app-info-tip [text]="item.tip" /> }
+                    </li>
                   }
                 </ul>
-              }
-
-              @if (state.balticLayers().compare && compareSummary(); as cs) {
-                <p class="note">{{ cs }}</p>
-              }
-
-              @if (balticKpis(); as k) {
-                <div class="kpis">
-                  <div class="kpi">
-                    <span class="kpi__label">{{ t.dock.kpiPhotic }}</span>
-                    <span class="kpi__value">{{ fmt(k.photic, 0, l) }} <small>km²</small></span>
-                  </div>
-                  <div class="kpi">
-                    <span class="kpi__label"><i class="sw" [style.background]="c.sav"></i>{{ t.dock.kpiZostera }}</span>
-                    <span class="kpi__value">{{ fmt(k.zostera, 0, l) }} <small>km²</small></span>
-                  </div>
-                  <div class="kpi">
-                    <span class="kpi__label"><i class="sw" [style.background]="c.s2"></i>{{ t.dock.kpiVisible }}</span>
-                    <span class="kpi__value">{{ k.visible === null ? '–' : fmt(k.visible, 0, l) }} <small>km²</small></span>
-                  </div>
-                  <button type="button" class="kpi kpi--link" (click)="state.openNumbers('clarity')">
-                    <span class="kpi__label"><i class="sw" [style.background]="c.clarityRooted"></i>{{ t.dock.kpiClarity }}</span>
-                    <span class="kpi__value">{{ k.clarity === null ? '–' : '+' + fmt(k.clarity, 0, l) }} <small>km²</small></span>
-                  </button>
-                </div>
               }
             </div>
           </div>
@@ -146,29 +149,8 @@
       <!-- ── Yearly analyses ──────────────────────────────────────────────── -->
       @case ('sites') {
         @let r = readout();
-        @let m = metrics();
         <footer class="dock-wrap">
           <div class="dock dock--sites">
-            <div class="toolbar">
-              <div class="actions glass-panel">
-                <app-button variant="ghost" size="sm" [iconOnly]="bp.mobile()" [ariaLabel]="t.buttons.numbers" (btnClick)="state.openNumbers(state.site())">
-                  <lucide-icon [img]="icons.numbers" [size]="15" aria-hidden="true"></lucide-icon>
-                  @if (!bp.mobile()) { <span>{{ t.buttons.numbers }}</span> }
-                </app-button>
-                <app-button variant="ghost" size="sm" [iconOnly]="bp.mobile()" [ariaLabel]="t.buttons.chart" (btnClick)="openChart()">
-                  <lucide-icon [img]="icons.chart" [size]="15" aria-hidden="true"></lucide-icon>
-                  @if (!bp.mobile()) { <span>{{ t.buttons.chart }}</span> }
-                </app-button>
-                <app-button variant="ghost" size="sm" [iconOnly]="bp.mobile()" [ariaLabel]="t.buttons.data" (btnClick)="openTable()">
-                  <lucide-icon [img]="icons.table" [size]="15" aria-hidden="true"></lucide-icon>
-                  @if (!bp.mobile()) { <span>{{ t.buttons.data }}</span> }
-                </app-button>
-                <app-button variant="ghost" size="sm" [iconOnly]="true" [ariaLabel]="t.buttons.method" [appTooltip]="t.buttons.method" (btnClick)="openInfo('method-sites')">
-                  <lucide-icon [img]="icons.method" [size]="15" aria-hidden="true"></lucide-icon>
-                </app-button>
-              </div>
-            </div>
-
             <div class="main glass-panel">
               <div class="controls">
                 <div class="controls__site">
@@ -226,23 +208,14 @@
                     (markerClick)="setYear($event.value)">
                   </app-timeline-slider>
                 </div>
-                <app-button
-                  variant="ghost"
-                  [iconOnly]="true"
-                  [ariaLabel]="state.details() ? t.buttons.collapse : t.buttons.expand"
-                  [appTooltip]="state.details() ? t.buttons.collapse : t.buttons.expand"
-                  (btnClick)="toggleDetails()">
-                  <lucide-icon class="collapse-ico" [class.collapse-ico--up]="!state.details()" [img]="icons.chevron" [size]="15" aria-hidden="true"></lucide-icon>
-                </app-button>
               </div>
-
-              @if (siteWarn(); as w) {
-                <p class="warn" role="note">{{ w }}</p>
-              }
 
               <div class="info">
                 @if (r) {
                   <div class="readout" aria-live="polite">
+                    @if (siteWarn(); as w) {
+                      <span class="flag flag--tip" role="note">{{ t.siteFlag }}<app-info-tip [text]="w" /></span>
+                    }
                     @switch (state.siteLayer()) {
                       @case ('chg') {
                         @if (r.chg) {
@@ -303,62 +276,6 @@
               </div>
             </div>
 
-            @if (state.details() && m && site(); as s) {
-              <div class="panels">
-                <section class="panel glass-panel">
-                  <header class="panel__head">
-                    <h2 class="panel__title">{{ t.dock.chart }}</h2>
-                    <span class="panel__meta">{{ t.numbers.meanHa }} <b class="num">{{ fmt(m.meanHa, 0, l) }}</b> ha</span>
-                  </header>
-                  <app-growth-chart [site]="s" [selected]="state.year()" [height]="104" [label]="t.chart.title + ' — ' + s.name[l]" (pick)="setYear($event)"></app-growth-chart>
-                </section>
-
-                <section class="panel glass-panel">
-                  <header class="panel__head">
-                    <h2 class="panel__title">{{ t.dock.budget }}</h2>
-                    <span class="panel__meta">{{ t.numbers.region[m.region] }}</span>
-                  </header>
-                  <dl class="budget">
-                    <div>
-                      <dt>{{ t.numbers.co2 }}</dt>
-                      <dd><b class="num">{{ fmt(m.detected.co2[1], m.detected.co2[1] < 10 ? 1 : 0, l) }}</b> <small>t</small></dd>
-                      <dd class="range num">{{ fmt(m.detected.co2[0], m.detected.co2[0] < 10 ? 1 : 0, l) }}–{{ fmt(m.detected.co2[2], m.detected.co2[2] < 10 ? 1 : 0, l) }}</dd>
-                    </div>
-                    <div>
-                      <dt>{{ t.numbers.n }}</dt>
-                      <dd><b class="num">{{ fmt(m.detected.n[1], 0, l) }}</b> <small>kg</small></dd>
-                      <dd class="range num">{{ fmt(m.detected.n[0], 0, l) }}–{{ fmt(m.detected.n[2], 0, l) }}</dd>
-                    </div>
-                    <div>
-                      <dt>{{ t.numbers.p }}</dt>
-                      <dd><b class="num">{{ fmt(m.detected.p[1], 0, l) }}</b> <small>kg</small></dd>
-                      <dd class="range num">{{ fmt(m.detected.p[0], 0, l) }}–{{ fmt(m.detected.p[2], 0, l) }}</dd>
-                    </div>
-                  </dl>
-                  <p class="panel__note">{{ t.dock.summary.replace('{ha}', fmt(m.meanHa, 0, l)) }} · {{ t.dock.perYear }}</p>
-                </section>
-
-                <section class="panel glass-panel">
-                  <header class="panel__head">
-                    <h2 class="panel__title">{{ t.dock.validation }}</h2>
-                    <span class="verdict" [attr.data-v]="m.validation.verdict">{{ t.numbers.verdict[m.validation.verdict] }}</span>
-                  </header>
-                  <dl class="kv">
-                    <dt [appTooltip]="t.numbers.hints.holas">{{ t.numbers.cols.holas }}</dt>
-                    <dd>{{ m.validation.holas.auc === null ? '–' : fmt(m.validation.holas.auc, 2, l) }}</dd>
-                    <dt [appTooltip]="t.numbers.hints.gbif">{{ t.numbers.cols.gbif }}</dt>
-                    <dd>
-                      @if (m.validation.gbif.in_zone) {
-                        {{ m.validation.gbif.hits }}/{{ m.validation.gbif.in_zone }} · {{ fmt(m.validation.gbif.hit_rate ?? 0, 0, l) }}% <span class="dim">({{ fmt(m.validation.gbif.chance_rate ?? 0, 0, l) }}%)</span>
-                      } @else { – }
-                    </dd>
-                    <dt [appTooltip]="t.numbers.hints.dark">{{ t.numbers.cols.dark }}</dt>
-                    <dd>{{ fmt(m.validation.dark_ha, 0, l) }} ha</dd>
-                  </dl>
-                  <button type="button" class="panel__link" (click)="state.openNumbers('validation')">{{ t.numbers.validationTitle }} →</button>
-                </section>
-              </div>
-            }
           </div>
         </footer>
       }

@@ -14,7 +14,8 @@ Klasy (zob. karty HUB: AA, AA.J1, AA.J1B, AA.J1B7):
   0 — dno afotyczne; 255 — poza obszarem / ląd
 To mapa WARUNKÓW (potencjału), nie występowania: łąka może tu rosnąć, ale nie musi.
 
-Wynik: src/assets/data/baltic/{potential.pmtiles, holas_zostera.geojson, holas_charophytes.geojson, stats.json}
+Wynik: src/assets/data/baltic/{potential_seagrass,potential_rooted,potential_hard}.pmtiles (przez potential_tiles.py),
+       holas_zostera.geojson, holas_charophytes.geojson, stats.json
 """
 import json
 import os
@@ -22,14 +23,12 @@ import os
 import geopandas as gpd
 import numpy as np
 import rasterio
-from PIL import Image
 from rasterio import features
 from rasterio.enums import Resampling
 from rasterio.warp import reproject
 from shapely.geometry import shape
 
 from common import PUB, RAW, WORK
-from tiles import write_pmtiles
 
 H = os.path.join(RAW, "helcom")
 CAT = json.load(open(os.path.join(H, "catalog.json"), encoding="utf-8"))
@@ -117,19 +116,9 @@ def main():
 
     # podakweny do mapy: subbasins_vectors.py
 
-    # --- kafle mapy potencjału ---
-    lut = np.zeros((256, 4), np.uint8)
-    for k, col in COLORS.items():
-        lut[k] = col
-
-    def render(a, z):
-        v = np.nan_to_num(a, nan=255).astype(np.uint8)
-        if not np.isin(v, list(COLORS)).any():
-            return None
-        return Image.fromarray(lut[v], "RGBA")
-    n = write_pmtiles(os.path.join(OUT, "potential.pmtiles"), cls_tif, (9.0, 53.0, 31.0, 66.0), range(4, 12), render, "png",
-                      resampling=Resampling.nearest, nodata=255,
-                      metadata={"name": "Sea Meadows — habitat potential (HELCOM HUB)", "attribution": "HELCOM (Protect Baltic predictors, sub-basins 2022)"})
+    # --- kafle mapy potencjału: trzy warstwy, każda klasa osobno (potential_tiles.py) ---
+    from potential_tiles import main as potential_tiles
+    n = potential_tiles(["seagrass", "rooted", "hard"])
 
     names = dict(zip(g["sid"], g["name"])); codes = dict(zip(g["sid"], g["HELCOM_ID"]))
     out = dict(cell_km2=CELL_KM2, photic_k=PHOTIC_K, zostera=dict(salinity_min=ZOS_SAL, depth_min=ZOS_DMIN, depth_max=ZOS_DMAX),

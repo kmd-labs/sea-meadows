@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, DestroyRef, ElementRef, computed, effect, inject, untracked, viewChild } from '@angular/core';
-import { LucideAngularModule, Settings, MapIcon, Satellite, Play, Pause, ChartLine, Table2, BookOpen, Library, Layers, ChartColumnBig, MapPin, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-angular';
+import { LucideAngularModule, LucideIconData, Settings, MapIcon, Satellite, Play, Pause, ChartLine, Table2, BookOpen, Library, Layers, ChartColumnBig, MapPin, ChevronLeft, ChevronRight, History, Gauge } from 'lucide-angular';
 import {
   BrandComponent,
   ButtonComponent,
@@ -32,9 +32,9 @@ import { SiteChartComponent } from './features/popups/site-chart.component';
 import { SiteTableComponent } from './features/popups/site-table.component';
 import { SubbasinsComponent } from './features/popups/subbasins.component';
 import { InfoComponent, InfoKind } from './features/popups/info.component';
-import { GrowthChartComponent } from './features/charts/growth-chart.component';
 import { NumbersComponent } from './features/numbers/numbers.component';
-import { siteMetrics } from './core/budget/site-metrics';
+import { KeyNumbersComponent, KeyNumbersKind } from './features/popups/key-numbers.component';
+import { InfoTipComponent } from './shared/info-tip.component';
 
 const PLAY_MS = 1600;
 
@@ -52,7 +52,7 @@ const PLAY_MS = 1600;
     TimelineSliderComponent,
     TooltipComponent,
     TooltipDirective,
-    GrowthChartComponent,
+    InfoTipComponent,
     NumbersComponent
   ],
   templateUrl: './app.component.html',
@@ -83,7 +83,6 @@ export class AppComponent implements AfterViewInit {
     subbasins: Layers,
     numbers: ChartColumnBig,
     pin: MapPin,
-    chevron: ChevronDown,
     left: ChevronLeft,
     right: ChevronRight
   };
@@ -97,7 +96,7 @@ export class AppComponent implements AfterViewInit {
     this.seo.update({
       title: 'KMD · Sea Meadows',
       description:
-        'Where could underwater meadows grow in the Baltic Sea, and what can they lock away? A habitat potential map in HELCOM HUB definitions, yearly Sentinel-2 analyses of ten meadow sites from the Kattegat to the Gulf of Finland, their validation, carbon and nutrient burial estimates, a HELCOM water clarity scenario and Zostera then and now.'
+        'Where could underwater meadows grow in the Baltic Sea, and what can they lock away? A habitat potential map in HELCOM HUB definitions, yearly Sentinel-2 analyses of ten meadow sites from the Kattegat to the Gulf of Finland, their validation, carbon and nutrient burial estimates, a HELCOM water clarity scenario and seagrass meadows then and now.'
     });
     try {
       const saved = localStorage.getItem('sea-meadows.theme');
@@ -133,12 +132,31 @@ export class AppComponent implements AfterViewInit {
   readonly viewOptions = computed<DropdownOption<View>[]>(() => {
     const t = this.i18n.t();
     return [
+      { value: 'history', label: t.views.history, icon: History },
       { value: 'baltic', label: t.views.baltic, icon: MapIcon },
       { value: 'sites', label: t.views.sites, icon: Satellite },
       { value: 'numbers', label: t.views.numbers, icon: ChartColumnBig }
     ];
   });
   readonly currentViewIcon = computed(() => this.viewOptions().find(o => o.value === this.state.view())?.icon ?? MapIcon);
+
+  /** Buttons next to the view switcher; the full figures page has none. */
+  readonly actions = computed(() => {
+    const t = this.i18n.t();
+    const v = this.state.view();
+    const a: { id: string; label: string; icon: LucideIconData; iconOnly?: boolean; run: () => void }[] = [];
+    if (v === 'numbers') return a;
+    a.push({ id: 'key', label: t.buttons.keyNumbers, icon: Gauge, run: () => this.openKeyNumbers(v) });
+    if (v === 'sites') {
+      a.push({ id: 'chart', label: t.buttons.chart, icon: ChartLine, run: () => this.openChart() });
+      a.push({ id: 'data', label: t.buttons.data, icon: Table2, run: () => this.openTable() });
+    }
+    if (v === 'baltic') a.push({ id: 'subbasins', label: t.buttons.subbasins, icon: Layers, run: () => this.openSubbasins(null) });
+    a.push({ id: 'numbers', label: t.buttons.numbers, icon: ChartColumnBig, run: () => this.state.openNumbers(v === 'sites' ? this.state.site() : v === 'baltic' ? 'clarity' : null) });
+    a.push({ id: 'method', label: t.buttons.method, icon: BookOpen, run: () => this.openInfo(v === 'sites' ? 'method-sites' : v === 'baltic' ? 'method-baltic' : 'method-history') });
+    a.push({ id: 'sources', label: t.buttons.sources, icon: Library, iconOnly: true, run: () => this.openInfo('sources') });
+    return a;
+  });
   readonly isPopupOpen = computed(() => this.popup.config() !== null);
 
   openSettings() {
@@ -177,19 +195,6 @@ export class AppComponent implements AfterViewInit {
       return { value: id, label: s?.name[lang] ?? id, badge: s?.country };
     });
   });
-
-  /** Mean area, burial estimates and validation of the selected site. */
-  readonly metrics = computed(() => {
-    const s = this.site();
-    const v = this.data.validation()?.sites[this.state.site()];
-    return s && v ? siteMetrics(s, v) : null;
-  });
-
-  toggleDetails() {
-    this.state.details.update(v => !v);
-    // the dock height changes: refit the frame once it has rendered
-    requestAnimationFrame(() => this.map.refit());
-  }
 
   readonly layerOptions = computed<SwitcherOption<SiteLayer>[]>(() => {
     const l = this.i18n.t().siteLayers;
@@ -251,19 +256,44 @@ export class AppComponent implements AfterViewInit {
     this.state.playing.set(false);
   }
 
+  // ── Then-and-now dock ─────────────────────────────────────────────────────
+
+  readonly historyToggles = computed(() => {
+    const t = this.i18n.t();
+    const on = this.state.balticLayers();
+    const rows: { id: BalticLayer; label: string; hint: string; swatch: string | null }[] = [
+      { id: 'noltei', label: t.legend.noltei, hint: t.layerHints.noltei, swatch: MAP_COLORS.noltei },
+      { id: 'subbasins', label: t.legend.subbasins, hint: t.layerHints.subbasins, swatch: null },
+      { id: 'frames', label: t.legend.frames, hint: t.layerHints.frames, swatch: MAP_COLORS.frame }
+    ];
+    return rows.map(r => ({ ...r, on: on[r.id] }));
+  });
+
+  readonly historyLegend = computed(() => {
+    const t = this.i18n.t();
+    const c = MAP_COLORS;
+    return [
+      { label: t.compare.left, color: c.then, tip: t.layerHints.then, faint: false, line: false },
+      { label: t.compare.right, color: c.holasZostera, tip: t.layerHints.now, faint: false, line: false },
+      { label: t.legend.holasDoubtful, color: c.holasZostera, tip: t.layerHints.doubtful, faint: true, line: true }
+    ];
+  });
+
   // ── Baltic dock ───────────────────────────────────────────────────────────
 
   readonly balticToggles = computed(() => {
     const t = this.i18n.t();
     const on = this.state.balticLayers();
     const rows: { id: BalticLayer; label: string; hint: string; swatch: string | null }[] = [
-      { id: 'potential', label: t.legend.potential, hint: t.layerHints.potential, swatch: MAP_COLORS.sav },
-      { id: 's2Visible', label: t.legend.s2Visible, hint: t.layerHints.s2Visible, swatch: MAP_COLORS.s2 },
-      { id: 'clarity', label: t.legend.clarity, hint: t.layerHints.clarity, swatch: MAP_COLORS.clarityRooted },
-      { id: 'compare', label: t.legend.compare, hint: t.layerHints.compare, swatch: MAP_COLORS.then },
+      // seagrass: conditions, then what is observed; charophytes the same; then the other layers
+      { id: 'seagrass', label: t.legend.zostera, hint: t.layerHints.seagrass, swatch: MAP_COLORS.sav },
       { id: 'holasZostera', label: t.legend.holasZostera, hint: t.layerHints.holasZostera, swatch: MAP_COLORS.holasZostera },
       { id: 'noltei', label: t.legend.noltei, hint: t.layerHints.noltei, swatch: MAP_COLORS.noltei },
+      { id: 'rooted', label: t.legend.rooted, hint: t.layerHints.rooted, swatch: MAP_COLORS.rooted },
       { id: 'holasCharophytes', label: t.legend.holasCharophytes, hint: t.layerHints.holasCharophytes, swatch: MAP_COLORS.holasCharophytes },
+      { id: 'hard', label: t.legend.hard, hint: t.layerHints.hard, swatch: MAP_COLORS.hard },
+      { id: 's2Visible', label: t.legend.s2Visible, hint: t.layerHints.s2Visible, swatch: MAP_COLORS.s2 },
+      { id: 'clarity', label: t.legend.clarity, hint: t.layerHints.clarity, swatch: MAP_COLORS.clarityRooted },
       { id: 'subbasins', label: t.legend.subbasins, hint: t.layerHints.subbasins, swatch: null },
       { id: 'frames', label: t.legend.frames, hint: t.layerHints.frames, swatch: MAP_COLORS.frame }
     ];
@@ -276,15 +306,10 @@ export class AppComponent implements AfterViewInit {
     const on = this.state.balticLayers();
     const b = this.data.baltic();
     const c = MAP_COLORS;
-    const items: { label: string; color: string; faint?: boolean; line?: boolean; dot?: boolean }[] = [];
-    if (on.compare) {
-      items.push({ label: t.compare.left, color: c.then }, { label: t.compare.right, color: c.holasZostera });
-    }
-    if (on.holasZostera || on.compare) {
-      items.push({ label: t.legend.holasDoubtful, color: c.holasZostera, line: true, faint: true });
-    }
-    if (on.potential) {
-      items.push({ label: t.legend.zostera, color: c.sav }, { label: t.legend.rooted, color: c.rooted }, { label: t.legend.hard, color: c.hard });
+    // the potential classes carry their colour on their own chips; the legend lists only the extra classes
+    const items: { label: string; color: string; faint?: boolean; line?: boolean; dot?: boolean; tip?: string }[] = [];
+    if (on.holasZostera) {
+      items.push({ label: t.legend.holasDoubtful, color: c.holasZostera, line: true, faint: true, tip: t.layerHints.doubtful });
     }
     if (on.clarity) {
       const gainZ = b?.clarity ? b.clarity.subbasins.reduce((a, r) => a + r.zostera_km2, 0) - b.subbasins.reduce((a, s) => a + s.zostera_km2, 0) : 0;
@@ -295,19 +320,6 @@ export class AppComponent implements AfterViewInit {
       items.push({ label: t.legend.s2Often, color: c.s2 }, { label: t.legend.s2Sometimes, color: c.s2, faint: true });
     }
     return items;
-  });
-
-  /** One line under the then-and-now legend: how many squares with old records still have Zostera in HOLAS 3. */
-  readonly compareSummary = computed(() => {
-    const tn = this.data.baltic()?.then_now;
-    if (!tn || tn.then_still_pct === null) return null;
-    const l = this.i18n.lang();
-    return this.i18n
-      .t()
-      .compare.summary.replace('{still}', fmt(tn.then_still_now, 0, l))
-      .replace('{then}', fmt(tn.then_cells, 0, l))
-      .replace('{from}', String(tn.year_min))
-      .replace('{pct}', fmt(tn.then_still_pct, 0, l));
   });
 
   /** Zostera noltei records inside the open frame (the legend lists the layer only where it has points). */
@@ -340,22 +352,6 @@ export class AppComponent implements AfterViewInit {
     this.state.compareX.update(x => Math.min(0.97, Math.max(0.03, x + d)));
   }
 
-  /** Baltic totals for the dock: photic seabed, Zostera conditions, seabed seen from orbit, gain at HELCOM clarity. */
-  readonly balticKpis = computed(() => {
-    const b = this.data.baltic();
-    if (!b) return null;
-    const rows = b.subbasins;
-    const sum = (f: (s: (typeof rows)[number]) => number) => rows.reduce((a, s) => a + f(s), 0);
-    const now = sum(s => s.zostera_km2 + s.rooted_km2);
-    const target = b.clarity ? b.clarity.subbasins.reduce((a, r) => a + r.zostera_km2 + r.rooted_km2, 0) : null;
-    return {
-      photic: sum(s => s.photic_km2),
-      zostera: sum(s => s.zostera_km2),
-      visible: b.s2 ? b.s2.visible_km2 : null,
-      clarity: target === null ? null : target - now
-    };
-  });
-
   // ── Popups ────────────────────────────────────────────────────────────────
 
   private closeAction() {
@@ -386,10 +382,24 @@ export class AppComponent implements AfterViewInit {
     });
   }
 
+  /** Headline figures of the current map view, in a popup instead of the dock. */
+  openKeyNumbers(kind: KeyNumbersKind) {
+    this.popup.open({
+      id: 'key-numbers',
+      title: computed(() => this.i18n.t().keyNumbers.title),
+      subtitle: kind === 'sites' ? this.siteName : computed(() => this.i18n.t().views[kind]),
+      component: KeyNumbersComponent,
+      componentInputs: { kind, subbasins: () => this.openSubbasins(null) },
+      size: 'md',
+      actions: this.closeAction()
+    });
+  }
+
   openInfo(kind: InfoKind) {
     const title = computed(() => {
       const t = this.i18n.t();
-      return kind === 'sources' ? t.sources.title : kind === 'method-sites' ? t.method.siteTitle : t.method.balticTitle;
+      const m = t.method;
+      return kind === 'sources' ? t.sources.title : kind === 'method-sites' ? m.siteTitle : kind === 'method-history' ? m.historyTitle : m.balticTitle;
     });
     this.popup.open({ id: kind, title, component: InfoComponent, componentInputs: { kind }, size: 'lg', actions: this.closeAction() });
   }
