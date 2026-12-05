@@ -19,6 +19,60 @@
 // a hit area over a site's frame (the frame itself is a map layer) with the site's name beside it;
 // MapService.placeLabels picks the side (data-side) or hides the name when there is no room
 // (the element is the MapLibre marker itself, absolutely positioned by .maplibregl-marker: no position here)
+// a (?) pinned on the map; its note is a tooltip (map.service.ts helpButton)
+.map-help {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid color("line-strong");
+  border-radius: 50%;
+  background: color("panel-bg");
+  box-shadow: 0 2px 8px color("shadow-panel");
+  color: color("text-main");
+  font: font-weight("bold") 12px/1 var(--font-family);
+  cursor: help;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease;
+
+  // a 28 px target around the 20 px circle
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: color("accent");
+    color: color("text-bright");
+    outline: none;
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px color("accent");
+  }
+}
+
+// the label of the HELCOM limit of the Baltic, written along the line like a sea name on a chart
+.map-note {
+  pointer-events: none;
+  white-space: nowrap;
+  font-size: 10.5px;
+  font-weight: font-weight("semibold");
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color("text-main");
+  opacity: 0.85;
+  text-shadow:
+    0 0 3px color("bg-deep"),
+    0 0 6px color("bg-deep");
+}
+
 .site-marker {
   width: 26px;
   height: 26px;

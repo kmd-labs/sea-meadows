@@ -24,7 +24,8 @@ export class AppState {
   readonly view = signal<View>('history');
   readonly site = signal<SiteId>('puck');
   readonly year = signal<number>(2025);
-  readonly siteLayer = signal<SiteLayer>('cls');
+  /** The yearly analyses open on the change from the year before (the user's choice). */
+  readonly siteLayer = signal<SiteLayer>('chg');
   readonly balticLayers = signal<Record<BalticLayer, boolean>>({
     // seagrass conditions alone by default: the charophyte pair (conditions, observations) is one click away
     seagrass: true,

@@ -27,6 +27,11 @@ export const PL: Dict = {
   siteLayerAria: 'Warstwa mapy',
   siteLayers: { cls: 'Roślinność', rgb: 'Zdjęcie', chg: 'Zmiana', periods: 'Okresy' },
   balticLayersAria: 'Warstwy mapy Bałtyku',
+  mapNotes: {
+    kaliningradLabel: 'Dlaczego obwód kaliningradzki wygląda tak dziwnie?',
+    kaliningrad:
+      'Dlaczego obwód kaliningradzki wygląda tak dziwnie? Dane do HOLAS 3 przekazały tylko Dania, Niemcy, Estonia i Finlandia, więc kwadraty u jego wybrzeży pochodzą ze starszych zbiorów HELCOM (HOLAS II i baza bioróżnorodności, lata 2000–2021). W Zalewie Wiślanym i Kurońskim leżą w równych odstępach, co ok. 10 km: to ślad danych zapisanych na siatce, a nie kształt łąk. Woda w zalewach jest przy tym za słodka dla trawy morskiej, dlatego mapa rysuje te kwadraty jako wątpliwe. Wzdłuż otwartego brzegu dno szybko opada, a HELCOM wycina z kwadratów wszystko, co głębsze niż 10 m, więc zostają z nich wąskie skrawki.'
+  },
   legend: {
     sav: 'roślinność denna',
     bare: 'jasne dno',
@@ -52,7 +57,8 @@ export const PL: Dict = {
     clarityRooted: 'nowe warunki dla roślin zakorzenionych',
     clarityHard: 'nowe fotyczne dno twarde',
     holasDoubtful: 'wątpliwe: za słodka woda',
-    noltei: 'Drobna trawa morska (GBIF)'
+    noltei: 'Drobna trawa morska (GBIF)',
+    helcomLimit: 'granica Bałtyku (HELCOM)'
   },
   layerHints: {
     seagrass:
@@ -65,7 +71,7 @@ export const PL: Dict = {
       'HELCOM uogólnia rekordy łąk morskich (trawy morskiej Zostera marina) z lat 2000–2021 do kwadratów 5×5 km przyciętych do głębokości poniżej 10 m, więc kwadrat oznacza obszar z rekordem, a nie samą łąkę. Linia przerywana: zasolenie dna poniżej 5 PSU, za słodka woda dla łąk morskich.',
     holasCharophytes:
       'HELCOM uogólnia rekordy ramienic z lat 2000–2021 do kwadratów 5×5 km przyciętych do głębokości poniżej 10 m. Na północ od Morza Alandzkiego, gdzie woda jest za słodka dla łąk morskich, to ramienice tworzą łąki.',
-    subbasins: '17 podakwenów HELCOM 2022; kliknij podakwen, by zobaczyć jego liczby.',
+    subbasins: '17 podakwenów HELCOM 2022; kliknij podakwen, by zobaczyć jego liczby. Ciągła linia w Skagerraku to granica Bałtyku według HELCOM (od Skagen do brzegu Szwecji); morza za nią są wyszarzone.',
     frames: 'Dziesięć ramek 20×20 km z coroczną analizą Sentinel-2; kliknij ramkę, by ją otworzyć.',
     clarity: 'Dno, do którego dotarłoby dość światła, gdyby każdy podakwen osiągnął letni próg przejrzystości HELCOM (głębokość Secchiego).',
     noltei: 'Drobna trawa morska (Zostera noltei), mniejsza krewniaczka trawy tworzącej łąki morskie: rekordy GBIF od 2000 r. (CC0 lub CC BY 4.0, położenie z dokładnością do 1 km). HELCOM nie publikuje mapy tego gatunku.',

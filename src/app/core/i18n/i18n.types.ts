@@ -39,6 +39,11 @@ export interface Dict {
   siteLayerAria: string;
   siteLayers: { cls: string; rgb: string; chg: string; periods: string };
   balticLayersAria: string;
+  /** Notes pinned on the map: a (?) whose text shows on hover, focus or tap. */
+  mapNotes: {
+    kaliningradLabel: string;
+    kaliningrad: string;
+  };
   legend: {
     sav: string;
     bare: string;
@@ -65,6 +70,8 @@ export interface Dict {
     clarityHard: string;
     holasDoubtful: string;
     noltei: string;
+    /** The map label at the Skagerrak line where the Baltic ends (HELCOM). */
+    helcomLimit: string;
   };
   layerHints: {
     seagrass: string;

@@ -27,6 +27,11 @@ export const EN: Dict = {
   siteLayerAria: 'Map layer',
   siteLayers: { cls: 'Vegetation', rgb: 'Image', chg: 'Change', periods: 'Periods' },
   balticLayersAria: 'Baltic map layers',
+  mapNotes: {
+    kaliningradLabel: 'Why does the Kaliningrad Oblast look so odd?',
+    kaliningrad:
+      'Why does the Kaliningrad Oblast look so odd? Only Denmark, Germany, Estonia and Finland reported data for HOLAS 3, so the squares along its coast come from older HELCOM sets (HOLAS II and the biodiversity database, 2000–2021). In the Vistula and Curonian lagoons they lie at even steps of about 10 km: the trace of data recorded on a grid, not the shape of meadows. The lagoons are also too fresh for seagrass, so the map draws these squares as doubtful. Along the open coast the seabed drops quickly, and HELCOM cuts away everything deeper than 10 m, so only thin slivers of the squares are left.'
+  },
   legend: {
     sav: 'submerged vegetation',
     bare: 'bright seabed',
@@ -52,7 +57,8 @@ export const EN: Dict = {
     clarityRooted: 'new conditions for rooted plants',
     clarityHard: 'new photic hard seabed',
     holasDoubtful: 'doubtful: water too fresh',
-    noltei: 'Dwarf eelgrass (GBIF)'
+    noltei: 'Dwarf eelgrass (GBIF)',
+    helcomLimit: 'Baltic Sea limit (HELCOM)'
   },
   layerHints: {
     seagrass:
@@ -65,7 +71,7 @@ export const EN: Dict = {
       'HELCOM generalises records of seagrass (Zostera marina) from 2000–2021 to 5×5 km squares cut to depths under 10 m, so a square marks an area with records, not the meadow itself. Dashed: bottom salinity below 5 PSU, too fresh for seagrass.',
     holasCharophytes:
       'HELCOM generalises charophyte records from 2000–2021 to 5×5 km squares cut to depths under 10 m. North of the Åland Sea, where the water is too fresh for seagrass, these are the meadows.',
-    subbasins: '17 HELCOM sub-basins 2022; click one for its figures.',
+    subbasins: '17 HELCOM sub-basins 2022; click one for its figures. The solid line in the Skagerrak is the limit of the Baltic Sea according to HELCOM (from Skagen to the Swedish coast); the seas beyond it are greyed out.',
     frames: 'Ten 20×20 km frames with a yearly Sentinel-2 analysis; click one to open it.',
     clarity: 'Seabed that would get enough light if each sub-basin reached the HELCOM summer Secchi threshold.',
     noltei: 'Dwarf eelgrass (Zostera noltei), a small relative of seagrass: GBIF records since 2000 (CC0 or CC BY 4.0, located to within 1 km). HELCOM publishes no map of this species.',

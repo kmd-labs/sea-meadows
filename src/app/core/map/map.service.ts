@@ -13,7 +13,7 @@ import {
   setWorkerUrl
 } from 'maplibre-gl';
 import { Protocol } from 'pmtiles';
-import { ThemeService } from '@kmd/design-system';
+import { ThemeService, TooltipService } from '@kmd/design-system';
 import { AppState } from '../state/app.state';
 import { DataService, SITE_IDS, assetUrl } from '../data/data.service';
 import { SiteId } from '../data/data.types';
@@ -43,6 +43,18 @@ const LABEL_SIDES: Partial<Record<SiteId, ('t' | 'r' | 'l' | 'b')[]>> = {
 };
 const mercX = (lng: number) => (lng + 180) / 360;
 const mercY = (lat: number) => (1 - Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) / Math.PI) / 2;
+
+/** The HELCOM limit of the Baltic in the Skagerrak (Skagen to the Swedish coast, focus_mask.py): its label sits at the
+ * middle, turned along the line (Mercator keeps the angle). */
+const LIMIT_ENDS: [[number, number], [number, number]] = [
+  [10.64, 57.741],
+  [11.495, 57.855]
+];
+const LIMIT_LABEL_AT: [number, number] = [(LIMIT_ENDS[0][0] + LIMIT_ENDS[1][0]) / 2, (LIMIT_ENDS[0][1] + LIMIT_ENDS[1][1]) / 2];
+/** The (?) of the Kaliningrad note: in the sea north of the Sambia Peninsula, beside the squares it explains. */
+const KALININGRAD_NOTE_AT: [number, number] = [20.15, 55.14];
+const LIMIT_ANGLE =
+  (Math.atan2(mercY(LIMIT_ENDS[1][1]) - mercY(LIMIT_ENDS[0][1]), mercX(LIMIT_ENDS[1][0]) - mercX(LIMIT_ENDS[0][0])) * 180) / Math.PI;
 const lngOf = (x: number) => x * 360 - 180;
 const latOf = (y: number) => (360 / Math.PI) * Math.atan(Math.exp(Math.PI * (1 - 2 * y))) - 90;
 
@@ -84,6 +96,8 @@ interface Basemap {
   d60: string;
   d250: string;
   subbasin: string;
+  /** The HELCOM limit of the Baltic in the Skagerrak. */
+  limit: string;
   shadow: string;
   highlight: string;
 }
@@ -97,6 +111,7 @@ const LIGHT: Basemap = {
   d60: '#9dbcd9',
   d250: '#7fa3c7',
   subbasin: 'rgba(30, 50, 80, 0.45)',
+  limit: 'rgba(30, 50, 80, 0.8)',
   shadow: 'rgba(20, 40, 70, 0.35)',
   highlight: 'rgba(255, 255, 255, 0.4)'
 };
@@ -110,6 +125,7 @@ const DARK: Basemap = {
   d60: '#111f30',
   d250: '#0c1726',
   subbasin: 'rgba(200, 215, 235, 0.45)',
+  limit: 'rgba(215, 228, 245, 0.8)',
   shadow: 'rgba(0, 0, 0, 0.5)',
   highlight: 'rgba(120, 160, 210, 0.25)'
 };
@@ -121,9 +137,13 @@ export class MapService {
   private readonly state = inject(AppState);
   private readonly data = inject(DataService);
   private readonly i18n = inject(I18nService);
+  private readonly tooltip = inject(TooltipService);
   private map?: MlMap;
   private loaded = false;
   private markers: Marker[] = [];
+  private limitMarker?: Marker;
+  /** The (?) at the Kaliningrad Oblast, whose HOLAS 3 squares look odd. */
+  private helpMarker?: Marker;
   private compare?: CompareOverlay;
   private onSubbasin?: (sid: number) => void;
   private onReady?: () => void;
@@ -289,6 +309,7 @@ export class MapService {
     }
     this.map.setPaintProperty('subbasins-line', 'line-color', c.subbasin);
     this.map.setPaintProperty('focus-mask', 'fill-color', c.land);
+    this.map.setPaintProperty('helcom-limit', 'line-color', c.limit);
   }
 
   /** The map cannot zoom out beyond REGION fitted between the header and the dock, nor pan away from it. */
@@ -313,13 +334,20 @@ export class MapService {
   private addDataLayers() {
     const m = this.map!;
     const c = this.theme.mode() === 'dark' ? DARK : LIGHT;
-    // seas far from the HELCOM area fade towards the land colour in steps (tools/pipeline/focus_mask.py)
+    // seas outside the Baltic as HELCOM defines it take almost the land colour, so the Baltic is the one sea in
+    // colour; its limit in the Skagerrak is a line (tools/pipeline/focus_mask.py)
     m.addSource('focus-mask', {
       type: 'geojson',
       data: assetUrl('assets/data/baltic/focus_mask.geojson'),
       attribution: 'HELCOM (HOLAS 3, sub-basins 2022) · GBIF.org (Zostera marina, Zostera noltei; CC0 / CC BY 4.0)'
     });
-    m.addLayer({ id: 'focus-mask', type: 'fill', source: 'focus-mask', paint: { 'fill-color': c.land, 'fill-opacity': 0.13, 'fill-antialias': false } });
+    m.addLayer({
+      id: 'focus-mask',
+      type: 'fill',
+      source: 'focus-mask',
+      filter: ['==', ['get', 'kind'], 'outside'],
+      paint: { 'fill-color': c.land, 'fill-opacity': 0.84, 'fill-antialias': false }
+    });
     // the potential classes as three layers (tools/pipeline/potential_tiles.py), so each can be switched on its own
     for (const k of ['hard', 'rooted', 'seagrass'] as const) {
       m.addSource(`potential-${k}`, {
@@ -368,6 +396,14 @@ export class MapService {
     m.addLayer({ id: 'subbasins-fill', type: 'fill', source: 'subbasins', paint: { 'fill-color': '#000', 'fill-opacity': 0 } });
     m.addSource('subbasin-borders', { type: 'geojson', data: assetUrl('assets/data/baltic/subbasin_borders.geojson') });
     m.addLayer({ id: 'subbasins-line', type: 'line', source: 'subbasin-borders', paint: { 'line-color': c.subbasin, 'line-width': 1.2, 'line-dasharray': [3, 2] } });
+    m.addLayer({
+      id: 'helcom-limit',
+      type: 'line',
+      source: 'focus-mask',
+      filter: ['==', ['get', 'kind'], 'limit'],
+      layout: { 'line-cap': 'round' },
+      paint: { 'line-color': c.limit, 'line-width': 1.8 }
+    });
 
     // site imagery (below frames)
     const first = this.data.sites()['puck']!;
@@ -453,6 +489,9 @@ export class MapService {
     this.setVis('frames-fill', overview && l.frames);
     this.setVis('frames-line', !overview || l.frames);
     this.markers.forEach(mk => (mk.getElement().style.display = overview && l.frames ? '' : 'none'));
+    // the (?) goes with the HOLAS 3 squares: then and now, or the potential map with that layer on
+    const holas = this.state.view() === 'history' || (baltic && l.holasZostera);
+    if (this.helpMarker) this.helpMarker.getElement().style.display = holas ? '' : 'none';
     this.queueLabels();
   }
 
@@ -495,6 +534,16 @@ export class MapService {
     if (!this.map || !this.loaded) return;
     this.markers.forEach(m => m.remove());
     const lang = this.i18n.lang();
+    // the label of the HELCOM limit, in the greyed Skagerrak just above the line and along it
+    this.limitMarker?.remove();
+    const note = document.createElement('div');
+    note.className = 'map-note';
+    note.textContent = this.i18n.t().legend.helcomLimit;
+    this.limitMarker = new Marker({ element: note, anchor: 'bottom', offset: [0, -3], rotation: LIMIT_ANGLE, rotationAlignment: 'map' })
+      .setLngLat(LIMIT_LABEL_AT)
+      .addTo(this.map);
+    this.helpMarker?.remove();
+    this.helpMarker = new Marker({ element: this.helpButton(), anchor: 'center' }).setLngLat(KALININGRAD_NOTE_AT).addTo(this.map);
     this.markers = SITE_IDS.map(id => {
       const s = this.data.sites()[id]!;
       // the button is a hit area over the frame, which the map draws; the name sits beside it where there is room
@@ -513,6 +562,33 @@ export class MapService {
     });
     this.labelSize.clear();
     this.applyVisibility();
+  }
+
+  /** A (?) whose note shows on hover with a mouse, on focus with a keyboard and on tap (for a while) on touch. */
+  private helpButton() {
+    const t = this.i18n.t().mapNotes;
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'map-help';
+    el.textContent = '?';
+    el.setAttribute('aria-label', t.kaliningrad);
+    const show = (ms = 0) => {
+      const r = el.getBoundingClientRect();
+      const top = r.top > window.innerHeight / 2;
+      this.zone.run(() =>
+        this.tooltip.show(this.i18n.t().mapNotes.kaliningrad, r.left + r.width / 2, top ? r.top - 8 : r.bottom + 8, top ? 'top' : 'bottom', ms)
+      );
+    };
+    const hide = () => this.zone.run(() => this.tooltip.hide());
+    el.addEventListener('pointerenter', e => e.pointerType === 'mouse' && show());
+    el.addEventListener('pointerleave', e => e.pointerType === 'mouse' && hide());
+    el.addEventListener('focus', () => show());
+    el.addEventListener('blur', hide);
+    el.addEventListener('click', e => {
+      e.stopPropagation();
+      if ((e as PointerEvent).pointerType !== 'mouse') show(9000);
+    });
+    return el;
   }
 
   /** Measured label sizes (the labels change only with the language). */
@@ -553,6 +629,11 @@ export class MapService {
       return m.project([(s.bbox[0] + s.bbox[2]) / 2, (s.bbox[1] + s.bbox[3]) / 2]);
     });
     const squares: Box[] = pts.map(p => ({ x: p.x - half, y: p.y - half, w: 2 * half, h: 2 * half }));
+    // names keep clear of the (?) at Kaliningrad too
+    if (this.helpMarker && this.helpMarker.getElement().style.display !== 'none') {
+      const q = m.project(KALININGRAD_NOTE_AT);
+      squares.push({ x: q.x - 12, y: q.y - 12, w: 24, h: 24 });
+    }
     const placed: Box[] = [];
     const W = origin.width;
     const H = origin.height;

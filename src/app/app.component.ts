@@ -232,7 +232,7 @@ export class AppComponent implements AfterViewInit {
 
   readonly layerOptions = computed<SwitcherOption<SiteLayer>[]>(() => {
     const l = this.i18n.t().siteLayers;
-    return (['cls', 'rgb', 'chg', 'periods'] as SiteLayer[]).map(value => ({ value, label: l[value] }));
+    return (['chg', 'cls', 'rgb', 'periods'] as SiteLayer[]).map(value => ({ value, label: l[value] }));
   });
 
   readonly yearMarkers = computed<TimelineMarker[]>(() => {
@@ -276,7 +276,7 @@ export class AppComponent implements AfterViewInit {
       this.stopPlay();
       return;
     }
-    if (this.state.siteLayer() === 'periods') this.state.siteLayer.set('cls');
+    if (this.state.siteLayer() === 'periods') this.state.siteLayer.set('chg');
     this.state.playing.set(true);
     this.playTimer = setInterval(() => {
       const i = YEARS.indexOf(this.state.year());
