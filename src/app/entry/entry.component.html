@@ -12,10 +12,10 @@
   [style.--split]="split() + '%'"
   role="dialog"
   aria-modal="true"
-  [attr.aria-label]="step() === 'look' ? e.lookNames.classic + ' / ' + e.lookNames.midnight : p.title"
+  [attr.aria-label]="step() === 'look' ? e.lookNames.classic + ' / ' + e.lookNames.midnight : p.slides[0].title"
   tabindex="-1">
   <!-- One map of the Baltic: paper underneath, the night (and its glow) clipped to the right of the divider -->
-  <div #stage class="atlas" [class.atlas--ready]="ready()">
+  <div #stage class="atlas" [class.atlas--ready]="ready()" [class.atlas--dip]="dip()">
     <canvas #paper class="atlas__map atlas__map--paper" aria-hidden="true"></canvas>
     <div class="atlas__night" aria-hidden="true">
       <canvas #night class="atlas__map"></canvas>
@@ -55,47 +55,139 @@
     }
   </div>
 
-  <!-- Step 2, the introduction to seagrass meadows, in the chosen look -->
-  <section class="primer" [inert]="step() !== 'intro'" aria-labelledby="primer-title">
+  <!-- Step 2, the story of seagrass meadows in ten cards, in the chosen look; the map beside it changes with each card -->
+  <section
+    class="primer"
+    [inert]="step() !== 'intro'"
+    aria-roledescription="{{ p.carousel }}"
+    [attr.aria-label]="p.slides[0].title">
     <div class="primer__panel">
-      <div #body class="primer__body" scrollFade="y">
-        <p class="primer__kicker">{{ p.kicker }}</p>
-        <h1 #title id="primer-title" class="primer__title" tabindex="-1">{{ p.title }}</h1>
-        <p class="primer__lead">{{ p.lead }}</p>
-
-        <h2 class="primer__h">{{ p.whyTitle }}</h2>
-        <ul class="why">
-          @for (w of p.why; track w.title; let i = $index) {
-            <li class="why__item">
-              <span class="why__icon" aria-hidden="true"><lucide-icon [img]="icons.why[i]" [size]="18"></lucide-icon></span>
-              <span class="why__text">
-                <b>{{ w.title }}</b>
-                <span>{{ w.text }}</span>
-              </span>
-            </li>
-          }
-        </ul>
-
-        <h2 class="primer__h">{{ p.threatTitle }}</h2>
-        <p>{{ p.threat }}</p>
-
-        <h2 class="primer__h">{{ p.helpTitle }}</h2>
-        <p>{{ help() }}</p>
-
-        <p class="primer__map">{{ p.map }}</p>
-        <p class="primer__sources">{{ p.sources }}</p>
+      <div class="primer__head">
+        <span class="primer__count">{{ progress() }}</span>
+        @if (!last()) {
+          <button type="button" class="primer__skip" (click)="enter()">{{ p.skip }}</button>
+        }
       </div>
+
+      <div
+        class="primer__viewport"
+        (pointerdown)="down($event)"
+        (pointermove)="move($event)"
+        (pointerup)="up()"
+        (pointercancel)="cancel()">
+        <div
+          class="primer__track"
+          [class.primer__track--drag]="drag() !== 0"
+          [style.transform]="'translateX(calc(' + -index() * 100 + '% + ' + drag() + 'px))'">
+          @for (s of p.slides; track s.id; let i = $index) {
+            <article
+              #slide
+              class="slide slide--{{ s.id }}"
+              role="group"
+              aria-roledescription="{{ p.slide }}"
+              [attr.aria-label]="goToLabel(i)"
+              [inert]="i !== index()"
+              [attr.aria-hidden]="i !== index() ? 'true' : null"
+              scrollFade="y">
+              <div class="slide__in">
+                <p class="slide__kicker">{{ s.kicker }}</p>
+                <h2 #slideTitle class="slide__title" tabindex="-1">{{ s.title }}</h2>
+                @for (para of s.text; track $index) {
+                  <p [class.slide__lead]="s.id === 'cover'">{{ para }}</p>
+                }
+
+                @if (s.points) {
+                  <ul class="points">
+                    @for (pt of s.points; track pt.title; let k = $index) {
+                      <li class="points__item">
+                        @if (icons.points[s.id]?.[k]; as ic) {
+                          <span class="points__icon" aria-hidden="true"><lucide-icon [img]="$any(ic)" [size]="17"></lucide-icon></span>
+                        }
+                        <span class="points__text">
+                          <b>{{ pt.title }}</b>
+                          <span>{{ pt.text }}</span>
+                        </span>
+                      </li>
+                    }
+                  </ul>
+                }
+
+                @if (s.fact; as f) {
+                  <p class="fact">
+                    <b class="fact__value">{{ f.value }}</b>
+                    <span class="fact__label">{{ f.label }}</span>
+                  </p>
+                }
+
+                @if (s.id === 'map') {
+                  <ul class="views">
+                    @for (v of viewKeys; track v) {
+                      <li class="views__item">
+                        <span class="views__icon" aria-hidden="true"><lucide-icon [img]="icons.views[v]" [size]="16"></lucide-icon></span>
+                        <span><b>{{ t.views[v] }}</b> — {{ p.viewNotes[v] }}</span>
+                      </li>
+                    }
+                  </ul>
+                  <a class="further" [href]="p.furtherLink" target="_blank" rel="noopener">
+                    <span>{{ p.further }}</span>
+                    <lucide-icon [img]="icons.link" [size]="13" aria-hidden="true"></lucide-icon>
+                  </a>
+                  <details class="refs">
+                    <summary>{{ p.sourceLabel }} ({{ p.refs.length }})</summary>
+                    <ol>
+                      @for (r of p.refs; track r.url) {
+                        <li><a [href]="r.url" target="_blank" rel="noopener">{{ r.text }}</a></li>
+                      }
+                    </ol>
+                  </details>
+                }
+
+                @if (s.source) {
+                  <p class="slide__source">{{ p.sourceLabel }}: {{ s.source }}</p>
+                }
+              </div>
+            </article>
+          }
+        </div>
+      </div>
+
+      @if (legend().length && step() === 'intro') {
+        <div class="key" [attr.aria-label]="p.onMap" role="group">
+          <span class="key__title">{{ p.onMap }}</span>
+          @for (k of legend(); track k.key) {
+            <span class="key__item"><i class="key__sw key__sw--{{ k.key }}" aria-hidden="true"></i>{{ k.label }}</span>
+          }
+        </div>
+      }
 
       <div class="primer__foot">
-        <button type="button" class="primer__cta" (click)="enter()">
-          <span>{{ p.cta }}</span>
+        <button
+          type="button"
+          class="primer__prev"
+          [disabled]="index() === 0"
+          [attr.aria-label]="p.prev"
+          [title]="p.prev"
+          (click)="go(-1)">
+          <lucide-icon [img]="icons.prev" [size]="18"></lucide-icon>
+        </button>
+        <div class="dots">
+          @for (s of p.slides; track s.id; let i = $index) {
+            <button
+              type="button"
+              class="dots__dot"
+              [class.dots__dot--on]="i === index()"
+              [class.dots__dot--seen]="i < index()"
+              [attr.aria-label]="goToLabel(i)"
+              [attr.aria-current]="i === index() ? 'step' : null"
+              (click)="goTo(i)"></button>
+          }
+        </div>
+        <button type="button" class="primer__cta" (click)="forward()">
+          <span>{{ index() === 0 ? p.start : last() ? p.cta : p.next }}</span>
           <lucide-icon [img]="icons.arrow" [size]="16"></lucide-icon>
         </button>
-        <button type="button" class="primer__mode" (click)="toLooks()">
-          <lucide-icon [img]="icons.mode" [size]="14"></lucide-icon>
-          <span>{{ e.lookChange }}</span>
-        </button>
       </div>
+      <p class="vh" aria-live="polite">{{ announce() }}</p>
     </div>
   </section>
 
@@ -103,6 +195,11 @@
   <div class="entry__bar">
     <img class="entry__logo" [src]="logo()" alt="KMD" width="72" height="20" />
     <div class="entry__tools">
+      @if (step() === 'intro') {
+        <button type="button" class="entry__round" [attr.aria-label]="e.lookChange" [title]="e.lookChange" (click)="toLooks()">
+          <lucide-icon [img]="icons.mode" [size]="16"></lucide-icon>
+        </button>
+      }
       <div class="entry__langs" role="group" [attr.aria-label]="t.changeLanguage">
         @for (o of langs(); track o.l) {
           <button
@@ -118,7 +215,7 @@
         }
       </div>
       @if (closable()) {
-        <button type="button" class="entry__close" [attr.aria-label]="e.close" [title]="e.close" (click)="close()">
+        <button type="button" class="entry__round" [attr.aria-label]="e.close" [title]="e.close" (click)="close()">
           <lucide-icon [img]="icons.close" [size]="16"></lucide-icon>
         </button>
       }

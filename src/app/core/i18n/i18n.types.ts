@@ -10,6 +10,19 @@ export interface SourceItem {
  * Every user-facing text of the application in one language.
  * Add new translation keys here first so TypeScript enforces parity across en.ts and pl.ts.
  */
+/** One card of the introduction. */
+export interface PrimerSlide {
+  id: 'cover' | 'what' | 'chara' | 'needs' | 'north' | 'why' | 'loss' | 'pressures' | 'recovery' | 'map';
+  kicker: string;
+  title: string;
+  text: string[];
+  points?: { title: string; text: string }[];
+  /** A figure in large type, with what it counts. */
+  fact?: { value: string; label: string };
+  /** Short citations; the full references are listed on the last card. */
+  source?: string;
+}
+
 export interface Dict {
   htmlLang: string;
   docTitle: string;
@@ -225,6 +238,12 @@ export interface Dict {
     noData: string;
     trend: string;
   };
+  /** The line of vegetated seabed over the yearly timeline. */
+  yearLine: {
+    aria: string;
+    tip: string;
+    weak: string;
+  };
   table: {
     title: string;
     year: string;
@@ -295,18 +314,30 @@ export interface Dict {
   primer: {
     /** Its entry in the view switcher. */
     view: string;
-    kicker: string;
-    title: string;
-    lead: string;
-    whyTitle: string;
-    why: { title: string; text: string }[];
-    threatTitle: string;
-    threat: string;
-    helpTitle: string;
-    /** {gain}: km² more seabed with conditions for rooted plants at the HELCOM water clarity target. */
-    help: string;
-    map: string;
+    /** The cards in order; their ids pick the map scene (entry.component.ts). */
+    slides: PrimerSlide[];
+    /** The last card: one line per view of the app. */
+    viewNotes: { history: string; baltic: string; sites: string; numbers: string };
+    /** What the map beside the card shows, as a small legend. */
+    legend: { now: string; then: string; chara: string; cond: string; fresh: string };
+    /** Names written on the entry map. */
+    mapLabels: { puck: string; north: string };
+    start: string;
+    next: string;
+    prev: string;
+    skip: string;
     cta: string;
-    sources: string;
+    /** {i} of {n} */
+    progress: string;
+    /** {i}: the card number, {title}: its title */
+    goTo: string;
+    onMap: string;
+    sourceLabel: string;
+    carousel: string;
+    slide: string;
+    further: string;
+    furtherLink: string;
+    /** The full references of the cards (author year, title, journal), each with its DOI or page. */
+    refs: { text: string; url: string }[];
   };
 }

@@ -245,6 +245,11 @@ export const EN: Dict = {
     noData: 'no scene',
     trend: 'Theil–Sen trend ({n} reliable years): {slope} pp/yr · Spearman ρ = {rho}, p = {p}'
   },
+  yearLine: {
+    aria: 'Vegetated seabed in the {site} frame, year by year: {values}.',
+    tip: '{year}: vegetated {ha} ha ({pct}% of the zone) · thresholds 0.5–0.7: {range} ha · {quality}',
+    weak: 'left out of the trend'
+  },
   table: {
     title: 'Yearly data',
     year: 'Year',
@@ -362,28 +367,155 @@ export const EN: Dict = {
   },
   primer: {
     view: 'About seagrass meadows',
-    kicker: 'Seagrass meadows of the Baltic',
-    title: 'Meadows you cannot see from the shore',
-    lead: 'A few metres below the surface, on sandy seabed, grow meadows of seagrass. They are not seaweed but flowering plants: they bloom and set seed underwater. In the Baltic they live at the edge of what they can bear, because the water is brackish and often murky too.',
-    whyTitle: 'Why do they matter?',
-    why: [
+    slides: [
       {
-        title: 'A carbon store',
-        text: 'They cover about 0.1–0.2% of the ocean floor, yet are estimated to bury about 10% of the organic carbon that settles in marine sediments each year.'
+        id: 'cover',
+        kicker: 'Seagrass meadows of the Baltic',
+        title: 'Meadows you cannot see from the shore',
+        text: [
+          'A few metres below the surface, on sandy seabed, grow meadows of seagrass. In the Baltic they live at the edge of what they can bear: the water is brackish, often murky, and in the north already too fresh.',
+          'Ten short cards: what these meadows are, what they need, why they disappear and how they come back. The map changes with each card.'
+        ]
       },
-      { title: 'A nursery for fish', text: 'Herring glue their eggs to plants on the seabed, and young fish hide among the leaves from predators.' },
       {
-        title: 'Clearer water, calmer coasts',
-        text: 'The leaves slow waves and currents, the roots bind the sand, and the meadow locks nitrogen and phosphorus into the seabed.'
+        id: 'what',
+        kicker: 'What a seagrass meadow is',
+        title: 'A grass that flowers underwater',
+        text: [
+          'Seagrass (Zostera marina, eelgrass) is a flowering plant, not a seaweed. It has roots and rhizomes that bind the sand, and narrow ribbon-like leaves. It flowers and sets seed underwater, and its rhizomes spread it into dense meadows. In the western Baltic grows dwarf eelgrass (Zostera noltei) too.',
+          'Baltic meadows are often mixed: next to seagrass grow plants of freshwater origin such as pondweeds, horned pondweed and wigeongrass. In the north seagrass rarely flowers and its seeds do not ripen; it lives on through its rhizomes.'
+        ],
+        fact: { value: '800–1600 years', label: 'the age seagrass clones can reach in the Finnish archipelago' },
+        source: 'Boström et al. 2014'
+      },
+      {
+        id: 'chara',
+        kicker: 'Charophytes',
+        title: 'Meadows of algae that look like plants',
+        text: [
+          'Charophytes are green algae built like plants: a stem with whorls of branches, held to the seabed by rhizoids instead of roots. Many coat themselves in calcium carbonate, hence their name, stoneworts.',
+          'Most species come from fresh water. In the Baltic they form meadows where the water is freshest and calmest: in shallow bays, lagoons and in the north. Some are on the HELCOM Red List.'
+        ],
+        fact: { value: '51,825', label: '1 km cells with charophytes in the Gulf of Bothnia' },
+        source: 'HELCOM HOLAS 3; HELCOM Red List'
+      },
+      {
+        id: 'needs',
+        kicker: 'Conditions',
+        title: 'What a seagrass meadow needs',
+        text: ['The light dots on the map are seabed that meets the HELCOM conditions for seagrass in this site’s model.'],
+        points: [
+          { title: 'Light', text: 'On average about 11% of the surface light has to reach the seabed. In murky water a meadow ends shallower.' },
+          { title: 'Salt', text: 'It is a marine plant. In the Baltic it reaches about 5–6 PSU; HELCOM sets its habitat above 6 PSU.' },
+          { title: 'Soft seabed', text: 'Sand or mud for the rhizomes to root in; in the Baltic usually at 1–8 m.' },
+          { title: 'Calm', text: 'Shelter from strong waves and ice, and seabed not torn up by trawling, dredging and anchors.' }
+        ],
+        source: 'Duarte 1991; Boström et al. 2014; HELCOM HUB'
+      },
+      {
+        id: 'north',
+        kicker: 'The north',
+        title: 'Why there are none in the north',
+        text: [
+          'The Baltic is salt water from the North Sea, diluted by rivers. On the shallow seabed of the Kattegat it has about 24 PSU, in the Arkona Basin about 9, in the Gotland Basin about 6, in the Bothnian Sea about 5, and at the northern end of the Gulf of Bothnia about 2.',
+          'The northernmost seagrass was found in the Rauma archipelago in Finland, at 5.6 PSU. Beyond it the water is too fresh, and in winter ice locks the shallow seabed. Yet the north is not empty: charophytes, pondweeds and other freshwater plants form its meadows.'
+        ],
+        fact: { value: '61° N', label: 'the northernmost seagrass found in the Baltic' },
+        source: 'median bottom salinity down to 10 m from HELCOM data; Boström et al. 2014'
+      },
+      {
+        id: 'why',
+        kicker: 'Why it matters',
+        title: 'Why they matter',
+        text: [
+          'When a meadow disappears it gives back what it stored: on the Swedish west coast each hectare of lost meadow released about 60 t of carbon and 6.6 t of nitrogen from the sediment.'
+        ],
+        points: [
+          { title: 'A carbon store', text: 'They cover about 0.1–0.2% of the ocean floor, yet are estimated to bury about 10% of the organic carbon that settles in marine sediments each year.' },
+          { title: 'A nursery for fish', text: 'Herring glue their eggs to plants on the seabed, and young fish hide among the leaves from predators.' },
+          { title: 'Clearer water', text: 'The leaves slow waves and currents, the roots bind the sand, and the meadow locks nitrogen and phosphorus into the seabed.' }
+        ],
+        source: 'Fourqurean et al. 2012; Kanstinger et al. 2018; Moksnes et al. 2021'
+      },
+      {
+        id: 'loss',
+        kicker: 'Losses',
+        title: 'How the meadows disappeared',
+        text: [
+          'Before the 1950s meadows covered most of inner Puck Bay, about 100 km²; by 1987 16 km² were left. In Denmark a seagrass disease destroyed a large part of the meadows in the 1930s; today a model gives them about 2,200 km² of possible range against about 7,000 km² in the past.',
+          'Meadows also end shallower: on Denmark’s open coasts they reached 7 m on average (1880–1930), today 4.3–5.4 m. Worldwide, close to 30% of known seagrass has disappeared since 1879.'
+        ],
+        fact: { value: '−84%', label: 'of the meadows in inner Puck Bay from the 1950s to 1987' },
+        source: 'Węsławski et al. 2013; Staehr et al. 2019; Boström et al. 2014; Waycott et al. 2009'
+      },
+      {
+        id: 'pressures',
+        kicker: 'Threats',
+        title: 'Protected on paper',
+        text: [
+          'What meadows lack most is light. Nitrogen and phosphorus from fields and sewage feed algae that cloud the water and overgrow the leaves. In HELCOM’s assessment of 2016–2021, chlorophyll, the measure of blooms, was in good status only in the Kattegat and Kiel Bay.',
+          'On top of that, bottom trawling, dredging, anchors and propellers tear up the seabed. Protected areas cover about 16.5% of the Baltic (the target is 30%), but many lack measures that would really protect the seabed.'
+        ],
+        fact: { value: '16.5%', label: 'of the Baltic in protected areas; the 2030 target is 30%' },
+        source: 'HELCOM, State of the Baltic Sea 2023'
+      },
+      {
+        id: 'recovery',
+        kicker: 'Recovery',
+        title: 'How meadows come back',
+        text: [
+          'First the cause has to go. In Puck Bay, once the water became cleaner, the meadows grew back on their own: by 2009 there were about 48 km² again. Such a return needs a meadow nearby to send rhizomes and seeds, and a calm seabed.',
+          'Where meadows are gone entirely, divers plant shoots from donor meadows. In a worldwide review of 1,786 trials about 37% survived; large plantings, sites freed of past threats and healthy meadows nearby did better.'
+        ],
+        fact: { value: '16 → 48 km²', label: 'of meadows in Puck Bay in 1987 and in 2009' },
+        source: 'Węsławski et al. 2013; van Katwijk et al. 2016'
+      },
+      {
+        id: 'map',
+        kicker: 'The map',
+        title: 'What this map shows',
+        text: []
       }
     ],
-    threatTitle: 'What threatens them?',
-    threat:
-      'Above all, a lack of light. Nitrogen and phosphorus from fields and sewage feed algae that cloud the water and smother the seabed. Before the 1950s meadows covered most of inner Puck Bay (about 100 km²); by 1987 only 16 km² was left. Worldwide, close to 30% of known seagrass has disappeared since 1879.',
-    helpTitle: 'What can help?',
-    help: 'Meadows can come back: in 2009 Puck Bay had about 48 km² again. Cleaner water would do the most: the more light reaches the seabed, the deeper plants can grow. If the whole Baltic reached the water clarity set by HELCOM, our model gives charophytes and other rooted plants about {gain} km² more seabed with the conditions to grow. Sparing the seabed helps too: less dredging, anchoring and trawling.',
-    map: 'This map shows where seagrass grows in the Baltic today, where it grew in the past and where it has the conditions to grow.',
+    viewNotes: {
+      history: 'records before 2000 (GBIF) next to HELCOM HOLAS 3 observations, with a divider between them.',
+      baltic: 'where the seabed has the conditions for seagrass and charophytes in HELCOM’s definitions.',
+      sites: 'ten 20×20 km frames where we measure seabed vegetation each year from Sentinel-2 images.',
+      numbers: 'meadow growth, carbon, nitrogen and phosphorus buried in the seabed, the validation and a clean-water scenario.'
+    },
+    legend: {
+      now: 'seagrass today (HOLAS 3)',
+      then: 'records before 2000 (GBIF)',
+      chara: 'charophytes (HOLAS 3)',
+      cond: 'seabed with conditions for seagrass (model)',
+      fresh: 'too fresh for seagrass'
+    },
+    mapLabels: { puck: 'Puck Bay', north: 'too fresh for seagrass' },
+    start: 'Start',
+    next: 'Next',
+    prev: 'Back',
+    skip: 'Skip the introduction',
     cta: 'See the map',
-    sources: 'Sources: Fourqurean et al. 2012, Waycott et al. 2009, Węsławski et al. 2013 (after Kruk-Dowgiałło 1991), Kanstinger et al. 2018; full references under Sources.'
+    progress: '{i} of {n}',
+    goTo: 'Card {i}: {title}',
+    onMap: 'On the map',
+    sourceLabel: 'Sources',
+    carousel: 'carousel',
+    slide: 'card',
+    further: 'More on restoring meadows: WWF Baltic Sea Programme, “Restoring Baltic seagrass meadows”.',
+    furtherLink: 'https://storymaps.arcgis.com/stories/7124721ae76c44ee9ad54db82f3eb60b',
+    refs: [
+      { text: 'Boström C. et al. 2014. Distribution, structure and function of Nordic eelgrass (Zostera marina) ecosystems. Aquatic Conservation 24: 410–434', url: 'https://doi.org/10.1002/aqc.2424' },
+      { text: 'Duarte C.M. 1991. Seagrass depth limits. Aquatic Botany 40: 363–377', url: 'https://doi.org/10.1016/0304-3770(91)90081-F' },
+      { text: 'Fourqurean J.W. et al. 2012. Seagrass ecosystems as a globally significant carbon stock. Nature Geoscience 5: 505–509', url: 'https://doi.org/10.1038/ngeo1477' },
+      { text: 'Kanstinger P. et al. 2018. What is left? Macrophyte meadows and Atlantic herring spawning sites in the Greifswalder Bodden. Estuarine, Coastal and Shelf Science 201: 72–81', url: 'https://doi.org/10.1016/j.ecss.2016.03.004' },
+      { text: 'Moksnes P.-O. et al. 2021. Major impacts and societal costs of seagrass loss on sediment carbon and nitrogen stocks. Ecosphere 12: e03658', url: 'https://doi.org/10.1002/ecs2.3658' },
+      { text: 'Staehr P.A. et al. 2019. Habitat model of eelgrass in Danish coastal waters. Frontiers in Marine Science 6: 175', url: 'https://doi.org/10.3389/fmars.2019.00175' },
+      { text: 'van Katwijk M.M. et al. 2016. Global analysis of seagrass restoration: the importance of large-scale planting. Journal of Applied Ecology 53: 567–578', url: 'https://doi.org/10.1111/1365-2664.12562' },
+      { text: 'Waycott M. et al. 2009. Accelerating loss of seagrasses across the globe threatens coastal ecosystems. PNAS 106: 12377–12381', url: 'https://doi.org/10.1073/pnas.0905620106' },
+      { text: 'Węsławski J.M. et al. 2013. Habitat modelling limitations – Puck Bay, Baltic Sea – a case study. Oceanologia 55: 167–183', url: 'https://doi.org/10.5697/oc.55-1.167' },
+      { text: 'HELCOM 2023. State of the Baltic Sea. Third HELCOM holistic assessment 2016–2021 (HOLAS 3)', url: 'https://helcom.fi/post_type_publ/holas3_sobs/' },
+      { text: 'HELCOM Map and Data Service: HOLAS 3, HELCOM HUB, Red List', url: 'https://maps.helcom.fi/website/mapservice/' }
+    ]
   }
 };

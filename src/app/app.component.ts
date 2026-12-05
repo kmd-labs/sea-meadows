@@ -38,6 +38,7 @@ import { KeyNumbersComponent, KeyNumbersKind } from './features/popups/key-numbe
 import { InfoTipComponent } from './shared/info-tip.component';
 import { ScrollFadeDirective } from './shared/scroll-fade.directive';
 import { EntryComponent } from './entry/entry.component';
+import { YearLineComponent } from './features/charts/year-line.component';
 import { LookService } from './core/look';
 
 const PLAY_MS = 1600;
@@ -59,6 +60,7 @@ const PLAY_MS = 1600;
     InfoTipComponent,
     ScrollFadeDirective,
     EntryComponent,
+    YearLineComponent,
     NumbersComponent
   ],
   templateUrl: './app.component.html',

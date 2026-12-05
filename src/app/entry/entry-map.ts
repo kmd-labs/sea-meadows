@@ -1,13 +1,18 @@
 /**
- * The entry screen's map of the Baltic (tools/pipeline/entry_map.py): the sea's outline and the centres of the 5 km
- * squares with seagrass, today (HOLAS 3) and before 2000 (GBIF). Drawn twice: in ink on paper for Atlas and in neon
- * on a night ground for Midnight, each on its own canvas; the screen shows the two side by side.
+ * The entry screen's map of the Baltic (tools/pipeline/entry_map.py): the sea's outline and centres of squares with
+ * seagrass today (HOLAS 3) and before 2000 (GBIF), with charophytes (HOLAS 3), with seabed where seagrass has the
+ * conditions to grow (the model), and the northern basins too fresh for it. Drawn twice, in ink on paper for Atlas and
+ * in neon on a night ground for Midnight, each on its own canvas; the screen shows the two side by side. Each card of
+ * the introduction picks a scene: which of these layers show, and which stand out.
  */
 export interface EntryMapData {
   sea: [number, number][][];
+  fresh: [number, number][][];
   now: [number, number][];
   doubt: [number, number][];
   then: [number, number][];
+  chara: [number, number][];
+  cond: [number, number][];
 }
 
 /** Where the map may sit, in CSS px from the edges of the screen. */
@@ -17,6 +22,21 @@ export interface Insets {
   bottom: number;
   left: number;
 }
+
+/** The layers of a scene: 1 stands out, 0.25 stays faintly in the back, 0 is left out. */
+export interface Scene {
+  now: number;
+  then: number;
+  chara: number;
+  cond: number;
+  fresh: number;
+  /** A ring around one place, with its name, e.g. Puck Bay. */
+  ring?: { at: [number, number]; label: string };
+  /** A name written on the map, e.g. over the too fresh north. */
+  label?: { at: [number, number]; text: string };
+}
+
+export const SCENE_ALL: Scene = { now: 1, then: 1, chara: 0, cond: 0, fresh: 0 };
 
 /** Web Mercator (0–1) to CSS px: x · k + ox. */
 interface Fit {
@@ -40,34 +60,58 @@ const flat = (pts: [number, number][]) => {
 const PAPER = {
   sea: '#dfe8f2',
   coast: 'rgba(64, 96, 136, 0.38)',
-  then: 'rgba(59, 125, 224, 0.7)',
-  now: 'rgba(0, 150, 118, 0.92)',
-  doubt: 'rgba(0, 150, 118, 0.3)'
+  then: '59, 125, 224',
+  now: '0, 150, 118',
+  doubt: 'rgba(0, 150, 118, 0.3)',
+  chara: '106, 76, 226',
+  cond: '0, 150, 118',
+  fresh: 'rgba(196, 150, 84, 0.2)',
+  freshLine: 'rgba(160, 112, 40, 0.55)',
+  ink: '#1f2a3a',
+  halo: 'rgba(245, 247, 251, 0.92)',
+  ring: '#d37400'
 };
 
 const NIGHT = {
   sea: '#08121f',
   coast: 'rgba(88, 196, 255, 0.42)',
   coastGlow: 'rgba(56, 170, 255, 0.55)',
-  then: '#cfe6ff',
-  thenGlow: 'rgba(64, 150, 255, 0.95)',
-  now: '#d9fff0',
-  nowGlow: 'rgba(24, 245, 170, 0.95)',
-  doubt: 'rgba(24, 245, 170, 0.28)'
+  then: '207, 230, 255',
+  thenGlow: '64, 150, 255',
+  now: '217, 255, 240',
+  nowGlow: '24, 245, 170',
+  doubt: 'rgba(24, 245, 170, 0.28)',
+  chara: '228, 216, 255',
+  charaGlow: '150, 110, 255',
+  cond: '24, 245, 170',
+  fresh: 'rgba(255, 186, 96, 0.09)',
+  freshLine: 'rgba(255, 186, 96, 0.5)',
+  ink: '#e8f1ff',
+  halo: 'rgba(8, 18, 31, 0.9)',
+  ring: '#ffb347'
 };
 
 export class EntryMap {
   private readonly sea: Float64Array[];
+  private readonly fresh: Float64Array[];
   private readonly now: Float64Array;
   private readonly doubt: Float64Array;
   private readonly then: Float64Array;
+  private readonly chara: Float64Array;
+  private readonly cond: Float64Array;
   private readonly box: [number, number, number, number];
 
-  constructor(d: EntryMapData) {
+  constructor(
+    d: EntryMapData,
+    private readonly font: string
+  ) {
     this.sea = d.sea.map(flat);
+    this.fresh = (d.fresh ?? []).map(flat);
     this.now = flat(d.now);
     this.doubt = flat(d.doubt);
     this.then = flat(d.then);
+    this.chara = flat(d.chara ?? []);
+    this.cond = flat(d.cond ?? []);
     const b: [number, number, number, number] = [Infinity, Infinity, -Infinity, -Infinity];
     for (const r of this.sea)
       for (let i = 0; i < r.length; i += 2) {
@@ -86,12 +130,12 @@ export class EntryMap {
   }
 
   /** Paper and night, both for a screen of w × h CSS px with the map inside the insets. */
-  draw(paper: HTMLCanvasElement, night: HTMLCanvasElement, glow: HTMLCanvasElement, w: number, h: number, inset: Insets) {
+  draw(paper: HTMLCanvasElement, night: HTMLCanvasElement, glow: HTMLCanvasElement, w: number, h: number, inset: Insets, scene = SCENE_ALL) {
     const f = this.fit(w, h, inset);
     // dots grow with the map, within limits
     const r = Math.min(2.6, Math.max(1.1, f.k / 7000));
-    this.paper(this.ctx(paper, w, h), f, r);
-    this.night(this.ctx(night, w, h), this.ctx(glow, w, h), f, r);
+    this.paper(this.ctx(paper, w, h), f, r, scene);
+    this.night(this.ctx(night, w, h), this.ctx(glow, w, h), f, r, scene);
   }
 
   private fit(w: number, h: number, inset: Insets): Fit {
@@ -116,9 +160,9 @@ export class EntryMap {
     return x;
   }
 
-  private seaPath(f: Fit) {
+  private path(rings: Float64Array[], f: Fit) {
     const p = new Path2D();
-    for (const r of this.sea) {
+    for (const r of rings) {
       p.moveTo(r[0] * f.k + f.ox, r[1] * f.k + f.oy);
       for (let i = 2; i < r.length; i += 2) p.lineTo(r[i] * f.k + f.ox, r[i + 1] * f.k + f.oy);
       p.closePath();
@@ -137,53 +181,136 @@ export class EntryMap {
     x.fill();
   }
 
-  private paper(x: CanvasRenderingContext2D, f: Fit, r: number) {
-    const sea = this.seaPath(f);
+  private at(f: Fit, [lng, lat]: [number, number]): [number, number] {
+    return [mercX(lng) * f.k + f.ox, mercY(lat) * f.k + f.oy];
+  }
+
+  /** The fresh north: a tint with a dashed edge. */
+  private freshArea(x: CanvasRenderingContext2D, f: Fit, fill: string, line: string, a: number) {
+    if (!a || !this.fresh.length) return;
+    const p = this.path(this.fresh, f);
+    x.globalAlpha = a;
+    x.fillStyle = fill;
+    x.fill(p, 'evenodd');
+    x.setLineDash([4, 3]);
+    x.strokeStyle = line;
+    x.lineWidth = 1;
+    x.stroke(p);
+    x.setLineDash([]);
+    x.globalAlpha = 1;
+  }
+
+  /** Names and the ring, over everything, with a halo so they read on any ground. */
+  private notes(x: CanvasRenderingContext2D, f: Fit, scene: Scene, c: typeof PAPER | typeof NIGHT) {
+    x.font = `600 12px ${this.font}`;
+    x.textBaseline = 'middle';
+    x.lineJoin = 'round';
+    const write = (text: string, px: number, py: number, align: CanvasTextAlign) => {
+      x.textAlign = align;
+      x.strokeStyle = c.halo;
+      x.lineWidth = 4;
+      x.strokeText(text, px, py);
+      x.fillStyle = c.ink;
+      x.fillText(text, px, py);
+    };
+    if (scene.ring) {
+      const [px, py] = this.at(f, scene.ring.at);
+      const rr = Math.max(9, f.k / 2600);
+      x.strokeStyle = c.ring;
+      x.lineWidth = 2;
+      x.beginPath();
+      x.arc(px, py, rr, 0, Math.PI * 2);
+      x.stroke();
+      write(scene.ring.label, px + rr + 6, py, 'left');
+    }
+    if (scene.label) {
+      const [px, py] = this.at(f, scene.label.at);
+      write(scene.label.text, px, py, 'center');
+    }
+  }
+
+  private paper(x: CanvasRenderingContext2D, f: Fit, r: number, s: Scene) {
+    const sea = this.path(this.sea, f);
     x.fillStyle = PAPER.sea;
     x.fill(sea, 'evenodd');
     x.strokeStyle = PAPER.coast;
     x.lineWidth = 0.8;
     x.lineJoin = 'round';
     x.stroke(sea);
-    x.fillStyle = PAPER.then;
-    this.dots(x, this.then, f, r * 0.8);
-    x.fillStyle = PAPER.doubt;
-    this.dots(x, this.doubt, f, r);
-    x.fillStyle = PAPER.now;
-    this.dots(x, this.now, f, r);
+    this.freshArea(x, f, PAPER.fresh, PAPER.freshLine, s.fresh);
+    if (s.cond) {
+      x.fillStyle = `rgba(${PAPER.cond}, ${0.22 * s.cond})`;
+      this.dots(x, this.cond, f, r * 1.6);
+    }
+    if (s.chara) {
+      x.fillStyle = `rgba(${PAPER.chara}, ${0.7 * s.chara})`;
+      this.dots(x, this.chara, f, r * 0.9);
+    }
+    if (s.then) {
+      x.fillStyle = `rgba(${PAPER.then}, ${0.85 * s.then})`;
+      this.dots(x, this.then, f, r * 0.95);
+    }
+    if (s.now) {
+      if (s.now === 1) {
+        x.fillStyle = PAPER.doubt;
+        this.dots(x, this.doubt, f, r);
+      }
+      x.fillStyle = `rgba(${PAPER.now}, ${0.92 * s.now})`;
+      this.dots(x, this.now, f, r);
+    }
+    this.notes(x, f, s, PAPER);
   }
 
-  private night(x: CanvasRenderingContext2D, g: CanvasRenderingContext2D, f: Fit, r: number) {
-    const sea = this.seaPath(f);
+  private night(x: CanvasRenderingContext2D, g: CanvasRenderingContext2D, f: Fit, r: number, s: Scene) {
+    const sea = this.path(this.sea, f);
     x.fillStyle = NIGHT.sea;
     x.fill(sea, 'evenodd');
     x.strokeStyle = NIGHT.coast;
     x.lineWidth = 0.8;
     x.lineJoin = 'round';
     x.stroke(sea);
-    x.fillStyle = NIGHT.doubt;
-    this.dots(x, this.doubt, f, r);
-    x.fillStyle = NIGHT.then;
-    this.dots(x, this.then, f, r * 0.7);
-    x.fillStyle = NIGHT.now;
-    this.dots(x, this.now, f, r * 0.8);
+    this.freshArea(x, f, NIGHT.fresh, NIGHT.freshLine, s.fresh);
+    if (s.cond) {
+      x.fillStyle = `rgba(${NIGHT.cond}, ${0.16 * s.cond})`;
+      this.dots(x, this.cond, f, r * 1.6);
+    }
+    if (s.now === 1) {
+      x.fillStyle = NIGHT.doubt;
+      this.dots(x, this.doubt, f, r);
+    }
+    const plain: [number, Float64Array, string, number][] = [
+      [s.chara, this.chara, NIGHT.chara, 0.75],
+      [s.then, this.then, NIGHT.then, 0.7],
+      [s.now, this.now, NIGHT.now, 0.8]
+    ];
+    for (const [a, pts, rgb, k] of plain) {
+      if (!a) continue;
+      x.fillStyle = `rgba(${rgb}, ${a})`;
+      this.dots(x, pts, f, r * k);
+    }
 
-    // the glow, on its own layer (it flickers on like a neon tube): the coast faintly, the meadows brightly
+    // the glow, on its own layer (it flickers on like a neon tube): the coast faintly, the layers that stand out brightly
     g.globalCompositeOperation = 'lighter';
     g.shadowColor = NIGHT.coastGlow;
     g.shadowBlur = 6;
     g.strokeStyle = NIGHT.coastGlow;
     g.lineWidth = 0.6;
     g.stroke(sea);
-    g.shadowColor = NIGHT.thenGlow;
-    g.shadowBlur = r * 5;
-    g.fillStyle = NIGHT.thenGlow;
-    this.dots(g, this.then, f, r * 0.9);
-    g.shadowColor = NIGHT.nowGlow;
-    g.shadowBlur = r * 6;
-    g.fillStyle = NIGHT.nowGlow;
-    this.dots(g, this.now, f, r);
+    const glowing: [number, Float64Array, string, number, number][] = [
+      [s.chara, this.chara, NIGHT.charaGlow, 0.8, 5],
+      [s.then, this.then, NIGHT.thenGlow, 0.9, 5],
+      [s.now, this.now, NIGHT.nowGlow, 1, 6]
+    ];
+    for (const [a, pts, rgb, k, blur] of glowing) {
+      if (a < 1) continue;
+      g.shadowColor = `rgba(${rgb}, 0.95)`;
+      g.shadowBlur = r * blur;
+      g.fillStyle = `rgba(${rgb}, 0.95)`;
+      this.dots(g, pts, f, r * k);
+    }
     g.shadowBlur = 0;
     g.shadowColor = 'transparent';
+    g.globalCompositeOperation = 'source-over';
+    this.notes(g, f, s, NIGHT);
   }
 }

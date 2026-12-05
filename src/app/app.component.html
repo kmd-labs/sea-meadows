@@ -204,6 +204,7 @@
                   </div>
                 </div>
                 <div class="timeline__slider" [class.timeline__slider--off]="state.siteLayer() === 'periods'">
+                  <app-year-line></app-year-line>
                   <app-timeline-slider
                     [min]="YEARS[0]"
                     [max]="YEARS[YEARS.length - 1]"

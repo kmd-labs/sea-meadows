@@ -245,6 +245,11 @@ export const PL: Dict = {
     noData: 'brak sceny',
     trend: 'Trend Theila–Sena ({n} lat wiarygodnych): {slope} pp/rok · Spearman ρ = {rho}, p = {p}'
   },
+  yearLine: {
+    aria: 'Porośnięte dno w ramce {site}, rok po roku: {values}.',
+    tip: '{year}: porośnięte {ha} ha ({pct}% strefy) · progi 0,5–0,7: {range} ha · {quality}',
+    weak: 'poza trendem'
+  },
   table: {
     title: 'Dane roczne',
     year: 'Rok',
@@ -362,28 +367,155 @@ export const PL: Dict = {
   },
   primer: {
     view: 'O łąkach morskich',
-    kicker: 'Łąki morskie Bałtyku',
-    title: 'Łąki, których nie widać z brzegu',
-    lead: 'Kilka metrów pod powierzchnią, na piaszczystym dnie, rosną łąki trawy morskiej. To nie glony, lecz rośliny kwiatowe: kwitną i wydają nasiona pod wodą. W Bałtyku żyją na granicy swoich możliwości, bo woda jest tu słonawa, a często też mętna.',
-    whyTitle: 'Dlaczego są ważne?',
-    why: [
+    slides: [
       {
-        title: 'Magazyn węgla',
-        text: 'Zajmują ok. 0,1–0,2% dna oceanów, a według szacunków zakopują ok. 10% węgla organicznego, który co roku trafia do osadów morskich.'
+        id: 'cover',
+        kicker: 'Łąki morskie Bałtyku',
+        title: 'Łąki, których nie widać z brzegu',
+        text: [
+          'Kilka metrów pod powierzchnią, na piaszczystym dnie, rosną łąki trawy morskiej. W Bałtyku żyją na granicy swoich możliwości: woda jest tu słonawa, często mętna, a na północy już za słodka.',
+          'Dziesięć krótkich kart: czym są te łąki, czego potrzebują, dlaczego znikają i jak wracają. Mapa zmienia się razem z kartami.'
+        ]
       },
-      { title: 'Żłobek dla ryb', text: 'Śledź przykleja ikrę do roślin dna, a młode ryby chowają się między liśćmi przed drapieżnikami.' },
       {
-        title: 'Czystsza woda, spokojniejszy brzeg',
-        text: 'Liście wyhamowują fale i prądy, korzenie wiążą piasek, a łąka zatrzymuje w dnie azot i fosfor.'
+        id: 'what',
+        kicker: 'Czym jest łąka morska',
+        title: 'Trawa, która kwitnie pod wodą',
+        text: [
+          'Trawa morska (Zostera marina) to roślina kwiatowa, nie glon. Ma korzenie i kłącza, które wiążą piasek, i wąskie liście jak wstążki. Kwitnie i wydaje nasiona pod wodą, a kłączami rozrasta się w gęste łąki. Na zachodzie Bałtyku rośnie też drobna trawa morska (Zostera noltei).',
+          'Bałtyckie łąki bywają mieszane: obok trawy morskiej rosną rośliny słodkowodnego pochodzenia, jak rdestnice, zamętnica i rupia. Na północy trawa morska rzadko kwitnie, a jej nasiona nie dojrzewają; trwa dzięki kłączom.'
+        ],
+        fact: { value: '800–1600 lat', label: 'tyle mogą mieć klony trawy morskiej w szkierach Finlandii' },
+        source: 'Boström i in. 2014'
+      },
+      {
+        id: 'chara',
+        kicker: 'Ramienice',
+        title: 'Łąki z glonów, które wyglądają jak rośliny',
+        text: [
+          'Ramienice to zielenice o budowie rośliny: mają łodyżkę z okółkami „ramion” i trzymają się dna chwytnikami zamiast korzeni. Wiele z nich pokrywa się warstewką węglanu wapnia, stąd angielska nazwa stoneworts.',
+          'Większość gatunków pochodzi z wód słodkich. W Bałtyku tworzą łąki tam, gdzie woda jest najsłodsza i najspokojniejsza: w płytkich zatokach, zalewach i na północy. Część z nich trafiła na Czerwoną listę HELCOM.'
+        ],
+        fact: { value: '51 825', label: 'komórek 1 km z ramienicami w Zatoce Botnickiej' },
+        source: 'HELCOM HOLAS 3; Czerwona lista HELCOM'
+      },
+      {
+        id: 'needs',
+        kicker: 'Warunki',
+        title: 'Czego potrzebuje łąka morska',
+        text: ['Jasne kropki na mapie to dno, które według modelu tej strony spełnia warunki HELCOM dla łąk morskich.'],
+        points: [
+          { title: 'Światła', text: 'Do dna musi docierać średnio ok. 11% światła z powierzchni. W mętnej wodzie łąka kończy się płycej.' },
+          { title: 'Soli', text: 'To roślina morska. W Bałtyku dochodzi do ok. 5–6 PSU; HELCOM wyznacza jej siedliska powyżej 6 PSU.' },
+          { title: 'Miękkiego dna', text: 'Piasku lub mułu, w którym zakorzenią się kłącza; w Bałtyku zwykle na głębokości 1–8 m.' },
+          { title: 'Spokoju', text: 'Osłony od silnych fal i lodu oraz dna, którego nie rozrywają trałowanie, pogłębianie i kotwice.' }
+        ],
+        source: 'Duarte 1991; Boström i in. 2014; HELCOM HUB'
+      },
+      {
+        id: 'north',
+        kicker: 'Północ',
+        title: 'Dlaczego nie ma ich na północy',
+        text: [
+          'Bałtyk to słona woda z Morza Północnego rozcieńczana przez rzeki. Przy płytkim dnie Kattegatu ma ok. 24 PSU, w Basenie Arkońskim ok. 9, w Basenie Gotlandzkim ok. 6, w Morzu Botnickim ok. 5, a na północnym krańcu Zatoki Botnickiej ok. 2.',
+          'Najdalej na północ trawę morską znaleziono w szkierach Raumy w Finlandii, przy 5,6 PSU. Dalej woda jest dla niej za słodka, a zimą lód skuwa płytkie dno. Północ nie jest jednak pusta: łąki tworzą tam ramienice, rdestnice i inne rośliny słodkowodne.'
+        ],
+        fact: { value: '61° N', label: 'najdalej na północ znaleziona trawa morska w Bałtyku' },
+        source: 'mediany zasolenia dna do 10 m wg danych HELCOM; Boström i in. 2014'
+      },
+      {
+        id: 'why',
+        kicker: 'Znaczenie',
+        title: 'Dlaczego są ważne',
+        text: [
+          'Gdy łąka znika, oddaje to, co zgromadziła: na zachodnim wybrzeżu Szwecji z każdego hektara utraconej łąki uwolniło się z osadu ok. 60 t węgla i 6,6 t azotu.'
+        ],
+        points: [
+          { title: 'Magazyn węgla', text: 'Zajmują ok. 0,1–0,2% dna oceanów, a według szacunków zakopują ok. 10% węgla organicznego, który co roku trafia do osadów morskich.' },
+          { title: 'Żłobek dla ryb', text: 'Śledź przykleja ikrę do roślin dna, a młode ryby chowają się między liśćmi przed drapieżnikami.' },
+          { title: 'Czystsza woda', text: 'Liście wyhamowują fale i prądy, korzenie wiążą piasek, a łąka zatrzymuje w dnie azot i fosfor.' }
+        ],
+        source: 'Fourqurean i in. 2012; Kanstinger i in. 2018; Moksnes i in. 2021'
+      },
+      {
+        id: 'loss',
+        kicker: 'Straty',
+        title: 'Jak łąki znikały',
+        text: [
+          'Przed latami 50. łąki pokrywały większość wewnętrznej Zatoki Puckiej, ok. 100 km²; w 1987 r. zostało ich 16 km². W Danii w latach 30. choroba trawy morskiej zniszczyła ogromną część łąk; dziś model daje im ok. 2200 km² możliwego zasięgu wobec ok. 7000 km² dawniej.',
+          'Łąki schodzą też płycej: na otwartych wybrzeżach Danii sięgały średnio do 7 m (1880–1930), a dziś do 4,3–5,4 m. Na świecie od 1879 r. zniknęło blisko 30% znanych łąk.'
+        ],
+        fact: { value: '−84%', label: 'łąk w wewnętrznej Zatoce Puckiej od lat 50. do 1987 r.' },
+        source: 'Węsławski i in. 2013; Staehr i in. 2019; Boström i in. 2014; Waycott i in. 2009'
+      },
+      {
+        id: 'pressures',
+        kicker: 'Zagrożenia',
+        title: 'Chronione na papierze',
+        text: [
+          'Łąkom najbardziej brakuje światła. Azot i fosfor z pól i ścieków karmią glony, które mącą wodę i zarastają liście. W ocenie HELCOM za lata 2016–2021 chlorofil, miara zakwitów, był w dobrym stanie tylko w Kattegacie i Zatoce Kilońskiej.',
+          'Do tego dno rozrywają trałowanie denne, pogłębianie, kotwice i śruby łodzi. Obszary chronione zajmują ok. 16,5% Bałtyku (cel to 30%), ale w wielu z nich brakuje działań, które naprawdę chroniłyby dno.'
+        ],
+        fact: { value: '16,5%', label: 'Bałtyku w obszarach chronionych; cel na 2030 r. to 30%' },
+        source: 'HELCOM, State of the Baltic Sea 2023'
+      },
+      {
+        id: 'recovery',
+        kicker: 'Powrót',
+        title: 'Jak łąki wracają',
+        text: [
+          'Najpierw trzeba usunąć przyczynę. W Zatoce Puckiej, gdy woda stała się czystsza, łąki odrosły same: w 2009 r. było ich znów ok. 48 km². Taki powrót wymaga pobliskiej łąki, z której przyjdą kłącza i nasiona, oraz spokojnego dna.',
+          'Gdzie łąki zniknęły całkiem, nurkowie sadzą pędy z łąk-dawców. W światowym przeglądzie 1786 prób przetrwało ok. 37%; lepiej wypadały duże nasadzenia, miejsca bez dawnych zagrożeń i bliskość zdrowych łąk.'
+        ],
+        fact: { value: '16 → 48 km²', label: 'łąki w Zatoce Puckiej w 1987 i w 2009 r.' },
+        source: 'Węsławski i in. 2013; van Katwijk i in. 2016'
+      },
+      {
+        id: 'map',
+        kicker: 'Mapa',
+        title: 'Co pokazuje ta mapa',
+        text: []
       }
     ],
-    threatTitle: 'Co im zagraża?',
-    threat:
-      'Przede wszystkim brak światła. Azot i fosfor z pól i ścieków karmią glony, które mącą wodę i zarastają dno. Przed latami 50. łąki pokrywały większość wewnętrznej Zatoki Puckiej (ok. 100 km²), a w 1987 r. zostało ich 16 km². Na świecie od 1879 r. zniknęło blisko 30% znanych łąk.',
-    helpTitle: 'Co może pomóc?',
-    help: 'Łąki potrafią wracać: w 2009 r. w Zatoce Puckiej było ich znów ok. 48 km². Najwięcej da czystsza woda: im jaśniej przy dnie, tym głębiej mogą schodzić rośliny. Gdyby cały Bałtyk osiągnął przejrzystość wyznaczoną przez HELCOM, ramienicom i innym roślinom zakorzenionym przybyłoby według naszego modelu ok. {gain} km² dna z warunkami do wzrostu. Pomaga też oszczędzanie dna: mniej pogłębiania, kotwiczenia i trałowania.',
-    map: 'Ta mapa pokazuje, gdzie łąki morskie rosną w Bałtyku dziś, gdzie rosły dawniej i gdzie mają warunki, by rosnąć.',
+    viewNotes: {
+      history: 'rekordy sprzed 2000 r. (GBIF) obok obserwacji HELCOM HOLAS 3, z suwakiem między nimi.',
+      baltic: 'gdzie dno ma warunki dla łąk morskich i ramienic według definicji HELCOM.',
+      sites: 'dziesięć ramek 20×20 km, w których co roku liczymy roślinność dna ze zdjęć Sentinel-2.',
+      numbers: 'wzrost łąk, węgiel, azot i fosfor zakopane w dnie, weryfikacja i scenariusz czystej wody.'
+    },
+    legend: {
+      now: 'łąki morskie dziś (HOLAS 3)',
+      then: 'rekordy sprzed 2000 r. (GBIF)',
+      chara: 'ramienice (HOLAS 3)',
+      cond: 'dno z warunkami dla łąk (model)',
+      fresh: 'za słodko dla trawy morskiej'
+    },
+    mapLabels: { puck: 'Zatoka Pucka', north: 'za słodko dla trawy morskiej' },
+    start: 'Zacznij',
+    next: 'Dalej',
+    prev: 'Wstecz',
+    skip: 'Pomiń wstęp',
     cta: 'Zobacz mapę',
-    sources: 'Źródła: Fourqurean i in. 2012, Waycott i in. 2009, Węsławski i in. 2013 (za Kruk-Dowgiałło 1991), Kanstinger i in. 2018; pełne odnośniki w „Źródłach”.'
+    progress: '{i} z {n}',
+    goTo: 'Karta {i}: {title}',
+    onMap: 'Na mapie',
+    sourceLabel: 'Źródła',
+    carousel: 'karuzela',
+    slide: 'karta',
+    further: 'Więcej o odbudowie łąk: WWF Baltic Sea Programme, „Restoring Baltic seagrass meadows”.',
+    furtherLink: 'https://storymaps.arcgis.com/stories/7124721ae76c44ee9ad54db82f3eb60b',
+    refs: [
+      { text: 'Boström C. i in. 2014. Distribution, structure and function of Nordic eelgrass (Zostera marina) ecosystems. Aquatic Conservation 24: 410–434', url: 'https://doi.org/10.1002/aqc.2424' },
+      { text: 'Duarte C.M. 1991. Seagrass depth limits. Aquatic Botany 40: 363–377', url: 'https://doi.org/10.1016/0304-3770(91)90081-F' },
+      { text: 'Fourqurean J.W. i in. 2012. Seagrass ecosystems as a globally significant carbon stock. Nature Geoscience 5: 505–509', url: 'https://doi.org/10.1038/ngeo1477' },
+      { text: 'Kanstinger P. i in. 2018. What is left? Macrophyte meadows and Atlantic herring spawning sites in the Greifswalder Bodden. Estuarine, Coastal and Shelf Science 201: 72–81', url: 'https://doi.org/10.1016/j.ecss.2016.03.004' },
+      { text: 'Moksnes P.-O. i in. 2021. Major impacts and societal costs of seagrass loss on sediment carbon and nitrogen stocks. Ecosphere 12: e03658', url: 'https://doi.org/10.1002/ecs2.3658' },
+      { text: 'Staehr P.A. i in. 2019. Habitat model of eelgrass in Danish coastal waters. Frontiers in Marine Science 6: 175', url: 'https://doi.org/10.3389/fmars.2019.00175' },
+      { text: 'van Katwijk M.M. i in. 2016. Global analysis of seagrass restoration: the importance of large-scale planting. Journal of Applied Ecology 53: 567–578', url: 'https://doi.org/10.1111/1365-2664.12562' },
+      { text: 'Waycott M. i in. 2009. Accelerating loss of seagrasses across the globe threatens coastal ecosystems. PNAS 106: 12377–12381', url: 'https://doi.org/10.1073/pnas.0905620106' },
+      { text: 'Węsławski J.M. i in. 2013. Habitat modelling limitations – Puck Bay, Baltic Sea – a case study. Oceanologia 55: 167–183', url: 'https://doi.org/10.5697/oc.55-1.167' },
+      { text: 'HELCOM 2023. State of the Baltic Sea. Third HELCOM holistic assessment 2016–2021 (HOLAS 3)', url: 'https://helcom.fi/post_type_publ/holas3_sobs/' },
+      { text: 'HELCOM Map and Data Service: HOLAS 3, HELCOM HUB, Red List', url: 'https://maps.helcom.fi/website/mapservice/' }
+    ]
   }
 };
