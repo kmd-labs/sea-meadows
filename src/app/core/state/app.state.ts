@@ -50,8 +50,12 @@ export class AppState {
   /** The entry has been passed once in this visit, so it may be closed without a choice. */
   readonly entryDone = signal(false);
 
-  /** Opens the introduction to seagrass meadows again (from the view switcher). */
-  openPrimer() {
+  /** The part of the introduction to open on (its slide id), once; null for the beginning. */
+  readonly primerTarget = signal<'map' | null>(null);
+
+  /** Opens the introduction to seagrass meadows again (from the view switcher), at its beginning or at the guide to the map. */
+  openPrimer(target: 'map' | null = null) {
+    this.primerTarget.set(target);
     this.entry.set('intro');
   }
 

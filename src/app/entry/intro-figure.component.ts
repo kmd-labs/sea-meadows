@@ -19,12 +19,19 @@ export interface IntroPhoto {
 
 export const PHOTOS: Partial<Record<PrimerSlide['id'], IntroPhoto>> = {
   cover: {
-    src: 'assets/img/intro/meadow-brittany.webp',
-    wide: 'assets/img/intro/meadow-brittany-wide.webp',
+    src: 'assets/img/intro/meadow-morbihan.webp',
+    wide: 'assets/img/intro/meadow-morbihan-wide.webp',
     by: 'Olivier Dugornay (Ifremer)',
     license: 'CC BY 4.0',
-    page: 'https://commons.wikimedia.org/wiki/File:Herbier_%C3%A0_zost%C3%A8re_(Zostera_marina)_(Ifremer_00567-67906_-_43875).jpg',
-    pos: '50% 62%'
+    page: 'https://commons.wikimedia.org/wiki/File:Herbier_de_zost%C3%A8res_(Zostera_marina)_(Ifremer_00560-67187_-_21861).jpg',
+    pos: '50% 50%'
+  },
+  curio1: {
+    src: 'assets/img/intro/laeso-roof.webp',
+    by: 'Tomasz Sienicki',
+    license: 'CC BY 3.0',
+    page: 'https://commons.wikimedia.org/wiki/File:Tangtag_paa_Laesoe_2011_ubt-032.JPG',
+    pos: '50% 55%'
   },
   what: {
     src: 'assets/img/intro/meadow-black-sea.webp',
@@ -354,7 +361,7 @@ export class IntroFigureComponent {
     const p = PHOTOS[this.id()];
     if (!p) return null;
     const f = this.i18n.t().primer.figures;
-    const words = f[this.id() as 'cover' | 'what' | 'chara' | 'why' | 'pressures'];
+    const words = f[this.id() as 'cover' | 'what' | 'chara' | 'why' | 'pressures' | 'curio1'];
     return { ...p, license: p.license ?? f.publicDomain, alt: words.alt, caption: words.caption };
   });
 

@@ -59,6 +59,7 @@
   <!-- Step 2, the form of the introduction: cards or one scrolling story; each with a small preview -->
   <section class="formats" [inert]="step() !== 'format'" aria-labelledby="formats-title">
     <div class="formats__in">
+      <p class="formats__kicker">{{ e.formatKicker }}</p>
       <h2 id="formats-title" class="formats__title">{{ e.formatTitle }}</h2>
       <p class="formats__lead">{{ e.formatLead }}</p>
       <div class="formats__row">
@@ -93,7 +94,7 @@
                   <g class="pv__cur">
                     <rect class="pv__card" x="14" y="14" width="84" height="104" rx="7" />
                     <image
-                      href="assets/img/intro/meadow-brittany.webp"
+                      href="assets/img/intro/meadow-morbihan.webp"
                       x="20"
                       y="20"
                       width="72"
@@ -114,7 +115,7 @@
                   <g clip-path="url(#pv-col)">
                     <g class="pv__col">
                       <image
-                        href="assets/img/intro/meadow-brittany.webp"
+                        href="assets/img/intro/meadow-morbihan.webp"
                         x="20"
                         y="20"
                         width="72"
@@ -139,6 +140,9 @@
             <span class="format__kind">
               <lucide-icon [img]="$any(icons.formats[f])" [size]="13"></lucide-icon>
               {{ e.formats[f].kind }}
+              @if ($first) {
+                <em class="format__rec">{{ e.formatRecommended }}</em>
+              }
             </span>
             <span class="format__name">{{ e.formats[f].name }}</span>
             <span class="format__note">{{ e.formats[f].note }}</span>
@@ -165,10 +169,44 @@
     <p class="slide__kicker">{{ s.kicker }}</p>
     <h2 class="slide__title" tabindex="-1">{{ s.title }}</h2>
     @for (para of s.text; track $index) {
-      <p [class.slide__lead]="s.id === 'cover'">{{ para }}</p>
+      <!-- on the choice, its last paragraph (where the story can be found again) comes after the buttons -->
+      @if (s.id !== 'choice' || $index < 2) {
+        <p [class.slide__lead]="s.id === 'cover'">{{ para }}</p>
+      }
     }
-    @if (!photoIds.has(s.id) && s.id !== 'map') {
+    @if (!photoIds.has(s.id) && s.id !== 'map' && s.id !== 'choice') {
       <app-intro-figure [id]="s.id" />
+    }
+
+    @if (s.id === 'choice') {
+      <div class="choices">
+        <button type="button" class="choice" (click)="jump('curio1')">
+          <span class="choice__icon" aria-hidden="true"><lucide-icon [img]="icons.more" [size]="18"></lucide-icon></span>
+          <span class="choice__text">
+            <b>{{ p.choice.more }}</b>
+            <span>{{ p.choice.moreNote }}</span>
+          </span>
+        </button>
+        <button type="button" class="choice choice--guide" (click)="jump('map')">
+          <span class="choice__icon" aria-hidden="true"><lucide-icon [img]="icons.pointer" [size]="18"></lucide-icon></span>
+          <span class="choice__text">
+            <b>{{ p.choice.guide }}</b>
+            <span>{{ p.choice.guideNote }}</span>
+          </span>
+        </button>
+      </div>
+      <p>{{ s.text[2] }}</p>
+    }
+
+    @if (s.id === 'map') {
+      <ul class="views">
+        @for (v of viewKeys; track v) {
+          <li class="views__item">
+            <span class="views__icon" aria-hidden="true"><lucide-icon [img]="icons.views[v]" [size]="16"></lucide-icon></span>
+            <span><b>{{ t.views[v] }}</b> — {{ p.viewNotes[v] }}</span>
+          </li>
+        }
+      </ul>
     }
 
     @if (s.points) {
@@ -195,14 +233,6 @@
     }
 
     @if (s.id === 'map') {
-      <ul class="views">
-        @for (v of viewKeys; track v) {
-          <li class="views__item">
-            <span class="views__icon" aria-hidden="true"><lucide-icon [img]="icons.views[v]" [size]="16"></lucide-icon></span>
-            <span><b>{{ t.views[v] }}</b> — {{ p.viewNotes[v] }}</span>
-          </li>
-        }
-      </ul>
       <a class="further" [href]="p.furtherLink" target="_blank" rel="noopener">
         <span>{{ p.further }}</span>
         <lucide-icon [img]="icons.link" [size]="13" aria-hidden="true"></lucide-icon>
@@ -264,7 +294,7 @@
           </div>
         </div>
 
-        @if (legend().length && step() === 'intro') {
+        @if (legend().length && step() === 'intro' && !plain()) {
           <div class="key" [attr.aria-label]="p.onMap" role="group">
             <span class="key__title">{{ p.onMap }}</span>
             @for (k of legend(); track k.key) {
@@ -341,7 +371,7 @@
                 </button>
               }
               @if (legends()[i]; as keys) {
-                @if (keys.length) {
+                @if (keys.length && s.id !== 'choice' && s.id !== 'map') {
                   <div class="key" [attr.aria-label]="p.onMap" role="group">
                     <span class="key__title">{{ p.onMap }}</span>
                     @for (k of keys; track k.key) {

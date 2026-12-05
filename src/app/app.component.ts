@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, DestroyRef, ElementRef, NgZone, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
-import { LucideAngularModule, LucideIconData, Settings, MapIcon, Satellite, Play, Pause, ChartLine, Table2, BookOpen, Library, Layers, ChartColumnBig, MapPin, ChevronLeft, ChevronRight, History, Gauge, Sprout } from 'lucide-angular';
+import { LucideAngularModule, LucideIconData, Settings, MapIcon, Satellite, Play, Pause, ChartLine, Table2, BookOpen, Library, Layers, ChartColumnBig, MapPin, ChevronLeft, ChevronRight, History, Gauge, Sprout, CircleHelp } from 'lucide-angular';
 import {
   BrandComponent,
   ButtonComponent,
@@ -158,20 +158,22 @@ export class AppComponent implements AfterViewInit {
 
   // ── Header ────────────────────────────────────────────────────────────────
 
-  /** The four views, and last the introduction to seagrass meadows (it opens over the current view). */
-  readonly viewOptions = computed<DropdownOption<View | 'intro'>[]>(() => {
+  /** The four views, and last the story of seagrass meadows and the guide to the map (they open over the current view). */
+  readonly viewOptions = computed<DropdownOption<View | 'intro' | 'guide'>[]>(() => {
     const t = this.i18n.t();
     return [
       { value: 'history', label: t.views.history, icon: History },
       { value: 'baltic', label: t.views.baltic, icon: MapIcon },
       { value: 'sites', label: t.views.sites, icon: Satellite },
       { value: 'numbers', label: t.views.numbers, icon: ChartColumnBig },
-      { value: 'intro', label: t.primer.view, icon: Sprout }
+      { value: 'intro', label: t.primer.view, icon: Sprout },
+      { value: 'guide', label: t.primer.guideView, icon: CircleHelp }
     ];
   });
 
-  pickView(v: View | 'intro') {
+  pickView(v: View | 'intro' | 'guide') {
     if (v === 'intro') this.state.openPrimer();
+    else if (v === 'guide') this.state.openPrimer('map');
     else this.state.view.set(v);
   }
   readonly currentViewIcon = computed(() => this.viewOptions().find(o => o.value === this.state.view())?.icon ?? MapIcon);

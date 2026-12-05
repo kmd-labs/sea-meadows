@@ -371,12 +371,14 @@ export const EN: Dict = {
     lookCurrent: 'current',
     lookChange: 'Change mode',
     formatTitle: 'How would you like to explore seagrass meadows?',
-    formatLead: 'The same story in two forms. You can switch at any time.',
+    formatKicker: 'Choosing the form of the introduction',
+    formatLead: 'This only chooses the form of the introduction: the content is the same. You can return to the story at any time from the view menu, and change the form with the button at the top.',
+    formatRecommended: 'recommended',
     formats: {
       cards: {
         kind: 'Carousel',
         name: 'Cards',
-        note: 'Ten short cards, one after another. Turn them with the buttons, the arrow keys or a swipe.'
+        note: 'A few short cards, one after another. Turn them with the buttons, the arrow keys or a swipe.'
       },
       scroll: {
         kind: 'Scrolling page',
@@ -390,7 +392,8 @@ export const EN: Dict = {
     close: 'Close'
   },
   primer: {
-    view: 'About seagrass meadows',
+    view: 'The story of seagrass meadows',
+    guideView: 'How to use the map',
     slides: [
       {
         id: 'cover',
@@ -398,7 +401,7 @@ export const EN: Dict = {
         title: 'Meadows you cannot see from the shore',
         text: [
           'A few metres below the surface, on sandy seabed, grow meadows of seagrass. In the Baltic they live at the edge of what they can bear: the water is brackish, often murky, and in the north already too fresh.',
-          'Ten short cards: what these meadows are, what they need, why they disappear and how they come back. The map changes with each card.'
+          'A short story: what these meadows are, what they need, why they disappear and how they come back. The map changes along with it.'
         ]
       },
       {
@@ -442,7 +445,7 @@ export const EN: Dict = {
         title: 'Why there are none in the north',
         text: [
           'The Baltic is salt water from the North Sea, diluted by rivers. On the shallow seabed of the Kattegat it has about 24 PSU, in the Arkona Basin about 9, in the Gotland Basin about 6, in the Bothnian Sea about 5, and at the northern end of the Gulf of Bothnia about 2.',
-          'The northernmost seagrass was found in the Rauma archipelago in Finland, at 5.6 PSU. Beyond it the water is too fresh, and in winter ice locks the shallow seabed. Yet the north is not empty: charophytes, pondweeds and other freshwater plants form its meadows.'
+          'The northernmost seagrass was found in the Rauma archipelago in Finland, at 5.6 PSU. That is a little beyond the model’s reach: HELCOM’s conditions (above 6 PSU) end at about 60° N. Beyond it the water is too fresh, and in winter ice locks the shallow seabed. Yet the north is not empty: charophytes, pondweeds and other freshwater plants form its meadows.'
         ],
         fact: { value: '61° N', label: 'the northernmost seagrass found in the Baltic' },
         source: 'median bottom salinity down to 10 m from HELCOM data; Boström et al. 2014'
@@ -495,10 +498,58 @@ export const EN: Dict = {
         source: 'Węsławski et al. 2013; van Katwijk et al. 2016'
       },
       {
+        id: 'choice',
+        kicker: 'What next?',
+        title: 'That was the main story',
+        text: [
+          'You now know the Baltic seagrass meadows: what they are, what they need, why they vanished from the north and how they return.',
+          'You can read on, as a few curiosities are still to come, or go straight to a quick guide to the map, the main part of this app.',
+          'You can come back to this story at any time: it is in the view menu, in the top right corner.'
+        ]
+      },
+      {
+        id: 'curio1',
+        kicker: 'A curiosity',
+        title: 'Houses in seagrass hats',
+        text: [
+          'On the Danish island of Læsø, in the Kattegat, houses were roofed for centuries with eelgrass washed ashore by the sea. Such a roof can be up to one and a half metres thick and weigh several dozen tonnes.',
+          'About 30 of these roofs survive, and the oldest are over 300 years old. According to accounts, the salt the grass soaks up keeps it from rotting.'
+        ],
+        fact: { value: '300+ years', label: 'the age of the oldest eelgrass roofs on Læsø' },
+        source: 'VisitDenmark; Wikipedia, Seaweed roofs on Læsø'
+      },
+      {
+        id: 'curio2',
+        kicker: 'A curiosity',
+        title: 'The plant that returned to the sea',
+        text: [
+          'Seagrass descends from land plants that went back to the sea. It kept its flowers and seeds but lost part of its land equipment: its genome lacks the genes for stomata, the pores through which land plants exchange gases.',
+          'The genome of eelgrass was read in 2016, the first of a marine flowering plant.'
+        ],
+        fact: { value: '2016', label: 'the year the eelgrass genome was read, the first of a marine flowering plant' },
+        source: 'Olsen et al. 2016'
+      },
+      {
+        id: 'curio3',
+        kicker: 'A curiosity',
+        title: 'The pregnant father',
+        text: [
+          'The pipefish, the fish in the photo on one of the earlier cards, has its roles reversed: several females pass their eggs into a closed brood pouch on the male’s tail, and he fertilises them and for several weeks supplies the embryos with oxygen and food.',
+          'It lives among seagrass, and HELCOM notes that the meadows that are its habitat have clearly deteriorated in the Baltic region.'
+        ],
+        fact: { value: 'weeks', label: 'how long a male pipefish carries the embryos in his brood pouch' },
+        source: 'HELCOM Red List: Syngnathus typhle'
+      },
+      {
         id: 'map',
-        kicker: 'The map',
-        title: 'What this map shows',
-        text: []
+        kicker: 'A guide',
+        title: 'How to use the map',
+        text: ['The map is the main part of the app, and a few gestures are enough to read it. You switch between its four views with the menu in the top right corner:'],
+        points: [
+          { title: 'Layers and legend', text: 'The bar at the bottom switches layers on and off. The legend tells what the colours mean, and the (i) sign opens a longer description.' },
+          { title: 'Then and now', text: 'Drag the divider on the map to compare records from before 2000 with today’s observations.' },
+          { title: 'Frames, years and numbers', text: 'In the yearly analyses pick a frame and a year, and “Key numbers” opens the view’s main figures.' }
+        ]
       }
     ],
     viewNotes: {
@@ -514,7 +565,19 @@ export const EN: Dict = {
       cond: 'seabed with conditions for seagrass (model)',
       fresh: 'too fresh for seagrass'
     },
-    mapLabels: { puck: 'Puck Bay', north: 'too fresh for seagrass' },
+    mapLabels: {
+      puck: 'Puck Bay',
+      north: 'too fresh for seagrass',
+      seen: 'northernmost meadow: near Rauma, 61.0° N',
+      model: 'limit of the model’s conditions (> 6 PSU), about 60° N',
+      laeso: 'Læsø'
+    },
+    choice: {
+      more: 'Read on',
+      moreNote: 'Three more curiosities about seagrass meadows.',
+      guide: 'Guide to the map',
+      guideNote: 'How to use the map, in a minute.'
+    },
     start: 'Start',
     next: 'Next',
     prev: 'Back',
@@ -528,8 +591,12 @@ export const EN: Dict = {
       photoBy: 'Photo:',
       publicDomain: 'public domain',
       cover: {
-        alt: 'A half-above, half-below water photo: under a calm surface, a dense seagrass meadow with long green leaves.',
-        caption: 'An eelgrass meadow just below the surface, Lilia beach in Plouguerneau (Brittany).'
+        alt: 'An underwater meadow: long green eelgrass leaves arch through turquoise water.',
+        caption: 'An eelgrass meadow (Zostera marina) in the Gulf of Morbihan (Brittany).'
+      },
+      curio1: {
+        alt: 'A white half-timbered house under a huge, grass-grown eelgrass roof that hangs low over its walls.',
+        caption: 'A house with an eelgrass roof on the island of Læsø (Denmark).'
       },
       what: {
         alt: 'An underwater meadow: dense, narrow seagrass leaves rise from a sandy seabed under greenish water.',
@@ -589,6 +656,9 @@ export const EN: Dict = {
       { text: 'Waycott M. et al. 2009. Accelerating loss of seagrasses across the globe threatens coastal ecosystems. PNAS 106: 12377–12381', url: 'https://doi.org/10.1073/pnas.0905620106' },
       { text: 'Węsławski J.M. et al. 2013. Habitat modelling limitations – Puck Bay, Baltic Sea – a case study. Oceanologia 55: 167–183', url: 'https://doi.org/10.5697/oc.55-1.167' },
       { text: 'HELCOM 2023. State of the Baltic Sea. Third HELCOM holistic assessment 2016–2021 (HOLAS 3)', url: 'https://helcom.fi/post_type_publ/holas3_sobs/' },
+      { text: 'Olsen J.L. et al. 2016. The genome of the seagrass Zostera marina reveals angiosperm adaptation to the sea. Nature 530: 331–335', url: 'https://doi.org/10.1038/nature16548' },
+      { text: 'HELCOM Red List of Baltic Sea species: Syngnathus typhle (broad-nosed pipefish)', url: 'https://helcom.fi/wp-content/uploads/2019/08/HELCOM-Red-List-Syngnathus-typhle.pdf' },
+      { text: 'VisitDenmark: Læsø Tangtage (seaweed roofs)', url: 'https://www.visitdenmark.com/denmark/plan-your-trip/laeso-tangtage-as-gdk1125455' },
       { text: 'HELCOM Map and Data Service: HOLAS 3, HELCOM HUB, Red List', url: 'https://maps.helcom.fi/website/mapservice/' }
     ]
   }

@@ -1,7 +1,9 @@
 import { Component, DestroyRef, ElementRef, afterNextRender, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import {
+  ArrowLeftRight,
   ArrowRight,
+  BookOpen,
   ChartColumnBig,
   ChevronDown,
   ChevronLeft,
@@ -13,6 +15,7 @@ import {
   Layers,
   LucideAngularModule,
   Map as MapIcon,
+  MousePointerClick,
   Palette,
   Satellite,
   ScrollText,
@@ -58,6 +61,11 @@ const still = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-re
 const PUCK: [number, number] = [18.55, 54.72];
 /** Over the Bothnian Sea: the name of the fresh north. */
 const NORTH: [number, number] = [20.0, 62.6];
+/** Læsø, in the Kattegat, ringed on the curiosity about its seaweed roofs. */
+const LAESO: [number, number] = [10.95, 57.27];
+/** The northernmost meadow of HOLAS 3 (the Rauma archipelago) and the northernmost cell with the model's conditions. */
+const NORTHMOST = 61.04;
+const MODEL_LIMIT = 60.02;
 
 /** What the map shows beside each card: the layers that stand out (1), stay faintly in the back (0.25) or are left out. */
 const SCENES: Record<PrimerSlide['id'], (t: Dict['primer']) => Scene> = {
@@ -65,11 +73,26 @@ const SCENES: Record<PrimerSlide['id'], (t: Dict['primer']) => Scene> = {
   what: () => ({ now: 1, then: 0, chara: 0, cond: 0, fresh: 0 }),
   chara: () => ({ now: 0.25, then: 0, chara: 1, cond: 0, fresh: 0 }),
   needs: () => ({ now: 1, then: 0, chara: 0, cond: 1, fresh: 0 }),
-  north: t => ({ now: 0.25, then: 0, chara: 1, cond: 0, fresh: 1, label: { at: NORTH, text: t.mapLabels.north } }),
+  north: t => ({
+    now: 0.25,
+    then: 0,
+    chara: 1,
+    cond: 0,
+    fresh: 1,
+    label: { at: NORTH, text: t.mapLabels.north },
+    limits: [
+      { lat: NORTHMOST, from: 16.6, to: 22.0, text: t.mapLabels.seen, kind: 'seen', above: true },
+      { lat: MODEL_LIMIT, from: 16.6, to: 22.0, text: t.mapLabels.model, kind: 'model', above: false }
+    ]
+  }),
   why: () => ({ now: 1, then: 0, chara: 0, cond: 0, fresh: 0 }),
   loss: () => SCENE_ALL,
   pressures: () => ({ now: 1, then: 0.25, chara: 0, cond: 0, fresh: 0 }),
   recovery: t => ({ now: 1, then: 0, chara: 0, cond: 0, fresh: 0, ring: { at: PUCK, label: t.mapLabels.puck } }),
+  choice: () => SCENE_ALL,
+  curio1: t => ({ now: 1, then: 0, chara: 0, cond: 0, fresh: 0, ring: { at: LAESO, label: t.mapLabels.laeso } }),
+  curio2: () => ({ now: 1, then: 0, chara: 0, cond: 0, fresh: 0 }),
+  curio3: () => ({ now: 1, then: 0, chara: 0, cond: 0, fresh: 0 }),
   map: () => SCENE_ALL
 };
 
@@ -108,10 +131,13 @@ export class EntryComponent {
     mode: Palette,
     formats: { cards: GalleryHorizontalEnd, scroll: ScrollText } as Record<IntroFormat, unknown>,
     close: X,
+    more: BookOpen,
+    pointer: MousePointerClick,
     link: ExternalLink,
     points: {
       needs: [Sun, Droplet, Layers, Shield],
-      why: [Sprout, Fish, Waves]
+      why: [Sprout, Fish, Waves],
+      map: [Layers, ArrowLeftRight, MousePointerClick]
     } as Partial<Record<PrimerSlide['id'], unknown[]>>,
     views: { history: History, baltic: MapIcon, sites: Satellite, numbers: ChartColumnBig }
   };
@@ -142,8 +168,8 @@ export class EntryComponent {
   readonly leaving = signal(false);
   private readonly mapData = signal<EntryMapData | null>(null);
 
-  /** The form of the introduction: the last choice, the cards by default. */
-  readonly mode = computed<IntroFormat>(() => this.look.format() ?? 'cards');
+  /** The form of the introduction: the last choice, the story by default. */
+  readonly mode = computed<IntroFormat>(() => this.look.format() ?? 'scroll');
   /** How far the story has been scrolled (0–1), for the thin bar at the top. */
   readonly storyProgress = signal(0);
 
@@ -178,6 +204,12 @@ export class EntryComponent {
 
   /** The legend under the cards: the scene on screen. */
   readonly legend = computed(() => this.keysOf(this.scene()));
+
+  /** The cards that need no legend: the choice and the guide (their space goes to the buttons and the steps). */
+  readonly plain = computed(() => {
+    const id = this.i18n.t().primer.slides[this.index()]?.id;
+    return id === 'choice' || id === 'map';
+  });
 
   /** The story's legends, one per part. */
   readonly legends = computed(() => {
@@ -231,6 +263,16 @@ export class EntryComponent {
       });
 
     afterNextRender(() => this.dialog().nativeElement.focus());
+
+    // opened from the view switcher on a given part (the guide to the map)
+    effect(() => {
+      const target = this.state.primerTarget();
+      if (target === null || this.step() !== 'intro') return;
+      untracked(() => {
+        this.state.primerTarget.set(null);
+        setTimeout(() => this.jump(target, false), 0);
+      });
+    });
 
     // draw once the map is in, again whenever the screen changes size, and with each card's scene
     let map: EntryMap | null = null;
@@ -355,6 +397,16 @@ export class EntryComponent {
   /** The icon of a card's k-th point. */
   pointIcon(id: PrimerSlide['id'], k: number) {
     return this.icons.points[id]?.[k] ?? null;
+  }
+
+  /** To a part of the story by its id: the card turns, or the story scrolls there. */
+  jump(id: PrimerSlide['id'], smooth = true) {
+    const i = this.i18n.t().primer.slides.findIndex(s => s.id === id);
+    if (i < 0) return;
+    if (this.mode() === 'cards') return this.goTo(i);
+    const el = this.story()?.nativeElement;
+    const part = el?.querySelector<HTMLElement>(`.story__card[data-i="${i}"]`)?.closest<HTMLElement>('.story__step');
+    if (el && part) el.scrollTo({ top: part.offsetTop, behavior: smooth && !still() ? 'smooth' : 'auto' });
   }
 
   /** The button on the story's cover: down to its first part. */

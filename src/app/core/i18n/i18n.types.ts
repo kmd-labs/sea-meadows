@@ -26,6 +26,8 @@ export interface PrimerFigures {
   chara: PrimerPhoto;
   why: PrimerPhoto;
   pressures: PrimerPhoto;
+  /** The curiosity about the seaweed roofs of Læsø. */
+  curio1: PrimerPhoto;
   /** Two cross-sections of a sloping seabed: clear and murky water. */
   needs: { caption: string; aria: string; clear: string; murky: string; secchi: string; limit: string };
   /** Bottom salinity down to 10 m, by sub-basin (in the order of intro-figure.component.ts). */
@@ -38,7 +40,7 @@ export interface PrimerFigures {
 
 /** One card of the introduction. */
 export interface PrimerSlide {
-  id: 'cover' | 'what' | 'chara' | 'needs' | 'north' | 'why' | 'loss' | 'pressures' | 'recovery' | 'map';
+  id: 'cover' | 'what' | 'chara' | 'needs' | 'north' | 'why' | 'loss' | 'pressures' | 'recovery' | 'choice' | 'curio1' | 'curio2' | 'curio3' | 'map';
   kicker: string;
   title: string;
   text: string[];
@@ -346,7 +348,11 @@ export interface Dict {
     lookChange: string;
     /** The second choice, after the look: the introduction as cards or as a scrolling story. */
     formatTitle: string;
+    /** Over the title: this only chooses the form, not the content. */
+    formatKicker: string;
     formatLead: string;
+    /** On the form offered first. */
+    formatRecommended: string;
     formats: { cards: { kind: string; name: string; note: string }; scroll: { kind: string; name: string; note: string } };
     formatPick: string;
     /** Beside the form chosen last time. */
@@ -356,7 +362,7 @@ export interface Dict {
   };
   /** A short introduction to seagrass meadows, after the choice of look (and from the view switcher). */
   primer: {
-    /** Its entry in the view switcher. */
+    /** The story's entry in the view switcher. */
     view: string;
     /** The cards in order; their ids pick the map scene (entry.component.ts). */
     slides: PrimerSlide[];
@@ -365,7 +371,11 @@ export interface Dict {
     /** What the map beside the card shows, as a small legend. */
     legend: { now: string; then: string; chara: string; cond: string; fresh: string };
     /** Names written on the entry map. */
-    mapLabels: { puck: string; north: string };
+    mapLabels: { puck: string; north: string; seen: string; model: string; laeso: string };
+    /** The choice after the main story: read on (curiosities) or the quick guide to the map. */
+    choice: { more: string; moreNote: string; guide: string; guideNote: string };
+    /** Its entry in the view switcher, beside `view`. */
+    guideView: string;
     start: string;
     next: string;
     prev: string;

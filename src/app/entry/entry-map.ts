@@ -34,6 +34,8 @@ export interface Scene {
   ring?: { at: [number, number]; label: string };
   /** A name written on the map, e.g. over the too fresh north. */
   label?: { at: [number, number]; text: string };
+  /** Lines of latitude across a stretch of sea, each with a name: the northernmost meadow, the model's limit. */
+  limits?: { lat: number; from: number; to: number; text: string; kind: 'seen' | 'model'; above: boolean }[];
 }
 
 export const SCENE_ALL: Scene = { now: 1, then: 1, chara: 0, cond: 0, fresh: 0 };
@@ -222,6 +224,19 @@ export class EntryMap {
       x.arc(px, py, rr, 0, Math.PI * 2);
       x.stroke();
       write(scene.ring.label, px + rr + 6, py, 'left');
+    }
+    for (const l of scene.limits ?? []) {
+      const [x0, y] = this.at(f, [l.from, l.lat]);
+      const [x1] = this.at(f, [l.to, l.lat]);
+      x.strokeStyle = l.kind === 'seen' ? c.ring : c.ink;
+      x.lineWidth = 2;
+      x.setLineDash(l.kind === 'seen' ? [] : [6, 4]);
+      x.beginPath();
+      x.moveTo(x0, y);
+      x.lineTo(x1, y);
+      x.stroke();
+      x.setLineDash([]);
+      write(l.text, (x0 + x1) / 2, y + (l.above ? -10 : 10), 'center');
     }
     if (scene.label) {
       const [px, py] = this.at(f, scene.label.at);

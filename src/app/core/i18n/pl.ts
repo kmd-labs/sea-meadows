@@ -371,12 +371,14 @@ export const PL: Dict = {
     lookCurrent: 'obecny',
     lookChange: 'Zmień tryb',
     formatTitle: 'Jak chcesz poznać łąki morskie?',
-    formatLead: 'Ta sama opowieść w dwóch formach. Formę możesz zmienić w każdej chwili.',
+    formatKicker: 'Wybór formy wstępu',
+    formatLead: 'To tylko wybór formy wstępu: treść jest ta sama. Do opowieści wrócisz w każdej chwili z menu widoków, a formę zmienisz przyciskiem u góry.',
+    formatRecommended: 'polecana',
     formats: {
       cards: {
         kind: 'Karuzela',
         name: 'Karty',
-        note: 'Dziesięć krótkich kart, jedna po drugiej. Przełączasz je przyciskami, strzałkami albo przesunięciem palca.'
+        note: 'Kilka krótkich kart, jedna po drugiej. Przełączasz je przyciskami, strzałkami albo przesunięciem palca.'
       },
       scroll: {
         kind: 'Przewijana strona',
@@ -390,7 +392,8 @@ export const PL: Dict = {
     close: 'Zamknij'
   },
   primer: {
-    view: 'O łąkach morskich',
+    view: 'Opowieść o łąkach morskich',
+    guideView: 'Instrukcja mapy',
     slides: [
       {
         id: 'cover',
@@ -398,7 +401,7 @@ export const PL: Dict = {
         title: 'Łąki, których nie widać z brzegu',
         text: [
           'Kilka metrów pod powierzchnią, na piaszczystym dnie, rosną łąki trawy morskiej. W Bałtyku żyją na granicy swoich możliwości: woda jest tu słonawa, często mętna, a na północy już za słodka.',
-          'Dziesięć krótkich kart: czym są te łąki, czego potrzebują, dlaczego znikają i jak wracają. Mapa zmienia się razem z kartami.'
+          'Krótka opowieść: czym są te łąki, czego potrzebują, dlaczego znikają i jak wracają. Mapa zmienia się razem z nią.'
         ]
       },
       {
@@ -442,7 +445,7 @@ export const PL: Dict = {
         title: 'Dlaczego nie ma ich na północy',
         text: [
           'Bałtyk to słona woda z Morza Północnego rozcieńczana przez rzeki. Przy płytkim dnie Kattegatu ma ok. 24 PSU, w Basenie Arkońskim ok. 9, w Basenie Gotlandzkim ok. 6, w Morzu Botnickim ok. 5, a na północnym krańcu Zatoki Botnickiej ok. 2.',
-          'Najdalej na północ trawę morską znaleziono w szkierach Raumy w Finlandii, przy 5,6 PSU. Dalej woda jest dla niej za słodka, a zimą lód skuwa płytkie dno. Północ nie jest jednak pusta: łąki tworzą tam ramienice, rdestnice i inne rośliny słodkowodne.'
+          'Najdalej na północ trawę morską znaleziono w szkierach Raumy w Finlandii, przy 5,6 PSU. To nieco dalej, niż sięga model: warunki HELCOM (powyżej 6 PSU) kończą się ok. 60° N. Dalej woda jest dla niej za słodka, a zimą lód skuwa płytkie dno. Północ nie jest jednak pusta: łąki tworzą tam ramienice, rdestnice i inne rośliny słodkowodne.'
         ],
         fact: { value: '61° N', label: 'najdalej na północ znaleziona trawa morska w Bałtyku' },
         source: 'mediany zasolenia dna do 10 m wg danych HELCOM; Boström i in. 2014'
@@ -495,10 +498,58 @@ export const PL: Dict = {
         source: 'Węsławski i in. 2013; van Katwijk i in. 2016'
       },
       {
+        id: 'choice',
+        kicker: 'Co dalej?',
+        title: 'To była główna opowieść',
+        text: [
+          'Znasz już łąki morskie Bałtyku: czym są, czego potrzebują, dlaczego zniknęły z północy i jak wracają.',
+          'Możesz czytać dalej, bo czeka jeszcze kilka ciekawostek, albo przejść od razu do szybkiej instrukcji mapy, czyli głównego elementu tej aplikacji.',
+          'Do tej opowieści możesz wrócić w każdej chwili: jest w menu widoków, w prawym górnym rogu.'
+        ]
+      },
+      {
+        id: 'curio1',
+        kicker: 'Ciekawostka',
+        title: 'Domy w czapkach z trawy morskiej',
+        text: [
+          'Na duńskiej wyspie Læsø, w Kattegacie, przez stulecia kryto domy trawą morską wyrzucaną przez morze na brzeg. Taki dach bywa gruby nawet na półtora metra i waży kilkadziesiąt ton.',
+          'Przetrwało ok. 30 takich dachów, a najstarsze mają ponad 300 lat. Według relacji sól, którą nasiąka trawa, chroni je przed butwieniem.'
+        ],
+        fact: { value: '300+ lat', label: 'tyle mają najstarsze dachy z trawy morskiej na Læsø' },
+        source: 'VisitDenmark; Wikipedia, Seaweed roofs on Læsø'
+      },
+      {
+        id: 'curio2',
+        kicker: 'Ciekawostka',
+        title: 'Roślina, która wróciła do morza',
+        text: [
+          'Trawa morska pochodzi od roślin lądowych, które wróciły do morza. Zachowała kwiaty i nasiona, ale straciła część lądowego wyposażenia: w jej genomie brakuje genów aparatów szparkowych, którymi rośliny lądowe wymieniają gazy.',
+          'Genom trawy morskiej odczytano w 2016 r., jako pierwszy genom morskiej rośliny kwiatowej.'
+        ],
+        fact: { value: '2016', label: 'rok, w którym odczytano genom trawy morskiej, pierwszej morskiej rośliny kwiatowej' },
+        source: 'Olsen i in. 2016'
+      },
+      {
+        id: 'curio3',
+        kicker: 'Ciekawostka',
+        title: 'Ciąża samca',
+        text: [
+          'Iglicznia, ryba ze zdjęcia na jednej z wcześniejszych kart, ma odwrócone role: kilka samic przekazuje ikrę do zamkniętej kieszeni lęgowej na ogonie samca, a on ją zapładnia i przez kilka tygodni zaopatruje zarodki w tlen i pokarm.',
+          'Żyje wśród trawy morskiej, a HELCOM zauważa, że łąki, które są jej siedliskiem, w regionie Bałtyku wyraźnie się pogorszyły.'
+        ],
+        fact: { value: 'kilka tygodni', label: 'tyle samiec iglicznia nosi zarodki w kieszeni lęgowej' },
+        source: 'Czerwona lista HELCOM: Syngnathus typhle'
+      },
+      {
         id: 'map',
-        kicker: 'Mapa',
-        title: 'Co pokazuje ta mapa',
-        text: []
+        kicker: 'Instrukcja',
+        title: 'Jak korzystać z mapy',
+        text: ['Mapa jest głównym elementem aplikacji i kilka gestów wystarcza, by ją czytać. Cztery widoki przełączasz menu w prawym górnym rogu:'],
+        points: [
+          { title: 'Warstwy i legenda', text: 'Na dolnej belce włączasz i wyłączasz warstwy. Legenda mówi, co znaczą kolory, a znaczek (i) rozwija dłuższy opis.' },
+          { title: 'Dawniej i dziś', text: 'Przeciągnij suwak na mapie, aby porównać rekordy sprzed 2000 r. z dzisiejszymi obserwacjami.' },
+          { title: 'Ramki, lata i liczby', text: 'W analizach rocznych wybierz ramkę i rok, a „Kluczowe liczby” otworzą najważniejsze wartości widoku.' }
+        ]
       }
     ],
     viewNotes: {
@@ -514,7 +565,19 @@ export const PL: Dict = {
       cond: 'dno z warunkami dla łąk (model)',
       fresh: 'za słodko dla trawy morskiej'
     },
-    mapLabels: { puck: 'Zatoka Pucka', north: 'za słodko dla trawy morskiej' },
+    mapLabels: {
+      puck: 'Zatoka Pucka',
+      north: 'za słodko dla trawy morskiej',
+      seen: 'najdalej na północ: łąka przy Raumie, 61,0° N',
+      model: 'granica warunków wg modelu (> 6 PSU), ok. 60° N',
+      laeso: 'Læsø'
+    },
+    choice: {
+      more: 'Czytaj dalej',
+      moreNote: 'Jeszcze trzy ciekawostki o łąkach morskich.',
+      guide: 'Instrukcja mapy',
+      guideNote: 'Jak korzystać z mapy, w minutę.'
+    },
     start: 'Zacznij',
     next: 'Dalej',
     prev: 'Wstecz',
@@ -528,8 +591,12 @@ export const PL: Dict = {
       photoBy: 'Fot.',
       publicDomain: 'domena publiczna',
       cover: {
-        alt: 'Zdjęcie pół nad wodą, pół pod wodą: pod spokojną powierzchnią gęsta łąka trawy morskiej o długich, zielonych liściach.',
-        caption: 'Łąka trawy morskiej tuż pod powierzchnią, plaża Lilia w Plouguerneau (Bretania).'
+        alt: 'Podwodna łąka: długie, zielone liście trawy morskiej wyginają się łukiem w turkusowej wodzie.',
+        caption: 'Łąka trawy morskiej (Zostera marina) w Zatoce Morbihan (Bretania).'
+      },
+      curio1: {
+        alt: 'Biały dom szachulcowy z ogromnym, porośniętym trawą dachem z trawy morskiej, który zwisa nisko nad ścianami.',
+        caption: 'Dom z dachem z trawy morskiej na wyspie Læsø (Dania).'
       },
       what: {
         alt: 'Podwodna łąka: gęste, wąskie liście trawy morskiej wyrastają z piaszczystego dna, nad nimi zielonkawa woda.',
@@ -589,6 +656,9 @@ export const PL: Dict = {
       { text: 'Waycott M. i in. 2009. Accelerating loss of seagrasses across the globe threatens coastal ecosystems. PNAS 106: 12377–12381', url: 'https://doi.org/10.1073/pnas.0905620106' },
       { text: 'Węsławski J.M. i in. 2013. Habitat modelling limitations – Puck Bay, Baltic Sea – a case study. Oceanologia 55: 167–183', url: 'https://doi.org/10.5697/oc.55-1.167' },
       { text: 'HELCOM 2023. State of the Baltic Sea. Third HELCOM holistic assessment 2016–2021 (HOLAS 3)', url: 'https://helcom.fi/post_type_publ/holas3_sobs/' },
+      { text: 'Olsen J.L. i in. 2016. The genome of the seagrass Zostera marina reveals angiosperm adaptation to the sea. Nature 530: 331–335', url: 'https://doi.org/10.1038/nature16548' },
+      { text: 'HELCOM Red List of Baltic Sea species: Syngnathus typhle (broad-nosed pipefish)', url: 'https://helcom.fi/wp-content/uploads/2019/08/HELCOM-Red-List-Syngnathus-typhle.pdf' },
+      { text: 'VisitDenmark: Læsø Tangtage (seaweed roofs)', url: 'https://www.visitdenmark.com/denmark/plan-your-trip/laeso-tangtage-as-gdk1125455' },
       { text: 'HELCOM Map and Data Service: HOLAS 3, HELCOM HUB, Red List', url: 'https://maps.helcom.fi/website/mapservice/' }
     ]
   }

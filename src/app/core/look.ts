@@ -19,7 +19,8 @@ export const THEME_KEY = 'sea-meadows.theme';
  */
 export type IntroFormat = 'cards' | 'scroll';
 
-export const FORMATS: IntroFormat[] = ['cards', 'scroll'];
+/** In the order offered: the story first. */
+export const FORMATS: IntroFormat[] = ['scroll', 'cards'];
 
 export const FORMAT_KEY = 'sea-meadows.intro';
 
