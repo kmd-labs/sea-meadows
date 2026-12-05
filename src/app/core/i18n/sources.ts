@@ -18,7 +18,7 @@ export const SOURCES_COMMON: SourceItem[] = [
     url: 'https://metadata.helcom.fi/geonetwork/srv/api/records/d1830d19-ddd7-42c5-a9e7-335a2a7df4d8'
   },
   {
-    label: 'HELCOM HOLAS 3 Dataset (2023): Zostera marina and charophyte distribution 2016–2021',
+    label: 'HELCOM HOLAS 3 Dataset (2023): Zostera marina and charophyte distribution (records 2000–2021)',
     licence: 'CC BY, cited as “HELCOM HOLAS 3 Dataset (2023)”.',
     url: 'https://metadata.helcom.fi/geonetwork/srv/api/records/0e879921-850a-4fd4-894f-90ce568a2b66'
   },

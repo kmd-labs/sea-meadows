@@ -39,7 +39,7 @@ export const EN: Dict = {
     periodsLoss: 'less often in 2024–2026',
     periodsStable: 'vegetated in both periods',
     zostera: 'conditions for Zostera (HUB …1B7)',
-    rooted: 'conditions for rooted plants (HUB …1B)',
+    rooted: 'conditions for charophytes and other rooted plants (HUB …1B)',
     hard: 'photic hard seabed',
     holasZostera: 'Zostera observed (HOLAS 3)',
     holasCharophytes: 'charophytes observed (HOLAS 3)',
@@ -57,15 +57,15 @@ export const EN: Dict = {
     compare: 'Zostera then and now'
   },
   layerHints: {
-    potential: 'Photic zone with soft seabed, in HELCOM HUB definitions',
+    potential: 'Photic zone with soft seabed, in HELCOM HUB definitions. In the Gulf of Bothnia and the inner Gulf of Finland the water is too fresh for Zostera: the green there is charophytes, pondweeds and other rooted plants.',
     s2Visible: 'Light reflected by the seabed in Sentinel-2 August scenes 2022–2026',
     holasZostera: 'HELCOM generalises Zostera records from 2000–2021 to 5×5 km squares cut to depths under 10 m, so a square marks an area with records, not the meadow itself. Dashed: bottom salinity below 5 PSU, too fresh for Zostera marina.',
-    holasCharophytes: '1 km cells with observations 2016–2021',
+    holasCharophytes: 'HELCOM generalises charophyte records from 2000–2021 to 5×5 km squares cut to depths under 10 m. North of the Åland Sea, where the water is too fresh for Zostera, these are the meadows.',
     subbasins: '17 HELCOM sub-basins 2022; click one for figures',
     frames: 'Click a frame to open its yearly analysis',
     clarity: 'Seabed that would get enough light if each sub-basin reached the HELCOM summer Secchi threshold',
     noltei: 'Dwarf eelgrass: GBIF records since 2000 (CC0 or CC BY 4.0, located to within 1 km). HELCOM publishes no map of this species.',
-    compare: 'Drag the divider: Zostera marina records before 2000 (GBIF) on the left, HELCOM HOLAS 3 (2016–2021) on the right, both on the HELCOM 5 km grid'
+    compare: 'Drag the divider: Zostera marina records before 2000 (GBIF) on the left, HELCOM HOLAS 3 (records 2000–2021) on the right, both on the HELCOM 5 km grid'
   },
   readout: {
     vegetation: 'Vegetation',
@@ -96,7 +96,7 @@ export const EN: Dict = {
   },
   compare: {
     left: 'Before 2000 · GBIF records',
-    right: '2016–2021 · HELCOM HOLAS 3',
+    right: '2000–2021 · HELCOM HOLAS 3',
     handle: 'Drag to compare then and now',
     summary: '{still} of {then} squares with Zostera records from {from}–1999 ({pct}%) have Zostera in HOLAS 3. Records show presence only: a square without a recent record is no proof of loss.'
   },
@@ -142,7 +142,7 @@ export const EN: Dict = {
     noPotential: 'no seabed with conditions for Zostera (bottom salinity below 6 PSU)',
     validationTitle: 'Does the map show real meadows?',
     validationIntro:
-      'Sentinel-2 sees light, not plants. Each frame is checked against data the method never used: HELCOM HOLAS 3 Zostera observations (1 km cells, 2016–2021) and GBIF records of Zostera marina (CC0 or CC BY, since 2010, located to within 100 m). Here “vegetation” means vegetated in at least half of the reliable years.',
+      'Sentinel-2 sees light, not plants. Each frame is checked against data the method never used: HELCOM HOLAS 3 Zostera observations (records 2000–2021 generalised to 5 km squares, on a 1 km raster) and GBIF records of Zostera marina (CC0 or CC BY, since 2010, located to within 100 m). Here “vegetation” means vegetated in at least half of the reliable years.',
     cols: {
       site: 'Site',
       verdict: 'Verdict',
@@ -231,14 +231,16 @@ export const EN: Dict = {
   subCard: {
     photic: 'Photic seabed',
     zostera: 'Conditions for Zostera',
-    rooted: 'Conditions for rooted plants',
+    rooted: 'Conditions for charophytes and other rooted plants',
     hard: 'Photic hard seabed',
     holasZ: 'Zostera observations (HOLAS 3) in potential',
     holasC: 'Charophyte observations (HOLAS 3) in potential',
     hub: 'Zostera by HUB substrate',
     ofCells: 'of {n} 1 km cells',
     s2: 'Seabed visible from orbit (Sentinel-2)',
-    s2Photic: 'Share of the photic seabed visible from orbit'
+    s2Photic: 'Share of the photic seabed visible from orbit',
+    fresh:
+      'Too fresh for Zostera: bottom salinity here stays below 6 PSU, the HELCOM HUB limit for eelgrass beds. The meadows here are charophytes, pondweeds and other rooted plants, recorded by HOLAS 3 in {n} 1 km cells. The model leaves out sea ice, which scours shallow exposed shores every winter, so there it overstates the conditions.'
   },
   method: {
     siteTitle: 'Yearly 20×20 km analyses (Sentinel-2)',
@@ -260,7 +262,7 @@ export const EN: Dict = {
       'Substrate: the dominant class of the HELCOM substrate predictions, i.e. sand (HUB J), soft or muddy sediment (H), coarse sediment (I) or hard seabed (A).',
       'Conditions for Zostera (HUB biotopes …1B7, e.g. AA.J1B7): photic soft seabed, bottom salinity above 6 PSU and depth 1–8 m. These thresholds come from the AA.J1B7 fact sheet.',
       'Conditions for rooted plants (HUB …1B, e.g. pondweeds, charophytes, Zannichellia, Ruppia): the remaining photic soft seabed, no salinity limit.',
-      'Check: the share of 1 km cells with observed Zostera or charophytes (HELCOM HOLAS 3, 2016–2021) that contain modelled potential.'
+      'Check: the share of 1 km cells with observed Zostera or charophytes (HELCOM HOLAS 3, records 2000–2021) that contain modelled potential.'
     ],
     balticLimits:
       'This maps conditions, not occurrence: a meadow could grow here but need not. The model leaves out wave exposure, ice scour, pressures (pollution, anchoring, dredging) and colonisation history. Secchi depth and salinity come from time-averaged Copernicus reanalyses, and the substrate from a predictive model. A 250 m grid misses narrow coastal strips.',

@@ -226,6 +226,17 @@ table {
 }
 
 // ── Sub-basin card ───────────────────────────────────────────────────────────
+.lead {
+  margin: 0 0 spacing("sm");
+  padding: spacing("sm") spacing("md");
+  border-left: 3px solid color("accent");
+  border-radius: radius("sm");
+  background: color("surface-muted");
+  color: color("text-desc");
+  font-size: font-size("sm");
+  line-height: 1.5;
+}
+
 .card {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

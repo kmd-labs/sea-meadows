@@ -28,7 +28,7 @@ export class AppState {
     compare: false,
     holasZostera: true,
     noltei: true,
-    holasCharophytes: false,
+    holasCharophytes: true,
     subbasins: true,
     frames: true
   });
@@ -44,8 +44,8 @@ export class AppState {
     this.balticLayers.update(s => {
       const next = { ...s, [layer]: on };
       // the comparison draws HOLAS 3 itself on the right, over a clean map
-      if (layer === 'compare' && on) Object.assign(next, { potential: false, s2Visible: false, clarity: false, holasZostera: false });
-      if (layer !== 'compare' && on && ['potential', 's2Visible', 'clarity', 'holasZostera'].includes(layer)) next.compare = false;
+      if (layer === 'compare' && on) Object.assign(next, { potential: false, s2Visible: false, clarity: false, holasZostera: false, holasCharophytes: false });
+      if (layer !== 'compare' && on && ['potential', 's2Visible', 'clarity', 'holasZostera', 'holasCharophytes'].includes(layer)) next.compare = false;
       return next;
     });
   }

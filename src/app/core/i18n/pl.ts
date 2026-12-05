@@ -39,7 +39,7 @@ export const PL: Dict = {
     periodsLoss: 'rzadziej w 2024–2026',
     periodsStable: 'porośnięte w obu okresach',
     zostera: 'warunki dla Zostery (HUB …1B7)',
-    rooted: 'warunki dla roślin zakorzenionych (HUB …1B)',
+    rooted: 'warunki dla ramienic i innych roślin zakorzenionych (HUB …1B)',
     hard: 'fotyczne dno twarde',
     holasZostera: 'Zostera obserwowana (HOLAS 3)',
     holasCharophytes: 'ramienice obserwowane (HOLAS 3)',
@@ -57,15 +57,15 @@ export const PL: Dict = {
     compare: 'Zostera dawniej i dziś'
   },
   layerHints: {
-    potential: 'Strefa fotyczna z dnem miękkim, w definicjach HELCOM HUB',
+    potential: 'Strefa fotyczna z dnem miękkim, w definicjach HELCOM HUB. W Zatoce Botnickiej i we wschodniej części Zatoki Fińskiej woda jest za słodka dla Zostery: zieleń oznacza tam ramienice, rdestnice i inne rośliny zakorzenione.',
     s2Visible: 'Światło odbite od dna w sierpniowych scenach Sentinel-2 2022–2026',
     holasZostera: 'HELCOM uogólnia rekordy Zostery z lat 2000–2021 do kwadratów 5×5 km przyciętych do głębokości poniżej 10 m, więc kwadrat oznacza obszar z rekordem, a nie samą łąkę. Linia przerywana: zasolenie dna poniżej 5 PSU, zbyt słodka woda dla Zostera marina.',
-    holasCharophytes: 'Komórki 1 km z obserwacjami 2016–2021',
+    holasCharophytes: 'HELCOM uogólnia rekordy ramienic z lat 2000–2021 do kwadratów 5×5 km przyciętych do głębokości poniżej 10 m. Na północ od Morza Alandzkiego, gdzie woda jest za słodka dla Zostery, to one tworzą łąki.',
     subbasins: '17 podakwenów HELCOM 2022; kliknij, by zobaczyć liczby',
     frames: 'Kliknij ramkę, by przejść do analizy rocznej',
     clarity: 'Dno, do którego dotarłoby dość światła, gdyby każdy podakwen osiągnął letni próg przejrzystości HELCOM (głębokość Secchiego)',
     noltei: 'Zostera drobna: rekordy GBIF od 2000 r. (CC0 lub CC BY 4.0, położenie z dokładnością do 1 km). HELCOM nie publikuje mapy tego gatunku.',
-    compare: 'Przesuń linię: po lewej rekordy Zostera marina sprzed 2000 r. (GBIF), po prawej HELCOM HOLAS 3 (2016–2021), obie warstwy w siatce HELCOM 5 km'
+    compare: 'Przesuń linię: po lewej rekordy Zostera marina sprzed 2000 r. (GBIF), po prawej HELCOM HOLAS 3 (rekordy 2000–2021), obie warstwy w siatce HELCOM 5 km'
   },
   readout: {
     vegetation: 'Roślinność',
@@ -96,7 +96,7 @@ export const PL: Dict = {
   },
   compare: {
     left: 'Przed 2000 · rekordy GBIF',
-    right: '2016–2021 · HELCOM HOLAS 3',
+    right: '2000–2021 · HELCOM HOLAS 3',
     handle: 'Przeciągnij, by porównać dawniej i dziś',
     summary: '{still} z {then} kwadratów z rekordami Zostery z lat {from}–1999 ({pct}%) ma Zosterę w HOLAS 3. Rekordy mówią tylko o obecności: brak nowego rekordu w kwadracie nie dowodzi, że łąka zniknęła.'
   },
@@ -142,7 +142,7 @@ export const PL: Dict = {
     noPotential: 'brak dna z warunkami dla Zostery (zasolenie przy dnie poniżej 6 PSU)',
     validationTitle: 'Czy mapa pokazuje prawdziwe łąki?',
     validationIntro:
-      'Sentinel-2 widzi światło, nie rośliny. Każdą ramkę porównujemy z danymi, których metoda nie używała: obserwacjami Zostery HELCOM HOLAS 3 (komórki 1 km, 2016–2021) i rekordami Zostera marina z GBIF (CC0 lub CC BY, od 2010 r., położenie z dokładnością do 100 m). „Roślinność” oznacza tu dno porośnięte w co najmniej połowie lat wiarygodnych.',
+      'Sentinel-2 widzi światło, nie rośliny. Każdą ramkę porównujemy z danymi, których metoda nie używała: obserwacjami Zostery HELCOM HOLAS 3 (rekordy 2000–2021 uogólnione do kwadratów 5 km, w rastrze 1 km) i rekordami Zostera marina z GBIF (CC0 lub CC BY, od 2010 r., położenie z dokładnością do 100 m). „Roślinność” oznacza tu dno porośnięte w co najmniej połowie lat wiarygodnych.',
     cols: {
       site: 'Lokalizacja',
       verdict: 'Ocena',
@@ -231,14 +231,16 @@ export const PL: Dict = {
   subCard: {
     photic: 'Dno fotyczne',
     zostera: 'Warunki dla Zostery',
-    rooted: 'Warunki dla roślin zakorzenionych',
+    rooted: 'Warunki dla ramienic i innych roślin zakorzenionych',
     hard: 'Fotyczne dno twarde',
     holasZ: 'Obserwacje Zostery (HOLAS 3) w potencjale',
     holasC: 'Obserwacje ramienic (HOLAS 3) w potencjale',
     hub: 'Zostera wg podłoża HUB',
     ofCells: 'z {n} komórek 1 km',
     s2: 'Dno widoczne z orbity (Sentinel-2)',
-    s2Photic: 'Część dna fotycznego widoczna z orbity'
+    s2Photic: 'Część dna fotycznego widoczna z orbity',
+    fresh:
+      'Za słodko dla Zostery: zasolenie przy dnie nie przekracza tu 6 PSU, progu HELCOM HUB dla łąk trawy morskiej. Łąki tworzą tu ramienice, rdestnice i inne rośliny zakorzenione; HOLAS 3 notuje je w {n} komórkach 1 km. Model pomija lód morski, który co zimę szoruje płytkie, odsłonięte brzegi, więc tam zawyża warunki.'
   },
   method: {
     siteTitle: 'Analizy roczne 20×20 km (Sentinel-2)',
@@ -260,7 +262,7 @@ export const PL: Dict = {
       'Podłoże: klasa dominująca z predykcji HELCOM, czyli piasek (HUB J), osad miękki lub muł (H), osad gruboziarnisty (I) albo dno twarde (A).',
       'Warunki dla Zostery (biotopy HUB …1B7, np. AA.J1B7): fotyczne dno miękkie, zasolenie przy dnie powyżej 6 PSU i głębokość 1–8 m. To progi z karty biotopu AA.J1B7.',
       'Warunki dla roślin zakorzenionych (HUB …1B, m.in. rdestnice, ramienice, Zannichellia, Ruppia): pozostałe fotyczne dno miękkie, bez ograniczenia zasolenia.',
-      'Sprawdzenie: odsetek komórek 1 km z obserwowaną Zosterą lub ramienicami (HELCOM HOLAS 3, 2016–2021), które zawierają modelowany potencjał.'
+      'Sprawdzenie: odsetek komórek 1 km z obserwowaną Zosterą lub ramienicami (HELCOM HOLAS 3, rekordy 2000–2021), które zawierają modelowany potencjał.'
     ],
     balticLimits:
       'To mapa warunków, nie występowania: łąka może tu rosnąć, ale nie musi. Model pomija ekspozycję na falowanie, zdzieranie dna przez lód, presje (zanieczyszczenia, kotwiczenie, pogłębianie) i historię zasiedlenia. Secchi i zasolenie pochodzą z reanaliz Copernicus, uśrednione w czasie, a podłoże z modelu predykcyjnego. Rozdzielczość 250 m nie oddaje wąskich pasów przybrzeżnych.',

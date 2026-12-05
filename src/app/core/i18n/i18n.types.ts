@@ -217,6 +217,7 @@ export interface Dict {
     holasC: string;
     hub: string;
     ofCells: string;
+    fresh: string;
     s2: string;
     s2Photic: string;
   };

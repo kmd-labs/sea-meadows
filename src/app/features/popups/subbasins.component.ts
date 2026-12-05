@@ -14,6 +14,9 @@ import { fmt } from '../../shared/format';
     @let t = i18n.t();
     @let l = i18n.lang();
     @if (one(); as s) {
+      @if (!s.zostera_km2 && s.rooted_km2) {
+        <p class="lead">{{ fresh(s.holas_charophyte_cells) }}</p>
+      }
       <div class="card">
         <div class="card__tile">
           <div class="card__label">{{ t.subCard.photic }}</div>
@@ -159,6 +162,11 @@ export class SubbasinsComponent {
 
   ofCells(n: number): string {
     return this.i18n.t().subCard.ofCells.replace('{n}', fmt(n, 0, this.i18n.lang()));
+  }
+
+  /** Why a sub-basin has no Zostera conditions (bottom water too fresh), with its charophyte records. */
+  fresh(n: number): string {
+    return this.i18n.t().subCard.fresh.replace('{n}', fmt(n, 0, this.i18n.lang()));
   }
 
   cells(inside: number, cells: number, lang: string): string {
