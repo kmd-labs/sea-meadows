@@ -50,9 +50,9 @@
    "holas_zostera_in_potential": 3028,
    "holas_charophyte_cells": 1208,
    "holas_charophyte_in_potential": 1178,
-   "s2_visible_km2": 4812.4,
-   "s2_visible_in_photic_km2": 4791.9,
-   "s2_observed_km2": 15650.7
+   "s2_visible_km2": 5615.3,
+   "s2_visible_in_photic_km2": 5591.4,
+   "s2_observed_km2": 15788.3
   },
   {
    "sid": 2,
@@ -72,9 +72,9 @@
    "holas_zostera_in_potential": 6299,
    "holas_charophyte_cells": 2467,
    "holas_charophyte_in_potential": 2455,
-   "s2_visible_km2": 1870.1,
-   "s2_visible_in_photic_km2": 1856.7,
-   "s2_observed_km2": 9507.2
+   "s2_visible_km2": 1963.1,
+   "s2_visible_in_photic_km2": 1952.8,
+   "s2_observed_km2": 9606.4
   },
   {
    "sid": 3,
@@ -94,9 +94,9 @@
    "holas_zostera_in_potential": 705,
    "holas_charophyte_cells": 207,
    "holas_charophyte_in_potential": 207,
-   "s2_visible_km2": 26.2,
-   "s2_visible_in_photic_km2": 26.2,
-   "s2_observed_km2": 831.2
+   "s2_visible_km2": 73.8,
+   "s2_visible_in_photic_km2": 73.8,
+   "s2_observed_km2": 851.4
   },
   {
    "sid": 4,
@@ -116,9 +116,9 @@
    "holas_zostera_in_potential": 1061,
    "holas_charophyte_cells": 229,
    "holas_charophyte_in_potential": 229,
-   "s2_visible_km2": 138.1,
-   "s2_visible_in_photic_km2": 138.1,
-   "s2_observed_km2": 3473.9
+   "s2_visible_km2": 193.6,
+   "s2_visible_in_photic_km2": 193.6,
+   "s2_observed_km2": 3496.9
   },
   {
    "sid": 5,
@@ -138,9 +138,9 @@
    "holas_zostera_in_potential": 1221,
    "holas_charophyte_cells": 1062,
    "holas_charophyte_in_potential": 1061,
-   "s2_visible_km2": 217.8,
-   "s2_visible_in_photic_km2": 212.9,
-   "s2_observed_km2": 4544.1
+   "s2_visible_km2": 388.9,
+   "s2_visible_in_photic_km2": 388.9,
+   "s2_observed_km2": 4575.2
   },
   {
    "sid": 6,
@@ -160,9 +160,9 @@
    "holas_zostera_in_potential": 3835,
    "holas_charophyte_cells": 3901,
    "holas_charophyte_in_potential": 3894,
-   "s2_visible_km2": 691.1,
-   "s2_visible_in_photic_km2": 645.5,
-   "s2_observed_km2": 10920.4
+   "s2_visible_km2": 917.6,
+   "s2_visible_in_photic_km2": 917.0,
+   "s2_observed_km2": 11074.2
   },
   {
    "sid": 7,
@@ -182,9 +182,9 @@
    "holas_zostera_in_potential": 1368,
    "holas_charophyte_cells": 2138,
    "holas_charophyte_in_potential": 2064,
-   "s2_visible_km2": 783.9,
-   "s2_visible_in_photic_km2": 782.6,
-   "s2_observed_km2": 12494.8
+   "s2_visible_km2": 696.3,
+   "s2_visible_in_photic_km2": 695.1,
+   "s2_observed_km2": 12797.8
   },
   {
    "sid": 8,
@@ -204,9 +204,9 @@
    "holas_zostera_in_potential": 659,
    "holas_charophyte_cells": 422,
    "holas_charophyte_in_potential": 407,
-   "s2_visible_km2": 437.3,
-   "s2_visible_in_photic_km2": 368.0,
-   "s2_observed_km2": 1560.6
+   "s2_visible_km2": 608.7,
+   "s2_visible_in_photic_km2": 569.1,
+   "s2_observed_km2": 1865.9
   },
   {
    "sid": 9,
@@ -226,9 +226,9 @@
    "holas_zostera_in_potential": 1251,
    "holas_charophyte_cells": 2004,
    "holas_charophyte_in_potential": 1826,
-   "s2_visible_km2": 999.7,
-   "s2_visible_in_photic_km2": 961.9,
-   "s2_observed_km2": 11745.7
+   "s2_visible_km2": 2114.5,
+   "s2_visible_in_photic_km2": 1764.2,
+   "s2_observed_km2": 12648.8
   },
   {
    "sid": 10,
@@ -248,9 +248,9 @@
    "holas_zostera_in_potential": 3195,
    "holas_charophyte_cells": 8620,
    "holas_charophyte_in_potential": 7918,
-   "s2_visible_km2": 714.6,
-   "s2_visible_in_photic_km2": 583.7,
-   "s2_observed_km2": 6611.9
+   "s2_visible_km2": 975.9,
+   "s2_visible_in_photic_km2": 832.1,
+   "s2_observed_km2": 6774.6
   },
   {
    "sid": 11,
@@ -270,9 +270,9 @@
    "holas_zostera_in_potential": 4473,
    "holas_charophyte_cells": 12003,
    "holas_charophyte_in_potential": 11904,
-   "s2_visible_km2": 2450.2,
-   "s2_visible_in_photic_km2": 2442.2,
-   "s2_observed_km2": 11428.8
+   "s2_visible_km2": 3774.3,
+   "s2_visible_in_photic_km2": 3747.1,
+   "s2_observed_km2": 11557.2
   },
   {
    "sid": 12,
@@ -292,9 +292,9 @@
    "holas_zostera_in_potential": 1783,
    "holas_charophyte_cells": 8507,
    "holas_charophyte_in_potential": 7276,
-   "s2_visible_km2": 142.2,
-   "s2_visible_in_photic_km2": 129.1,
-   "s2_observed_km2": 5003.6
+   "s2_visible_km2": 450.6,
+   "s2_visible_in_photic_km2": 415.7,
+   "s2_observed_km2": 5124.7
   },
   {
    "sid": 13,
@@ -314,9 +314,9 @@
    "holas_zostera_in_potential": 597,
    "holas_charophyte_cells": 13454,
    "holas_charophyte_in_potential": 12641,
-   "s2_visible_km2": 619.9,
-   "s2_visible_in_photic_km2": 579.3,
-   "s2_observed_km2": 12259.8
+   "s2_visible_km2": 1167.5,
+   "s2_visible_in_photic_km2": 1088.8,
+   "s2_observed_km2": 12528.2
   },
   {
    "sid": 14,
@@ -336,9 +336,9 @@
    "holas_zostera_in_potential": 484,
    "holas_charophyte_cells": 17586,
    "holas_charophyte_in_potential": 15235,
-   "s2_visible_km2": 1521.1,
-   "s2_visible_in_photic_km2": 1249.1,
-   "s2_observed_km2": 8714.0
+   "s2_visible_km2": 2271.2,
+   "s2_visible_in_photic_km2": 1903.9,
+   "s2_observed_km2": 9049.8
   },
   {
    "sid": 15,
@@ -358,9 +358,9 @@
    "holas_zostera_in_potential": 0,
    "holas_charophyte_cells": 13910,
    "holas_charophyte_in_potential": 11948,
-   "s2_visible_km2": 927.2,
-   "s2_visible_in_photic_km2": 760.9,
-   "s2_observed_km2": 8146.9
+   "s2_visible_km2": 1895.0,
+   "s2_visible_in_photic_km2": 1587.4,
+   "s2_observed_km2": 8278.7
   },
   {
    "sid": 16,
@@ -380,9 +380,9 @@
    "holas_zostera_in_potential": 0,
    "holas_charophyte_cells": 11012,
    "holas_charophyte_in_potential": 10464,
-   "s2_visible_km2": 809.6,
-   "s2_visible_in_photic_km2": 770.9,
-   "s2_observed_km2": 4900.1
+   "s2_visible_km2": 988.1,
+   "s2_visible_in_photic_km2": 950.4,
+   "s2_observed_km2": 4984.4
   },
   {
    "sid": 17,
@@ -402,9 +402,9 @@
    "holas_zostera_in_potential": 0,
    "holas_charophyte_cells": 26903,
    "holas_charophyte_in_potential": 24319,
-   "s2_visible_km2": 346.6,
-   "s2_visible_in_photic_km2": 319.5,
-   "s2_observed_km2": 13678.9
+   "s2_visible_km2": 502.2,
+   "s2_visible_in_photic_km2": 464.5,
+   "s2_observed_km2": 13843.0
   }
  ],
  "validation": {
@@ -426,37 +426,47 @@
    2025,
    2026
   ],
+  "months": "08-09",
+  "share": 0.25,
+  "min_clear": 4,
+  "max_cloud": 50,
+  "median_clear": 44.0,
   "signal": 0.3,
   "spectral": 2.0,
   "max_depth_m": 30.0,
   "bloom_threshold": 0.001,
   "per_year": {
    "2022": {
-    "scenes": 109,
-    "no_reference": 16
+    "acquisitions": 1731,
+    "days": 61,
+    "no_reference": 301
    },
    "2023": {
-    "scenes": 109,
-    "no_reference": 18
+    "acquisitions": 1367,
+    "days": 61,
+    "no_reference": 285
    },
    "2024": {
-    "scenes": 109,
-    "no_reference": 14
+    "acquisitions": 1916,
+    "days": 61,
+    "no_reference": 442
    },
    "2025": {
-    "scenes": 110,
-    "no_reference": 15
+    "acquisitions": 1944,
+    "days": 61,
+    "no_reference": 336
    },
    "2026": {
-    "scenes": 110,
-    "no_reference": 15
+    "acquisitions": 1853,
+    "days": 60,
+    "no_reference": 317
    }
   },
-  "visible_km2": 17508.1,
-  "visible_in_photic_km2": 16618.4,
+  "visible_km2": 24596.4,
+  "visible_in_photic_km2": 23135.5,
   "photic_km2": 110588.4,
-  "photic_with_signal_km2": 16618.4,
-  "tiles": 3852
+  "photic_with_signal_km2": 23135.5,
+  "tiles": 3069
  },
  "clarity": {
   "source": "HELCOM (2023) Water clarity. HELCOM core indicator report (HOLAS 3)",

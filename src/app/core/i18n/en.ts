@@ -53,8 +53,7 @@ export const EN: Dict = {
     subbasins: 'HELCOM sub-basins',
     frames: '20×20 km analysis frames',
     s2Visible: 'Seabed visible from orbit',
-    s2Often: 'in at least half of the Augusts',
-    s2Sometimes: 'in some Augusts',
+    s2Seen: 'in ≥ 25% of clear August–September images',
     clarity: 'Light at HELCOM water clarity',
     clarityZostera: 'new conditions for seagrass',
     clarityRooted: 'new conditions for rooted plants',
@@ -69,7 +68,7 @@ export const EN: Dict = {
     rooted:
       'The rest of the photic soft seabed, with no salinity limit: conditions for charophytes, pondweeds and other rooted plants (HELCOM HUB …1B). In the Gulf of Bothnia and the inner Gulf of Finland these are the meadows; HOLAS 3 records charophytes there.',
     hard: 'Photic seabed of rock, stones or boulders (HELCOM substrate A): a place for algae rather than rooted plants.',
-    s2Visible: 'Light reflected by the seabed in Sentinel-2 August scenes 2022–2026: bright where it shows in at least half of the years with data, faint where it shows in fewer.',
+    s2Visible: 'Light reflected by the seabed in Sentinel-2 images from August and September 2022–2026: marked where the seabed signal shows in at least 25% of the images in which the place was free of cloud (at least four such images).',
     holasZostera:
       'HELCOM generalises records of seagrass (Zostera marina) from 2000–2021 to 5×5 km squares cut to depths under 10 m, so a square marks an area with records, not the meadow itself. Dashed: bottom salinity below 5 PSU, too fresh for seagrass.',
     holasCharophytes:
@@ -155,7 +154,7 @@ export const EN: Dict = {
       photic: 'Seabed no deeper than 2.5 × the mean Secchi depth (HELCOM HUB photic zone “AA”), summed over the 17 HELCOM sub-basins.',
       zostera: 'Photic soft seabed at 1–8 m where bottom salinity is above 6 PSU: the HELCOM HUB conditions for seagrass beds (…1B7).',
       rooted: 'The rest of the photic soft seabed: conditions for charophytes, pondweeds and other rooted plants (HUB …1B), with no salinity limit.',
-      visible: 'Seabed whose reflected light shows in Sentinel-2 August scenes 2022–2026 in at least half of the years with data.',
+      visible: 'Seabed whose reflected light shows in at least 25% of the clear Sentinel-2 images from August and September 2022–2026.',
       clarity: 'Extra seabed with conditions for meadows if each sub-basin reached the HELCOM summer Secchi threshold. Click for the scenario.',
       meanHa: 'Vegetated seabed in the analysis zone at threshold 0.6, averaged over the reliable years 2017–2026.',
       budget: 'Organic carbon (as CO₂), nitrogen and phosphorus that the vegetation found by Sentinel-2 buries in its sediment a year. Central rate; below it, the range from slow to fast sediment accumulation.',
@@ -334,10 +333,10 @@ export const EN: Dict = {
       'Records show presence only. Old surveys were fewer and covered other places than today’s monitoring, so the map shows where seagrass was recorded, not a balance of losses. A 5 km square marks an area with a record, not the meadow itself. Estonia cannot be compared at all: 150 of its 165 GBIF records from before 2000 are licensed CC BY-NC (Estonian Naturalists’ Society, Estonian University of Life Sciences herbarium), 14 of the other 15 are located only to within about 7 km, and its HOLAS 3 squares include HELCOM’s model of eelgrass.',
     s2Title: 'Seabed visible from orbit (Sentinel-2)',
     s2Steps: [
-      'Data: one August Sentinel-2 L2A scene per MGRS tile per year 2022–2026 (the least cloudy one), read at 160 m and merged on the HELCOM 250 m grid.',
+      'Data: every Sentinel-2 L2A image from August and September 2022–2026 in which clouds cover less than half of the MGRS tile (one per tile and day), read at 160 m and counted on the HELCOM 250 m grid; tiles of the same day are merged first, so each day counts once.',
       'Reference: in each scene, the median green and red reflectance of cloud-free sea deeper than 25 m in the same tile, i.e. optically deep water.',
-      'Seabed signal: green at least 30% above deep water, rising more than twice as much as red (water absorbs red, so light reflected by the seabed through a few metres of water is green, while turbidity and haze raise both bands), on seabed no deeper than 30 m. Surface blooms (red-edge above red) and clouds with a 320 m margin are masked.',
-      'Map: “visible” where the signal appears in at least half of the years with data (minimum two); “occasionally” where it appears in fewer years. The sub-basin card compares this with the modelled photic zone.'
+      'Seabed signal: green at least 30% above deep water, rising more than twice as much as red (water absorbs red, so light reflected by the seabed through a few metres of water is green, while turbidity and haze raise both bands), on seabed no deeper than 30 m (above 2 m the red condition is waived: little water is left there to absorb red). Surface blooms (red-edge above red) and clouds with a 320 m margin are masked.',
+      'Map: “visible” where the seabed signal appears in at least 25% of the images in which the pixel was free of cloud (minimum four such images). One class. The sub-basin card compares this with the modelled photic zone.'
     ],
     s2Limits:
       'An indicator, not a measurement: turbid water and phytoplankton below the surface can mimic a seabed signal, and dark seabed (dense vegetation, mud) can hide it. Tiles without deep water have no reference. At 160–250 m, narrow coastal strips are lost.',
@@ -371,6 +370,22 @@ export const EN: Dict = {
     lookPick: 'Choose this mode',
     lookCurrent: 'current',
     lookChange: 'Change mode',
+    formatTitle: 'How would you like to explore seagrass meadows?',
+    formatLead: 'The same story in two forms. You can switch at any time.',
+    formats: {
+      cards: {
+        kind: 'Carousel',
+        name: 'Cards',
+        note: 'Ten short cards, one after another. Turn them with the buttons, the arrow keys or a swipe.'
+      },
+      scroll: {
+        kind: 'Scrolling page',
+        name: 'Story',
+        note: 'One long page: you scroll the text and the map beside it changes with it, as in a story map.'
+      }
+    },
+    formatPick: 'Choose this form',
+    formatChange: 'Change the introduction format',
     close: 'Close'
   },
   primer: {
@@ -507,6 +522,7 @@ export const EN: Dict = {
     progress: '{i} of {n}',
     goTo: 'Card {i}: {title}',
     onMap: 'On the map',
+    scrollHint: 'Scroll down',
     sourceLabel: 'Sources',
     carousel: 'carousel',
     slide: 'card',

@@ -683,23 +683,23 @@
    "hard": 2727,
    "deep": 62,
    "land": 3310,
-   "visible": 1709,
+   "visible": 1468,
    "photic": 6759,
-   "visible_of_photic": 1685
+   "visible_of_photic": 1448
   },
   "area_pct": {
    "zostera": 3.22,
    "rooted": 21.81,
    "hard": 1.9
   },
-  "visible_in_photic_area_pct": 37.8,
+  "visible_in_photic_area_pct": 20.9,
   "gbif_pct": {
    "zostera": 36.5,
    "rooted": 22.6,
    "hard": 40.0,
    "deep": 0.9,
    "photic": 99.1,
-   "visible_of_photic": 24.9
+   "visible_of_photic": 21.4
   },
   "photic_area_pct": 26.9
  },

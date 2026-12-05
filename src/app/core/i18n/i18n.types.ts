@@ -80,8 +80,8 @@ export interface Dict {
     subbasins: string;
     frames: string;
     s2Visible: string;
-    s2Often: string;
-    s2Sometimes: string;
+    /** The one class of the seabed-visible layer (signal in at least a quarter of the clear images). */
+    s2Seen: string;
     clarity: string;
     clarityZostera: string;
     clarityRooted: string;
@@ -318,6 +318,12 @@ export interface Dict {
     lookPick: string;
     lookCurrent: string;
     lookChange: string;
+    /** The second choice, after the look: the introduction as cards or as a scrolling story. */
+    formatTitle: string;
+    formatLead: string;
+    formats: { cards: { kind: string; name: string; note: string }; scroll: { kind: string; name: string; note: string } };
+    formatPick: string;
+    formatChange: string;
     close: string;
   };
   /** A short introduction to seagrass meadows, after the choice of look (and from the view switcher). */
@@ -342,6 +348,8 @@ export interface Dict {
     /** {i}: the card number, {title}: its title */
     goTo: string;
     onMap: string;
+    /** Under the first part of the scrolling story. */
+    scrollHint: string;
     sourceLabel: string;
     carousel: string;
     slide: string;

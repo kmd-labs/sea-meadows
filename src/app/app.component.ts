@@ -376,7 +376,7 @@ export class AppComponent implements AfterViewInit {
       items.push({ label: t.legend.clarityRooted, color: c.clarityRooted });
     }
     if (on.s2Visible) {
-      items.push({ label: t.legend.s2Often, color: c.s2 }, { label: t.legend.s2Sometimes, color: c.s2, faint: true });
+      items.push({ label: t.legend.s2Seen, color: c.s2 });
     }
     return items;
   });

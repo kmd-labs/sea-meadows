@@ -53,8 +53,7 @@ export const PL: Dict = {
     subbasins: 'Podakweny HELCOM',
     frames: 'Ramki analiz 20×20 km',
     s2Visible: 'Dno widoczne z orbity',
-    s2Often: 'w co najmniej połowie sierpni',
-    s2Sometimes: 'w niektórych sierpniach',
+    s2Seen: 'na ≥ 25% czystych zdjęć z sierpnia i września',
     clarity: 'Światło przy przejrzystości HELCOM',
     clarityZostera: 'nowe warunki dla łąk morskich',
     clarityRooted: 'nowe warunki dla roślin zakorzenionych',
@@ -69,7 +68,7 @@ export const PL: Dict = {
     rooted:
       'Reszta fotycznego dna miękkiego, bez ograniczenia zasolenia: warunki dla ramienic, rdestnic i innych roślin zakorzenionych (HELCOM HUB …1B). W Zatoce Botnickiej i we wschodniej części Zatoki Fińskiej to one tworzą łąki; HOLAS 3 notuje tam ramienice.',
     hard: 'Fotyczne dno skaliste, kamieniste lub głazowe (podłoże HELCOM A): miejsce raczej dla glonów niż roślin zakorzenionych.',
-    s2Visible: 'Światło odbite od dna w sierpniowych scenach Sentinel-2 2022–2026: wyraźnie tam, gdzie widać je w co najmniej połowie lat z danymi, blado tam, gdzie rzadziej.',
+    s2Visible: 'Światło odbite od dna na zdjęciach Sentinel-2 z sierpnia i września 2022–2026: zaznaczone tam, gdzie sygnał dna widać na co najmniej 25% zdjęć, na których to miejsce nie było zakryte chmurami (co najmniej czterech takich zdjęć).',
     holasZostera:
       'HELCOM uogólnia rekordy łąk morskich (trawy morskiej Zostera marina) z lat 2000–2021 do kwadratów 5×5 km przyciętych do głębokości poniżej 10 m, więc kwadrat oznacza obszar z rekordem, a nie samą łąkę. Linia przerywana: zasolenie dna poniżej 5 PSU, za słodka woda dla łąk morskich.',
     holasCharophytes:
@@ -155,7 +154,7 @@ export const PL: Dict = {
       photic: 'Dno nie głębsze niż 2,5 × średnia głębokość Secchiego (strefa fotyczna HELCOM HUB „AA”), zsumowane dla 17 podakwenów HELCOM.',
       zostera: 'Fotyczne dno miękkie na głębokości 1–8 m, gdzie zasolenie przy dnie przekracza 6 PSU: warunki HELCOM HUB dla łąk morskich (…1B7).',
       rooted: 'Reszta fotycznego dna miękkiego: warunki dla ramienic, rdestnic i innych roślin zakorzenionych (HUB …1B), bez ograniczenia zasolenia.',
-      visible: 'Dno, którego odbite światło widać w sierpniowych scenach Sentinel-2 2022–2026 w co najmniej połowie lat z danymi.',
+      visible: 'Dno, którego odbite światło widać na co najmniej 25% czystych zdjęć Sentinel-2 z sierpnia i września 2022–2026.',
       clarity: 'Dodatkowe dno z warunkami dla łąk, gdyby każdy podakwen osiągnął letni próg przejrzystości HELCOM. Kliknij, by zobaczyć scenariusz.',
       meanHa: 'Dno porośnięte w strefie analizy przy progu 0,6, średnio z lat wiarygodnych 2017–2026.',
       budget: 'Węgiel organiczny (jako CO₂), azot i fosfor, które roślinność wykryta przez Sentinel-2 zakopuje w osadzie w ciągu roku. Tempo środkowe; pod spodem zakres od wolnej do szybkiej sedymentacji.',
@@ -334,10 +333,10 @@ export const PL: Dict = {
       'Rekordy mówią tylko o obecności. Dawnych badań było mniej i obejmowały inne miejsca niż dzisiejszy monitoring, więc mapa pokazuje, gdzie łąki morskie notowano, a nie bilans strat. Kwadrat 5 km oznacza obszar z rekordem, a nie samą łąkę. Estonii nie da się porównać wcale: 150 z jej 165 rekordów sprzed 2000 r. w GBIF ma licencję CC BY-NC (Estońskie Towarzystwo Przyrodników, zielnik Estońskiego Uniwersytetu Przyrodniczego), 14 z pozostałych 15 ma położenie podane z dokładnością tylko ok. 7 km, a jej kwadraty HOLAS 3 obejmują model łąk HELCOM.',
     s2Title: 'Dno widoczne z orbity (Sentinel-2)',
     s2Steps: [
-      'Dane: jedna sierpniowa scena Sentinel-2 L2A na kafel MGRS na rok 2022–2026 (najmniej zachmurzona), odczytana w 160 m i złożona na siatce HELCOM 250 m.',
+      'Dane: wszystkie zdjęcia Sentinel-2 L2A z sierpnia i września 2022–2026, na których chmury zakrywają mniej niż połowę kafla MGRS (jedno na kafel i dzień), odczytane w 160 m i zliczane na siatce HELCOM 250 m; kafle z tego samego dnia są najpierw łączone, więc każdy dzień liczy się raz.',
       'Odniesienie: w każdej scenie mediana odbicia w paśmie zielonym i czerwonym bezchmurnego morza głębszego niż 25 m w tym samym kaflu, czyli wody optycznie głębokiej.',
-      'Sygnał dna: zielone co najmniej o 30% powyżej głębokiej wody i rosnące ponad dwa razy bardziej niż czerwone (woda pochłania czerwień, więc światło odbite od dna przez kilka metrów wody jest zielone, a mętność i zamglenie podnoszą oba pasma), na dnie nie głębszym niż 30 m. Zakwity przy powierzchni (red-edge powyżej czerwieni) i chmury z marginesem 320 m są maskowane.',
-      'Mapa: „widoczne”, gdzie sygnał występuje w co najmniej połowie lat z danymi (minimum dwóch), „czasem”, gdzie w mniejszej liczbie lat. Karta podakwenu porównuje to z modelowaną strefą fotyczną.'
+      'Sygnał dna: zielone co najmniej o 30% powyżej głębokiej wody i rosnące ponad dwa razy bardziej niż czerwone (woda pochłania czerwień, więc światło odbite od dna przez kilka metrów wody jest zielone, a mętność i zamglenie podnoszą oba pasma), na dnie nie głębszym niż 30 m (płycej niż 2 m warunek czerwieni jest pomijany: zostaje tam mało wody, która by ją pochłonęła). Zakwity przy powierzchni (red-edge powyżej czerwieni) i chmury z marginesem 320 m są maskowane.',
+      'Mapa: „widoczne”, gdzie sygnał dna występuje na co najmniej 25% zdjęć, na których piksel był wolny od chmur (minimum czterech takich zdjęć). Jedna klasa. Karta podakwenu porównuje to z modelowaną strefą fotyczną.'
     ],
     s2Limits:
       'To wskaźnik, nie pomiar: mętna woda i fitoplankton pod powierzchnią mogą udawać sygnał dna, a ciemne dno (gęsta roślinność, muł) może go ukryć. Kafle bez głębokiej wody nie mają odniesienia. W rozdzielczości 160–250 m giną wąskie pasy przybrzeżne.',
@@ -371,6 +370,22 @@ export const PL: Dict = {
     lookPick: 'Wybierz ten tryb',
     lookCurrent: 'obecny',
     lookChange: 'Zmień tryb',
+    formatTitle: 'Jak chcesz poznać łąki morskie?',
+    formatLead: 'Ta sama opowieść w dwóch formach. Formę możesz zmienić w każdej chwili.',
+    formats: {
+      cards: {
+        kind: 'Karuzela',
+        name: 'Karty',
+        note: 'Dziesięć krótkich kart, jedna po drugiej. Przełączasz je przyciskami, strzałkami albo przesunięciem palca.'
+      },
+      scroll: {
+        kind: 'Przewijana strona',
+        name: 'Opowieść',
+        note: 'Jedna długa strona: przewijasz tekst, a mapa obok zmienia się razem z nim, jak w story mapach.'
+      }
+    },
+    formatPick: 'Wybierz tę formę',
+    formatChange: 'Zmień formę wstępu',
     close: 'Zamknij'
   },
   primer: {
@@ -507,6 +522,7 @@ export const PL: Dict = {
     progress: '{i} z {n}',
     goTo: 'Karta {i}: {title}',
     onMap: 'Na mapie',
+    scrollHint: 'Przewiń w dół',
     sourceLabel: 'Źródła',
     carousel: 'karuzela',
     slide: 'karta',
