@@ -2,7 +2,7 @@ import { Injectable, signal } from '@angular/core';
 import { SiteId } from '../data/data.types';
 
 export type View = 'history' | 'baltic' | 'sites' | 'numbers';
-export type SiteLayer = 'cls' | 'rgb' | 'chg' | 'periods';
+export type SiteLayer = 'cls' | 'rgb' | 'chg' | 'periods' | 'years';
 /** The entry screen: the choice of look, then the introduction to seagrass meadows. */
 export type EntryStep = 'look' | 'intro';
 export type BalticLayer =

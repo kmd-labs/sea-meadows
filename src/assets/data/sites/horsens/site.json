@@ -731,6 +731,33 @@
    "2024-2025": "chg_2024_2025.png",
    "2025-2026": "chg_2025_2026.png"
   },
-  "periods": "periods.png"
+  "periods": "periods.png",
+  "years": "years.png"
+ },
+ "years_seen": {
+  "n": 4,
+  "years": [
+   2019,
+   2022,
+   2024,
+   2025
+  ],
+  "colors": [
+   "#def278",
+   "#73c87a",
+   "#158c81",
+   "#183c82"
+  ],
+  "bare": "#decdaa",
+  "ha": [
+   5655.9,
+   1348.5,
+   374.5,
+   87.7,
+   0.0
+  ],
+  "every_ha": 0.0,
+  "half_ha": 462.2,
+  "full_obs_pct": 87.1
  }
 }

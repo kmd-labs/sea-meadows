@@ -30,6 +30,7 @@ from scipy import ndimage, stats
 
 from common import BAD_SCL, PUB, RAW, SITE, WORK, YEARS, site_depth
 from land_mask import main as mask_land
+from site_years import make as years_layer
 
 THR, THR_LO, THR_HI = 0.6, 0.5, 0.7
 P90_MIN = 0.2
@@ -278,6 +279,7 @@ def main():
                             "chg": assets["chg"], "periods": assets["periods"]})
     json.dump(out_json, open(os.path.join(out, "site.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     mask_land([sid])  # neutralny ląd na zbliżeniach: ląd w zdjęciach RGB przezroczysty
+    years_layer(sid)  # warstwa "Lata z łąką" z cls.npy i zone.npy zapisanych wyżej
     for y in YEARS:
         r = res[y]
         print(y, "—" if r is None else f'{r["date"]} {r["quality"]:<10} kontrast {r["contrast"]:<5} pokrycie {r["coverage"]:>5}% '

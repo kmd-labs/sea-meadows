@@ -194,16 +194,18 @@
                   <lucide-icon [img]="state.playing() ? icons.pause : icons.play" [size]="15" aria-hidden="true"></lucide-icon>
                 </app-button>
                 <div class="year" aria-live="polite">
-                  <div class="year__t">{{ state.siteLayer() === 'periods' ? '’18–’20 → ’24–’26' : state.siteLayer() === 'chg' ? (state.year() - 1) + '→' + state.year() : state.year() }}</div>
+                  <div class="year__t">{{ state.siteLayer() === 'years' ? (yearsSeen()?.span ?? '') : state.siteLayer() === 'periods' ? '’18–’20 → ’24–’26' : state.siteLayer() === 'chg' ? (state.year() - 1) + '→' + state.year() : state.year() }}</div>
                   <div class="year__sub">
-                    @if (r?.yr; as y) {
+                    @if (state.siteLayer() === 'years') {
+                      {{ yearsSeen()?.reliable }}
+                    } @else if (r?.yr; as y) {
                       {{ y.date }}
                     } @else {
                       {{ t.chart.noData }}
                     }
                   </div>
                 </div>
-                <div class="timeline__slider" [class.timeline__slider--off]="state.siteLayer() === 'periods'">
+                <div class="timeline__slider" [class.timeline__slider--off]="state.siteLayer() === 'periods' || state.siteLayer() === 'years'">
                   <app-year-line></app-year-line>
                   <app-timeline-slider
                     [min]="YEARS[0]"
@@ -240,6 +242,12 @@
                         <span class="readout__item"><i class="sw" [style.background]="c.loss"></i><b class="num">{{ fmt(-r.periods.loss, 0, l) }}</b> ha</span>
                         <span class="readout__item"><i class="sw" [style.background]="c.sav"></i><span class="num">{{ fmt(r.periods.stable, 0, l) }}</span> ha</span>
                       }
+                      @case ('years') {
+                        @if (yearsSeen(); as ys) {
+                          <span class="readout__item"><i class="sw" [style.background]="ys.everColor"></i><b class="num">{{ fmt(ys.ever, 0, l) }}</b> ha <span class="dim">{{ t.readout.yearsEver }}</span></span>
+                          <span class="readout__item"><i class="sw" [style.background]="ys.halfColor"></i><b class="num">{{ fmt(ys.half, 0, l) }}</b> ha <span class="dim">{{ t.readout.yearsHalf }}</span></span>
+                        }
+                      }
                       @default {
                         @if (r.yr; as y) {
                           <span class="readout__item">
@@ -273,6 +281,22 @@
                         <li><i class="sw" [style.background]="c.loss"></i>{{ t.legend.loss }}</li>
                         <li><i class="sw" [style.background]="c.sav"></i>{{ t.legend.stable }}</li>
                         <li><i class="sw" [style.background]="c.bare"></i>{{ t.legend.bare }}</li>
+                      }
+                      @case ('years') {
+                        @if (yearsSeen(); as ys) {
+                          <li class="ramp">
+                            <i class="sw ramp__sw" [style.background]="ys.bare.color" [appTooltip]="ys.bare.tip" tabindex="0" [attr.aria-label]="ys.bare.tip"></i>
+                            <span class="num">0</span>
+                            <span class="ramp__steps">
+                              @for (st of ys.steps; track $index) {
+                                <i class="ramp__step" [style.background]="st.color" [appTooltip]="st.tip" tabindex="0" [attr.aria-label]="st.tip"></i>
+                              }
+                            </span>
+                            <span class="num">1–{{ ys.n }}</span>
+                            <span>{{ ys.caption }}</span>
+                            <app-info-tip [text]="t.layerHints.years" />
+                          </li>
+                        }
                       }
                       @case ('periods') {
                         <li><i class="sw" [style.background]="c.gain"></i>{{ t.legend.periodsGain }}</li>

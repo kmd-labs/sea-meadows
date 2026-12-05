@@ -305,6 +305,40 @@
   }
 }
 
+// years with meadow: 0 (bare) apart, then a stepped ramp 1..n; each swatch shows its hectares on hover or focus
+.ramp {
+  gap: 6px;
+
+  &__steps {
+    display: inline-flex;
+    gap: 1px;
+  }
+
+  &__step {
+    display: block;
+    width: 12px;
+    height: 10px;
+
+    &:first-child {
+      border-radius: 3px 0 0 3px;
+    }
+
+    &:last-child {
+      border-radius: 0 3px 3px 0;
+    }
+  }
+
+  &__sw,
+  &__step {
+    cursor: default;
+
+    &:focus-visible {
+      outline: 2px solid color("accent");
+      outline-offset: 1px;
+    }
+  }
+}
+
 .sw {
   display: inline-block;
   flex: none;

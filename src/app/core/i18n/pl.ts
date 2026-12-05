@@ -25,7 +25,7 @@ export const PL: Dict = {
   views: { history: 'Łąki morskie dawniej i dziś', baltic: 'Potencjał Bałtyku', sites: 'Analizy roczne', numbers: 'Łąki w liczbach' },
   siteAria: 'Lokalizacja',
   siteLayerAria: 'Warstwa mapy',
-  siteLayers: { cls: 'Roślinność', rgb: 'Zdjęcie', chg: 'Zmiana', periods: 'Okresy' },
+  siteLayers: { cls: 'Roślinność', rgb: 'Zdjęcie', chg: 'Zmiana', periods: 'Okresy', years: 'Lata z łąką' },
   balticLayersAria: 'Warstwy mapy Bałtyku',
   mapNotes: {
     kaliningradLabel: 'Dlaczego obwód kaliningradzki wygląda tak dziwnie?',
@@ -42,6 +42,9 @@ export const PL: Dict = {
     periodsGain: 'częściej w 2024–2026',
     periodsLoss: 'rzadziej w 2024–2026',
     periodsStable: 'porośnięte w obu okresach',
+    yearsCaption: 'lat z roślinnością (z {n})',
+    yearsTip: 'porośnięte w {k} z {n} lat: {ha} ha',
+    yearsTipNone: 'nieporośnięte w żadnym z {n} lat: {ha} ha',
     zostera: 'Warunki dla łąk morskich',
     rooted: 'Warunki dla ramienic',
     hard: 'Fotyczne dno twarde',
@@ -77,7 +80,9 @@ export const PL: Dict = {
     noltei: 'Drobna trawa morska (Zostera noltei), mniejsza krewniaczka trawy tworzącej łąki morskie: rekordy GBIF od 2000 r. (CC0 lub CC BY 4.0, położenie z dokładnością do 1 km). HELCOM nie publikuje mapy tego gatunku.',
     then: 'Kwadraty siatki HELCOM 5×5 km z rekordami łąk morskich (trawy morskiej Zostera marina) sprzed 2000 r. z GBIF, na licencji CC0 lub CC BY 4.0 i z położeniem z dokładnością do 5 km. Przycięte do dna płytszego niż 10 m, które ocenia HOLAS 3, więc obie strony linii są porównywalne. Estonia wygląda na niemal pustą z powodu danych: prawie wszystkie jej dawne rekordy w GBIF mają licencję CC BY-NC, której ta aplikacja nie używa, a reszta ma położenie podane z dokładnością tylko ok. 7 km.',
     now: 'HELCOM HOLAS 3: rekordy łąk morskich z lat 2000–2021, uogólnione przez HELCOM do tych samych kwadratów 5×5 km i przycięte do głębokości poniżej 10 m. Kwadrat oznacza obszar z rekordem, a nie samą łąkę. Dla Estonii HELCOM dodał model miejsc, gdzie łąki są prawdopodobne, więc kwadraty są tam gęstsze, niż dałyby same rekordy.',
-    doubtful: 'Zasolenie przy dnie poniżej 5 PSU to za słodka woda dla łąk morskich. Te kwadraty HOLAS 3, głównie w zalewach, to najpewniej skutek uogólnienia do 5 km, więc są narysowane blado.'
+    doubtful: 'Zasolenie przy dnie poniżej 5 PSU to za słodka woda dla łąk morskich. Te kwadraty HOLAS 3, głównie w zalewach, to najpewniej skutek uogólnienia do 5 km, więc są narysowane blado.',
+    years:
+      'Ile lat w każdym miejscu ramki dno było porośnięte, liczone z lat wiarygodnych (bez scen mętnych i nietypowych, tych samych co w trendzie). Skala jest własna dla ramki: od 1 do liczby jej lat wiarygodnych. Gdzie chmury zasłoniły dno w którymś roku, liczba jest dolną granicą. Metoda wskazuje dno co najmniej o 40% ciemniejsze niż jego najjaśniejszy stan z lat 2017–2026, więc miejsce porośnięte w każdym roku nie ma jasnego stanu, z którym można je porównać: najwyższe liczby są rzadkie, a stała, gęsta łąka może nie być widoczna wcale. Ta warstwa pokazuje przede wszystkim, gdzie roślinność pojawia się i znika.'
   },
   readout: {
     vegetation: 'Roślinność',
@@ -90,7 +95,10 @@ export const PL: Dict = {
     zone: 'Strefa analizy',
     clickHint: 'Kliknij ramkę lub podakwen na mapie',
     noChange: 'Brak porównania: jeden z dwóch lat nie ma sceny.',
-    net: 'netto'
+    net: 'netto',
+    yearsEver: 'choć raz',
+    yearsHalf: 'w co najmniej połowie lat',
+    yearsReliable: 'lata wiarygodne: {n}'
   },
   quality: { good: 'dobra', turbid: 'mętna woda', atypical: 'nietypowa jasność', clouds: 'częściowo zachmurzona', off_window: 'scena spoza sierpnia' },
   lowContrast: 'Niski kontrast dna w tym miejscu (mediana {c}; Zatoka Pucka 6–7): różnice między latami zależą od stanu wody w scenie w tym samym stopniu co od roślinności. Liczby traktuj wyłącznie orientacyjnie.',

@@ -234,7 +234,7 @@ export class AppComponent implements AfterViewInit {
 
   readonly layerOptions = computed<SwitcherOption<SiteLayer>[]>(() => {
     const l = this.i18n.t().siteLayers;
-    return (['chg', 'cls', 'rgb', 'periods'] as SiteLayer[]).map(value => ({ value, label: l[value] }));
+    return (['chg', 'cls', 'rgb', 'periods', 'years'] as SiteLayer[]).map(value => ({ value, label: l[value] }));
   });
 
   readonly yearMarkers = computed<TimelineMarker[]>(() => {
@@ -269,6 +269,32 @@ export class AppComponent implements AfterViewInit {
     return { y, yr, chg, periods: s.periods, zoneHa: s.zone_ha };
   });
 
+  /** Years with meadow: the ramp's swatches (0 years first) with their hectares, and the span of years counted. */
+  readonly yearsSeen = computed(() => {
+    const ys = this.site()?.years_seen;
+    if (!ys) return null;
+    const t = this.i18n.t().legend;
+    const l = this.i18n.lang();
+    const tip = (k: number) =>
+      (k ? t.yearsTip : t.yearsTipNone)
+        .replace('{k}', String(k))
+        .replace('{n}', String(ys.n))
+        .replace('{ha}', fmt(ys.ha[k] ?? 0, 0, l));
+    const short = (y: number) => `’${String(y).slice(2)}`;
+    return {
+      n: ys.n,
+      bare: { color: ys.bare, tip: tip(0) },
+      steps: ys.colors.map((color, i) => ({ color, tip: tip(i + 1) })),
+      ever: ys.ha.slice(1).reduce((a, b) => a + b, 0),
+      half: ys.half_ha,
+      everColor: ys.colors[0],
+      halfColor: ys.colors[Math.min(ys.colors.length - 1, Math.floor(ys.n / 2))],
+      span: `${short(ys.years[0])}–${short(ys.years[ys.years.length - 1])}`,
+      caption: t.yearsCaption.replace('{n}', String(ys.n)),
+      reliable: this.i18n.t().readout.yearsReliable.replace('{n}', String(ys.n))
+    };
+  });
+
   setYear(year: number) {
     this.state.year.set(Math.min(Math.max(Math.round(year), YEARS[0]), YEARS[YEARS.length - 1]));
   }
@@ -278,7 +304,7 @@ export class AppComponent implements AfterViewInit {
       this.stopPlay();
       return;
     }
-    if (this.state.siteLayer() === 'periods') this.state.siteLayer.set('chg');
+    if (this.state.siteLayer() === 'periods' || this.state.siteLayer() === 'years') this.state.siteLayer.set('chg');
     this.state.playing.set(true);
     this.playTimer = setInterval(() => {
       const i = YEARS.indexOf(this.state.year());

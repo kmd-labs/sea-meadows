@@ -521,13 +521,14 @@ export class MapService {
     if (layer === 'cls') ovl = s.assets.cls[y];
     if (layer === 'chg') ovl = s.assets.chg[`${+y - 1}-${y}`];
     if (layer === 'periods') ovl = s.assets.periods;
+    if (layer === 'years') ovl = s.assets.years;
     const rgbSrc = this.map.getSource('site-rgb') as ImageSource;
     const ovlSrc = this.map.getSource('site-ovl') as ImageSource;
     if (rgb) rgbSrc.updateImage({ url: this.data.siteAsset(id, rgb), coordinates: s.corners });
     if (ovl) ovlSrc.updateImage({ url: this.data.siteAsset(id, ovl), coordinates: s.corners });
     this.setVis('site-rgb', sites && !!rgb);
     this.setVis('site-ovl', sites && !!ovl && layer !== 'rgb');
-    this.map.setPaintProperty('site-ovl', 'raster-opacity', layer === 'periods' ? 0.95 : 0.9);
+    this.map.setPaintProperty('site-ovl', 'raster-opacity', layer === 'periods' || layer === 'years' ? 0.95 : 0.9);
   }
 
   private updateMarkers() {

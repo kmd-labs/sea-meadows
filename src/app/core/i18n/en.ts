@@ -25,7 +25,7 @@ export const EN: Dict = {
   views: { history: 'Seagrass then and now', baltic: 'Baltic potential', sites: 'Yearly analyses', numbers: 'Meadows in numbers' },
   siteAria: 'Site',
   siteLayerAria: 'Map layer',
-  siteLayers: { cls: 'Vegetation', rgb: 'Image', chg: 'Change', periods: 'Periods' },
+  siteLayers: { cls: 'Vegetation', rgb: 'Image', chg: 'Change', periods: 'Periods', years: 'Years with meadow' },
   balticLayersAria: 'Baltic map layers',
   mapNotes: {
     kaliningradLabel: 'Why does the Kaliningrad Oblast look so odd?',
@@ -42,6 +42,9 @@ export const EN: Dict = {
     periodsGain: 'more often in 2024–2026',
     periodsLoss: 'less often in 2024–2026',
     periodsStable: 'vegetated in both periods',
+    yearsCaption: 'years with vegetation (of {n})',
+    yearsTip: 'vegetated in {k} of {n} years: {ha} ha',
+    yearsTipNone: 'vegetated in none of the {n} years: {ha} ha',
     zostera: 'Conditions for seagrass',
     rooted: 'Conditions for charophytes',
     hard: 'Photic hard seabed',
@@ -77,7 +80,9 @@ export const EN: Dict = {
     noltei: 'Dwarf eelgrass (Zostera noltei), a small relative of seagrass: GBIF records since 2000 (CC0 or CC BY 4.0, located to within 1 km). HELCOM publishes no map of this species.',
     then: 'Squares of the HELCOM 5×5 km grid with GBIF records of seagrass (Zostera marina) from before 2000, licensed CC0 or CC BY 4.0 and located to within 5 km. They are cut to the seabed shallower than 10 m that HOLAS 3 assesses, so both sides of the divider are alike. Estonia looks almost empty for a data reason: nearly all its old GBIF records are licensed CC BY-NC, which this app does not use, and the rest are located only to within about 7 km.',
     now: 'HELCOM HOLAS 3: records of seagrass from 2000–2021, generalised by HELCOM to the same 5×5 km squares and cut to depths under 10 m. A square marks an area with records, not the meadow itself. For Estonia, HELCOM added a model of where eelgrass is likely, so the squares there are denser than records alone would give.',
-    doubtful: 'Bottom salinity below 5 PSU is too fresh for seagrass. These HOLAS 3 squares, mostly in lagoons, are most likely an effect of the 5 km generalisation, so they are drawn faint.'
+    doubtful: 'Bottom salinity below 5 PSU is too fresh for seagrass. These HOLAS 3 squares, mostly in lagoons, are most likely an effect of the 5 km generalisation, so they are drawn faint.',
+    years:
+      'How many years each place in the frame was vegetated, counted over the reliable years (no turbid or atypical scenes, the same as in the trend). The scale is the frame’s own: from 1 to the number of its reliable years. Where clouds hid the seabed in some year, the count is a lower bound. The method finds seabed at least 40% darker than its brightest state in 2017–2026, so a place vegetated in every year has no bright state to compare with: the highest counts are rare, and a permanent dense meadow may not show at all. Above all, this layer shows where vegetation comes and goes.'
   },
   readout: {
     vegetation: 'Vegetation',
@@ -90,7 +95,10 @@ export const EN: Dict = {
     zone: 'Analysis zone',
     clickHint: 'Click a frame or a sub-basin on the map',
     noChange: 'No comparison: one of the two years has no scene.',
-    net: 'net'
+    net: 'net',
+    yearsEver: 'at least once',
+    yearsHalf: 'in at least half the years',
+    yearsReliable: 'reliable years: {n}'
   },
   quality: { good: 'good', turbid: 'turbid water', atypical: 'atypical brightness', clouds: 'partly cloudy', off_window: 'scene outside August' },
   lowContrast: 'Low seabed contrast here (median {c}; Puck Bay 6–7): differences between years depend on water conditions in the scene as much as on vegetation. Treat the numbers as indicative only.',

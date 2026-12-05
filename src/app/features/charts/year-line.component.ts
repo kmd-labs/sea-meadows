@@ -22,8 +22,6 @@ import { fmt, range } from '../../shared/format';
       <svg [attr.width]="c.w" [attr.height]="c.h" role="img" [attr.aria-label]="c.aria" (mouseleave)="leave()">
         <line class="base" [attr.x1]="c.x0" [attr.x2]="c.x1" [attr.y1]="c.base" [attr.y2]="c.base" />
         <line class="grid" [attr.x1]="c.x0" [attr.x2]="c.x1" [attr.y1]="c.topY" [attr.y2]="c.topY" />
-        <!-- the scale: the baseline is 0, the dashed line this many hectares (written just above it, at the left) -->
-        <text class="scale" [attr.x]="c.x0 + 8" [attr.y]="c.topY - 4">{{ c.topLabel }}</text>
         <clipPath id="year-line-plot"><rect [attr.x]="c.x0 - 6" y="0" [attr.width]="c.x1 - c.x0 + 12" [attr.height]="c.base" /></clipPath>
         @for (d of c.bands; track $index) {
           <path class="band" [attr.d]="d" [attr.fill]="color" clip-path="url(#year-line-plot)" />
@@ -43,6 +41,8 @@ import { fmt, range } from '../../shared/format';
               [attr.fill]="p.weak ? 'var(--color-panel-bg-solid)' : color" />
           }
         }
+        <!-- the scale: the baseline is 0, the dashed line this many hectares (written just above it, at the left, over the line) -->
+        <text class="scale" [attr.x]="c.x0 + 8" [attr.y]="c.topY - 4">{{ c.topLabel }}</text>
         @if (c.sel; as s) {
           <text class="value" [attr.x]="s.x" [attr.y]="s.y - 9" [attr.text-anchor]="s.anchor">{{ s.label }}</text>
         }
@@ -82,7 +82,7 @@ import { fmt, range } from '../../shared/format';
     }
 
     .scale {
-      fill: var(--color-text-muted);
+      fill: var(--color-text-dim);
       font: 500 9.5px/1 var(--font-family-mono);
       paint-order: stroke;
       stroke: var(--color-panel-bg-solid);

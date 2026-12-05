@@ -78,11 +78,27 @@ export interface SiteData {
     clarity_rho: number;
   };
   robust: { rho: { blue: number; red: number }; blue: Record<string, number>; red: Record<string, number> };
+  /** How many reliable years each pixel was vegetated (tools/pipeline/site_years.py). */
+  years_seen?: {
+    /** the site's reliable years (as trend.years), and their count */
+    n: number;
+    years: number[];
+    /** the ramp, for 1..n years; bare is the colour of 0 years */
+    colors: string[];
+    bare: string;
+    /** hectares vegetated in k of the n years, k = 0..n */
+    ha: number[];
+    every_ha: number;
+    half_ha: number;
+    /** share of the zone seen in all n years (elsewhere the count is a lower bound) */
+    full_obs_pct: number;
+  };
   assets: {
     rgb: Record<string, string>;
     cls: Record<string, string>;
     chg: Record<string, string>;
     periods: string;
+    years?: string;
   };
 }
 

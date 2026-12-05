@@ -50,7 +50,7 @@ export interface Dict {
   views: { history: string; baltic: string; sites: string; numbers: string };
   siteAria: string;
   siteLayerAria: string;
-  siteLayers: { cls: string; rgb: string; chg: string; periods: string };
+  siteLayers: { cls: string; rgb: string; chg: string; periods: string; years: string };
   balticLayersAria: string;
   /** Notes pinned on the map: a (?) whose text shows on hover, focus or tap. */
   mapNotes: {
@@ -67,6 +67,11 @@ export interface Dict {
     periodsGain: string;
     periodsLoss: string;
     periodsStable: string;
+    /** Years with meadow: under the ramp; {n} = the site's reliable years. */
+    yearsCaption: string;
+    /** On a swatch: {k} of {n} years, {ha} hectares. */
+    yearsTip: string;
+    yearsTipNone: string;
     zostera: string;
     rooted: string;
     hard: string;
@@ -100,6 +105,7 @@ export interface Dict {
     then: string;
     now: string;
     doubtful: string;
+    years: string;
   };
   readout: {
     vegetation: string;
@@ -113,6 +119,10 @@ export interface Dict {
     clickHint: string;
     noChange: string;
     net: string;
+    yearsEver: string;
+    yearsHalf: string;
+    /** Under the years span: {n} reliable years. */
+    yearsReliable: string;
   };
   quality: { good: string; turbid: string; atypical: string; clouds: string; off_window: string };
   lowContrast: string;
