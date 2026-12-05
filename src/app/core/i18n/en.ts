@@ -433,7 +433,7 @@ export const EN: Dict = {
         text: ['The light dots on the map are seabed that meets the HELCOM conditions for seagrass in this site’s model.'],
         points: [
           { title: 'Light', text: 'On average about 11% of the surface light has to reach the seabed. In murky water a meadow ends shallower.' },
-          { title: 'Salt', text: 'It is a marine plant. In the Baltic it reaches about 5–6 PSU; HELCOM sets its habitat above 6 PSU.' },
+          { title: 'Salt', text: 'It is a marine plant. In the Baltic it reaches about 5–6 PSU (practical salinity units; 1 PSU is roughly 1 g of salt per kilogram of water); HELCOM sets its habitat above 6 PSU.' },
           { title: 'Soft seabed', text: 'Sand or mud for the rhizomes to root in; in the Baltic usually at 1–8 m.' },
           { title: 'Calm', text: 'Shelter from strong waves and ice, and seabed not torn up by trawling, dredging and anchors.' }
         ],
@@ -541,6 +541,17 @@ export const EN: Dict = {
         source: 'HELCOM Red List: Syngnathus typhle'
       },
       {
+        id: 'curio4',
+        kicker: 'A curiosity',
+        title: 'The odd Kaliningrad Oblast',
+        text: [
+          'On the map the coast of the Kaliningrad Oblast looks unlike the rest: in the Vistula and Curonian lagoons the squares lie at even steps, and along the open coast only thin slivers of them are left.',
+          'Only Denmark, Germany, Estonia and Finland reported data for HOLAS 3, so these squares come from older HELCOM sets. The grid is a trace of how the data were recorded, not the shape of meadows, and the lagoons are too fresh for seagrass, so the map draws them as doubtful.'
+        ],
+        fact: { value: '10 km', label: 'the spacing of the squares in the lagoons: a trace of a data grid, not of meadows' },
+        source: 'HELCOM HOLAS 3; HELCOM HUB'
+      },
+      {
         id: 'map',
         kicker: 'A guide',
         title: 'How to use the map',
@@ -548,7 +559,8 @@ export const EN: Dict = {
         points: [
           { title: 'Layers and legend', text: 'The bar at the bottom switches layers on and off. The legend tells what the colours mean, and the (i) sign opens a longer description.' },
           { title: 'Then and now', text: 'Drag the divider on the map to compare records from before 2000 with today’s observations.' },
-          { title: 'Frames, years and numbers', text: 'In the yearly analyses pick a frame and a year, and “Key numbers” opens the view’s main figures.' }
+          { title: 'Frames, years and numbers', text: 'In the yearly analyses pick a frame and a year, and “Key numbers” opens the view’s main figures.' },
+          { title: 'The odd Kaliningrad Oblast', text: 'In the “Seagrass then and now” view the (?) sign by the Kaliningrad Oblast explains why its squares look so odd.' }
         ]
       }
     ],
@@ -570,11 +582,12 @@ export const EN: Dict = {
       north: 'too fresh for seagrass',
       seen: 'northernmost meadow: near Rauma, 61.0° N',
       model: 'limit of the model’s conditions (> 6 PSU), about 60° N',
-      laeso: 'Læsø'
+      laeso: 'Læsø',
+      kaliningrad: 'Kaliningrad Oblast'
     },
     choice: {
       more: 'Read on',
-      moreNote: 'Three more curiosities about seagrass meadows.',
+      moreNote: 'Four more curiosities about seagrass meadows.',
       guide: 'Guide to the map',
       guideNote: 'How to use the map, in a minute.'
     },
@@ -591,8 +604,8 @@ export const EN: Dict = {
       photoBy: 'Photo:',
       publicDomain: 'public domain',
       cover: {
-        alt: 'An underwater meadow: long green eelgrass leaves arch through turquoise water.',
-        caption: 'An eelgrass meadow (Zostera marina) in the Gulf of Morbihan (Brittany).'
+        alt: 'An underwater meadow: dense seagrass blades under blue water, with a school of fish above in shafts of light.',
+        caption: 'A seagrass meadow (Posidonia oceanica) with a school of fish, Calanque de Sormiou near Marseille (Mediterranean).'
       },
       curio1: {
         alt: 'A white half-timbered house under a huge, grass-grown eelgrass roof that hangs low over its walls.',

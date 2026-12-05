@@ -433,7 +433,7 @@ export const PL: Dict = {
         text: ['Jasne kropki na mapie to dno, które według modelu tej strony spełnia warunki HELCOM dla łąk morskich.'],
         points: [
           { title: 'Światła', text: 'Do dna musi docierać średnio ok. 11% światła z powierzchni. W mętnej wodzie łąka kończy się płycej.' },
-          { title: 'Soli', text: 'To roślina morska. W Bałtyku dochodzi do ok. 5–6 PSU; HELCOM wyznacza jej siedliska powyżej 6 PSU.' },
+          { title: 'Soli', text: 'To roślina morska. W Bałtyku dochodzi do ok. 5–6 PSU (praktycznych jednostek zasolenia; 1 PSU to z grubsza 1 g soli na kilogram wody); HELCOM wyznacza jej siedliska powyżej 6 PSU.' },
           { title: 'Miękkiego dna', text: 'Piasku lub mułu, w którym zakorzenią się kłącza; w Bałtyku zwykle na głębokości 1–8 m.' },
           { title: 'Spokoju', text: 'Osłony od silnych fal i lodu oraz dna, którego nie rozrywają trałowanie, pogłębianie i kotwice.' }
         ],
@@ -541,6 +541,17 @@ export const PL: Dict = {
         source: 'Czerwona lista HELCOM: Syngnathus typhle'
       },
       {
+        id: 'curio4',
+        kicker: 'Ciekawostka',
+        title: 'Dziwny obwód kaliningradzki',
+        text: [
+          'Na mapie wybrzeże obwodu kaliningradzkiego wygląda inaczej niż reszta: w Zalewie Wiślanym i Kurońskim kwadraty leżą w równych odstępach, a wzdłuż otwartego brzegu zostały z nich wąskie skrawki.',
+          'Dane do HOLAS 3 przekazały tylko Dania, Niemcy, Estonia i Finlandia, więc te kwadraty pochodzą ze starszych zbiorów HELCOM. Siatka to ślad sposobu zapisu danych, nie kształt łąk, a woda w zalewach jest za słodka dla trawy morskiej, więc mapa rysuje je jako wątpliwe.'
+        ],
+        fact: { value: '10 km', label: 'odstęp kwadratów w zalewach: ślad siatki danych, nie łąk' },
+        source: 'HELCOM HOLAS 3; HELCOM HUB'
+      },
+      {
         id: 'map',
         kicker: 'Instrukcja',
         title: 'Jak korzystać z mapy',
@@ -548,7 +559,8 @@ export const PL: Dict = {
         points: [
           { title: 'Warstwy i legenda', text: 'Na dolnej belce włączasz i wyłączasz warstwy. Legenda mówi, co znaczą kolory, a znaczek (i) rozwija dłuższy opis.' },
           { title: 'Dawniej i dziś', text: 'Przeciągnij suwak na mapie, aby porównać rekordy sprzed 2000 r. z dzisiejszymi obserwacjami.' },
-          { title: 'Ramki, lata i liczby', text: 'W analizach rocznych wybierz ramkę i rok, a „Kluczowe liczby” otworzą najważniejsze wartości widoku.' }
+          { title: 'Ramki, lata i liczby', text: 'W analizach rocznych wybierz ramkę i rok, a „Kluczowe liczby” otworzą najważniejsze wartości widoku.' },
+          { title: 'Dziwny obwód kaliningradzki', text: 'W widoku „Łąki morskie dawniej i dziś” znaczek (?) przy obwodzie kaliningradzkim wyjaśnia, skąd tam dziwne kwadraty.' }
         ]
       }
     ],
@@ -570,11 +582,12 @@ export const PL: Dict = {
       north: 'za słodko dla trawy morskiej',
       seen: 'najdalej na północ: łąka przy Raumie, 61,0° N',
       model: 'granica warunków wg modelu (> 6 PSU), ok. 60° N',
-      laeso: 'Læsø'
+      laeso: 'Læsø',
+      kaliningrad: 'obwód kaliningradzki'
     },
     choice: {
       more: 'Czytaj dalej',
-      moreNote: 'Jeszcze trzy ciekawostki o łąkach morskich.',
+      moreNote: 'Jeszcze cztery ciekawostki o łąkach morskich.',
       guide: 'Instrukcja mapy',
       guideNote: 'Jak korzystać z mapy, w minutę.'
     },
@@ -591,8 +604,8 @@ export const PL: Dict = {
       photoBy: 'Fot.',
       publicDomain: 'domena publiczna',
       cover: {
-        alt: 'Podwodna łąka: długie, zielone liście trawy morskiej wyginają się łukiem w turkusowej wodzie.',
-        caption: 'Łąka trawy morskiej (Zostera marina) w Zatoce Morbihan (Bretania).'
+        alt: 'Podwodna łąka: gęste liście trawy morskiej pod błękitną wodą, a nad nimi ławica ryb w smugach światła.',
+        caption: 'Łąka trawy morskiej (Posidonia oceanica) i ławica ryb, Calanque de Sormiou koło Marsylii (Morze Śródziemne).'
       },
       curio1: {
         alt: 'Biały dom szachulcowy z ogromnym, porośniętym trawą dachem z trawy morskiej, który zwisa nisko nad ścianami.',

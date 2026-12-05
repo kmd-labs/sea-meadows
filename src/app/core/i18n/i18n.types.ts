@@ -40,7 +40,7 @@ export interface PrimerFigures {
 
 /** One card of the introduction. */
 export interface PrimerSlide {
-  id: 'cover' | 'what' | 'chara' | 'needs' | 'north' | 'why' | 'loss' | 'pressures' | 'recovery' | 'choice' | 'curio1' | 'curio2' | 'curio3' | 'map';
+  id: 'cover' | 'what' | 'chara' | 'needs' | 'north' | 'why' | 'loss' | 'pressures' | 'recovery' | 'choice' | 'curio1' | 'curio2' | 'curio3' | 'curio4' | 'map';
   kicker: string;
   title: string;
   text: string[];
@@ -371,7 +371,7 @@ export interface Dict {
     /** What the map beside the card shows, as a small legend. */
     legend: { now: string; then: string; chara: string; cond: string; fresh: string };
     /** Names written on the entry map. */
-    mapLabels: { puck: string; north: string; seen: string; model: string; laeso: string };
+    mapLabels: { puck: string; north: string; seen: string; model: string; laeso: string; kaliningrad: string };
     /** The choice after the main story: read on (curiosities) or the quick guide to the map. */
     choice: { more: string; moreNote: string; guide: string; guideNote: string };
     /** Its entry in the view switcher, beside `view`. */

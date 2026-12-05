@@ -7,6 +7,7 @@ import {
   ChartColumnBig,
   ChevronDown,
   ChevronLeft,
+  CircleHelp,
   Droplet,
   ExternalLink,
   Fish,
@@ -63,6 +64,8 @@ const PUCK: [number, number] = [18.55, 54.72];
 const NORTH: [number, number] = [20.0, 62.6];
 /** Læsø, in the Kattegat, ringed on the curiosity about its seaweed roofs. */
 const LAESO: [number, number] = [10.95, 57.27];
+/** The Kaliningrad Oblast's coast. */
+const KALININGRAD: [number, number] = [20.2, 54.75];
 /** The northernmost meadow of HOLAS 3 (the Rauma archipelago) and the northernmost cell with the model's conditions. */
 const NORTHMOST = 61.04;
 const MODEL_LIMIT = 60.02;
@@ -93,6 +96,7 @@ const SCENES: Record<PrimerSlide['id'], (t: Dict['primer']) => Scene> = {
   curio1: t => ({ now: 1, then: 0, chara: 0, cond: 0, fresh: 0, ring: { at: LAESO, label: t.mapLabels.laeso } }),
   curio2: () => ({ now: 1, then: 0, chara: 0, cond: 0, fresh: 0 }),
   curio3: () => ({ now: 1, then: 0, chara: 0, cond: 0, fresh: 0 }),
+  curio4: t => ({ now: 1, then: 0, chara: 0, cond: 0, fresh: 0, ring: { at: KALININGRAD, label: t.mapLabels.kaliningrad } }),
   map: () => SCENE_ALL
 };
 
@@ -137,7 +141,7 @@ export class EntryComponent {
     points: {
       needs: [Sun, Droplet, Layers, Shield],
       why: [Sprout, Fish, Waves],
-      map: [Layers, ArrowLeftRight, MousePointerClick]
+      map: [Layers, ArrowLeftRight, MousePointerClick, CircleHelp]
     } as Partial<Record<PrimerSlide['id'], unknown[]>>,
     views: { history: History, baltic: MapIcon, sites: Satellite, numbers: ChartColumnBig }
   };

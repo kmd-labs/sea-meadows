@@ -19,11 +19,11 @@ export interface IntroPhoto {
 
 export const PHOTOS: Partial<Record<PrimerSlide['id'], IntroPhoto>> = {
   cover: {
-    src: 'assets/img/intro/meadow-morbihan.webp',
-    wide: 'assets/img/intro/meadow-morbihan-wide.webp',
-    by: 'Olivier Dugornay (Ifremer)',
+    src: 'assets/img/intro/meadow-posidonia.webp',
+    wide: 'assets/img/intro/meadow-posidonia-wide.webp',
+    by: 'Karim Saari',
     license: 'CC BY 4.0',
-    page: 'https://commons.wikimedia.org/wiki/File:Herbier_de_zost%C3%A8res_(Zostera_marina)_(Ifremer_00560-67187_-_21861).jpg',
+    page: 'https://commons.wikimedia.org/wiki/File:Posidonia_oceanica_meadow_and_school_of_Salema_porgy_-_Exploration_and_observation_-_Calanque_de_Sormiou_-_June_2022.jpg',
     pos: '50% 50%'
   },
   curio1: {
