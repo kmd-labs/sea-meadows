@@ -3,7 +3,7 @@ import { I18nService } from '../../core/i18n/i18n.service';
 import { DataService, YEARS } from '../../core/data/data.service';
 import { AppState } from '../../core/state/app.state';
 import { MAP_COLORS } from '../../core/map/map.service';
-import { fmt } from '../../shared/format';
+import { fmt, range } from '../../shared/format';
 
 const W = 640;
 const H = 280;
@@ -61,7 +61,7 @@ const M = { top: 30, right: 16, bottom: 30, left: 56 };
             <b>{{ h.year }}</b>
             @if (h.r; as r) {
               <span>{{ fmt(r.sav_ha, 0, l) }} ha · {{ fmt(r.sav_pct, 1, l) }}%</span>
-              <span class="dim">{{ fmt(r.sav_lo, 0, l) }}–{{ fmt(r.sav_hi, 0, l) }} ha</span>
+              <span class="dim">{{ range(fmt(r.sav_lo, 0, l), fmt(r.sav_hi, 0, l)) }} ha</span>
               <span class="dim">{{ r.date }} · {{ t.quality[r.quality] }}</span>
             } @else {
               <span class="dim">{{ t.chart.noData }}</span>
@@ -87,6 +87,7 @@ export class SiteChartComponent {
   readonly M = M;
   readonly color = MAP_COLORS.sav;
   readonly fmt = fmt;
+  readonly range = range;
   readonly hover = signal<number | null>(null);
 
   readonly chart = computed(() => {

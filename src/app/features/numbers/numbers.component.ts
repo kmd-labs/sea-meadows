@@ -9,7 +9,7 @@ import { MAP_COLORS } from '../../core/map/map.service';
 import { SiteMetrics, siteMetrics } from '../../core/budget/site-metrics';
 import { Triple, budget, perHa } from '../../core/budget/budget';
 import { GrowthChartComponent } from '../charts/growth-chart.component';
-import { fmt } from '../../shared/format';
+import { fmt, range } from '../../shared/format';
 
 type Measure = 'co2' | 'n' | 'p';
 
@@ -44,6 +44,7 @@ export class NumbersComponent implements AfterViewInit {
   readonly state = inject(AppState);
   private readonly host = inject(ElementRef<HTMLElement>);
   readonly fmt = fmt;
+  readonly range = range;
   readonly Math = Math;
   readonly c = MAP_COLORS;
   readonly icons = { pin: MapPin, layers: Layers };

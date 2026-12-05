@@ -112,6 +112,9 @@ export interface Dict {
   compare: {
     left: string;
     right: string;
+    /** The same, short enough for a phone (the info tip names the source). */
+    leftShort: string;
+    rightShort: string;
     handle: string;
   };
   dock: {
@@ -138,6 +141,8 @@ export interface Dict {
     oldest: string;
     ofThen: string;
     caveat: string;
+    /** Note under the site figures; {r} is the burial-rate source (numbers.region). */
+    budgetNote: string;
     tips: {
       thenSquares: string;
       nowSquares: string;

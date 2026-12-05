@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, DestroyRef, ElementRef, computed, effect, inject, untracked, viewChild } from '@angular/core';
+import { AfterViewInit, Component, DestroyRef, ElementRef, NgZone, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { LucideAngularModule, LucideIconData, Settings, MapIcon, Satellite, Play, Pause, ChartLine, Table2, BookOpen, Library, Layers, ChartColumnBig, MapPin, ChevronLeft, ChevronRight, History, Gauge } from 'lucide-angular';
 import {
   BrandComponent,
@@ -21,6 +21,7 @@ import {
   BreakpointService,
   SeoService
 } from '@kmd/design-system';
+import { breakpointPx } from '@kmd/design-system/utils/breakpoints';
 import { I18nService } from './core/i18n/i18n.service';
 import { Lang } from './core/i18n/i18n.types';
 import { DataService, SITE_IDS, YEARS } from './core/data/data.service';
@@ -35,6 +36,7 @@ import { InfoComponent, InfoKind } from './features/popups/info.component';
 import { NumbersComponent } from './features/numbers/numbers.component';
 import { KeyNumbersComponent, KeyNumbersKind } from './features/popups/key-numbers.component';
 import { InfoTipComponent } from './shared/info-tip.component';
+import { ScrollFadeDirective } from './shared/scroll-fade.directive';
 
 const PLAY_MS = 1600;
 
@@ -53,6 +55,7 @@ const PLAY_MS = 1600;
     TooltipComponent,
     TooltipDirective,
     InfoTipComponent,
+    ScrollFadeDirective,
     NumbersComponent
   ],
   templateUrl: './app.component.html',
@@ -71,6 +74,16 @@ export class AppComponent implements AfterViewInit {
   readonly map = inject(MapService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly stage = viewChild.required<ElementRef<HTMLElement>>('stage');
+  private readonly dock = viewChild<ElementRef<HTMLElement>>('dock');
+  private readonly zone = inject(NgZone);
+  /** At or below the desktop breakpoint (BreakpointService has mobile and tablet only). */
+  private readonly upToDesktop = (() => {
+    const state = signal(false);
+    const mql = window.matchMedia(`(max-width: ${breakpointPx('desktop')}px)`);
+    state.set(mql.matches);
+    mql.addEventListener('change', e => this.zone.run(() => state.set(e.matches)));
+    return state;
+  })();
 
   readonly icons = {
     settings: Settings,
@@ -107,8 +120,21 @@ export class AppComponent implements AfterViewInit {
     effect(() => {
       if (this.state.view() !== 'sites' && untracked(this.state.playing)) this.stopPlay();
     });
+    // the dock's height as --dock-h, so map controls on narrower screens can sit above it
+    const root = document.documentElement.style;
+    const dockObserver = new ResizeObserver(([e]) => root.setProperty('--dock-h', `${Math.round(e.target.getBoundingClientRect().height)}px`));
+    effect(onCleanup => {
+      const el = this.dock()?.nativeElement;
+      if (!el) {
+        root.setProperty('--dock-h', '0px');
+        return;
+      }
+      dockObserver.observe(el);
+      onCleanup(() => dockObserver.unobserve(el));
+    });
     this.destroyRef.onDestroy(() => {
       this.stopPlay();
+      dockObserver.disconnect();
       this.map.destroy();
     });
   }
@@ -140,21 +166,25 @@ export class AppComponent implements AfterViewInit {
   });
   readonly currentViewIcon = computed(() => this.viewOptions().find(o => o.value === this.state.view())?.icon ?? MapIcon);
 
-  /** Buttons next to the view switcher; the full figures page has none. */
+  /**
+   * Buttons next to the view switcher; the full figures page has none. "Key numbers" always keeps its label; the rest
+   * turn into icons with tooltips on narrower screens. The figures page itself is reached from the view switcher and from
+   * the key numbers popup.
+   */
   readonly actions = computed(() => {
     const t = this.i18n.t();
     const v = this.state.view();
-    const a: { id: string; label: string; icon: LucideIconData; iconOnly?: boolean; run: () => void }[] = [];
+    const narrow = this.bp.tablet();
+    const a: { id: string; label: string; icon: LucideIconData; iconOnly: boolean; run: () => void }[] = [];
     if (v === 'numbers') return a;
-    a.push({ id: 'key', label: t.buttons.keyNumbers, icon: Gauge, run: () => this.openKeyNumbers(v) });
+    a.push({ id: 'key', label: t.buttons.keyNumbers, icon: Gauge, iconOnly: false, run: () => this.openKeyNumbers(v) });
     if (v === 'sites') {
-      a.push({ id: 'chart', label: t.buttons.chart, icon: ChartLine, run: () => this.openChart() });
-      a.push({ id: 'data', label: t.buttons.data, icon: Table2, run: () => this.openTable() });
+      a.push({ id: 'chart', label: t.buttons.chart, icon: ChartLine, iconOnly: narrow, run: () => this.openChart() });
+      a.push({ id: 'data', label: t.buttons.data, icon: Table2, iconOnly: narrow, run: () => this.openTable() });
     }
-    if (v === 'baltic') a.push({ id: 'subbasins', label: t.buttons.subbasins, icon: Layers, run: () => this.openSubbasins(null) });
-    a.push({ id: 'numbers', label: t.buttons.numbers, icon: ChartColumnBig, run: () => this.state.openNumbers(v === 'sites' ? this.state.site() : v === 'baltic' ? 'clarity' : null) });
-    a.push({ id: 'method', label: t.buttons.method, icon: BookOpen, run: () => this.openInfo(v === 'sites' ? 'method-sites' : v === 'baltic' ? 'method-baltic' : 'method-history') });
-    a.push({ id: 'sources', label: t.buttons.sources, icon: Library, iconOnly: true, run: () => this.openInfo('sources') });
+    if (v === 'baltic') a.push({ id: 'subbasins', label: t.buttons.subbasins, icon: Layers, iconOnly: narrow, run: () => this.openSubbasins(null) });
+    a.push({ id: 'method', label: t.buttons.method, icon: BookOpen, iconOnly: narrow, run: () => this.openInfo(v === 'sites' ? 'method-sites' : v === 'baltic' ? 'method-baltic' : 'method-history') });
+    a.push({ id: 'sources', label: t.buttons.sources, icon: Library, iconOnly: this.upToDesktop(), run: () => this.openInfo('sources') });
     return a;
   });
   readonly isPopupOpen = computed(() => this.popup.config() !== null);
@@ -269,14 +299,11 @@ export class AppComponent implements AfterViewInit {
     return rows.map(r => ({ ...r, on: on[r.id] }));
   });
 
+  /** The two sides are named by the tags on the divider; the legend keeps only the squares the tags do not explain. */
   readonly historyLegend = computed(() => {
     const t = this.i18n.t();
     const c = MAP_COLORS;
-    return [
-      { label: t.compare.left, color: c.then, tip: t.layerHints.then, faint: false, line: false },
-      { label: t.compare.right, color: c.holasZostera, tip: t.layerHints.now, faint: false, line: false },
-      { label: t.legend.holasDoubtful, color: c.holasZostera, tip: t.layerHints.doubtful, faint: true, line: true }
-    ];
+    return [{ label: t.legend.holasDoubtful, color: c.holasZostera, tip: t.layerHints.doubtful, faint: true, line: true }];
   });
 
   // ── Baltic dock ───────────────────────────────────────────────────────────

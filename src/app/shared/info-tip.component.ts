@@ -32,6 +32,7 @@ import { TooltipService } from '@kmd/design-system';
     }
 
     .tip {
+      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -46,6 +47,14 @@ import { TooltipService } from '@kmd/design-system';
       opacity: 0.55;
       cursor: help;
       transition: opacity 0.15s ease;
+    }
+
+    /* a 26 px target around the 18 px icon (WCAG 2.5.8), without changing the layout */
+    .tip::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
     }
 
     .tip:hover,

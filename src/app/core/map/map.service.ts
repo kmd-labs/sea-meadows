@@ -33,6 +33,14 @@ const REGION: [[number, number], [number, number]] = [
   [2.0, 52.9],
   [33.5, 67.2]
 ];
+/** First choices of the side for a site's name; the western frames sit close together. Other sides are tried next. */
+const LABEL_SIDES: Partial<Record<SiteId, ('t' | 'r' | 'l' | 'b')[]>> = {
+  horsens: ['l', 'b', 't', 'r'],
+  laeso: ['l', 't', 'r', 'b'],
+  oresund: ['r', 't', 'b', 'l'],
+  falsterbo: ['b', 'l', 'r', 't'],
+  fehmarn: ['b', 'l', 't', 'r']
+};
 const mercX = (lng: number) => (lng + 180) / 360;
 const mercY = (lat: number) => (1 - Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) / Math.PI) / 2;
 const lngOf = (x: number) => x * 360 - 180;
@@ -192,6 +200,8 @@ export class MapService {
         this.constrain();
         this.fly(this.state.view(), this.state.site(), true);
         this.map!.on('resize', () => this.constrain());
+        this.map!.on('move', () => this.queueLabels());
+        this.map!.on('resize', () => this.queueLabels());
         this.map!.once('idle', () => this.zone.run(() => this.onReady?.()));
       });
     });
@@ -443,6 +453,7 @@ export class MapService {
     this.setVis('frames-fill', overview && l.frames);
     this.setVis('frames-line', !overview || l.frames);
     this.markers.forEach(mk => (mk.getElement().style.display = overview && l.frames ? '' : 'none'));
+    this.queueLabels();
   }
 
   private fly(view: string, site: SiteId, instant = false) {
@@ -486,23 +497,91 @@ export class MapService {
     const lang = this.i18n.lang();
     this.markers = SITE_IDS.map(id => {
       const s = this.data.sites()[id]!;
+      // the button is a hit area over the frame, which the map draws; the name sits beside it where there is room
       const el = document.createElement('button');
       el.type = 'button';
       el.className = 'site-marker';
-      el.textContent = s.name[lang];
+      el.setAttribute('aria-label', s.name[lang]);
+      el.dataset['id'] = id;
+      const label = document.createElement('span');
+      label.className = 'site-marker__label';
+      label.textContent = s.name[lang];
+      el.append(label);
       el.addEventListener('click', () => this.zone.run(() => this.state.openSite(id)));
-      // the western frames sit close together: their labels go to different sides of the frame
       const [w, so, e, n] = s.bbox;
-      const place: Record<string, { anchor: 'bottom' | 'top' | 'left' | 'right' | 'bottom-right'; at: [number, number]; offset: [number, number] }> = {
-        horsens: { anchor: 'right', at: [w, (so + n) / 2], offset: [-6, 0] },
-        laeso: { anchor: 'right', at: [w, (so + n) / 2], offset: [-6, 0] },
-        oresund: { anchor: 'left', at: [e, (so + n) / 2], offset: [6, 0] },
-        falsterbo: { anchor: 'top', at: [(w + e) / 2, so], offset: [0, 4] },
-        fehmarn: { anchor: 'top', at: [(w + e) / 2, so], offset: [0, 4] }
-      };
-      const p = place[id] ?? { anchor: 'bottom', at: [(w + e) / 2, n], offset: [0, -4] };
-      return new Marker({ element: el, anchor: p.anchor, offset: p.offset }).setLngLat(p.at).addTo(this.map!);
+      return new Marker({ element: el, anchor: 'center' }).setLngLat([(w + e) / 2, (so + n) / 2]).addTo(this.map!);
     });
+    this.labelSize.clear();
     this.applyVisibility();
+  }
+
+  /** Measured label sizes (the labels change only with the language). */
+  private readonly labelSize = new Map<HTMLElement, [number, number]>();
+  private labelFrame = 0;
+
+  /** Places the site names on the next frame (camera moves come many per frame). */
+  private queueLabels() {
+    if (this.labelFrame) return;
+    this.labelFrame = requestAnimationFrame(() => {
+      this.labelFrame = 0;
+      this.placeLabels();
+    });
+  }
+
+  /**
+   * Puts each site name on the first side of its frame where it overlaps no other name, no other frame, no panel and
+   * stays on screen; a name with no such side is hidden and shows on hover or focus.
+   */
+  private placeLabels() {
+    const m = this.map;
+    if (!m) return;
+    const live = this.markers.map(mk => mk.getElement()).filter(el => el.style.display !== 'none');
+    if (!live.length) return;
+    type Box = { x: number; y: number; w: number; h: number };
+    const hit = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+    const origin = m.getContainer().getBoundingClientRect();
+    const hud: Box[] = ['.header__left', '.header__right', '.dock-wrap .dock', '.maplibregl-ctrl-top-right .maplibregl-ctrl']
+      .flatMap(sel => Array.from(document.querySelectorAll(sel)))
+      .map(e => e.getBoundingClientRect())
+      .filter(r => r.width && r.height)
+      .map(r => ({ x: r.left - origin.left - 4, y: r.top - origin.top - 4, w: r.width + 8, h: r.height + 8 }));
+    const half = 13;
+    const gap = 3;
+    const pts = live.map(el => {
+      const id = el.dataset['id'] as SiteId;
+      const s = this.data.sites()[id]!;
+      return m.project([(s.bbox[0] + s.bbox[2]) / 2, (s.bbox[1] + s.bbox[3]) / 2]);
+    });
+    const squares: Box[] = pts.map(p => ({ x: p.x - half, y: p.y - half, w: 2 * half, h: 2 * half }));
+    const placed: Box[] = [];
+    const W = origin.width;
+    const H = origin.height;
+    live.forEach((el, i) => {
+      const label = el.firstElementChild as HTMLElement;
+      let size = this.labelSize.get(el);
+      if (!size || !size[0]) {
+        el.dataset['side'] = 'r';
+        size = [label.offsetWidth, label.offsetHeight];
+        this.labelSize.set(el, size);
+      }
+      const [w, h] = size;
+      const p = pts[i];
+      const id = el.dataset['id'] as SiteId;
+      const sides = LABEL_SIDES[id] ?? ['t', 'r', 'l', 'b'];
+      const box = (side: string): Box =>
+        side === 'r'
+          ? { x: p.x + half + gap, y: p.y - h / 2, w, h }
+          : side === 'l'
+            ? { x: p.x - half - gap - w, y: p.y - h / 2, w, h }
+            : side === 't'
+              ? { x: p.x - w / 2, y: p.y - half - gap - h, w, h }
+              : { x: p.x - w / 2, y: p.y + half + gap, w, h };
+      const fits = (b: Box) =>
+        b.x >= 4 && b.y >= 4 && b.x + b.w <= W - 4 && b.y + b.h <= H - 4 &&
+        !hud.some(o => hit(b, o)) && !placed.some(o => hit(b, o)) && !squares.some((o, j) => j !== i && hit(b, o));
+      const side = sides.find(sd => fits(box(sd)));
+      el.dataset['side'] = side ?? 'none';
+      if (side) placed.push(box(side));
+    });
   }
 }

@@ -7,7 +7,7 @@ import { MAP_COLORS } from '../../core/map/map.service';
 import { siteMetrics } from '../../core/budget/site-metrics';
 import { SubbasinStats } from '../../core/data/data.types';
 import { InfoTipComponent } from '../../shared/info-tip.component';
-import { fmt } from '../../shared/format';
+import { fmt, range } from '../../shared/format';
 
 export type KeyNumbersKind = 'history' | 'baltic' | 'sites';
 
@@ -74,7 +74,7 @@ export type KeyNumbersKind = 'history' | 'baltic' | 'sites';
             </div>
             <button type="button" class="card__tile card__tile--wide card__tile--link" (click)="go('clarity')">
               <span class="card__label"><span class="swatch" [style.background]="c.clarityRooted"></span>{{ t.dock.kpiClarity }}<app-info-tip [text]="k.tips.clarity" /></span>
-              <span class="card__value">{{ b.clarity === null ? '–' : '+' + fmt(b.clarity, 0, l) }} <small>km²</small> <span class="arrow">→</span></span>
+              <span class="card__value">{{ b.clarity === null ? '–' : '+' + fmt(b.clarity, 0, l) }} <small>km²</small><span class="arrow">→</span></span>
             </button>
           </div>
         }
@@ -90,7 +90,7 @@ export type KeyNumbersKind = 'history' | 'baltic' | 'sites';
               <div class="card__tile card__tile--third">
                 <div class="card__label">{{ g.label }}@if ($first) {<app-info-tip [text]="k.tips.budget" />}</div>
                 <div class="card__value">{{ g.mid }} <small>{{ g.unit }}</small></div>
-                <div class="card__range num">{{ g.lo }}–{{ g.hi }}</div>
+                <div class="card__range num">{{ g.range }}</div>
               </div>
             }
             <div class="card__tile card__tile--wide">
@@ -115,7 +115,7 @@ export type KeyNumbersKind = 'history' | 'baltic' | 'sites';
               </dl>
             </div>
           </div>
-          <p class="note">{{ t.numbers.region[m.region] }} · {{ t.dock.perYear }}</p>
+          <p class="note">{{ k.budgetNote.replace('{r}', t.numbers.region[m.region]) }}</p>
         }
       }
     }
@@ -178,7 +178,7 @@ export class KeyNumbersComponent {
       { key: 'co2', label: t.co2, unit: 't', v: m.detected.co2 },
       { key: 'n', label: t.n, unit: 'kg', v: m.detected.n },
       { key: 'p', label: t.p, unit: 'kg', v: m.detected.p }
-    ].map(g => ({ key: g.key, label: g.label, unit: g.unit, lo: f(g.v[0]), mid: f(g.v[1]), hi: f(g.v[2]) }));
+    ].map(g => ({ key: g.key, label: g.label, unit: g.unit, mid: f(g.v[1]), range: range(f(g.v[0]), f(g.v[2])) }));
   });
 
   go(anchor: string | null) {

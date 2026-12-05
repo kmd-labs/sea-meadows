@@ -16,26 +16,88 @@
 // ── MapLibre: markers and controls themed with design tokens ────────────────
 // (markers are created by MapService outside Angular's view encapsulation)
 
+// a hit area over a site's frame (the frame itself is a map layer) with the site's name beside it;
+// MapService.placeLabels picks the side (data-side) or hides the name when there is no room
+// (the element is the MapLibre marker itself, absolutely positioned by .maplibregl-marker: no position here)
 .site-marker {
-  padding: 3px 10px;
-  border: 1px solid color("btn-play-border");
-  border-radius: radius("pill");
-  background: color("panel-bg-heavy");
-  color: color("text-bright");
-  font-family: var(--font-family);
-  font-size: font-size("xs");
-  font-weight: font-weight("semibold");
-  white-space: nowrap;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: none;
   cursor: pointer;
-  box-shadow: 0 4px 14px color("shadow-panel");
-  transition: background transition("fast"), transform transition("fast");
 
   &:hover,
   &:focus-visible {
-    background: color("accent");
-    color: color("on-accent");
+    background: color-mix(in srgb, var(--color-accent) 22%, transparent);
     outline: none;
   }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px color("accent");
+  }
+
+  &__label {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 3px);
+    transform: translateY(-50%);
+    padding: 2px 8px;
+    border: 1px solid color("btn-play-border");
+    border-radius: radius("pill");
+    background: color("panel-bg-heavy");
+    color: color("text-bright");
+    font-family: var(--font-family);
+    font-size: 11.5px;
+    font-weight: font-weight("semibold");
+    line-height: 1.4;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px color("shadow-panel");
+    transition: background transition("fast"), color transition("fast");
+  }
+
+  &:hover &__label,
+  &:focus-visible &__label {
+    z-index: 2;
+    background: color("accent");
+    color: color("on-accent");
+  }
+
+  &[data-side="l"] &__label {
+    left: auto;
+    right: calc(100% + 3px);
+  }
+
+  &[data-side="t"] &__label,
+  &[data-side="none"] &__label {
+    top: auto;
+    bottom: calc(100% + 3px);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  &[data-side="b"] &__label {
+    top: calc(100% + 3px);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  // no room for the name: it shows on hover and focus only
+  &[data-side="none"] &__label {
+    display: none;
+  }
+
+  &[data-side="none"]:hover &__label,
+  &[data-side="none"]:focus-visible &__label {
+    display: block;
+  }
+}
+
+// the hovered or focused marker above the others, so its name is never under a neighbour
+.site-marker:hover,
+.site-marker:focus-visible {
+  z-index: 3;
 }
 
 .maplibregl-map {
@@ -100,10 +162,18 @@ html app-tooltip .ui-tooltip.ui-tooltip {
   color: color("text-dim");
 }
 
+// where the dock spans the screen, the attribution sits just above it (--dock-h is set by AppComponent)
 .maplibregl-ctrl-bottom-right {
-  // keep the attribution above the dock on small screens
-  @include respond-to("mobile") {
-    bottom: auto;
-    top: calc(var(--header-offset-top, 16px) + 48px);
+  @include respond-to("desktop") {
+    bottom: calc(var(--dock-h, 0px) + var(--dock-offset-bottom, 12px) + 4px);
   }
+
+  @include respond-to("mobile") {
+    bottom: calc(var(--dock-h, 0px) + 12px);
+  }
+}
+
+// the figures page covers the map: no map controls over it
+.viewport--numbers .maplibregl-ctrl-top-right {
+  display: none;
 }

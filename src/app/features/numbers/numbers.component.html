@@ -46,7 +46,7 @@
                 </div>
                 <div>
                   <dt>{{ n.n }} · {{ n.p }}</dt>
-                  <dd><b class="num">{{ num(m.detected.n[1]) }}</b> · <b class="num">{{ num(m.detected.p[1]) }}</b> kg</dd>
+                  <dd><b class="num">{{ num(m.detected.n[1]) }}</b> kg · <b class="num">{{ num(m.detected.p[1]) }}</b> kg</dd>
                 </div>
               </dl>
               <footer class="card__foot">
@@ -104,7 +104,7 @@
                   <div class="tip" [style.left.%]="(tip.x / DW.w) * 100" [style.top.px]="tip.y" [class.tip--left]="tip.x > DW.w * 0.6" role="status">
                     <b>{{ tip.name }}</b>
                     <span class="dim">{{ tip.which === 'a' ? n.basisDetected : n.basisPotential }}</span>
-                    <span class="num">{{ num(tip.v[1]) }} <span class="dim">({{ num(tip.v[0]) }}–{{ num(tip.v[2]) }})</span> {{ unit(m) }}</span>
+                    <span class="num">{{ num(tip.v[1]) }} <span class="dim">({{ range(num(tip.v[0]), num(tip.v[2])) }})</span> {{ unit(m) }}</span>
                   </div>
                 }
               }

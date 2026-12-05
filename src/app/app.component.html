@@ -29,12 +29,12 @@
             <app-button
               variant="ghost"
               size="sm"
-              [iconOnly]="a.iconOnly || bp.tablet()"
+              [iconOnly]="a.iconOnly"
               [ariaLabel]="a.label"
-              [appTooltip]="a.iconOnly || bp.tablet() ? a.label : null"
+              [appTooltip]="a.iconOnly ? a.label : null"
               (btnClick)="a.run()">
               <lucide-icon [img]="a.icon" [size]="15" aria-hidden="true"></lucide-icon>
-              @if (!a.iconOnly && !bp.tablet()) { <span>{{ a.label }}</span> }
+              @if (!a.iconOnly) { <span>{{ a.label }}</span> }
             </app-button>
           }
         </div>
@@ -61,8 +61,14 @@
   <!-- Then and now: divider over the map; left of it records before 2000, right of it HOLAS 3 -->
   @if (data.ready() && state.view() === 'history') {
     <div class="swipe" [style.transform]="'translateX(' + state.compareX() * 100 + 'vw)'">
-      <span class="swipe__tag swipe__tag--left"><i class="sw" [style.background]="c.then"></i>{{ t.compare.left }}</span>
-      <span class="swipe__tag swipe__tag--right"><i class="sw" [style.background]="c.holasZostera"></i>{{ t.compare.right }}</span>
+      <span class="swipe__tag swipe__tag--left">
+        <i class="sw" [style.background]="c.then"></i><span class="swipe__text">{{ bp.mobile() ? t.compare.leftShort : t.compare.left }}</span>
+        <app-info-tip [text]="t.layerHints.then" />
+      </span>
+      <span class="swipe__tag swipe__tag--right">
+        <i class="sw" [style.background]="c.holasZostera"></i><span class="swipe__text">{{ bp.mobile() ? t.compare.rightShort : t.compare.right }}</span>
+        <app-info-tip [text]="t.layerHints.now" />
+      </span>
       <button
         type="button"
         class="swipe__handle"
@@ -86,9 +92,9 @@
       <!-- ── Seagrass then and now (main view) ──────────────────────────────── -->
       @case ('history') {
         <footer class="dock-wrap">
-          <div class="dock dock--baltic">
+          <div #dock class="dock dock--baltic">
             <div class="main glass-panel">
-              <div class="chips" role="group" [attr.aria-label]="t.balticLayersAria">
+              <div class="chips" role="group" scrollFade [attr.aria-label]="t.balticLayersAria">
                 @for (row of historyToggles(); track row.id) {
                   <span class="chip" [class.chip--on]="row.on">
                     <button type="button" class="chip__btn" [attr.aria-pressed]="row.on" (click)="state.toggleBaltic(row.id, !row.on)">
@@ -116,9 +122,9 @@
       <!-- ── Baltic potential ─────────────────────────────────────────────── -->
       @case ('baltic') {
         <footer class="dock-wrap">
-          <div class="dock dock--baltic">
+          <div #dock class="dock dock--baltic">
             <div class="main glass-panel">
-              <div class="chips" role="group" [attr.aria-label]="t.balticLayersAria">
+              <div class="chips" role="group" scrollFade [attr.aria-label]="t.balticLayersAria">
                 @for (row of balticToggles(); track row.id) {
                   <span class="chip" [class.chip--on]="row.on">
                     <button type="button" class="chip__btn" [attr.aria-pressed]="row.on" (click)="state.toggleBaltic(row.id, !row.on)">
@@ -150,7 +156,7 @@
       @case ('sites') {
         @let r = readout();
         <footer class="dock-wrap">
-          <div class="dock dock--sites">
+          <div #dock class="dock dock--sites">
             <div class="main glass-panel">
               <div class="controls">
                 <div class="controls__site">

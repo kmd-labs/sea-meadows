@@ -103,6 +103,8 @@ export const EN: Dict = {
   compare: {
     left: 'Before 2000 · GBIF records',
     right: '2000–2021 · HELCOM HOLAS 3',
+    leftShort: 'Before 2000',
+    rightShort: '2000–2021',
     handle: 'Drag to compare then and now'
   },
   dock: {
@@ -129,6 +131,7 @@ export const EN: Dict = {
     oldest: 'Oldest record',
     ofThen: 'of {n}',
     caveat: 'Records show presence only: a square without a recent record is no proof of loss, and old surveys covered other places than today’s monitoring. Estonia cannot be compared: its old records are not openly licensed, and its HOLAS 3 squares include a model.',
+    budgetNote: 'CO₂, nitrogen and phosphorus buried in the sediment a year; {r}.',
     tips: {
       thenSquares: 'Squares of the HELCOM 5×5 km grid with at least one GBIF record of seagrass from before 2000, cut to the seabed HOLAS 3 assesses (shallower than 10 m).',
       nowSquares: 'Squares with seagrass in HELCOM HOLAS 3 (records 2000–2021), including the faint ones in water too fresh for seagrass.',
@@ -170,7 +173,7 @@ export const EN: Dict = {
     unitN: 'kg N a year',
     unitP: 'kg P a year',
     perHa: 'Per hectare of meadow a year. West: {wco2} t CO₂, {wn} kg N, {wp} kg P. East: {eco2} t CO₂, {en} kg N, {ep} kg P.',
-    region: { west: 'Danish meadow rates', east: 'Finnish meadow rates' },
+    region: { west: 'burial rates of Danish meadows', east: 'burial rates of Finnish meadows' },
     caveat:
       'Burial is storage in the seabed, not a cut in the loads reaching the sea: part of these nutrients would settle elsewhere anyway. For scale, Race For The Baltic aims to cut phosphorus inputs by 500 t a year by 2030. Treat the figures as an order of magnitude.',
     noPotential: 'no seabed with conditions for seagrass (bottom salinity below 6 PSU)',

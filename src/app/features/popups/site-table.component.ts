@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { I18nService } from '../../core/i18n/i18n.service';
 import { DataService, YEARS } from '../../core/data/data.service';
 import { AppState } from '../../core/state/app.state';
-import { fmt } from '../../shared/format';
+import { fmt, range } from '../../shared/format';
 
 /** Year-by-year numbers of the selected site; a row click selects the year on the map. */
 @Component({
@@ -34,7 +34,7 @@ import { fmt } from '../../shared/format';
             <tr [class.sel]="r.year === state.year()" (click)="state.year.set(r.year)">
               <td>{{ r.year }} <span class="dim">{{ r.d ? r.d.date.slice(5) : '' }}</span></td>
               @if (r.d; as d) {
-                <td>{{ fmt(d.sav_ha, 0, l) }}<br /><span class="dim small">{{ fmt(d.sav_lo, 0, l) }}–{{ fmt(d.sav_hi, 0, l) }}</span></td>
+                <td>{{ fmt(d.sav_ha, 0, l) }}<br /><span class="dim small">{{ range(fmt(d.sav_lo, 0, l), fmt(d.sav_hi, 0, l)) }}</span></td>
                 <td>{{ fmt(d.sav_pct, 1, l) }}</td>
                 <td>{{ r.net === null ? '–' : fmt(r.net, 0, l, true) }}</td>
                 <td>{{ d.sav_depth_p95 === null ? '–' : fmt(d.sav_depth_p95, 1, l) }}</td>
@@ -58,6 +58,7 @@ export class SiteTableComponent {
   readonly state = inject(AppState);
   private readonly data = inject(DataService);
   readonly fmt = fmt;
+  readonly range = range;
 
   readonly warn = computed(() => {
     const s = this.data.sites()[this.state.site()]!;

@@ -103,6 +103,8 @@ export const PL: Dict = {
   compare: {
     left: 'Przed 2000 · rekordy GBIF',
     right: '2000–2021 · HELCOM HOLAS 3',
+    leftShort: 'Przed 2000',
+    rightShort: '2000–2021',
     handle: 'Przeciągnij, by porównać dawniej i dziś'
   },
   dock: {
@@ -129,6 +131,7 @@ export const PL: Dict = {
     oldest: 'Najstarszy rekord',
     ofThen: 'z {n}',
     caveat: 'Rekordy mówią tylko o obecności: brak nowego rekordu w kwadracie nie dowodzi, że łąka zniknęła, a dawne badania obejmowały inne miejsca niż dzisiejszy monitoring. Estonii nie da się porównać: jej dawne rekordy nie mają otwartej licencji, a kwadraty HOLAS 3 obejmują model.',
+    budgetNote: 'CO₂, azot i fosfor zakopywane w osadzie rocznie; {r}.',
     tips: {
       thenSquares: 'Kwadraty siatki HELCOM 5×5 km z co najmniej jednym rekordem łąk morskich sprzed 2000 r. z GBIF, przycięte do dna ocenianego przez HOLAS 3 (płytszego niż 10 m).',
       nowSquares: 'Kwadraty z łąkami morskimi w HELCOM HOLAS 3 (rekordy 2000–2021), łącznie z bladymi, w wodzie za słodkiej dla łąk morskich.',
@@ -170,7 +173,7 @@ export const PL: Dict = {
     unitN: 'kg N rocznie',
     unitP: 'kg P rocznie',
     perHa: 'Na hektar łąki rocznie. Zachód: {wco2} t CO₂, {wn} kg N, {wp} kg P. Wschód: {eco2} t CO₂, {en} kg N, {ep} kg P.',
-    region: { west: 'tempo łąk duńskich', east: 'tempo łąk fińskich' },
+    region: { west: 'stawki zakopywania z łąk duńskich', east: 'stawki zakopywania z łąk fińskich' },
     caveat:
       'Zakopanie w osadzie to magazyn w dnie, a nie zmniejszenie ładunku, który trafia do morza: część tych biogenów i tak osiadłaby gdzie indziej. Dla skali: Race For The Baltic chce do 2030 r. ograniczyć dopływ fosforu o 500 t rocznie. Traktuj liczby jako rząd wielkości.',
     noPotential: 'brak dna z warunkami dla łąk morskich (zasolenie przy dnie poniżej 6 PSU)',

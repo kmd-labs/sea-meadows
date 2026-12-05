@@ -74,15 +74,23 @@
       }
     }
 
-    // the view switcher on top, the view's buttons under it
+    // the view switcher on top, as wide as the space beside the brand allows; the view's buttons under it, where
+    // they may reach left under the brand row (which is shorter) instead of pushing the header off screen
     &__right {
+      flex: 1 1 auto;
+      min-width: 0;
       flex-direction: column-reverse;
       align-items: flex-end;
       gap: 6px;
     }
 
     &__view {
-      width: 196px;
+      width: 100%;
+      max-width: 262px;
+    }
+
+    &__actions {
+      flex: none;
     }
   }
 
@@ -166,15 +174,37 @@
   padding: 2px;
   min-width: 0;
 
-  // one swipeable row on phones instead of three wrapped ones
-  @include respond-to("mobile") {
+  // one swipeable row on phones (upright and on their side) instead of three wrapped ones;
+  // the cut edge fades while there is more to scroll to (ScrollFadeDirective)
+  @mixin one-row {
     flex-wrap: nowrap;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     scrollbar-width: none;
 
     &::-webkit-scrollbar {
       display: none;
     }
+
+    &[data-fade="end"] {
+      mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+    }
+
+    &[data-fade="start"] {
+      mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent);
+    }
+
+    &[data-fade="both"] {
+      mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+    }
+  }
+
+  @include respond-to("mobile") {
+    @include one-row;
+  }
+
+  @include respond-to("mobile-landscape") {
+    @include one-row;
   }
 }
 
@@ -352,6 +382,8 @@
 
   &__tag {
     position: absolute;
+    max-width: calc(50vw - 24px);
+    pointer-events: auto;
     border: 1px solid color("line");
     background: color("panel-bg-heavy");
     box-shadow: 0 4px 14px color("shadow-panel");
@@ -374,15 +406,18 @@
       left: 10px;
     }
 
-    // on phones the view's buttons sit under the view switcher, and a long tag is cut short
+    // on phones the view's buttons sit under the view switcher; the tags carry short texts there
     @include respond-to("mobile") {
       top: calc(var(--header-offset-top, 16px) + 96px);
-      max-width: 44vw;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      font-size: 10.5px;
-      padding: 3px 8px;
+      font-size: 11px;
+      padding: 3px 6px 3px 8px;
     }
+  }
+
+  &__text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 
