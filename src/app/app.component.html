@@ -1,7 +1,7 @@
 @let t = i18n.t();
 @let l = i18n.lang();
 
-<main class="viewport">
+<main class="viewport" [class.viewport--numbers]="state.view() === 'numbers'">
   <app-splash></app-splash>
 
   <!-- Top HUD: brand + settings (left), view switcher (right) -->
@@ -42,187 +42,302 @@
   <!-- Fullscreen map -->
   <section #stage class="stage" [attr.aria-label]="t.stageAriaLabel"></section>
 
-  <!-- Bottom dock -->
   @if (data.ready()) {
-    <footer class="dock-wrap">
-      @if (state.view() === 'sites') {
-        @let r = readout();
-        <div class="dock glass-panel dock--sites">
-          <div class="dock__row dock__row--switches">
-            <app-switcher
-              [options]="siteOptions()"
-              [value]="state.site()"
-              size="sm"
-              [ariaLabel]="t.siteAria"
-              (valueChange)="state.site.set($event!)">
-            </app-switcher>
-            <app-switcher
-              [options]="layerOptions()"
-              [value]="state.siteLayer()"
-              size="sm"
-              [ariaLabel]="t.siteLayerAria"
-              (valueChange)="state.siteLayer.set($event!)">
-            </app-switcher>
-          </div>
+    @switch (state.view()) {
+      <!-- ── Baltic potential ─────────────────────────────────────────────── -->
+      @case ('baltic') {
+        <footer class="dock-wrap">
+          <div class="dock dock--baltic">
+            <div class="toolbar">
+              <div class="actions glass-panel">
+                <app-button variant="ghost" size="sm" [iconOnly]="bp.mobile()" [ariaLabel]="t.buttons.numbers" (btnClick)="state.openNumbers('clarity')">
+                  <lucide-icon [img]="icons.numbers" [size]="15" aria-hidden="true"></lucide-icon>
+                  @if (!bp.mobile()) { <span>{{ t.buttons.numbers }}</span> }
+                </app-button>
+                <app-button variant="ghost" size="sm" [iconOnly]="bp.mobile()" [ariaLabel]="t.buttons.subbasins" (btnClick)="openSubbasins(null)">
+                  <lucide-icon [img]="icons.subbasins" [size]="15" aria-hidden="true"></lucide-icon>
+                  @if (!bp.mobile()) { <span>{{ t.buttons.subbasins }}</span> }
+                </app-button>
+                <app-button variant="ghost" size="sm" [iconOnly]="bp.mobile()" [ariaLabel]="t.buttons.method" (btnClick)="openInfo('method-baltic')">
+                  <lucide-icon [img]="icons.method" [size]="15" aria-hidden="true"></lucide-icon>
+                  @if (!bp.mobile()) { <span>{{ t.buttons.method }}</span> }
+                </app-button>
+                <app-button variant="ghost" size="sm" [iconOnly]="true" [ariaLabel]="t.buttons.sources" [appTooltip]="t.buttons.sources" (btnClick)="openInfo('sources')">
+                  <lucide-icon [img]="icons.sources" [size]="15" aria-hidden="true"></lucide-icon>
+                </app-button>
+              </div>
+            </div>
 
-          <div class="dock__slider" [class.dock__slider--off]="state.siteLayer() === 'periods'">
-            <app-timeline-slider
-              [min]="YEARS[0]"
-              [max]="YEARS[YEARS.length - 1]"
-              [step]="1"
-              [value]="state.year()"
-              [markers]="yearMarkers()"
-              trackGradient="var(--color-surface-muted-strong)"
-              [ariaLabel]="t.timelineLabel"
-              (valueChange)="setYear($event)"
-              (markerClick)="setYear($event.value)">
-              <app-button
-                timelineAction
-                variant="play"
-                [iconOnly]="true"
-                [active]="state.playing()"
-                [ariaLabel]="state.playing() ? t.buttons.pause : t.buttons.play"
-                [appTooltip]="state.playing() ? t.buttons.pause : t.buttons.play"
-                (btnClick)="togglePlay()">
-                <lucide-icon [img]="state.playing() ? icons.pause : icons.play" [size]="14" aria-hidden="true"></lucide-icon>
-              </app-button>
-            </app-timeline-slider>
-          </div>
-
-          @if (siteWarn(); as w) {
-            <p class="dock__warn" role="note">{{ w }}</p>
-          }
-
-          <div class="dock__row dock__row--info">
-            @if (r) {
-              <div class="readout" aria-live="polite">
-
-                @switch (state.siteLayer()) {
-                  @case ('chg') {
-                    <span class="readout__head">{{ r.y - 1 }} → {{ r.y }}</span>
-                    @if (r.chg) {
-                      <span class="readout__item"><i class="sw" [style.background]="c.gain"></i><b class="num">{{ fmt(r.chg.gain, 0, l, true) }}</b> ha</span>
-                      <span class="readout__item"><i class="sw" [style.background]="c.loss"></i><b class="num">{{ fmt(-r.chg.loss, 0, l) }}</b> ha</span>
-                      <span class="readout__item dim">{{ t.readout.net }} <span class="num">{{ fmt(r.chg.net, 0, l, true) }}</span> ha</span>
-                    } @else {
-                      <span class="readout__item dim">{{ t.readout.noChange }}</span>
-                    }
-                  }
-                  @case ('periods') {
-                    <span class="readout__head">{{ t.readout.periods }}</span>
-                    <span class="readout__item"><i class="sw" [style.background]="c.gain"></i><b class="num">{{ fmt(r.periods.gain, 0, l, true) }}</b> ha</span>
-                    <span class="readout__item"><i class="sw" [style.background]="c.loss"></i><b class="num">{{ fmt(-r.periods.loss, 0, l) }}</b> ha</span>
-                    <span class="readout__item"><i class="sw" [style.background]="c.sav"></i><span class="num">{{ fmt(r.periods.stable, 0, l) }}</span> ha</span>
-                  }
-                  @default {
-                    <span class="readout__head">{{ r.y }}</span>
-                    @if (r.yr; as y) {
-                      <span class="readout__item">
-                        {{ t.readout.vegetation }} <b class="num">{{ fmt(y.sav_ha, 0, l) }}</b> ha
-                        <span class="dim">· {{ fmt(y.sav_pct, 1, l) }}% {{ t.readout.ofZone }}</span>
-                      </span>
-                      <span class="readout__item dim">
-                        {{ t.readout.scene }} <span class="num">{{ y.date }}</span>
-                        @if (y.quality !== 'good') {
-                          <span class="flag">{{ t.quality[y.quality] }}</span>
-                        }
-                      </span>
-                    } @else {
-                      <span class="readout__item dim">{{ t.readout.noScene }}</span>
-                    }
-                  }
+            <div class="main glass-panel">
+              <div class="chips" role="group" [attr.aria-label]="t.balticLayersAria">
+                @for (row of balticToggles(); track row.id) {
+                  <button
+                    type="button"
+                    class="chip"
+                    [attr.aria-pressed]="row.on"
+                    [appTooltip]="row.hint"
+                    (click)="state.toggleBaltic(row.id, !row.on)">
+                    <span class="chip__sw" [attr.data-layer]="row.id" [style.--sw]="row.swatch"></span>
+                    {{ row.label }}
+                  </button>
                 }
               </div>
-            }
 
-            @if (state.siteLayer() !== 'rgb') {
-              <ul class="legend">
-                @switch (state.siteLayer()) {
-                  @case ('cls') {
-                    <li><i class="sw" [style.background]="c.sav"></i>{{ t.legend.sav }}</li>
-                    <li><i class="sw" [style.background]="c.bare"></i>{{ t.legend.bare }}</li>
-                    <li><i class="sw" [style.background]="c.nodata"></i>{{ t.legend.nodata }}</li>
+              @if (balticLegend().length) {
+                <ul class="legend">
+                  @for (item of balticLegend(); track item.label) {
+                    <li><i class="sw" [class.sw--faint]="item.faint" [class.sw--line]="item.line" [style.background]="item.line ? null : item.color" [style.border-color]="item.line ? item.color : null"></i>{{ item.label }}</li>
                   }
-                  @case ('chg') {
-                    <li><i class="sw" [style.background]="c.gain"></i>{{ t.legend.gain }}</li>
-                    <li><i class="sw" [style.background]="c.loss"></i>{{ t.legend.loss }}</li>
-                    <li><i class="sw" [style.background]="c.sav"></i>{{ t.legend.stable }}</li>
-                    <li><i class="sw" [style.background]="c.bare"></i>{{ t.legend.bare }}</li>
-                    <li><i class="sw" [style.background]="c.nodata"></i>{{ t.legend.nodata }}</li>
-                  }
-                  @case ('periods') {
-                    <li><i class="sw" [style.background]="c.gain"></i>{{ t.legend.periodsGain }}</li>
-                    <li><i class="sw" [style.background]="c.loss"></i>{{ t.legend.periodsLoss }}</li>
-                    <li><i class="sw" [style.background]="c.sav"></i>{{ t.legend.periodsStable }}</li>
-                    <li><i class="sw" [style.background]="c.bare"></i>{{ t.legend.bare }}</li>
-                  }
-                }
-              </ul>
-            }
+                </ul>
+              }
 
-            <div class="dock__actions">
-              <app-button variant="ghost" size="sm" [iconOnly]="bp.mobile()" [ariaLabel]="t.buttons.chart" (btnClick)="openChart()">
-                <lucide-icon [img]="icons.chart" [size]="15" aria-hidden="true"></lucide-icon>
-                @if (!bp.mobile()) { <span>{{ t.buttons.chart }}</span> }
-              </app-button>
-              <app-button variant="ghost" size="sm" [iconOnly]="bp.mobile()" [ariaLabel]="t.buttons.data" (btnClick)="openTable()">
-                <lucide-icon [img]="icons.table" [size]="15" aria-hidden="true"></lucide-icon>
-                @if (!bp.mobile()) { <span>{{ t.buttons.data }}</span> }
-              </app-button>
-              <app-button variant="ghost" size="sm" [iconOnly]="bp.mobile()" [ariaLabel]="t.buttons.method" (btnClick)="openInfo('method-sites')">
-                <lucide-icon [img]="icons.method" [size]="15" aria-hidden="true"></lucide-icon>
-                @if (!bp.mobile()) { <span>{{ t.buttons.method }}</span> }
-              </app-button>
+              @if (balticKpis(); as k) {
+                <div class="kpis">
+                  <div class="kpi">
+                    <span class="kpi__label">{{ t.dock.kpiPhotic }}</span>
+                    <span class="kpi__value">{{ fmt(k.photic, 0, l) }} <small>km²</small></span>
+                  </div>
+                  <div class="kpi">
+                    <span class="kpi__label"><i class="sw" [style.background]="c.sav"></i>{{ t.dock.kpiZostera }}</span>
+                    <span class="kpi__value">{{ fmt(k.zostera, 0, l) }} <small>km²</small></span>
+                  </div>
+                  <div class="kpi">
+                    <span class="kpi__label"><i class="sw" [style.background]="c.s2"></i>{{ t.dock.kpiVisible }}</span>
+                    <span class="kpi__value">{{ k.visible === null ? '–' : fmt(k.visible, 0, l) }} <small>km²</small></span>
+                  </div>
+                  <button type="button" class="kpi kpi--link" (click)="state.openNumbers('clarity')">
+                    <span class="kpi__label"><i class="sw" [style.background]="c.clarityRooted"></i>{{ t.dock.kpiClarity }}</span>
+                    <span class="kpi__value">{{ k.clarity === null ? '–' : '+' + fmt(k.clarity, 0, l) }} <small>km²</small></span>
+                  </button>
+                </div>
+              }
             </div>
           </div>
-        </div>
-      } @else {
-        <div class="dock glass-panel dock--baltic">
-          <p class="dock__intro">{{ t.intro.baltic }}</p>
-          <div class="layers" role="group" [attr.aria-label]="t.balticLayersAria">
-            @for (row of balticToggles(); track row.id) {
-              <div class="layers__item">
-                <app-toggle
+        </footer>
+      }
+
+      <!-- ── Yearly analyses ──────────────────────────────────────────────── -->
+      @case ('sites') {
+        @let r = readout();
+        @let m = metrics();
+        <footer class="dock-wrap">
+          <div class="dock dock--sites">
+            <div class="toolbar">
+              <div class="actions glass-panel">
+                <app-button variant="ghost" size="sm" [iconOnly]="bp.mobile()" [ariaLabel]="t.buttons.numbers" (btnClick)="state.openNumbers(state.site())">
+                  <lucide-icon [img]="icons.numbers" [size]="15" aria-hidden="true"></lucide-icon>
+                  @if (!bp.mobile()) { <span>{{ t.buttons.numbers }}</span> }
+                </app-button>
+                <app-button variant="ghost" size="sm" [iconOnly]="bp.mobile()" [ariaLabel]="t.buttons.chart" (btnClick)="openChart()">
+                  <lucide-icon [img]="icons.chart" [size]="15" aria-hidden="true"></lucide-icon>
+                  @if (!bp.mobile()) { <span>{{ t.buttons.chart }}</span> }
+                </app-button>
+                <app-button variant="ghost" size="sm" [iconOnly]="bp.mobile()" [ariaLabel]="t.buttons.data" (btnClick)="openTable()">
+                  <lucide-icon [img]="icons.table" [size]="15" aria-hidden="true"></lucide-icon>
+                  @if (!bp.mobile()) { <span>{{ t.buttons.data }}</span> }
+                </app-button>
+                <app-button variant="ghost" size="sm" [iconOnly]="true" [ariaLabel]="t.buttons.method" [appTooltip]="t.buttons.method" (btnClick)="openInfo('method-sites')">
+                  <lucide-icon [img]="icons.method" [size]="15" aria-hidden="true"></lucide-icon>
+                </app-button>
+              </div>
+            </div>
+
+            <div class="main glass-panel">
+              <div class="controls">
+                <div class="controls__site">
+                  <app-dropdown
+                    variant="ghost"
+                    size="sm"
+                    direction="up"
+                    [options]="siteOptions()"
+                    [value]="state.site()"
+                    [icon]="icons.pin"
+                    [ariaLabel]="t.siteAria"
+                    menuMinWidth="260px"
+                    (valueChange)="state.site.set($event)">
+                  </app-dropdown>
+                </div>
+                <app-switcher
+                  [options]="layerOptions()"
+                  [value]="state.siteLayer()"
                   size="sm"
-                  [checked]="row.on"
-                  [label]="row.label"
-                  [swatchColor]="row.swatch"
-                  [tooltipText]="row.hint"
-                  (checkedChange)="state.toggleBaltic(row.id, $event)">
-                </app-toggle>
-                @if (row.id === 'potential') {
-                  <ul class="legend legend--sub" [class.legend--off]="!row.on">
-                    <li><i class="sw" [style.background]="c.sav"></i>{{ t.legend.zostera }}</li>
-                    <li><i class="sw" [style.background]="c.rooted"></i>{{ t.legend.rooted }}</li>
-                    <li><i class="sw" [style.background]="c.hard"></i>{{ t.legend.hard }}</li>
-                  </ul>
+                  [ariaLabel]="t.siteLayerAria"
+                  (valueChange)="state.siteLayer.set($event!)">
+                </app-switcher>
+              </div>
+
+              <div class="timeline">
+                <app-button
+                  variant="play"
+                  [iconOnly]="true"
+                  [active]="state.playing()"
+                  [ariaLabel]="state.playing() ? t.buttons.pause : t.buttons.play"
+                  [appTooltip]="state.playing() ? t.buttons.pause : t.buttons.play"
+                  (btnClick)="togglePlay()">
+                  <lucide-icon [img]="state.playing() ? icons.pause : icons.play" [size]="15" aria-hidden="true"></lucide-icon>
+                </app-button>
+                <div class="year" aria-live="polite">
+                  <div class="year__t">{{ state.siteLayer() === 'periods' ? '’18–’20 → ’24–’26' : state.siteLayer() === 'chg' ? (state.year() - 1) + '→' + state.year() : state.year() }}</div>
+                  <div class="year__sub">
+                    @if (r?.yr; as y) {
+                      {{ y.date }}
+                    } @else {
+                      {{ t.chart.noData }}
+                    }
+                  </div>
+                </div>
+                <div class="timeline__slider" [class.timeline__slider--off]="state.siteLayer() === 'periods'">
+                  <app-timeline-slider
+                    [min]="YEARS[0]"
+                    [max]="YEARS[YEARS.length - 1]"
+                    [step]="1"
+                    [value]="state.year()"
+                    [markers]="yearMarkers()"
+                    trackGradient="var(--color-surface-muted-strong)"
+                    [ariaLabel]="t.timelineLabel"
+                    (valueChange)="setYear($event)"
+                    (markerClick)="setYear($event.value)">
+                  </app-timeline-slider>
+                </div>
+                <app-button
+                  variant="ghost"
+                  [iconOnly]="true"
+                  [ariaLabel]="state.details() ? t.buttons.collapse : t.buttons.expand"
+                  [appTooltip]="state.details() ? t.buttons.collapse : t.buttons.expand"
+                  (btnClick)="toggleDetails()">
+                  <lucide-icon class="collapse-ico" [class.collapse-ico--up]="!state.details()" [img]="icons.chevron" [size]="15" aria-hidden="true"></lucide-icon>
+                </app-button>
+              </div>
+
+              @if (siteWarn(); as w) {
+                <p class="warn" role="note">{{ w }}</p>
+              }
+
+              <div class="info">
+                @if (r) {
+                  <div class="readout" aria-live="polite">
+                    @switch (state.siteLayer()) {
+                      @case ('chg') {
+                        @if (r.chg) {
+                          <span class="readout__item"><i class="sw" [style.background]="c.gain"></i><b class="num">{{ fmt(r.chg.gain, 0, l, true) }}</b> ha</span>
+                          <span class="readout__item"><i class="sw" [style.background]="c.loss"></i><b class="num">{{ fmt(-r.chg.loss, 0, l) }}</b> ha</span>
+                          <span class="readout__item dim">{{ t.readout.net }} <span class="num">{{ fmt(r.chg.net, 0, l, true) }}</span> ha</span>
+                        } @else {
+                          <span class="readout__item dim">{{ t.readout.noChange }}</span>
+                        }
+                      }
+                      @case ('periods') {
+                        <span class="readout__item"><i class="sw" [style.background]="c.gain"></i><b class="num">{{ fmt(r.periods.gain, 0, l, true) }}</b> ha</span>
+                        <span class="readout__item"><i class="sw" [style.background]="c.loss"></i><b class="num">{{ fmt(-r.periods.loss, 0, l) }}</b> ha</span>
+                        <span class="readout__item"><i class="sw" [style.background]="c.sav"></i><span class="num">{{ fmt(r.periods.stable, 0, l) }}</span> ha</span>
+                      }
+                      @default {
+                        @if (r.yr; as y) {
+                          <span class="readout__item">
+                            {{ t.readout.vegetation }} <b class="num">{{ fmt(y.sav_ha, 0, l) }}</b> ha
+                            <span class="dim">· {{ fmt(y.sav_pct, 1, l) }}% {{ t.readout.ofZone }}</span>
+                          </span>
+                          @if (y.quality !== 'good') {
+                            <span class="flag">{{ t.quality[y.quality] }}</span>
+                          }
+                        } @else {
+                          <span class="readout__item dim">{{ t.readout.noScene }}</span>
+                        }
+                      }
+                    }
+                  </div>
                 }
-                @if (row.id === 's2Visible') {
-                  <ul class="legend legend--sub" [class.legend--off]="!row.on">
-                    <li><i class="sw" [style.background]="c.s2"></i>{{ t.legend.s2Often }}</li>
-                    <li><i class="sw sw--faint" [style.background]="c.s2"></i>{{ t.legend.s2Sometimes }}</li>
+
+                @if (state.siteLayer() !== 'rgb') {
+                  <ul class="legend legend--right">
+                    @switch (state.siteLayer()) {
+                      @case ('cls') {
+                        <li><i class="sw" [style.background]="c.sav"></i>{{ t.legend.sav }}</li>
+                        <li><i class="sw" [style.background]="c.bare"></i>{{ t.legend.bare }}</li>
+                        <li><i class="sw" [style.background]="c.nodata"></i>{{ t.legend.nodata }}</li>
+                      }
+                      @case ('chg') {
+                        <li><i class="sw" [style.background]="c.gain"></i>{{ t.legend.gain }}</li>
+                        <li><i class="sw" [style.background]="c.loss"></i>{{ t.legend.loss }}</li>
+                        <li><i class="sw" [style.background]="c.sav"></i>{{ t.legend.stable }}</li>
+                        <li><i class="sw" [style.background]="c.bare"></i>{{ t.legend.bare }}</li>
+                      }
+                      @case ('periods') {
+                        <li><i class="sw" [style.background]="c.gain"></i>{{ t.legend.periodsGain }}</li>
+                        <li><i class="sw" [style.background]="c.loss"></i>{{ t.legend.periodsLoss }}</li>
+                        <li><i class="sw" [style.background]="c.sav"></i>{{ t.legend.periodsStable }}</li>
+                      }
+                    }
                   </ul>
                 }
               </div>
+            </div>
+
+            @if (state.details() && m && site(); as s) {
+              <div class="panels">
+                <section class="panel glass-panel">
+                  <header class="panel__head">
+                    <h2 class="panel__title">{{ t.dock.chart }}</h2>
+                    <span class="panel__meta">{{ t.numbers.meanHa }} <b class="num">{{ fmt(m.meanHa, 0, l) }}</b> ha</span>
+                  </header>
+                  <app-growth-chart [site]="s" [selected]="state.year()" [height]="104" [label]="t.chart.title + ' — ' + s.name[l]" (pick)="setYear($event)"></app-growth-chart>
+                </section>
+
+                <section class="panel glass-panel">
+                  <header class="panel__head">
+                    <h2 class="panel__title">{{ t.dock.budget }}</h2>
+                    <span class="panel__meta">{{ t.numbers.region[m.region] }}</span>
+                  </header>
+                  <dl class="budget">
+                    <div>
+                      <dt>{{ t.numbers.co2 }}</dt>
+                      <dd><b class="num">{{ fmt(m.detected.co2[1], m.detected.co2[1] < 10 ? 1 : 0, l) }}</b> <small>t</small></dd>
+                      <dd class="range num">{{ fmt(m.detected.co2[0], m.detected.co2[0] < 10 ? 1 : 0, l) }}–{{ fmt(m.detected.co2[2], m.detected.co2[2] < 10 ? 1 : 0, l) }}</dd>
+                    </div>
+                    <div>
+                      <dt>{{ t.numbers.n }}</dt>
+                      <dd><b class="num">{{ fmt(m.detected.n[1], 0, l) }}</b> <small>kg</small></dd>
+                      <dd class="range num">{{ fmt(m.detected.n[0], 0, l) }}–{{ fmt(m.detected.n[2], 0, l) }}</dd>
+                    </div>
+                    <div>
+                      <dt>{{ t.numbers.p }}</dt>
+                      <dd><b class="num">{{ fmt(m.detected.p[1], 0, l) }}</b> <small>kg</small></dd>
+                      <dd class="range num">{{ fmt(m.detected.p[0], 0, l) }}–{{ fmt(m.detected.p[2], 0, l) }}</dd>
+                    </div>
+                  </dl>
+                  <p class="panel__note">{{ t.dock.summary.replace('{ha}', fmt(m.meanHa, 0, l)) }} · {{ t.dock.perYear }}</p>
+                </section>
+
+                <section class="panel glass-panel">
+                  <header class="panel__head">
+                    <h2 class="panel__title">{{ t.dock.validation }}</h2>
+                    <span class="verdict" [attr.data-v]="m.validation.verdict">{{ t.numbers.verdict[m.validation.verdict] }}</span>
+                  </header>
+                  <dl class="kv">
+                    <dt [appTooltip]="t.numbers.hints.holas">{{ t.numbers.cols.holas }}</dt>
+                    <dd>{{ m.validation.holas.auc === null ? '–' : fmt(m.validation.holas.auc, 2, l) }}</dd>
+                    <dt [appTooltip]="t.numbers.hints.gbif">{{ t.numbers.cols.gbif }}</dt>
+                    <dd>
+                      @if (m.validation.gbif.in_zone) {
+                        {{ m.validation.gbif.hits }}/{{ m.validation.gbif.in_zone }} · {{ fmt(m.validation.gbif.hit_rate ?? 0, 0, l) }}% <span class="dim">({{ fmt(m.validation.gbif.chance_rate ?? 0, 0, l) }}%)</span>
+                      } @else { – }
+                    </dd>
+                    <dt [appTooltip]="t.numbers.hints.dark">{{ t.numbers.cols.dark }}</dt>
+                    <dd>{{ fmt(m.validation.dark_ha, 0, l) }} ha</dd>
+                  </dl>
+                  <button type="button" class="panel__link" (click)="state.openNumbers('validation')">{{ t.numbers.validationTitle }} →</button>
+                </section>
+              </div>
             }
           </div>
-          <div class="dock__actions">
-            <app-button variant="ghost" size="sm" [iconOnly]="bp.mobile()" [ariaLabel]="t.buttons.subbasins" (btnClick)="openSubbasins(null)">
-              <lucide-icon [img]="icons.subbasins" [size]="15" aria-hidden="true"></lucide-icon>
-              @if (!bp.mobile()) { <span>{{ t.buttons.subbasins }}</span> }
-            </app-button>
-            <app-button variant="ghost" size="sm" [iconOnly]="bp.mobile()" [ariaLabel]="t.buttons.method" (btnClick)="openInfo('method-baltic')">
-              <lucide-icon [img]="icons.method" [size]="15" aria-hidden="true"></lucide-icon>
-              @if (!bp.mobile()) { <span>{{ t.buttons.method }}</span> }
-            </app-button>
-            <app-button variant="ghost" size="sm" [iconOnly]="bp.mobile()" [ariaLabel]="t.buttons.sources" (btnClick)="openInfo('sources')">
-              <lucide-icon [img]="icons.sources" [size]="15" aria-hidden="true"></lucide-icon>
-              @if (!bp.mobile()) { <span>{{ t.buttons.sources }}</span> }
-            </app-button>
-          </div>
-        </div>
+        </footer>
       }
-    </footer>
+
+      <!-- ── Meadows in numbers ───────────────────────────────────────────── -->
+      @case ('numbers') {
+        <app-numbers></app-numbers>
+      }
+    }
   }
 
   <app-popup [closeAriaLabel]="t.close"></app-popup>

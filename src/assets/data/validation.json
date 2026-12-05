@@ -1,0 +1,802 @@
+{
+ "gbif_filter": {
+  "year_min": 2010,
+  "unc_max_m": 100,
+  "licences": [
+   "CC0 1.0",
+   "CC BY 4.0"
+  ],
+  "no_edna": true
+ },
+ "sites": {
+  "puck": {
+   "years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "subbasin": "SEA-008",
+   "region": "east",
+   "potential_ha": {
+    "zostera": 14353.9,
+    "rooted": 11572.0
+   },
+   "holas_ha": 16723.8,
+   "holas": {
+    "cells_with": 177,
+    "cells_without": 10,
+    "mean_with": 41.2,
+    "mean_without": 20.1,
+    "auc": 0.808
+   },
+   "dark_ha": 10885.7,
+   "zone_ha": 2990.8,
+   "detected_ha": 1208.4,
+   "holas_dark": {
+    "cells_with": 440,
+    "cells_without": 46,
+    "mean_with": 77.5,
+    "mean_without": 85.5,
+    "auc": 0.394
+   },
+   "gbif": {
+    "points": 127,
+    "in_zone": 0,
+    "hits": 0,
+    "in_shallow": 0,
+    "dark_hits": 0,
+    "in_deep": 127,
+    "other": 0,
+    "hit_rate": null,
+    "chance_rate": 51.6,
+    "dark_rate": null,
+    "dark_chance": 99.9,
+    "lift": null
+   },
+   "depth": {
+    "p95": 3.0,
+    "over_8m_pct": 0.2,
+    "photic_m": 16.8,
+    "over_photic_pct": 0.0
+   },
+   "substrate": {
+    "sand": 99.9,
+    "soft": 0.1,
+    "coarse": 0.0,
+    "hard": 0.0
+   },
+   "consistency": {
+    "min_pct": 25.5,
+    "max_pct": 57.3,
+    "cv": 0.24
+   },
+   "verdict": "good"
+  },
+  "fehmarn": {
+   "years": [
+    2018,
+    2019,
+    2020,
+    2022,
+    2024,
+    2025,
+    2026
+   ],
+   "subbasin": "SEA-004",
+   "region": "west",
+   "potential_ha": {
+    "zostera": 12374.6,
+    "rooted": 7904.9
+   },
+   "holas_ha": 14339.2,
+   "holas": {
+    "cells_with": 201,
+    "cells_without": 35,
+    "mean_with": 51.0,
+    "mean_without": 58.4,
+    "auc": 0.42
+   },
+   "dark_ha": 5135.7,
+   "zone_ha": 4127.1,
+   "detected_ha": 2354.5,
+   "holas_dark": {
+    "cells_with": 293,
+    "cells_without": 29,
+    "mean_with": 62.9,
+    "mean_without": 49.5,
+    "auc": 0.618
+   },
+   "gbif": {
+    "points": 0,
+    "in_zone": 0,
+    "hits": 0,
+    "in_shallow": 0,
+    "dark_hits": 0,
+    "in_deep": 0,
+    "other": 0,
+    "hit_rate": null,
+    "chance_rate": 65.3,
+    "dark_rate": null,
+    "dark_chance": 97.6,
+    "lift": null
+   },
+   "depth": {
+    "p95": 8.7,
+    "over_8m_pct": 10.2,
+    "photic_m": 25.4,
+    "over_photic_pct": 0.0
+   },
+   "substrate": {
+    "sand": 100.0,
+    "soft": 0.0,
+    "coarse": 0.0,
+    "hard": 0.0
+   },
+   "consistency": {
+    "min_pct": 31.6,
+    "max_pct": 61.2,
+    "cv": 0.17
+   },
+   "verdict": "weak"
+  },
+  "vainameri": {
+   "years": [
+    2017,
+    2018,
+    2019,
+    2021,
+    2022,
+    2023,
+    2025,
+    2026
+   ],
+   "subbasin": "SEA-011",
+   "region": "east",
+   "potential_ha": {
+    "zostera": 8806.9,
+    "rooted": 28063.7
+   },
+   "holas_ha": 37308.2,
+   "holas": {
+    "cells_with": 1270,
+    "cells_without": 0,
+    "mean_with": 53.7,
+    "mean_without": null,
+    "auc": null
+   },
+   "dark_ha": 4932.4,
+   "zone_ha": 31239.7,
+   "detected_ha": 22688.2,
+   "holas_dark": {
+    "cells_with": 1203,
+    "cells_without": 0,
+    "mean_with": 15.8,
+    "mean_without": null,
+    "auc": null
+   },
+   "gbif": {
+    "points": 23,
+    "in_zone": 22,
+    "hits": 22,
+    "in_shallow": 0,
+    "dark_hits": 0,
+    "in_deep": 0,
+    "other": 1,
+    "hit_rate": 100.0,
+    "chance_rate": 79.3,
+    "dark_rate": null,
+    "dark_chance": 100.0,
+    "lift": 1.26
+   },
+   "depth": {
+    "p95": 7.5,
+    "over_8m_pct": 1.9,
+    "photic_m": 20.0,
+    "over_photic_pct": 0.0
+   },
+   "substrate": {
+    "sand": 69.4,
+    "soft": 28.6,
+    "coarse": 1.2,
+    "hard": 0.7
+   },
+   "consistency": {
+    "min_pct": 22.5,
+    "max_pct": 89.2,
+    "cv": 0.44
+   },
+   "verdict": "weak"
+  },
+  "horsens": {
+   "years": [
+    2019,
+    2022,
+    2024,
+    2025
+   ],
+   "subbasin": "SEA-002",
+   "region": "west",
+   "potential_ha": {
+    "zostera": 18028.2,
+    "rooted": 16505.0
+   },
+   "holas_ha": 25974.9,
+   "holas": {
+    "cells_with": 350,
+    "cells_without": 14,
+    "mean_with": 8.5,
+    "mean_without": 5.7,
+    "auc": 0.506
+   },
+   "dark_ha": 7906.9,
+   "zone_ha": 7466.7,
+   "detected_ha": 462.3,
+   "holas_dark": {
+    "cells_with": 519,
+    "cells_without": 31,
+    "mean_with": 56.7,
+    "mean_without": 72.7,
+    "auc": 0.35
+   },
+   "gbif": {
+    "points": 2,
+    "in_zone": 0,
+    "hits": 0,
+    "in_shallow": 0,
+    "dark_hits": 0,
+    "in_deep": 0,
+    "other": 2,
+    "hit_rate": null,
+    "chance_rate": 10.4,
+    "dark_rate": null,
+    "dark_chance": 96.8,
+    "lift": null
+   },
+   "depth": {
+    "p95": 5.2,
+    "over_8m_pct": 0.3,
+    "photic_m": 28.0,
+    "over_photic_pct": 0.0
+   },
+   "substrate": {
+    "sand": 100.0,
+    "soft": 0.0,
+    "coarse": 0.0,
+    "hard": 0.0
+   },
+   "consistency": {
+    "min_pct": 4.5,
+    "max_pct": 14.4,
+    "cv": 0.46
+   },
+   "verdict": "weak"
+  },
+  "falsterbo": {
+   "years": [
+    2019,
+    2021,
+    2022,
+    2024,
+    2025
+   ],
+   "subbasin": "SEA-006",
+   "region": "east",
+   "potential_ha": {
+    "zostera": 12059.1,
+    "rooted": 12851.9
+   },
+   "holas_ha": 16594.5,
+   "holas": {
+    "cells_with": 161,
+    "cells_without": 0,
+    "mean_with": 24.4,
+    "mean_without": null,
+    "auc": null
+   },
+   "dark_ha": 7122.0,
+   "zone_ha": 2806.7,
+   "detected_ha": 385.9,
+   "holas_dark": {
+    "cells_with": 381,
+    "cells_without": 0,
+    "mean_with": 77.2,
+    "mean_without": null,
+    "auc": null
+   },
+   "gbif": {
+    "points": 109,
+    "in_zone": 15,
+    "hits": 1,
+    "in_shallow": 57,
+    "dark_hits": 55,
+    "in_deep": 4,
+    "other": 33,
+    "hit_rate": 6.7,
+    "chance_rate": 20.6,
+    "dark_rate": 96.5,
+    "dark_chance": 99.6,
+    "lift": 0.33
+   },
+   "depth": {
+    "p95": 3.9,
+    "over_8m_pct": 0.5,
+    "photic_m": 23.0,
+    "over_photic_pct": 0.0
+   },
+   "substrate": {
+    "sand": 97.3,
+    "soft": 0.1,
+    "coarse": 0.3,
+    "hard": 2.3
+   },
+   "consistency": {
+    "min_pct": 9.9,
+    "max_pct": 70.3,
+    "cv": 0.91
+   },
+   "verdict": "weak"
+  },
+  "hanko": {
+   "years": [
+    2017,
+    2019,
+    2020,
+    2021,
+    2022,
+    2025
+   ],
+   "subbasin": "SEA-013",
+   "region": "east",
+   "potential_ha": {
+    "zostera": 37.5,
+    "rooted": 15483.8
+   },
+   "holas_ha": 10375.2,
+   "holas": {
+    "cells_with": 70,
+    "cells_without": 131,
+    "mean_with": 47.9,
+    "mean_without": 44.6,
+    "auc": 0.573
+   },
+   "dark_ha": 2868.8,
+   "zone_ha": 3124.7,
+   "detected_ha": 1516.9,
+   "holas_dark": {
+    "cells_with": 179,
+    "cells_without": 154,
+    "mean_with": 79.8,
+    "mean_without": 41.6,
+    "auc": 0.712
+   },
+   "gbif": {
+    "points": 180,
+    "in_zone": 71,
+    "hits": 62,
+    "in_shallow": 62,
+    "dark_hits": 61,
+    "in_deep": 9,
+    "other": 38,
+    "hit_rate": 87.3,
+    "chance_rate": 57.6,
+    "dark_rate": 98.4,
+    "dark_chance": 97.3,
+    "lift": 1.52
+   },
+   "depth": {
+    "p95": 9.0,
+    "over_8m_pct": 10.9,
+    "photic_m": 17.6,
+    "over_photic_pct": 0.0
+   },
+   "substrate": {
+    "sand": 0.2,
+    "soft": 45.5,
+    "coarse": 30.5,
+    "hard": 23.8
+   },
+   "consistency": {
+    "min_pct": 11.4,
+    "max_pct": 91.6,
+    "cv": 0.67
+   },
+   "verdict": "weak"
+  }
+ },
+ "baltic": {
+  "gbif": {
+   "points": 10131,
+   "zostera": 2489,
+   "rooted": 1543,
+   "hard": 2727,
+   "deep": 62,
+   "land": 3310,
+   "visible": 1709,
+   "photic": 6759,
+   "visible_of_photic": 1685
+  },
+  "area_pct": {
+   "zostera": 3.22,
+   "rooted": 21.81,
+   "hard": 1.9
+  },
+  "visible_in_photic_area_pct": 37.8,
+  "gbif_pct": {
+   "zostera": 36.5,
+   "rooted": 22.6,
+   "hard": 40.0,
+   "deep": 0.9,
+   "photic": 99.1,
+   "visible_of_photic": 24.9
+  },
+  "photic_area_pct": 26.9
+ },
+ "gbif_datasets": [
+  {
+   "key": "b124e1e0-4755-430f-9eab-894f25a9b59c",
+   "title": "Norwegian Species Observation Service",
+   "publisher": "Norwegian Biodiversity Information Centre",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/zjbzel",
+   "n": 7902
+  },
+  {
+   "key": "38b4c89f-584c-41bb-bd8f-cd1def33e92f",
+   "title": "Artportalen",
+   "publisher": "SLU Artdatabanken",
+   "licence": "http://creativecommons.org/publicdomain/zero/1.0/legalcode",
+   "doi": "10.15468/kllkyl",
+   "n": 6433
+  },
+  {
+   "key": "a2d59875-d379-4753-b4f7-3c19002080a9",
+   "title": "SHARK - Regional marine environmental monitoring and monitoring projects of Epibenthos in Sweden since 1994",
+   "publisher": "The Swedish Meteorological and Hydrological Institute",
+   "licence": "http://creativecommons.org/publicdomain/zero/1.0/legalcode",
+   "doi": "10.15468/avttsr",
+   "n": 1508
+  },
+  {
+   "key": "60b641f5-ad90-48ed-9070-f716a277be8f",
+   "title": "LajiGIS: Species surveys and monitoring at sea",
+   "publisher": "Metsähallitus",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/g6fwdc",
+   "n": 1236
+  },
+  {
+   "key": "adb0f9ae-69ee-4357-a68a-b5bdebb53134",
+   "title": "ICES Phytobenthos community dataset",
+   "publisher": "Flanders Marine Institute",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/xekgwp",
+   "n": 617
+  },
+  {
+   "key": "a2524e29-0395-48b5-96d0-2e3de27f9944",
+   "title": "SHARK - National marine environmental monitoring of Epibenthos in Sweden since 1992",
+   "publisher": "The Swedish Meteorological and Hydrological Institute",
+   "licence": "http://creativecommons.org/publicdomain/zero/1.0/legalcode",
+   "doi": "10.15468/j7qzfw",
+   "n": 418
+  },
+  {
+   "key": "46293000-ddd1-4c32-a1e7-b5e793223ecd",
+   "title": "Vannmiljø - artsforekomster",
+   "publisher": "Norwegian Environment Agency",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/u35j52",
+   "n": 124
+  },
+  {
+   "key": "6ac3f774-d9fb-4796-b3e9-92bf6c81c084",
+   "title": "NABU|naturgucker",
+   "publisher": "naturgucker.de",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/uc1apo",
+   "n": 103
+  },
+  {
+   "key": "963a6b96-4d22-4428-86e4-afee52cf4a8e",
+   "title": "Species recordings from the Danish National Portal Arter.dk",
+   "publisher": "Styrelsen for Grøn Arealomlægning og Vandmiljø/The Danish Agency for Green Land Use and Aquatic Environment (SGAV)",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/q3yy4u",
+   "n": 101
+  },
+  {
+   "key": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+   "title": "iNaturalist Research-grade Observations",
+   "publisher": "iNaturalist.org",
+   "licence": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+   "doi": "10.15468/ab3s5x",
+   "n": 79
+  },
+  {
+   "key": "3d482577-e38b-46af-909c-fbe0241e68fb",
+   "title": "Polish Monitoring Programme - Monitoring of the Baltic Sea: phytobenthos",
+   "publisher": "Flanders Marine Institute",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/mpk3uq",
+   "n": 36
+  },
+  {
+   "key": "f2e389da-39c3-4f21-8d72-b7d574d924a9",
+   "title": "Kastikka Floristic Archives (H)",
+   "publisher": "Finnish Museum of Natural History -  Botany and Mycology Unit",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/kasmwk",
+   "n": 27
+  },
+  {
+   "key": "2af0d55b-a0fc-475c-a32f-d68282b6cc67",
+   "title": "ICES Zoobenthos Community dataset",
+   "publisher": "Flanders Marine Institute",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/psbyfu",
+   "n": 16
+  },
+  {
+   "key": "67fabcac-a638-40a6-9bea-aeca8aced9f1",
+   "title": "Danish government nature monitoring portal \"Danmarks Miljøportals Naturdatabase\"",
+   "publisher": "Styrelsen for Grøn Arealomlægning og Vandmiljø/The Danish Agency for Green Land Use and Aquatic Environment (SGAV)",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/ku2f82",
+   "n": 13
+  },
+  {
+   "key": "2e4cc37b-302e-4f1b-bbbb-1f674ff90e14",
+   "title": "Biofokus",
+   "publisher": "Biofokus",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/jxbhqx",
+   "n": 12
+  },
+  {
+   "key": "dee8edc4-b19a-11e2-886d-00145eb45e9a",
+   "title": "Floristic Databases of Mecklenburg-Pomerania - Higher Plants",
+   "publisher": "Ernst-Moritz-Arndt-Universitaet",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/jvupsl",
+   "n": 12
+  },
+  {
+   "key": "8df9af24-1fbd-4699-a545-9a2867ff25fe",
+   "title": "Atlas Flora Danica",
+   "publisher": "Botanical Society of Denmark",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/jzwfql",
+   "n": 11
+  },
+  {
+   "key": "ffab2d34-faae-403d-8209-76040c4d9d56",
+   "title": "Microflora Danica: Eukaryotic 18S rRNA genes from operons",
+   "publisher": "Department of Chemistry and Bioscience, Aalborg University",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/ea7jvq",
+   "n": 10
+  },
+  {
+   "key": "f26b76cb-3322-481d-a309-3de850f4deb1",
+   "title": "Resources of protected plant species in Polish botanical gardens and arboreta",
+   "publisher": "University of Gdańsk",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/45npqf",
+   "n": 8
+  },
+  {
+   "key": "956bc674-6022-4c52-833e-c5fb39dc837a",
+   "title": "Löydös Open Finnish Observation Database",
+   "publisher": "Finnish Biodiversity Information Facility",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/8fzv2j",
+   "n": 7
+  },
+  {
+   "key": "e45c7d91-81c6-4455-86e3-2965a5739b1f",
+   "title": "Vascular Plant Herbarium, Oslo (O) UiO",
+   "publisher": "University of Oslo",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/wtlymk",
+   "n": 7
+  },
+  {
+   "key": "20cb6dad-e98e-4980-a47b-5d878ea42664",
+   "title": "Porvoo Museum / Vascular Plant Collections",
+   "publisher": "Porvoo Museum",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/smnyn3",
+   "n": 6
+  },
+  {
+   "key": "a86641c2-9381-4c1e-9d25-32b90f2b5a4b",
+   "title": "Vascular Plant Herbarium (H): Herbarium Fennoscandicum",
+   "publisher": "Finnish Museum of Natural History -  Botany and Mycology Unit",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/ekpyfw",
+   "n": 5
+  },
+  {
+   "key": "7a3679ef-5582-4aaa-81f0-8c2545cafc81",
+   "title": "Pl@ntNet observations",
+   "publisher": "Pl@ntNet",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/gtebaa",
+   "n": 4
+  },
+  {
+   "key": "d29d79fd-2dc4-4ef5-89b8-cdf66994de0d",
+   "title": "Vascular plant herbarium TRH, NTNU University Museum",
+   "publisher": "Norwegian University of Science and Technology",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/zrlqok",
+   "n": 4
+  },
+  {
+   "key": "0afba960-be3b-4202-a7de-736ae05aec9e",
+   "title": "University of Vienna, Institute for Botany - Herbarium WU",
+   "publisher": "University of Vienna - Herbarium WU",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/tnj8wm",
+   "n": 3
+  },
+  {
+   "key": "41b59050-0a12-11dd-953d-b8a03c50a862",
+   "title": "Oskarshamn herbarium (OHN)",
+   "publisher": "Biologiska museet i Oskarshamn",
+   "licence": "http://creativecommons.org/publicdomain/zero/1.0/legalcode",
+   "doi": "10.15468/u5wjib",
+   "n": 3
+  },
+  {
+   "key": "5c3dbe27-ca42-4beb-8263-d16e7d238c4d",
+   "title": "Estonian Museum of Natural History Department of Botany",
+   "publisher": "Estonian Museum of Natural History",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/bquqpv",
+   "n": 3
+  },
+  {
+   "key": "040c5662-da76-4782-a48e-cdea1892d14c",
+   "title": "International Barcode of Life project (iBOL)",
+   "publisher": "The International Barcode of Life Consortium",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/inygc6",
+   "n": 2
+  },
+  {
+   "key": "af5f680a-e0cc-46c8-b623-ceeaab70aa9e",
+   "title": "MHA Herbarium: collections of vascular plants and bryophytes",
+   "publisher": "Tsitsin Main Botanical Garden Russian Academy of Sciences",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/827lk2",
+   "n": 2
+  },
+  {
+   "key": "b1516892-b9ba-4a5d-8aca-a2c6b28355fd",
+   "title": "HELCOM/OSPAR port sampling",
+   "publisher": "Flanders Marine Institute",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/jfhsfx",
+   "n": 2
+  },
+  {
+   "key": "b84a3711-b4ca-4e4f-adac-80dfaea98d1c",
+   "title": "Hatikka.fi observations",
+   "publisher": "Finnish Biodiversity Information Facility",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/te1t6l",
+   "n": 2
+  },
+  {
+   "key": "bd14614c-4d72-4763-8710-1cea514311cc",
+   "title": "EUKARYOME: the rRNA gene reference database for identification of eukaryotes",
+   "publisher": "PlutoF",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/ehkbkt",
+   "n": 2
+  },
+  {
+   "key": "d8cd16ba-bb74-4420-821e-083f2bac17c2",
+   "title": "INSDC Sequences",
+   "publisher": "European Nucleotide Archive (EMBL-EBI)",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/sbmztx",
+   "n": 2
+  },
+  {
+   "key": "0943f690-fde5-11dd-83f4-b8a03c50a862",
+   "title": "Phanerogamic Botanical Collections (S)",
+   "publisher": "Swedish Museum of Natural History",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/yo3mmu",
+   "n": 1
+  },
+  {
+   "key": "24fd68c4-d4ac-4a39-8e8b-3af9dae81db4",
+   "title": "University of Tartu Natural History Museum and Botanical Garden Botanical Collections",
+   "publisher": "University of Tartu, Natural History Museum and Botanical Garden",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/5hqb2z",
+   "n": 1
+  },
+  {
+   "key": "25e3e8f1-86ee-440c-adfc-8e63759a6505",
+   "title": "Programme BioObs: observations naturalistes en milieux aquatiques-Observations de BioObs.",
+   "publisher": "UAR PatriNat (OFB-MNHN-CNRS-IRD), Paris",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/ldch7a",
+   "n": 1
+  },
+  {
+   "key": "30bc94f2-50aa-4688-8e87-a8e11d3d69ff",
+   "title": "Vascular plant herbarium (KMN) UiA",
+   "publisher": "University of Agder",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/2g6i0v",
+   "n": 1
+  },
+  {
+   "key": "5830fa3c-497c-4d37-b771-bd6c84997f2c",
+   "title": "Steiermärkisches Landesmuseum Joanneum - Herbarium GJO",
+   "publisher": "Steiermärkisches Landesmuseum Joanneum - Herbarium GJO",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/dmdck6",
+   "n": 1
+  },
+  {
+   "key": "654e7415-512c-4909-ab04-9791338ee222",
+   "title": "HELCOM/OSPAR Sweden ports water sampling",
+   "publisher": "Flanders Marine Institute",
+   "licence": "http://creativecommons.org/publicdomain/zero/1.0/legalcode",
+   "doi": "10.15468/3f54dk",
+   "n": 1
+  },
+  {
+   "key": "887bd779-6454-436f-b1f8-86b70488b59f",
+   "title": "LajiGIS: Species monitoring sites",
+   "publisher": "Metsähallitus",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/eu3jye",
+   "n": 1
+  },
+  {
+   "key": "968dfa3e-3614-4bab-a3b5-e9209bdd6078",
+   "title": "Ocean Genome Legacy Collection",
+   "publisher": "United States Geological Survey",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/jzgqtc",
+   "n": 1
+  },
+  {
+   "key": "9b6f01f1-9b00-4c39-ae14-6ee552988ce9",
+   "title": "Occurrence data from various smaller projects in Norway",
+   "publisher": "NaturRestaurering AS",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/cuocad",
+   "n": 1
+  },
+  {
+   "key": "c1a13bf0-0c71-11dd-84d4-b8a03c50a862",
+   "title": "Botany (UPS)",
+   "publisher": "Museum of Evolution, Uppsala University",
+   "licence": "http://creativecommons.org/publicdomain/zero/1.0/legalcode",
+   "doi": "10.15468/ufmslw",
+   "n": 1
+  },
+  {
+   "key": "df12ca07-f133-4550-ab3b-fde13f0e76ba",
+   "title": "Notebook, general observations",
+   "publisher": "Finnish Biodiversity Information Facility",
+   "licence": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "doi": "10.15468/4g56tp",
+   "n": 1
+  }
+ ]
+}

@@ -34,7 +34,7 @@ export interface Dict {
   appName: string;
   loading: string;
   loadError: string;
-  views: { baltic: string; sites: string };
+  views: { baltic: string; sites: string; numbers: string };
   siteAria: string;
   siteLayerAria: string;
   siteLayers: { cls: string; rgb: string; chg: string; periods: string };
@@ -60,6 +60,10 @@ export interface Dict {
     s2Visible: string;
     s2Often: string;
     s2Sometimes: string;
+    clarity: string;
+    clarityZostera: string;
+    clarityRooted: string;
+    clarityHard: string;
   };
   layerHints: {
     potential: string;
@@ -68,6 +72,7 @@ export interface Dict {
     holasCharophytes: string;
     subbasins: string;
     frames: string;
+    clarity: string;
   };
   readout: {
     vegetation: string;
@@ -84,7 +89,79 @@ export interface Dict {
   };
   quality: { good: string; turbid: string; atypical: string; clouds: string; off_window: string };
   lowContrast: string;
-  buttons: { chart: string; data: string; method: string; subbasins: string; sources: string; play: string; pause: string };
+  buttons: {
+    chart: string;
+    data: string;
+    method: string;
+    subbasins: string;
+    sources: string;
+    play: string;
+    pause: string;
+    numbers: string;
+    collapse: string;
+    expand: string;
+  };
+  dock: {
+    chart: string;
+    budget: string;
+    kpiPhotic: string;
+    kpiZostera: string;
+    kpiVisible: string;
+    kpiClarity: string;
+    summary: string;
+    validation: string;
+    perYear: string;
+  };
+  numbers: {
+    title: string;
+    intro: string;
+    toc: { sites: string; budget: string; validation: string; clarity: string };
+    sitesTitle: string;
+    sitesIntro: string;
+    meanHa: string;
+    trend: string;
+    noTrend: string;
+    zone: string;
+    showOnMap: string;
+    budgetTitle: string;
+    budgetIntro: string;
+    basisDetected: string;
+    basisPotential: string;
+    co2: string;
+    n: string;
+    p: string;
+    unitCo2: string;
+    unitN: string;
+    unitP: string;
+    perHa: string;
+    region: { west: string; east: string };
+    caveat: string;
+    noPotential: string;
+    validationTitle: string;
+    validationIntro: string;
+    cols: { site: string; verdict: string; holas: string; gbif: string; dark: string; depth: string; hard: string; spread: string };
+    hints: { holas: string; gbif: string; dark: string; depth: string; hard: string; spread: string };
+    verdict: { good: string; partial: string; weak: string; unverified: string };
+    lessons: string;
+    balticTitle: string;
+    balticIntro: string;
+    balticRows: { zostera: string; rooted: string; hard: string; deep: string; visible: string };
+    balticRecords: string;
+    balticArea: string;
+    clarityTitle: string;
+    clarityIntro: string;
+    clarityNow: string;
+    clarityTarget: string;
+    clarityTotal: string;
+    clarityZostera: string;
+    clarityCapture: string;
+    clarityNoZostera: string;
+    clarityFactor: string;
+    clarityNote: string;
+    coefTitle: string;
+    coefText: string;
+    gbifCredit: string;
+  };
   chart: {
     title: string;
     yAxis: string;

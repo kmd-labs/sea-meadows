@@ -1,11 +1,12 @@
 # Sea Meadows
 
-Where could underwater meadows grow in the Baltic Sea, and how have three of them changed year by year?
+Where could underwater meadows grow in the Baltic Sea, how have six of them changed year by year, and what do they lock away?
 
-The app has two views:
+The app has three views:
 
 - **Baltic potential.** A map of seabed conditions for meadows over the whole HELCOM area including the Kattegat, in HELCOM HUB definitions. It shows the photic zone (2.5 × Secchi depth), the substrate, and the salinity and depth window for *Zostera marina* (HUB biotopes …1B7: > 6 PSU, 1–8 m). HELCOM HOLAS 3 observations of Zostera and charophytes are shown as reference layers, and a Sentinel-2 layer shows where the seabed is visible from orbit in August.
-- **Yearly analyses.** One August Sentinel-2 scene per year, 2017–2026, for three 20×20 km frames: Puck Bay (PL), Kiel Bight–Fehmarn (DE) and Väinameri (EE). The method is the one from the Puck Bay hand-off report: the seabed counts as vegetated where it is at least 40% darker than its own bright state. The app shows a map per year, change maps, a period comparison (2018–2020 against 2024–2026), a chart and a data table.
+- **Yearly analyses.** One August Sentinel-2 scene per year, 2017–2026, for six 20×20 km frames: Horsens Fjord–Juelsminde (DK), Kiel Bight–Fehmarn (DE), Falsterbo–Höllviken (SE), Puck Bay (PL), Väinameri (EE) and Hanko–Tvärminne (FI). The method is the one from the Puck Bay hand-off report: the seabed counts as vegetated where it is at least 40% darker than its own bright state. The app shows a map per year, change maps, a period comparison (2018–2020 against 2024–2026), a chart and a data table. Under the timeline, cards show the yearly chart, what the vegetation buries a year and the validation verdict.
+- **Meadows in numbers.** A scrollable page over the map: per-site growth charts, burial of CO₂, nitrogen and phosphorus (detected vegetation and all seabed with conditions for Zostera), the validation table, and a clean-water scenario: how much seabed would have conditions for meadows if every sub-basin reached the HELCOM water clarity threshold.
 
 Built with Angular 21 and MapLibre GL 6 on the [KMD design system](https://github.com/kmd-labs/design-system). It needs no tile servers: the basemap and the potential layer are PMTiles files under `src/assets/data/`.
 
@@ -37,6 +38,9 @@ Run the scripts in this order:
 | 6 | `s2_fetch.py <site>` | One Sentinel-2 L2A scene per year from Earth Search (August first; September or late July only as a fallback) |
 | 7 | `site_analysis.py <site>` | `sites/<site>/site.json` and the yearly images |
 | 8 | `s2_baltic.py` | `baltic/s2_visible.pmtiles` (seabed visible from orbit) and the `s2` figures in `baltic/stats.json`; run after step 5 |
+| 9 | `clarity_scenario.py` | `baltic/clarity_gain.pmtiles` and the `clarity` section of `baltic/stats.json`: classes recomputed with Secchi depth × (HELCOM threshold / 2016–2021 average) per sub-basin |
+| 10 | `gbif_fetch.py` | GBIF records of *Zostera marina* (CC0 and CC BY 4.0 only, 2010 onwards) and their datasets, in `data/raw/gbif/` |
+| 11 | `validate.py` | `validation.json`: each frame against HOLAS 3 and GBIF, plus the potential map against GBIF; run after steps 5, 7 and 10 |
 
 Sites are defined in `tools/pipeline/sites.json` (MGRS tile, UTM origin, 20 km frame).
 
@@ -53,6 +57,14 @@ Sites are defined in `tools/pipeline/sites.json` (MGRS tile, UTM origin, 20 km f
   - Turbid and atypical scenes are left out of the bright state, the trend and the period comparison.
 - **Seabed visible from orbit.** One August scene per MGRS tile per year 2022–2026, read at 160 m. A pixel carries a seabed signal when its green reflectance is more than 30% above optically deep water (> 25 m) in the same scene, and the green rise is more than twice the red rise; seabed down to 30 m. Blooms (red-edge above red) and clouds are masked. The pixel counts as "visible" when it carries the signal in at least half of the years with data.
 - **Low-contrast sites.** A site whose median seabed contrast is below 3 is marked as indicative only. Väinameri is such a site.
+- **Validation.**
+  - HOLAS 3 Zostera cells (1 km) with and without observations are compared by the share of vegetated pixels: AUC (Mann–Whitney), where 0.5 means no separation.
+  - A GBIF record counts as a hit when vegetation is found within 10 m in at least half of the reliable years; the hit rate is compared with the chance rate of a random point in the zone.
+  - Also reported: always-dark shallow seabed (0.5–6 m, bright state below 0.2), which the method cannot classify; the share of the zone deeper than 8 m; hard and coarse substrate; and the spread between years.
+  - Verdict: good, partial, weak or unverified, from AUC, GBIF lift, year-to-year spread and low contrast.
+  - Main finding: the method follows changing vegetation on sand (Puck Bay, AUC 0.81) but misses meadows that are dense every year, because they never have a bright state.
+- **Burial.** Carbon from Röhr et al. (2016), Table 2: Danish rates for SEA-001 to SEA-005, Finnish rates further east. Nitrogen and phosphorus use the sediment N:C and P:C of Kindeberg et al. (2018). Burial is storage in the seabed, not a cut in the loads reaching the sea.
+- **Clean-water scenario.** In the model, Zostera grows at 1–8 m. Wherever salinity allows it, light already reaches 8 m, so clearer water adds seabed for charophytes and other rooted plants, not for Zostera.
 
 ## Licences
 

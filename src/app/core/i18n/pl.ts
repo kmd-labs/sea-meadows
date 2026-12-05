@@ -22,7 +22,7 @@ export const PL: Dict = {
   appName: 'Łąki podwodne',
   loading: 'Wczytywanie danych…',
   loadError: 'Nie udało się wczytać danych.',
-  views: { baltic: 'Potencjał Bałtyku', sites: 'Analizy roczne' },
+  views: { baltic: 'Potencjał Bałtyku', sites: 'Analizy roczne', numbers: 'Łąki w liczbach' },
   siteAria: 'Lokalizacja',
   siteLayerAria: 'Warstwa mapy',
   siteLayers: { cls: 'Roślinność', rgb: 'Zdjęcie', chg: 'Zmiana', periods: 'Okresy' },
@@ -47,7 +47,11 @@ export const PL: Dict = {
     frames: 'ramki analiz 20×20 km',
     s2Visible: 'Dno widoczne z orbity',
     s2Often: 'w co najmniej połowie sierpni 2022–2026',
-    s2Sometimes: 'w niektórych sierpniach'
+    s2Sometimes: 'w niektórych sierpniach',
+    clarity: 'Światło przy przejrzystości HELCOM',
+    clarityZostera: 'nowe warunki dla Zostery',
+    clarityRooted: 'nowe warunki dla roślin zakorzenionych',
+    clarityHard: 'nowe fotyczne dno twarde'
   },
   layerHints: {
     potential: 'Strefa fotyczna z dnem miękkim, w definicjach HELCOM HUB',
@@ -55,7 +59,8 @@ export const PL: Dict = {
     holasZostera: 'Komórki 1 km z obserwacjami 2016–2021',
     holasCharophytes: 'Komórki 1 km z obserwacjami 2016–2021',
     subbasins: '17 podakwenów HELCOM 2022; kliknij, by zobaczyć liczby',
-    frames: 'Kliknij ramkę, by przejść do analizy rocznej'
+    frames: 'Kliknij ramkę, by przejść do analizy rocznej',
+    clarity: 'Dno, do którego dotarłoby dość światła, gdyby każdy podakwen osiągnął letni próg przejrzystości HELCOM (głębokość Secchiego)'
   },
   readout: {
     vegetation: 'Roślinność',
@@ -72,7 +77,111 @@ export const PL: Dict = {
   },
   quality: { good: 'dobra', turbid: 'mętna woda', atypical: 'nietypowa jasność', clouds: 'częściowo zachmurzona', off_window: 'scena spoza sierpnia' },
   lowContrast: 'Niski kontrast dna w tym miejscu (mediana {c}; Zatoka Pucka 6–7): różnice między latami zależą od stanu wody w scenie w tym samym stopniu co od roślinności. Liczby traktuj wyłącznie orientacyjnie.',
-  buttons: { chart: 'Wykres', data: 'Dane', method: 'Metoda', subbasins: 'Podakweny', sources: 'Źródła', play: 'Odtwórz', pause: 'Pauza' },
+  buttons: {
+    chart: 'Wykres',
+    data: 'Dane',
+    method: 'Metoda',
+    subbasins: 'Podakweny',
+    sources: 'Źródła',
+    play: 'Odtwórz',
+    pause: 'Pauza',
+    numbers: 'W liczbach',
+    collapse: 'Ukryj szczegóły',
+    expand: 'Pokaż szczegóły'
+  },
+  dock: {
+    chart: 'Dno z roślinnością',
+    budget: 'Zakopywane rocznie',
+    kpiPhotic: 'Dno fotyczne',
+    kpiZostera: 'Warunki dla Zostery',
+    kpiVisible: 'Widoczne z orbity',
+    kpiClarity: 'Więcej przy przejrzystości HELCOM',
+    summary: 'średnio {ha} ha roślinności',
+    validation: 'Weryfikacja',
+    perYear: 'rocznie'
+  },
+  numbers: {
+    title: 'Łąki w liczbach',
+    intro:
+      'Sześć ramek 20×20 km od Bełtów po Zatokę Fińską: ile roślinności dennej Sentinel-2 widzi w każdym sierpniu, ile taka łąka może zatrzymać w osadzie, na ile wynik zgadza się z niezależnymi danymi i ile dna czysta woda oddałaby łąkom.',
+    toc: { sites: 'Lokalizacje', budget: 'Wychwyt', validation: 'Weryfikacja', clarity: 'Czysta woda' },
+    sitesTitle: 'Sześć lokalizacji rok po roku',
+    sitesIntro:
+      'Dno porośnięte roślinnością w strefie analizy każdej ramki, sierpnie 2017–2026. Pełne punkty: sceny wiarygodne, z których liczony jest trend. Puste punkty: sceny mętne lub nietypowe. Pasmo: progi 0,5–0,7.',
+    meanHa: 'średnia z lat wiarygodnych',
+    trend: 'trend {slope} pp/rok',
+    noTrend: 'za mało wiarygodnych lat na trend',
+    zone: 'strefa {ha} ha',
+    showOnMap: 'Pokaż na mapie',
+    budgetTitle: 'Ile te łąki mogą zatrzymać w ciągu roku',
+    budgetIntro:
+      'Węgiel organiczny (jako CO₂), azot i fosfor zakopywane w osadzie łąki. Tempo pochodzi z badań bałtyckich łąk trawy morskiej: łąki duńskie dla akwenów od Kattegatu po Zatokę Meklemburską, łąki fińskie od Basenu Arkońskiego na wschód. Kropka: wartość środkowa. Linia: zakres od wolnej do szybkiej sedymentacji.',
+    basisDetected: 'łąka wykryta przez Sentinel-2 (średnia z lat wiarygodnych)',
+    basisPotential: 'całe dno z warunkami dla Zostery w ramce',
+    co2: 'CO₂',
+    n: 'Azot',
+    p: 'Fosfor',
+    unitCo2: 't CO₂ rocznie',
+    unitN: 'kg N rocznie',
+    unitP: 'kg P rocznie',
+    perHa: 'Na hektar łąki rocznie. Zachód: {wco2} t CO₂, {wn} kg N, {wp} kg P. Wschód: {eco2} t CO₂, {en} kg N, {ep} kg P.',
+    region: { west: 'tempo łąk duńskich', east: 'tempo łąk fińskich' },
+    caveat:
+      'Zakopanie w osadzie to magazyn w dnie, a nie zmniejszenie ładunku, który trafia do morza: część tych biogenów i tak osiadłaby gdzie indziej. Dla skali: Race For The Baltic chce do 2030 r. ograniczyć dopływ fosforu o 500 t rocznie. Traktuj liczby jako rząd wielkości.',
+    noPotential: 'brak dna z warunkami dla Zostery (zasolenie przy dnie poniżej 6 PSU)',
+    validationTitle: 'Czy mapa pokazuje prawdziwe łąki?',
+    validationIntro:
+      'Sentinel-2 widzi światło, nie rośliny. Każdą ramkę porównujemy z danymi, których metoda nie używała: obserwacjami Zostery HELCOM HOLAS 3 (komórki 1 km, 2016–2021) i rekordami Zostera marina z GBIF (CC0 lub CC BY, od 2010 r., położenie z dokładnością do 100 m). „Roślinność” oznacza tu dno porośnięte w co najmniej połowie lat wiarygodnych.',
+    cols: {
+      site: 'Lokalizacja',
+      verdict: 'Ocena',
+      holas: 'HOLAS 3 (AUC)',
+      gbif: 'Trafienia GBIF',
+      dark: 'Dno stale ciemne',
+      depth: 'Głębiej niż 8 m',
+      hard: 'Dno twarde',
+      spread: 'Rozrzut lat'
+    },
+    hints: {
+      holas: 'AUC: szansa, że komórka 1 km z Zosterą w HOLAS 3 ma więcej wykrytej roślinności niż komórka bez niej (0,5 = przypadek, 1 = idealnie). „–”: HOLAS 3 oznacza Zosterę w całej strefie, więc nie ma z czym porównać.',
+      gbif: 'Rekordy w promieniu 10 m od wykrytej roślinności wobec udziału strefy, w którym zdarzyłoby się to przypadkiem.',
+      dark: 'Dno na głębokości 0,5–6 m, które nigdy nie jest jasne, więc metoda go nie ocenia: stała łąka, muł albo kamienie. Powierzchnia i AUC wobec HOLAS 3 jak wyżej.',
+      depth: 'Udział wykrytej roślinności głębiej niż 8 m, granicy głębokości HUB dla Zostery.',
+      hard: 'Udział wykrytej roślinności na twardym lub gruboziarnistym podłożu HELCOM, gdzie ciemne plamy to raczej glony niż trawa morska.',
+      spread: 'Najmniejszy i największy udział porośniętej strefy wśród lat wiarygodnych.'
+    },
+    verdict: { good: 'potwierdzone', partial: 'częściowo', weak: 'niepotwierdzone', unverified: 'brak odniesienia' },
+    lessons:
+      'Co pokazuje weryfikacja: metoda wykrywa dno, które ciemnieje względem własnego jasnego stanu. Dobrze śledzi zmienną roślinność na piasku, jak w Zatoce Puckiej, ale gubi łąki gęste co roku: pozostają ciemne i wypadają poza strefę. Tam, gdzie HOLAS 3 pokazuje Zosterę w całej ramce, liczby roczne opisują zmianę, a nie zasięg łąki.',
+    balticTitle: 'Mapa Bałtyku wobec rekordów GBIF',
+    balticIntro: 'Gdzie na mapie potencjału wypada {n} rekordów Zostera marina z GBIF (od 2010 r., położenie z dokładnością do 1 km), wobec udziału każdej klasy w powierzchni morza.',
+    balticRows: {
+      zostera: 'Warunki dla Zostery',
+      rooted: 'Warunki dla roślin zakorzenionych',
+      hard: 'Fotyczne dno twarde',
+      deep: 'Poza strefą fotyczną',
+      visible: 'Dno widoczne z orbity (rekordy w strefie fotycznej)'
+    },
+    balticRecords: 'rekordów',
+    balticArea: 'powierzchni morza',
+    clarityTitle: 'Czysta woda to więcej łąk',
+    clarityIntro:
+      'HELCOM wyznacza dla każdego akwenu otwartego morza letnią głębokość Secchiego oznaczającą dobry stan; w latach 2016–2021 spełnił ją tylko Kattegat. Gdyby każdy podakwen osiągnął swój próg, światło sięgałoby głębiej. Słupki: dno z warunkami dla łąk (Zostera i rośliny zakorzenione) teraz i przy progu.',
+    clarityNow: 'teraz',
+    clarityTarget: 'przy progu HELCOM',
+    clarityTotal: 'Cały Bałtyk: {now} → {target} km² dna z warunkami dla łąk (+{pct}%)',
+    clarityZostera: 'w tym warunki dla Zostery: {now} → {target} km²',
+    clarityCapture: 'Gdyby nowe dno dla Zostery porosła łąka, zakopywałaby ok. {co2} t CO₂, {n} t N i {p} t P rocznie (tempo środkowe).',
+    clarityNoZostera:
+      'Zostera nic tu nie zyskuje: w tym modelu rośnie na 1–8 m tam, gdzie zasolenie przy dnie przekracza 6, a wszędzie tam światło już dziś sięga 8 m. Czystsza woda daje dno ramienicom, rdestnicom i innym roślinom ukorzenionym. Ich tempo zakopywania na Bałtyku jest słabo zmierzone, więc nie podajemy liczby.',
+    clarityFactor: 'Secchi ×{k}',
+    clarityNote:
+      'Scenariusz: głębokość Secchiego z predyktorów HELCOM pomnożona przez próg / średnią 2016–2021 danego podakwenu (HELCOM 2023, wskaźnik przejrzystości wody), a potem strefa fotyczna i klasy przeliczone jak na mapie potencjału. Progi dla otwartego morza zastosowane przy brzegu, więc wynik jest orientacyjny. Gdzie dokładnie: warstwa mapy „Światło przy przejrzystości HELCOM”.',
+    coefTitle: 'Tempo i źródła',
+    coefText:
+      'Węgiel: Röhr i in. 2016 (Biogeosciences 13:6139), tabela 2: 0,352 t C/ha/rok dla duńskich i 0,052 t C/ha/rok dla fińskich łąk trawy morskiej przy sedymentacji 2,02 mm/rok; zakresy dla 0,32–4,20 mm/rok. Azot i fosfor: to samo tempo zakopywania razy stosunek N:C i P:C w osadzie duńskich łąk, 109 i 17 g na 1013 g C (Kindeberg i in. 2018, Front. Mar. Sci. 5:474). Dla porównania Cole i Moksnes (2016) przyjęli 12,3 kg N/ha/rok dla łąk zachodniego wybrzeża Szwecji. CO₂ = C × 44/12.',
+    gbifCredit: 'Rekordy GBIF pochodzą z {n} zbiorów, tylko rekordy na licencji CC0 lub CC BY 4.0; próbki DNA środowiskowego są pominięte. Lista zbiorów w SOURCES.md.'
+  },
   chart: {
     title: 'Powierzchnia roślinności dennej, rok po roku',
     yAxis: 'ha',

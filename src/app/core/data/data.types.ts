@@ -1,4 +1,4 @@
-export type SiteId = 'puck' | 'fehmarn' | 'vainameri';
+export type SiteId = 'puck' | 'fehmarn' | 'vainameri' | 'horsens' | 'falsterbo' | 'hanko';
 export type Quality = 'good' | 'turbid' | 'atypical' | 'clouds' | 'off_window';
 export type Lonlat = [number, number];
 
@@ -104,4 +104,72 @@ export interface BalticStats {
   subbasins: SubbasinStats[];
   validation: Record<'zostera' | 'charophytes', { observed_cells: number; observed_in_potential: number }>;
   s2?: { years: number[]; visible_km2: number; photic_km2: number; photic_with_signal_km2: number };
+  /** water clarity scenario (clarity_scenario.py): HELCOM summer Secchi thresholds per sub-basin */
+  clarity?: { source: string; tiles: string; subbasins: ClarityRow[] };
+}
+
+export interface ClarityRow {
+  sid: number;
+  /** Secchi multiplier = HELCOM threshold / 2016–2021 average (1 where the threshold is already met) */
+  factor: number;
+  threshold_m: number;
+  status_m: number | null;
+  photic_km2: number;
+  zostera_km2: number;
+  rooted_km2: number;
+  hard_km2: number;
+}
+
+export type Verdict = 'good' | 'partial' | 'weak' | 'unverified';
+
+export interface CellCompare {
+  cells_with: number;
+  cells_without: number;
+  mean_with: number | null;
+  mean_without: number | null;
+  auc: number | null;
+}
+
+export interface SiteValidation {
+  years: number[];
+  subbasin: string | null;
+  region: 'west' | 'east';
+  zone_ha: number;
+  detected_ha: number;
+  dark_ha: number;
+  potential_ha: { zostera: number; rooted: number };
+  holas_ha: number;
+  holas: CellCompare;
+  holas_dark: CellCompare;
+  gbif: {
+    points: number;
+    in_zone: number;
+    hits: number;
+    hit_rate: number | null;
+    chance_rate: number | null;
+    lift: number | null;
+    in_shallow: number;
+    dark_hits: number;
+    dark_rate: number | null;
+    dark_chance: number | null;
+    in_deep: number;
+    other: number;
+  };
+  depth: { p95: number | null; over_8m_pct: number | null; photic_m: number | null; over_photic_pct: number | null };
+  substrate: Record<'sand' | 'soft' | 'coarse' | 'hard', number | null>;
+  consistency: { min_pct: number; max_pct: number; cv: number | null };
+  verdict: Verdict;
+}
+
+export interface Validation {
+  gbif_filter: { year_min: number; unc_max_m: number; licences: string[] };
+  sites: Record<SiteId, SiteValidation>;
+  baltic: {
+    gbif: Record<'points' | 'zostera' | 'rooted' | 'hard' | 'deep' | 'land' | 'visible' | 'photic' | 'visible_of_photic', number>;
+    area_pct: Record<'zostera' | 'rooted' | 'hard', number>;
+    gbif_pct: Record<'zostera' | 'rooted' | 'hard' | 'deep' | 'photic' | 'visible_of_photic', number | null>;
+    photic_area_pct: number;
+    visible_in_photic_area_pct: number;
+  };
+  gbif_datasets: { key: string; title: string; publisher: string; licence: string; doi: string | null; n: number }[];
 }

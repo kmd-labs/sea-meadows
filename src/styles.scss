@@ -1,6 +1,18 @@
 @use "variables" as *;
 @use "base";
 
+// ── Chart series: A = detected / now (green), B = potential / target (blue) ──
+// Validated for colour-vision deficiency against both chart surfaces (dataviz validator).
+:root {
+  --chart-a: #00a383;
+  --chart-b: #257de0;
+}
+
+:root[data-theme="dark"] {
+  --chart-a: #00b894;
+  --chart-b: #4f9bf0;
+}
+
 // ── MapLibre: markers and controls themed with design tokens ────────────────
 // (markers are created by MapService outside Angular's view encapsulation)
 

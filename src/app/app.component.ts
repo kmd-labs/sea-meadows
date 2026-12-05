@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, DestroyRef, ElementRef, computed, effect, inject, untracked, viewChild } from '@angular/core';
-import { LucideAngularModule, Settings, MapIcon, Satellite, Play, Pause, ChartLine, Table2, BookOpen, Library, Layers } from 'lucide-angular';
+import { LucideAngularModule, Settings, MapIcon, Satellite, Play, Pause, ChartLine, Table2, BookOpen, Library, Layers, ChartColumnBig, MapPin, ChevronDown } from 'lucide-angular';
 import {
   BrandComponent,
   ButtonComponent,
@@ -16,7 +16,6 @@ import {
   TimelineSliderComponent,
   TimelineMarker,
   ThemeService,
-  ToggleComponent,
   TooltipComponent,
   TooltipDirective,
   BreakpointService,
@@ -33,6 +32,9 @@ import { SiteChartComponent } from './features/popups/site-chart.component';
 import { SiteTableComponent } from './features/popups/site-table.component';
 import { SubbasinsComponent } from './features/popups/subbasins.component';
 import { InfoComponent, InfoKind } from './features/popups/info.component';
+import { GrowthChartComponent } from './features/charts/growth-chart.component';
+import { NumbersComponent } from './features/numbers/numbers.component';
+import { siteMetrics } from './core/budget/site-metrics';
 
 const PLAY_MS = 1600;
 
@@ -48,9 +50,10 @@ const PLAY_MS = 1600;
     SplashComponent,
     SwitcherComponent,
     TimelineSliderComponent,
-    ToggleComponent,
     TooltipComponent,
-    TooltipDirective
+    TooltipDirective,
+    GrowthChartComponent,
+    NumbersComponent
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
@@ -65,11 +68,23 @@ export class AppComponent implements AfterViewInit {
   readonly theme = inject(ThemeService);
   readonly data = inject(DataService);
   readonly state = inject(AppState);
-  private readonly map = inject(MapService);
+  readonly map = inject(MapService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly stage = viewChild.required<ElementRef<HTMLElement>>('stage');
 
-  readonly icons = { settings: Settings, play: Play, pause: Pause, chart: ChartLine, table: Table2, method: BookOpen, sources: Library, subbasins: Layers };
+  readonly icons = {
+    settings: Settings,
+    play: Play,
+    pause: Pause,
+    chart: ChartLine,
+    table: Table2,
+    method: BookOpen,
+    sources: Library,
+    subbasins: Layers,
+    numbers: ChartColumnBig,
+    pin: MapPin,
+    chevron: ChevronDown
+  };
   readonly c = MAP_COLORS;
   readonly fmt = fmt;
   readonly YEARS = YEARS;
@@ -79,7 +94,7 @@ export class AppComponent implements AfterViewInit {
     this.seo.update({
       title: 'KMD · Sea Meadows',
       description:
-        'Where could underwater meadows grow in the Baltic Sea? A habitat potential map in HELCOM HUB definitions plus yearly Sentinel-2 analyses of Puck Bay, Kiel Bight–Fehmarn and Väinameri.'
+        'Where could underwater meadows grow in the Baltic Sea, and what can they lock away? A habitat potential map in HELCOM HUB definitions, yearly Sentinel-2 analyses of six meadow sites from the Belt Sea to the Gulf of Finland, their validation, carbon and nutrient burial estimates and a HELCOM water clarity scenario.'
     });
     try {
       const saved = localStorage.getItem('sea-meadows.theme');
@@ -116,7 +131,8 @@ export class AppComponent implements AfterViewInit {
     const t = this.i18n.t();
     return [
       { value: 'baltic', label: t.views.baltic, icon: MapIcon },
-      { value: 'sites', label: t.views.sites, icon: Satellite }
+      { value: 'sites', label: t.views.sites, icon: Satellite },
+      { value: 'numbers', label: t.views.numbers, icon: ChartColumnBig }
     ];
   });
   readonly currentViewIcon = computed(() => this.viewOptions().find(o => o.value === this.state.view())?.icon ?? MapIcon);
@@ -151,13 +167,26 @@ export class AppComponent implements AfterViewInit {
 
   readonly site = computed(() => this.data.sites()[this.state.site()] ?? null);
 
-  readonly siteOptions = computed<SwitcherOption<SiteId>[]>(() => {
+  readonly siteOptions = computed<DropdownOption<SiteId>[]>(() => {
     const lang = this.i18n.lang();
     return SITE_IDS.map(id => {
       const s = this.data.sites()[id];
-      return { value: id, label: s?.name[lang] ?? id, tooltip: s?.note[lang] };
+      return { value: id, label: s?.name[lang] ?? id, badge: s?.country };
     });
   });
+
+  /** Mean area, burial estimates and validation of the selected site. */
+  readonly metrics = computed(() => {
+    const s = this.site();
+    const v = this.data.validation()?.sites[this.state.site()];
+    return s && v ? siteMetrics(s, v) : null;
+  });
+
+  toggleDetails() {
+    this.state.details.update(v => !v);
+    // the dock height changes: refit the frame once it has rendered
+    requestAnimationFrame(() => this.map.refit());
+  }
 
   readonly layerOptions = computed<SwitcherOption<SiteLayer>[]>(() => {
     const l = this.i18n.t().siteLayers;
@@ -225,14 +254,52 @@ export class AppComponent implements AfterViewInit {
     const t = this.i18n.t();
     const on = this.state.balticLayers();
     const rows: { id: BalticLayer; label: string; hint: string; swatch: string | null }[] = [
-      { id: 'potential', label: t.legend.potential, hint: t.layerHints.potential, swatch: null },
-      { id: 's2Visible', label: t.legend.s2Visible, hint: t.layerHints.s2Visible, swatch: null },
+      { id: 'potential', label: t.legend.potential, hint: t.layerHints.potential, swatch: MAP_COLORS.sav },
+      { id: 's2Visible', label: t.legend.s2Visible, hint: t.layerHints.s2Visible, swatch: MAP_COLORS.s2 },
+      { id: 'clarity', label: t.legend.clarity, hint: t.layerHints.clarity, swatch: MAP_COLORS.clarityRooted },
       { id: 'holasZostera', label: t.legend.holasZostera, hint: t.layerHints.holasZostera, swatch: MAP_COLORS.holasZostera },
       { id: 'holasCharophytes', label: t.legend.holasCharophytes, hint: t.layerHints.holasCharophytes, swatch: MAP_COLORS.holasCharophytes },
       { id: 'subbasins', label: t.legend.subbasins, hint: t.layerHints.subbasins, swatch: null },
       { id: 'frames', label: t.legend.frames, hint: t.layerHints.frames, swatch: MAP_COLORS.frame }
     ];
     return rows.map(r => ({ ...r, on: on[r.id] }));
+  });
+
+  /** Legend entries for the classes of the layers that are switched on. */
+  readonly balticLegend = computed(() => {
+    const t = this.i18n.t();
+    const on = this.state.balticLayers();
+    const b = this.data.baltic();
+    const c = MAP_COLORS;
+    const items: { label: string; color: string; faint?: boolean; line?: boolean }[] = [];
+    if (on.potential) {
+      items.push({ label: t.legend.zostera, color: c.sav }, { label: t.legend.rooted, color: c.rooted }, { label: t.legend.hard, color: c.hard });
+    }
+    if (on.clarity) {
+      const gainZ = b?.clarity ? b.clarity.subbasins.reduce((a, r) => a + r.zostera_km2, 0) - b.subbasins.reduce((a, s) => a + s.zostera_km2, 0) : 0;
+      if (gainZ >= 1) items.push({ label: t.legend.clarityZostera, color: c.clarityZostera });
+      items.push({ label: t.legend.clarityRooted, color: c.clarityRooted });
+    }
+    if (on.s2Visible) {
+      items.push({ label: t.legend.s2Often, color: c.s2 }, { label: t.legend.s2Sometimes, color: c.s2, faint: true });
+    }
+    return items;
+  });
+
+  /** Baltic totals for the dock: photic seabed, Zostera conditions, seabed seen from orbit, gain at HELCOM clarity. */
+  readonly balticKpis = computed(() => {
+    const b = this.data.baltic();
+    if (!b) return null;
+    const rows = b.subbasins;
+    const sum = (f: (s: (typeof rows)[number]) => number) => rows.reduce((a, s) => a + f(s), 0);
+    const now = sum(s => s.zostera_km2 + s.rooted_km2);
+    const target = b.clarity ? b.clarity.subbasins.reduce((a, r) => a + r.zostera_km2 + r.rooted_km2, 0) : null;
+    return {
+      photic: sum(s => s.photic_km2),
+      zostera: sum(s => s.zostera_km2),
+      visible: b.s2 ? b.s2.visible_km2 : null,
+      clarity: target === null ? null : target - now
+    };
   });
 
   // ── Popups ────────────────────────────────────────────────────────────────

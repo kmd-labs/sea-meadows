@@ -1,0 +1,662 @@
+@use "variables" as *;
+
+// A scrollable sheet over the dimmed map, between the header pills and the bottom edge.
+:host {
+  position: fixed;
+  top: calc(var(--header-offset-top, 16px) + 56px);
+  bottom: 12px;
+  left: 16px;
+  right: 16px;
+  z-index: 18;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+
+  @include respond-to("mobile") {
+    top: calc(var(--header-offset-top, 16px) + 48px);
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+  }
+}
+
+.sheet {
+  pointer-events: auto;
+  width: min(1120px, 100%);
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border-radius: 16px;
+  color: color("text-main");
+  font-size: font-size("sm");
+  line-height: 1.5;
+
+  &__inner {
+    padding: 22px 28px 28px;
+
+    @include respond-to("mobile") {
+      padding: 14px 14px 20px;
+    }
+  }
+}
+
+// ── Hero ─────────────────────────────────────────────────────────────────────
+
+.hero {
+  padding-bottom: 18px;
+  border-bottom: 1px solid color("line");
+
+  &__title {
+    margin: 0 0 6px;
+    color: color("text-bright");
+    font-size: 24px;
+    font-weight: font-weight("semibold");
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  &__intro {
+    max-width: 78ch;
+    margin: 0 0 12px;
+    color: color("text-desc");
+  }
+}
+
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid color("line");
+  border-radius: radius("pill");
+  background: color("panel-inset");
+  color: color("text-desc");
+  font: inherit;
+  font-size: 12px;
+  font-weight: font-weight("medium");
+  cursor: pointer;
+  transition: background transition("fast"), color transition("fast");
+
+  &:hover,
+  &:focus-visible {
+    background: color("text-bright");
+    color: color("bg-deep");
+    outline: none;
+  }
+}
+
+// ── Sections ─────────────────────────────────────────────────────────────────
+
+.sec {
+  padding: 22px 0 6px;
+  border-bottom: 1px solid color("line");
+  scroll-margin-top: 8px;
+
+  &--last {
+    border-bottom: 0;
+  }
+
+  &__title {
+    margin: 0 0 4px;
+    color: color("text-desc");
+    font-size: font-size("xs");
+    font-weight: font-weight("semibold");
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  &__sub {
+    margin: 18px 0 4px;
+    color: color("text-bright");
+    font-size: font-size("sm");
+    font-weight: font-weight("semibold");
+  }
+
+  &__lead {
+    max-width: 80ch;
+    margin: 0 0 12px;
+    color: color("text-desc");
+  }
+}
+
+.note {
+  max-width: 90ch;
+  margin: 10px 0;
+  color: color("text-dim");
+  font-size: font-size("xs");
+  line-height: 1.5;
+}
+
+.caveat,
+.lesson {
+  max-width: 90ch;
+  margin: 10px 0;
+  padding: 8px 12px;
+  border-left: 3px solid color("accent");
+  border-radius: 0 radius("xs") radius("xs") 0;
+  background: color("panel-inset");
+  color: color("text-desc");
+  font-size: font-size("xs");
+  line-height: 1.5;
+}
+
+.num {
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.dim {
+  color: color("text-dim");
+}
+
+.cc {
+  margin-left: 4px;
+  padding: 0 6px;
+  border-radius: radius("pill");
+  background: color("surface-muted");
+  color: color("text-dim");
+  font-family: var(--font-family-mono);
+  font-size: 10px;
+  font-weight: font-weight("medium");
+  vertical-align: 2px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: color("link-color");
+  font: inherit;
+  font-size: font-size("xs");
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+    outline: none;
+  }
+
+  &--btn {
+    margin-top: 10px;
+    padding: 5px 12px;
+    border: 1px solid color("line");
+    border-radius: radius("pill");
+    background: color("panel-inset");
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: none;
+      border-color: color("accent");
+    }
+  }
+}
+
+// ── Site cards ───────────────────────────────────────────────────────────────
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+
+  @include respond-to("tablet") {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include respond-to("mobile") {
+    grid-template-columns: 1fr;
+  }
+
+  // the three burial charts share one log axis layout, so they stack at full width
+  &--3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid color("line");
+  border-radius: 12px;
+  background: color("panel-inset");
+  scroll-margin-top: 8px;
+
+  &__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  &__title {
+    margin: 0;
+    color: color("text-bright");
+    font-size: font-size("sm");
+    font-weight: font-weight("semibold");
+  }
+
+  &__sub {
+    margin: 0;
+    color: color("text-dim");
+    font-size: 11px;
+  }
+
+  &__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    font-size: 11px;
+  }
+
+  &__warn {
+    margin: 0;
+    padding: 3px 8px;
+    border-left: 3px solid color("warning");
+    background: color("warning-soft");
+    color: color("text-desc");
+    font-size: 11px;
+    line-height: 1.4;
+  }
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+
+  > div {
+    min-width: 0;
+  }
+
+  dt {
+    color: color("text-dim");
+    font-size: 10.5px;
+    line-height: 1.3;
+  }
+
+  dd {
+    margin: 0;
+    color: color("text-dim");
+    font-size: 11px;
+    white-space: nowrap;
+
+    b {
+      color: color("text-bright");
+      font-size: 15px;
+      font-weight: font-weight("semibold");
+      letter-spacing: -0.02em;
+    }
+  }
+}
+
+.verdict {
+  flex: none;
+  font-family: var(--font-family);
+  padding: 1px 9px;
+  border-radius: radius("pill");
+  font-size: 11px;
+  font-weight: font-weight("semibold");
+  white-space: nowrap;
+  background: color("surface-muted");
+  color: color("text-desc");
+
+  &[data-v="good"] {
+    background: color("success-soft");
+    color: color("success-text");
+  }
+
+  &[data-v="partial"] {
+    background: color("warning-soft");
+    color: color("warning-text");
+  }
+
+  &[data-v="weak"] {
+    background: color("danger-soft");
+    color: color("danger-text");
+  }
+}
+
+// ── Chart keys ───────────────────────────────────────────────────────────────
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+  color: color("text-desc");
+  font-size: font-size("xs");
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+
+    &--a { background: var(--chart-a); }
+    &--b { background: var(--chart-b); }
+  }
+
+  &__bar {
+    width: 14px;
+    height: 8px;
+    border-radius: 2px;
+
+    &--a { background: var(--chart-a); }
+    &--b { background: var(--chart-b); }
+    &--muted { background: color("surface-muted-strong"); }
+  }
+}
+
+.sw {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+// ── Figures (shared SVG ink) ─────────────────────────────────────────────────
+
+.fig {
+  min-width: 0;
+  margin: 0;
+  padding: 10px 12px 6px;
+  border: 1px solid color("line");
+  border-radius: 12px;
+  background: color("panel-inset");
+
+  &__cap {
+    margin-bottom: 4px;
+    font-size: font-size("xs");
+
+    b {
+      margin-right: 6px;
+      color: color("text-bright");
+    }
+  }
+
+  // charts keep a readable size: at most ~1.2× their drawing size, and they scroll sideways on phones
+  &__plot {
+    position: relative;
+
+    svg {
+      display: block;
+      width: 100%;
+      max-width: 780px;
+      height: auto;
+      overflow: visible;
+    }
+
+    @include respond-to("mobile") {
+      overflow-x: auto;
+      scrollbar-width: thin;
+
+      svg {
+        min-width: 520px;
+      }
+    }
+  }
+}
+
+.grid-line {
+  stroke: color("line");
+  stroke-width: 1;
+}
+
+.tick {
+  fill: color("text-dim");
+  font-family: var(--font-family-mono);
+  font-size: 10px;
+}
+
+.rowlabel {
+  fill: color("text-desc");
+  font-family: var(--font-family);
+  font-size: 11px;
+}
+
+.vlabel {
+  fill: color("text-dim");
+  font-family: var(--font-family-mono);
+  font-size: 10px;
+}
+
+.wh {
+  stroke-width: 2;
+  stroke-linecap: round;
+
+  &--a { stroke: var(--chart-a); }
+  &--b { stroke: var(--chart-b); }
+}
+
+.dot {
+  stroke: color("panel-bg-solid");
+  stroke-width: 2;
+
+  &--a { fill: var(--chart-a); }
+  &--b { fill: var(--chart-b); }
+}
+
+.bar {
+  &--a { fill: var(--chart-a); }
+  &--b { fill: var(--chart-b); }
+}
+
+.row--hover .rowlabel {
+  fill: color("text-bright");
+  font-weight: font-weight("semibold");
+}
+
+.hit {
+  fill: transparent;
+  cursor: default;
+}
+
+.tip {
+  position: absolute;
+  z-index: 5;
+  transform: translate(12px, -50%);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 6px 9px;
+  border: 1px solid color("line");
+  border-radius: 8px;
+  background: color("tooltip-bg");
+  box-shadow: 0 8px 24px color("shadow-heavy");
+  color: color("text-main");
+  font-size: 11.5px;
+  line-height: 1.35;
+  white-space: nowrap;
+  pointer-events: none;
+
+  b {
+    color: color("text-bright");
+  }
+
+  &--left {
+    transform: translate(calc(-100% - 12px), -50%);
+  }
+
+  // clarity chart: the tip sits at the right end, level with the hovered row
+  &--fixed {
+    right: 0;
+    transform: translateY(-30%);
+  }
+}
+
+// ── Validation table ─────────────────────────────────────────────────────────
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid color("line");
+  border-radius: 12px;
+  background: color("panel-inset");
+}
+
+.vt {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: font-size("xs");
+
+  th,
+  td {
+    padding: 7px 10px;
+    text-align: right;
+    vertical-align: top;
+    white-space: nowrap;
+  }
+
+  th {
+    color: color("text-dim");
+    font-size: 10.5px;
+    font-weight: font-weight("semibold");
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-bottom: 1px solid color("line");
+  }
+
+  td {
+    font-family: var(--font-family-mono);
+    font-variant-numeric: tabular-nums;
+    color: color("text-main");
+  }
+
+  tbody tr + tr td {
+    border-top: 1px solid color("line");
+  }
+
+  .left {
+    text-align: left;
+  }
+
+  .txt {
+    font-family: var(--font-family);
+    color: color("text-bright");
+    font-weight: font-weight("medium");
+  }
+
+  b {
+    color: color("text-bright");
+    font-weight: font-weight("semibold");
+  }
+
+  .sub {
+    display: block;
+    color: color("text-dim");
+    font-size: 10.5px;
+  }
+
+  .hint {
+    border-bottom: 1px dotted color("text-dim");
+    cursor: help;
+  }
+}
+
+// ── Baltic GBIF check: records vs area share ─────────────────────────────────
+
+.bc {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 760px;
+
+  &__row {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr) 96px;
+    align-items: center;
+    gap: 10px;
+
+    @include respond-to("mobile") {
+      grid-template-columns: 1fr 78px;
+
+      .bc__bars {
+        grid-column: 1 / -1;
+        grid-row: 2;
+      }
+    }
+  }
+
+  &__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    color: color("text-desc");
+    font-size: font-size("xs");
+  }
+
+  &__bars {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__bar {
+    display: block;
+    height: 7px;
+    min-width: 2px;
+    border-radius: 0 3px 3px 0;
+
+    &--a { background: var(--chart-a); }
+    &--muted { background: color("surface-muted-strong"); }
+  }
+
+  &__val {
+    text-align: right;
+    font-size: font-size("xs");
+    white-space: nowrap;
+
+    b {
+      margin-right: 6px;
+      color: color("text-bright");
+    }
+  }
+}
+
+// ── Clarity scenario ─────────────────────────────────────────────────────────
+
+.stats {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border: 1px solid color("line");
+  border-radius: 12px;
+  background: color("panel-inset");
+  color: color("text-desc");
+  font-size: font-size("xs");
+
+  p {
+    margin: 2px 0;
+  }
+
+  &__big {
+    color: color("text-bright");
+    font-size: 15px;
+    font-weight: font-weight("semibold");
+  }
+}
+
+

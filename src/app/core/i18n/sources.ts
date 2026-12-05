@@ -33,6 +33,31 @@ export const SOURCES_COMMON: SourceItem[] = [
     url: 'https://earth-search.aws.element84.com/v1'
   },
   {
+    label: 'HELCOM (2023): Water clarity, HELCOM core indicator report (HOLAS 3)',
+    licence: 'Thresholds and 2016–2021 averages of summer Secchi depth, cited as published by HELCOM.',
+    url: 'https://indicators.helcom.fi/indicator/water-clarity/'
+  },
+  {
+    label: 'GBIF occurrences of Zostera marina, 2010–2026, records under CC0 1.0 or CC BY 4.0 (datasets listed in SOURCES.md)',
+    licence: 'CC0 1.0 / CC BY 4.0, per record',
+    url: 'https://www.gbif.org/species/2863967'
+  },
+  {
+    label: 'Röhr et al. (2016): Blue carbon stocks in Baltic Sea eelgrass (Zostera marina) meadows',
+    licence: 'Biogeosciences 13: 6139–6153',
+    url: 'https://doi.org/10.5194/bg-13-6139-2016'
+  },
+  {
+    label: 'Kindeberg et al. (2018): Sediment stocks of carbon, nitrogen, and phosphorus in Danish eelgrass meadows',
+    licence: 'Frontiers in Marine Science 5: 474',
+    url: 'https://doi.org/10.3389/fmars.2018.00474'
+  },
+  {
+    label: 'Cole & Moksnes (2016): Valuing multiple eelgrass ecosystem services in Sweden',
+    licence: 'Frontiers in Marine Science 2: 121',
+    url: 'https://doi.org/10.3389/fmars.2015.00121'
+  },
+  {
     label: 'Kuhwald et al. (2022): How can Sentinel-2 contribute to seagrass mapping in shallow, turbid Baltic Sea waters?',
     licence: 'Remote Sensing in Ecology and Conservation',
     url: 'https://oceanrep.geomar.de/id/eprint/54569/'

@@ -457,5 +457,181 @@
   "photic_km2": 110588.4,
   "photic_with_signal_km2": 16618.4,
   "tiles": 3852
+ },
+ "clarity": {
+  "source": "HELCOM (2023) Water clarity. HELCOM core indicator report (HOLAS 3)",
+  "subbasins": [
+   {
+    "sid": 1,
+    "factor": 1.0,
+    "threshold_m": 7.6,
+    "status_m": 9.1,
+    "photic_km2": 16208.3,
+    "zostera_km2": 2848.2,
+    "rooted_km2": 13134.8,
+    "hard_km2": 204.9
+   },
+   {
+    "sid": 2,
+    "factor": 1.09,
+    "threshold_m": 8.5,
+    "status_m": 7.8,
+    "photic_km2": 9817.4,
+    "zostera_km2": 2538.0,
+    "rooted_km2": 7268.6,
+    "hard_km2": 10.8
+   },
+   {
+    "sid": 3,
+    "factor": 1.065,
+    "threshold_m": 8.2,
+    "status_m": 7.7,
+    "photic_km2": 860.8,
+    "zostera_km2": 240.2,
+    "rooted_km2": 613.3,
+    "hard_km2": 7.3
+   },
+   {
+    "sid": 4,
+    "factor": 1.0,
+    "threshold_m": 7.4,
+    "status_m": 7.4,
+    "photic_km2": 3393.4,
+    "zostera_km2": 404.0,
+    "rooted_km2": 2988.6,
+    "hard_km2": 0.8
+   },
+   {
+    "sid": 5,
+    "factor": 1.268,
+    "threshold_m": 7.1,
+    "status_m": 5.6,
+    "photic_km2": 4623.9,
+    "zostera_km2": 752.8,
+    "rooted_km2": 3870.9,
+    "hard_km2": 0.2
+   },
+   {
+    "sid": 6,
+    "factor": 1.18,
+    "threshold_m": 7.2,
+    "status_m": 6.1,
+    "photic_km2": 10730.9,
+    "zostera_km2": 1843.8,
+    "rooted_km2": 8868.9,
+    "hard_km2": 18.2
+   },
+   {
+    "sid": 7,
+    "factor": 1.127,
+    "threshold_m": 7.1,
+    "status_m": 6.3,
+    "photic_km2": 11334.7,
+    "zostera_km2": 597.1,
+    "rooted_km2": 10530.4,
+    "hard_km2": 207.2
+   },
+   {
+    "sid": 8,
+    "factor": 1.354,
+    "threshold_m": 6.5,
+    "status_m": 4.8,
+    "photic_km2": 1675.2,
+    "zostera_km2": 300.4,
+    "rooted_km2": 1369.3,
+    "hard_km2": 5.5
+   },
+   {
+    "sid": 9,
+    "factor": 1.333,
+    "threshold_m": 7.6,
+    "status_m": 5.7,
+    "photic_km2": 12625.6,
+    "zostera_km2": 814.6,
+    "rooted_km2": 11638.9,
+    "hard_km2": 172.1
+   },
+   {
+    "sid": 10,
+    "factor": 1.647,
+    "threshold_m": 8.4,
+    "status_m": 5.1,
+    "photic_km2": 9564.2,
+    "zostera_km2": 1039.2,
+    "rooted_km2": 7435.1,
+    "hard_km2": 1089.9
+   },
+   {
+    "sid": 11,
+    "factor": 1.613,
+    "threshold_m": 5.0,
+    "status_m": 3.1,
+    "photic_km2": 12734.7,
+    "zostera_km2": 1244.5,
+    "rooted_km2": 11393.4,
+    "hard_km2": 96.8
+   },
+   {
+    "sid": 12,
+    "factor": 1.392,
+    "threshold_m": 7.1,
+    "status_m": 5.1,
+    "photic_km2": 5804.0,
+    "zostera_km2": 401.9,
+    "rooted_km2": 4503.2,
+    "hard_km2": 898.9
+   },
+   {
+    "sid": 13,
+    "factor": 1.383,
+    "threshold_m": 5.6,
+    "status_m": null,
+    "photic_km2": 10323.0,
+    "zostera_km2": 116.8,
+    "rooted_km2": 9401.2,
+    "hard_km2": 805.1
+   },
+   {
+    "sid": 14,
+    "factor": 1.078,
+    "threshold_m": 6.9,
+    "status_m": 6.4,
+    "photic_km2": 8595.1,
+    "zostera_km2": 94.0,
+    "rooted_km2": 6055.2,
+    "hard_km2": 2445.9
+   },
+   {
+    "sid": 15,
+    "factor": 1.097,
+    "threshold_m": 6.8,
+    "status_m": 6.2,
+    "photic_km2": 6416.4,
+    "zostera_km2": 0.0,
+    "rooted_km2": 5310.6,
+    "hard_km2": 1105.8
+   },
+   {
+    "sid": 16,
+    "factor": 1.2,
+    "threshold_m": 6.0,
+    "status_m": 5.0,
+    "photic_km2": 4098.3,
+    "zostera_km2": 0.0,
+    "rooted_km2": 3534.1,
+    "hard_km2": 564.2
+   },
+   {
+    "sid": 17,
+    "factor": 1.115,
+    "threshold_m": 5.8,
+    "status_m": 5.2,
+    "photic_km2": 8983.9,
+    "zostera_km2": 0.0,
+    "rooted_km2": 8301.4,
+    "hard_km2": 682.5
+   }
+  ],
+  "tiles": "clarity_gain.pmtiles"
  }
 }

@@ -22,7 +22,7 @@ export const EN: Dict = {
   appName: 'Sea Meadows',
   loading: 'Loading data…',
   loadError: 'Data could not be loaded.',
-  views: { baltic: 'Baltic potential', sites: 'Yearly analyses' },
+  views: { baltic: 'Baltic potential', sites: 'Yearly analyses', numbers: 'Meadows in numbers' },
   siteAria: 'Site',
   siteLayerAria: 'Map layer',
   siteLayers: { cls: 'Vegetation', rgb: 'Image', chg: 'Change', periods: 'Periods' },
@@ -47,7 +47,11 @@ export const EN: Dict = {
     frames: '20×20 km analysis frames',
     s2Visible: 'Seabed visible from orbit',
     s2Often: 'in at least half of the Augusts 2022–2026',
-    s2Sometimes: 'in some Augusts'
+    s2Sometimes: 'in some Augusts',
+    clarity: 'Light at HELCOM water clarity',
+    clarityZostera: 'new conditions for Zostera',
+    clarityRooted: 'new conditions for rooted plants',
+    clarityHard: 'new photic hard seabed'
   },
   layerHints: {
     potential: 'Photic zone with soft seabed, in HELCOM HUB definitions',
@@ -55,7 +59,8 @@ export const EN: Dict = {
     holasZostera: '1 km cells with observations 2016–2021',
     holasCharophytes: '1 km cells with observations 2016–2021',
     subbasins: '17 HELCOM sub-basins 2022; click one for figures',
-    frames: 'Click a frame to open its yearly analysis'
+    frames: 'Click a frame to open its yearly analysis',
+    clarity: 'Seabed that would get enough light if each sub-basin reached the HELCOM summer Secchi threshold'
   },
   readout: {
     vegetation: 'Vegetation',
@@ -72,7 +77,111 @@ export const EN: Dict = {
   },
   quality: { good: 'good', turbid: 'turbid water', atypical: 'atypical brightness', clouds: 'partly cloudy', off_window: 'scene outside August' },
   lowContrast: 'Low seabed contrast here (median {c}; Puck Bay 6–7): differences between years depend on water conditions in the scene as much as on vegetation. Treat the numbers as indicative only.',
-  buttons: { chart: 'Chart', data: 'Data', method: 'Method', subbasins: 'Sub-basins', sources: 'Sources', play: 'Play', pause: 'Pause' },
+  buttons: {
+    chart: 'Chart',
+    data: 'Data',
+    method: 'Method',
+    subbasins: 'Sub-basins',
+    sources: 'Sources',
+    play: 'Play',
+    pause: 'Pause',
+    numbers: 'In numbers',
+    collapse: 'Hide details',
+    expand: 'Show details'
+  },
+  dock: {
+    chart: 'Vegetated seabed',
+    budget: 'Locked away a year',
+    kpiPhotic: 'Photic seabed',
+    kpiZostera: 'Conditions for Zostera',
+    kpiVisible: 'Visible from orbit',
+    kpiClarity: 'More at HELCOM clarity',
+    summary: '{ha} ha of vegetation on average',
+    validation: 'Check',
+    perYear: 'a year'
+  },
+  numbers: {
+    title: 'Meadows in numbers',
+    intro:
+      'Six 20×20 km frames from the Belt Sea to the Gulf of Finland: how much seabed vegetation Sentinel-2 finds each August, what such a meadow can lock away in its sediment, how well the result holds up against independent data, and how much more seabed clean water would give to meadows.',
+    toc: { sites: 'Sites', budget: 'Capture', validation: 'Validation', clarity: 'Clean water' },
+    sitesTitle: 'Six sites, year by year',
+    sitesIntro:
+      'Vegetated seabed in the analysis zone of each frame, August 2017–2026. Filled points: reliable scenes, used for the trend. Hollow points: turbid or atypical scenes. Band: thresholds 0.5–0.7.',
+    meanHa: 'mean of reliable years',
+    trend: 'trend {slope} pp/yr',
+    noTrend: 'too few reliable years for a trend',
+    zone: 'zone {ha} ha',
+    showOnMap: 'Show on map',
+    budgetTitle: 'What these meadows can lock away each year',
+    budgetIntro:
+      'Organic carbon (as CO₂), nitrogen and phosphorus buried in meadow sediment. Rates come from Baltic eelgrass studies: Danish meadows for the Kattegat to the Bay of Mecklenburg, Finnish meadows from the Arkona Basin eastwards. Dot: central estimate. Line: range from slow to fast sediment accumulation.',
+    basisDetected: 'meadow found by Sentinel-2 (mean of reliable years)',
+    basisPotential: 'all seabed with conditions for Zostera in the frame',
+    co2: 'CO₂',
+    n: 'Nitrogen',
+    p: 'Phosphorus',
+    unitCo2: 't CO₂ a year',
+    unitN: 'kg N a year',
+    unitP: 'kg P a year',
+    perHa: 'Per hectare of meadow a year. West: {wco2} t CO₂, {wn} kg N, {wp} kg P. East: {eco2} t CO₂, {en} kg N, {ep} kg P.',
+    region: { west: 'Danish meadow rates', east: 'Finnish meadow rates' },
+    caveat:
+      'Burial is storage in the seabed, not a cut in the loads reaching the sea: part of these nutrients would settle elsewhere anyway. For scale, Race For The Baltic aims to cut phosphorus inputs by 500 t a year by 2030. Treat the figures as an order of magnitude.',
+    noPotential: 'no seabed with conditions for Zostera (bottom salinity below 6 PSU)',
+    validationTitle: 'Does the map show real meadows?',
+    validationIntro:
+      'Sentinel-2 sees light, not plants. Each frame is checked against data the method never used: HELCOM HOLAS 3 Zostera observations (1 km cells, 2016–2021) and GBIF records of Zostera marina (CC0 or CC BY, since 2010, located to within 100 m). Here “vegetation” means vegetated in at least half of the reliable years.',
+    cols: {
+      site: 'Site',
+      verdict: 'Verdict',
+      holas: 'HOLAS 3 (AUC)',
+      gbif: 'GBIF hits',
+      dark: 'Always-dark seabed',
+      depth: 'Deeper than 8 m',
+      hard: 'Hard seabed',
+      spread: 'Spread of years'
+    },
+    hints: {
+      holas: 'AUC: the chance that a 1 km cell with Zostera in HOLAS 3 shows more detected vegetation than a cell without (0.5 = chance, 1 = perfect). “–”: HOLAS 3 marks the whole zone as Zostera, so there is nothing to compare against.',
+      gbif: 'Records within 10 m of detected vegetation, against the share of the zone where that would happen by chance.',
+      dark: 'Seabed 0.5–6 m deep that is never bright, so the method cannot assess it: a permanent meadow, mud or stones. Area, and AUC against HOLAS 3 as above.',
+      depth: 'Share of detected vegetation deeper than 8 m, the HUB depth limit for Zostera.',
+      hard: 'Share of detected vegetation on HELCOM hard or coarse substrate, where dark patches are more likely algae than seagrass.',
+      spread: 'Smallest and largest vegetated share of the zone among the reliable years.'
+    },
+    verdict: { good: 'confirmed', partial: 'partly confirmed', weak: 'not confirmed', unverified: 'no reference' },
+    lessons:
+      'What the check shows: the method finds seabed that darkens against its own bright state. It follows changing vegetation on sand well, as in Puck Bay, but it misses meadows that are dense every year: they stay dark and fall outside the zone. Where HOLAS 3 shows Zostera across the whole frame, the yearly numbers describe change, not the extent of the meadow.',
+    balticTitle: 'The Baltic map against GBIF records',
+    balticIntro: 'Where {n} GBIF records of Zostera marina (since 2010, located to within 1 km) fall on the potential map, against the share of the sea each class covers.',
+    balticRows: {
+      zostera: 'Conditions for Zostera',
+      rooted: 'Conditions for rooted plants',
+      hard: 'Photic hard seabed',
+      deep: 'Outside the photic zone',
+      visible: 'Seabed visible from orbit (records in the photic zone)'
+    },
+    balticRecords: 'records',
+    balticArea: 'of the sea area',
+    clarityTitle: 'Clean water means more meadow',
+    clarityIntro:
+      'HELCOM sets the summer Secchi depth of good status for each open-sea area; in 2016–2021 only the Kattegat met it. If each sub-basin reached its threshold, light would reach deeper. Bars: seabed with conditions for meadows (Zostera and rooted plants) now and at the threshold.',
+    clarityNow: 'now',
+    clarityTarget: 'at the HELCOM threshold',
+    clarityTotal: 'Whole Baltic: {now} → {target} km² of seabed with conditions for meadows (+{pct}%)',
+    clarityZostera: 'of which conditions for Zostera: {now} → {target} km²',
+    clarityCapture: 'If the new Zostera seabed were meadow, it would bury about {co2} t CO₂, {n} t N and {p} t P a year (central rates).',
+    clarityNoZostera:
+      'Zostera gains nothing here: in this model it grows at 1–8 m where bottom salinity is above 6, and wherever that holds, light already reaches 8 m. Clearer water adds seabed for charophytes, pondweeds and other rooted plants. Their burial rates in the Baltic are poorly measured, so no figure is given.',
+    clarityFactor: 'Secchi ×{k}',
+    clarityNote:
+      'Scenario: the Secchi depth of the HELCOM predictors multiplied by each sub-basin’s threshold / 2016–2021 average (HELCOM 2023, water clarity core indicator), then the photic zone and classes recomputed as in the potential map. Open-sea thresholds applied to the coast, so the result is indicative only. The map layer “Light at HELCOM water clarity” shows where.',
+    coefTitle: 'Rates and sources',
+    coefText:
+      'Carbon: Röhr et al. 2016 (Biogeosciences 13:6139), Table 2: 0.352 t C/ha/yr for Danish and 0.052 t C/ha/yr for Finnish eelgrass meadows at a sediment accumulation of 2.02 mm/yr; ranges for 0.32–4.20 mm/yr. Nitrogen and phosphorus: the same burial times the N:C and P:C of Danish eelgrass sediment, 109 and 17 g per 1013 g C (Kindeberg et al. 2018, Front. Mar. Sci. 5:474). For comparison, Cole & Moksnes (2016) used 12.3 kg N/ha/yr for Swedish west-coast meadows. CO₂ = C × 44/12.',
+    gbifCredit: 'GBIF records come from {n} datasets, records under CC0 or CC BY 4.0 only; environmental DNA samples are left out. The datasets are listed in SOURCES.md.'
+  },
   chart: {
     title: 'Area of submerged vegetation, year by year',
     yAxis: 'ha',

@@ -1,0 +1,256 @@
+@let t = i18n.t();
+@let n = t.numbers;
+@let l = i18n.lang();
+
+<div class="sheet glass-panel" role="region" [attr.aria-label]="n.title">
+  <div class="sheet__inner">
+    <header class="hero">
+      <h1 class="hero__title">{{ n.title }}</h1>
+      <p class="hero__intro">{{ n.intro }}</p>
+      <nav class="toc" [attr.aria-label]="n.title">
+        <button type="button" class="chip" (click)="scrollTo('sites')">{{ n.toc.sites }}</button>
+        <button type="button" class="chip" (click)="scrollTo('budget')">{{ n.toc.budget }}</button>
+        <button type="button" class="chip" (click)="scrollTo('validation')">{{ n.toc.validation }}</button>
+        <button type="button" class="chip" (click)="scrollTo('clarity')">{{ n.toc.clarity }}</button>
+      </nav>
+    </header>
+
+    <!-- ── Sites ─────────────────────────────────────────────────────────── -->
+    <section id="sites" class="sec">
+      <h2 class="sec__title">{{ n.sitesTitle }}</h2>
+      <p class="sec__lead">{{ n.sitesIntro }}</p>
+      <div class="grid">
+        @for (row of sites(); track row.id) {
+          @let s = row.s;
+          @let m = row.m;
+          <article class="card" [id]="'site-' + row.id">
+            <header class="card__head">
+              <div>
+                <h3 class="card__title">{{ s.name[l] }} <span class="cc">{{ s.country }}</span></h3>
+                <p class="card__sub">{{ zoneText(s.zone_ha) }} · {{ m ? n.region[m.region] : '' }}</p>
+              </div>
+              @if (m) {
+                <span class="verdict" [attr.data-v]="m.validation.verdict" [appTooltip]="n.validationTitle">{{ n.verdict[m.validation.verdict] }}</span>
+              }
+            </header>
+            <app-growth-chart [site]="s" [height]="118" [label]="t.chart.title + ' — ' + s.name[l]" (pick)="openOnMap(row.id, $event)"></app-growth-chart>
+            @if (m) {
+              <dl class="facts">
+                <div>
+                  <dt>{{ n.meanHa }}</dt>
+                  <dd><b class="num">{{ fmt(m.meanHa, 0, l) }}</b> ha</dd>
+                </div>
+                <div>
+                  <dt>{{ n.co2 }}</dt>
+                  <dd><b class="num">{{ num(m.detected.co2[1]) }}</b> t</dd>
+                </div>
+                <div>
+                  <dt>{{ n.n }} · {{ n.p }}</dt>
+                  <dd><b class="num">{{ num(m.detected.n[1]) }}</b> · <b class="num">{{ num(m.detected.p[1]) }}</b> kg</dd>
+                </div>
+              </dl>
+              <footer class="card__foot">
+                <span class="dim">{{ trendText(m, s.trend.theil_sen_pp_per_year, s.trend.years.length) }}</span>
+                <button type="button" class="link" (click)="openOnMap(row.id)">
+                  <lucide-icon [img]="icons.pin" [size]="13" aria-hidden="true"></lucide-icon>{{ n.showOnMap }}
+                </button>
+              </footer>
+            }
+            @if (s.reliability === 'low_contrast') {
+              <p class="card__warn">{{ t.lowContrast.replace('{c}', fmt(s.contrast_median, 1, l)) }}</p>
+            }
+          </article>
+        }
+      </div>
+    </section>
+
+    <!-- ── Burial: CO2, N, P ─────────────────────────────────────────────── -->
+    <section id="budget" class="sec">
+      <h2 class="sec__title">{{ n.budgetTitle }}</h2>
+      <p class="sec__lead">{{ n.budgetIntro }}</p>
+      <ul class="key">
+        <li><i class="key__dot key__dot--a"></i>{{ n.basisDetected }}</li>
+        <li><i class="key__dot key__dot--b"></i>{{ n.basisPotential }}</li>
+      </ul>
+      <div class="grid grid--3">
+        @for (m of measures; track m) {
+          @let g = dw()[m];
+          <figure class="fig">
+            <figcaption class="fig__cap"><b>{{ n[m] }}</b> <span class="dim">{{ unit(m) }} · log</span></figcaption>
+            <div class="fig__plot" (mouseleave)="hoverDw.set(null)">
+              <svg [attr.viewBox]="'0 0 ' + DW.w + ' ' + g.h" role="img" [attr.aria-label]="n[m] + ' — ' + unit(m)">
+                @for (k of g.ticks; track k.x) {
+                  <line class="grid-line" [attr.x1]="k.x" [attr.x2]="k.x" [attr.y1]="DW.top" [attr.y2]="g.h - DW.axis" />
+                  <text class="tick" [attr.x]="k.x" [attr.y]="g.h - 6" text-anchor="middle">{{ k.label }}</text>
+                }
+                @for (r of g.rows; track r.id) {
+                  <text class="rowlabel" [attr.x]="DW.left - 8" [attr.y]="r.y + 3.5" text-anchor="end">{{ r.name }}</text>
+                  @if (r.b; as b) {
+                    <line class="wh wh--b" [attr.x1]="b.lo" [attr.x2]="b.hi" [attr.y1]="r.y + 5" [attr.y2]="r.y + 5" />
+                    <circle class="dot dot--b" [attr.cx]="b.mid" [attr.cy]="r.y + 5" r="4.5" />
+                    <rect class="hit" [attr.x]="b.lo - 6" [attr.y]="r.y + 1" [attr.width]="b.hi - b.lo + 12" height="10"
+                          (mouseenter)="hoverDw.set({ m, id: r.id, which: 'b' })" />
+                  }
+                  @if (r.a; as a) {
+                    <line class="wh wh--a" [attr.x1]="a.lo" [attr.x2]="a.hi" [attr.y1]="r.y - 4" [attr.y2]="r.y - 4" />
+                    <circle class="dot dot--a" [attr.cx]="a.mid" [attr.cy]="r.y - 4" r="4.5" />
+                    <rect class="hit" [attr.x]="a.lo - 6" [attr.y]="r.y - 9" [attr.width]="a.hi - a.lo + 12" height="10"
+                          (mouseenter)="hoverDw.set({ m, id: r.id, which: 'a' })" />
+                  }
+                }
+              </svg>
+              @if (dwTip(); as tip) {
+                @if (tip.m === m) {
+                  <div class="tip" [style.left.%]="(tip.x / DW.w) * 100" [style.top.px]="tip.y" [class.tip--left]="tip.x > DW.w * 0.6" role="status">
+                    <b>{{ tip.name }}</b>
+                    <span class="dim">{{ tip.which === 'a' ? n.basisDetected : n.basisPotential }}</span>
+                    <span class="num">{{ num(tip.v[1]) }} <span class="dim">({{ num(tip.v[0]) }}–{{ num(tip.v[2]) }})</span> {{ unit(m) }}</span>
+                  </div>
+                }
+              }
+            </div>
+          </figure>
+        }
+      </div>
+      <p class="note">{{ perHaText() }}</p>
+      <p class="caveat">{{ n.caveat }}</p>
+    </section>
+
+    <!-- ── Validation ────────────────────────────────────────────────────── -->
+    <section id="validation" class="sec">
+      <h2 class="sec__title">{{ n.validationTitle }}</h2>
+      <p class="sec__lead">{{ n.validationIntro }}</p>
+      <div class="table-wrap">
+        <table class="vt">
+          <thead>
+            <tr>
+              <th class="left">{{ n.cols.site }}</th>
+              <th class="left">{{ n.cols.verdict }}</th>
+              <th [appTooltip]="n.hints.holas"><span class="hint">{{ n.cols.holas }}</span></th>
+              <th [appTooltip]="n.hints.gbif"><span class="hint">{{ n.cols.gbif }}</span></th>
+              <th [appTooltip]="n.hints.dark"><span class="hint">{{ n.cols.dark }}</span></th>
+              <th [appTooltip]="n.hints.depth"><span class="hint">{{ n.cols.depth }}</span></th>
+              <th [appTooltip]="n.hints.hard"><span class="hint">{{ n.cols.hard }}</span></th>
+              <th [appTooltip]="n.hints.spread"><span class="hint">{{ n.cols.spread }}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of sites(); track row.id) {
+              @if (row.m; as m) {
+                @let v = m.validation;
+                <tr>
+                  <td class="left txt">{{ row.s.name[l] }} <span class="cc">{{ row.s.country }}</span></td>
+                  <td class="left"><span class="verdict" [attr.data-v]="v.verdict">{{ n.verdict[v.verdict] }}</span></td>
+                  <td>
+                    @if (v.holas.auc !== null) {
+                      <b>{{ fmt(v.holas.auc, 2, l) }}</b>
+                      <span class="sub">{{ fmt(v.holas.mean_with ?? 0, 0, l) }}% / {{ fmt(v.holas.mean_without ?? 0, 0, l) }}%</span>
+                    } @else {
+                      –<span class="sub">{{ v.holas.cells_with }} / {{ v.holas.cells_without }}</span>
+                    }
+                  </td>
+                  <td>
+                    @if (v.gbif.in_zone) {
+                      <b>{{ v.gbif.hits }}/{{ v.gbif.in_zone }}</b>
+                      <span class="sub">{{ fmt(v.gbif.hit_rate ?? 0, 0, l) }}% vs {{ fmt(v.gbif.chance_rate ?? 0, 0, l) }}%</span>
+                    } @else {
+                      –<span class="sub">{{ v.gbif.points }}</span>
+                    }
+                  </td>
+                  <td>
+                    <b>{{ fmt(v.dark_ha, 0, l) }} ha</b>
+                    <span class="sub">AUC {{ v.holas_dark.auc === null ? '–' : fmt(v.holas_dark.auc, 2, l) }}</span>
+                  </td>
+                  <td>{{ v.depth.over_8m_pct === null ? '–' : fmt(v.depth.over_8m_pct, 1, l) + '%' }}</td>
+                  <td>{{ v.substrate.hard === null ? '–' : fmt(v.substrate.hard + (v.substrate.coarse ?? 0), 1, l) + '%' }}</td>
+                  <td>{{ fmt(v.consistency.min_pct, 0, l) }}–{{ fmt(v.consistency.max_pct, 0, l) }}%</td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="lesson">{{ n.lessons }}</p>
+
+      @if (balticCheck(); as bc) {
+        <h3 class="sec__sub">{{ n.balticTitle }}</h3>
+        <p class="sec__lead">{{ n.balticIntro.replace('{n}', fmt(bc.n, 0, l)) }}</p>
+        <ul class="key">
+          <li><i class="key__bar key__bar--a"></i>GBIF: {{ n.balticRecords }}</li>
+          <li><i class="key__bar key__bar--muted"></i>{{ n.balticArea }}</li>
+        </ul>
+        <div class="bc">
+          @for (r of bc.rows; track r.key) {
+            <div class="bc__row">
+              <span class="bc__label"><i class="sw" [style.background]="r.color"></i>{{ r.label }}</span>
+              <span class="bc__bars">
+                <span class="bc__bar bc__bar--a" [style.width.%]="r.rec"></span>
+                <span class="bc__bar bc__bar--muted" [style.width.%]="r.area"></span>
+              </span>
+              <span class="bc__val num"><b>{{ fmt(r.rec, 0, l) }}%</b> <span class="dim">{{ fmt(r.area, r.area < 10 ? 1 : 0, l) }}%</span></span>
+            </div>
+          }
+        </div>
+      }
+      <p class="note">{{ gbifCredit() }}</p>
+    </section>
+
+    <!-- ── Clean water scenario ─────────────────────────────────────────── -->
+    <section id="clarity" class="sec">
+      <h2 class="sec__title">{{ n.clarityTitle }}</h2>
+      <p class="sec__lead">{{ n.clarityIntro }}</p>
+      @if (clarity(); as c) {
+        @let ct = clarityText()!;
+        <div class="stats">
+          <p class="stats__big">{{ ct.total }}</p>
+          <p>{{ ct.zostera }}</p>
+          <p>{{ ct.capture }}</p>
+        </div>
+        <ul class="key">
+          <li><i class="key__bar key__bar--a"></i>{{ n.clarityNow }}</li>
+          <li><i class="key__bar key__bar--b"></i>{{ n.clarityTarget }}</li>
+        </ul>
+        <div class="fig__plot" (mouseleave)="hoverCb.set(null)">
+          <svg class="cb" [attr.viewBox]="'0 0 ' + CB.w + ' ' + c.h" role="img" [attr.aria-label]="n.clarityTitle">
+            @for (k of c.ticks; track k.x) {
+              <line class="grid-line" [attr.x1]="k.x" [attr.x2]="k.x" [attr.y1]="CB.top" [attr.y2]="c.h - CB.axis" />
+              <text class="tick" [attr.x]="k.x" [attr.y]="c.h - 5" text-anchor="middle">{{ k.label }}</text>
+            }
+            @for (r of c.rows; track r.sid) {
+              <g [class.row--hover]="hoverCb() === r.sid">
+                <text class="rowlabel" [attr.x]="CB.left - 8" [attr.y]="r.y + 12" text-anchor="end">{{ r.name }}</text>
+                <rect class="bar bar--a" [attr.x]="r.x0" [attr.y]="r.y + 3" [attr.width]="Math.max(1, r.xNow - r.x0)" height="8" rx="2" />
+                <rect class="bar bar--b" [attr.x]="r.x0" [attr.y]="r.y + 13" [attr.width]="Math.max(1, r.xTarget - r.x0)" height="8" rx="2" />
+                <text class="vlabel" [attr.x]="r.xTarget + 6" [attr.y]="r.y + 20">
+                  +{{ fmt(r.target - r.now, 0, l) }} km² · {{ n.clarityFactor.replace('{k}', fmt(r.factor, 2, l)) }}
+                </text>
+                <rect class="hit" [attr.x]="0" [attr.y]="r.y" [attr.width]="CB.w" [attr.height]="CB.row" (mouseenter)="hoverCb.set(r.sid)" />
+              </g>
+            }
+          </svg>
+          @if (hoverCb(); as sid) {
+            @for (r of c.rows; track r.sid) {
+              @if (r.sid === sid) {
+                <div class="tip tip--fixed" [style.top.px]="r.y" role="status">
+                  <b>{{ r.code }} {{ r.name }}</b>
+                  <span class="num">{{ n.clarityNow }}: {{ fmt(r.now, 0, l) }} km²</span>
+                  <span class="num">{{ n.clarityTarget }}: {{ fmt(r.target, 0, l) }} km²</span>
+                  <span class="dim">{{ n.clarityFactor.replace('{k}', fmt(r.factor, 2, l)) }}</span>
+                </div>
+              }
+            }
+          }
+        </div>
+        <button type="button" class="link link--btn" (click)="showClarityLayer()">
+          <lucide-icon [img]="icons.layers" [size]="13" aria-hidden="true"></lucide-icon>{{ t.legend.clarity }}
+        </button>
+      }
+      <p class="note">{{ n.clarityNote }}</p>
+    </section>
+
+    <section class="sec sec--last">
+      <h3 class="sec__sub">{{ n.coefTitle }}</h3>
+      <p class="note">{{ n.coefText }}</p>
+    </section>
+  </div>
+</div>

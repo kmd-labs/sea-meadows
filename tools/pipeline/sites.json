@@ -125,6 +125,132 @@
      58.65308
     ]
    ]
+  },
+  {
+   "id": "horsens",
+   "tile": "32UNG",
+   "epsg": 32632,
+   "x0": 566480,
+   "y0": 6174490,
+   "name": {
+    "pl": "Fiord Horsens – Juelsminde",
+    "en": "Horsens Fjord – Juelsminde"
+   },
+   "country": "DK",
+   "note": {
+    "pl": "Ujście fiordu Horsens z wyspami Hjarnø i Alrø oraz wybrzeże Juelsminde: płytkie piaszczyste dno i rozległe łąki trawy morskiej w duńskich wodach Bełtów.",
+    "en": "The mouth of Horsens Fjord with the islands of Hjarnø and Alrø and the Juelsminde coast: shallow sandy seabed and wide eelgrass meadows in Danish Belt Sea waters."
+   },
+   "size_m": 20000,
+   "res_m": 10,
+   "bbox_wgs84": [
+    10.05809,
+    55.70845,
+    10.38267,
+    55.89128
+   ],
+   "corners_wgs84": [
+    [
+     10.062975,
+     55.891279
+    ],
+    [
+     10.38267,
+     55.888104
+    ],
+    [
+     10.376318,
+     55.708451
+    ],
+    [
+     10.058091,
+     55.711605
+    ]
+   ]
+  },
+  {
+   "id": "falsterbo",
+   "tile": "33UUB",
+   "epsg": 32633,
+   "x0": 360120,
+   "y0": 6128990,
+   "name": {
+    "pl": "Falsterbo – Höllviken",
+    "en": "Falsterbo – Höllviken"
+   },
+   "country": "SE",
+   "note": {
+    "pl": "Półwysep Falsterbo i płycizny Höllviken u południowego wylotu Sundu: piaszczyste dno z łąkami trawy morskiej na styku wód Kattegatu i Bałtyku Właściwego.",
+    "en": "The Falsterbo peninsula and the Höllviken shallows at the southern mouth of the Sound: sandy seabed with eelgrass meadows where Kattegat and Baltic Proper waters meet."
+   },
+   "size_m": 20000,
+   "res_m": 10,
+   "bbox_wgs84": [
+    12.78733,
+    55.28745,
+    13.11207,
+    55.47234
+   ],
+   "corners_wgs84": [
+    [
+     12.787331,
+     55.467034
+    ],
+    [
+     13.103487,
+     55.472342
+    ],
+    [
+     13.112065,
+     55.292723
+    ],
+    [
+     12.797336,
+     55.28745
+    ]
+   ]
+  },
+  {
+   "id": "hanko",
+   "tile": "34VFM",
+   "epsg": 32634,
+   "x0": 600500,
+   "y0": 6623930,
+   "name": {
+    "pl": "Hanko – Tvärminne",
+    "en": "Hanko – Tvärminne"
+   },
+   "country": "FI",
+   "note": {
+    "pl": "Półwysep Hanko i archipelag Tvärminne u wejścia do Zatoki Fińskiej: zostera na granicy swojego zasięgu zasolenia, w łąkach mieszanych z rdestnicami i ramienicami.",
+    "en": "The Hanko peninsula and the Tvärminne archipelago at the entrance to the Gulf of Finland: Zostera at the edge of its salinity range, in meadows mixed with pondweeds and charophytes."
+   },
+   "size_m": 20000,
+   "res_m": 10,
+   "bbox_wgs84": [
+    22.78799,
+    59.73575,
+    23.1551,
+    59.92057
+   ],
+   "corners_wgs84": [
+    [
+     22.797636,
+     59.920572
+    ],
+    [
+     23.155104,
+     59.915213
+    ],
+    [
+     23.143539,
+     59.735749
+    ],
+    [
+     22.787987,
+     59.74107
+    ]
+   ]
   }
  ]
 }

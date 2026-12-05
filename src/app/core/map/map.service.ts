@@ -37,7 +37,11 @@ export const MAP_COLORS = {
   bare: '#decdaa',
   nodata: '#a0a0a0',
   frame: '#d37400',
-  s2: '#f0b400'
+  s2: '#f0b400',
+  /** seabed that would become photic at the HELCOM clarity threshold: same hues as the potential classes, brighter */
+  clarityZostera: '#00e0b4',
+  clarityRooted: '#2fc24a',
+  clarityHard: '#b8ab92'
 } as const;
 
 /** [relief layer, hillshade layer, source], drawn bottom to top. */
@@ -262,6 +266,13 @@ export class MapService {
       attribution: 'Contains modified Copernicus Sentinel data 2022–2026'
     });
     m.addLayer({ id: 's2-visible', type: 'raster', source: 's2-visible', layout: { visibility: 'none' }, paint: { 'raster-resampling': 'nearest' } });
+    m.addSource('clarity-gain', {
+      type: 'raster',
+      url: 'pmtiles://' + assetUrl('assets/data/baltic/clarity_gain.pmtiles'),
+      tileSize: 256,
+      attribution: 'HELCOM (HOLAS 3 water clarity thresholds)'
+    });
+    m.addLayer({ id: 'clarity-gain', type: 'raster', source: 'clarity-gain', layout: { visibility: 'none' }, paint: { 'raster-resampling': 'nearest' } });
 
     m.addSource('holas-zostera', { type: 'geojson', data: assetUrl('assets/data/baltic/holas_zostera.geojson') });
     m.addLayer({ id: 'holas-zostera-fill', type: 'fill', source: 'holas-zostera', paint: { 'fill-color': MAP_COLORS.holasZostera, 'fill-opacity': 0.12 } });
@@ -325,6 +336,7 @@ export class MapService {
     const l = this.state.balticLayers();
     this.setVis('potential', baltic && l.potential);
     this.setVis('s2-visible', baltic && l.s2Visible);
+    this.setVis('clarity-gain', baltic && l.clarity);
     this.setVis('holas-zostera-fill', baltic && l.holasZostera);
     this.setVis('holas-zostera-line', baltic && l.holasZostera);
     this.setVis('holas-charophytes-fill', baltic && l.holasCharophytes);
@@ -336,8 +348,13 @@ export class MapService {
     this.markers.forEach(mk => (mk.getElement().style.display = baltic && l.frames ? '' : 'none'));
   }
 
+  /** Refit the current view after the dock changed height (details panel opened or closed). */
+  refit() {
+    this.fly(this.state.view(), this.state.site());
+  }
+
   private fly(view: string, site: SiteId, instant = false) {
-    if (!this.map || !this.loaded) return;
+    if (!this.map || !this.loaded || view === 'numbers') return;
     const opts = { padding: this.padding(), duration: instant ? 0 : 1400 };
     if (view === 'baltic') {
       this.map.fitBounds(BALTIC_BOUNDS, opts);
@@ -380,7 +397,15 @@ export class MapService {
       el.className = 'site-marker';
       el.textContent = s.name[lang];
       el.addEventListener('click', () => this.zone.run(() => this.state.openSite(id)));
-      return new Marker({ element: el, anchor: 'bottom', offset: [0, -4] }).setLngLat([(s.bbox[0] + s.bbox[2]) / 2, s.bbox[3]]).addTo(this.map!);
+      // the three western frames sit close together: their labels go to different sides of the frame
+      const [w, so, e, n] = s.bbox;
+      const place: Record<string, { anchor: 'bottom' | 'top' | 'right' | 'bottom-right'; at: [number, number]; offset: [number, number] }> = {
+        horsens: { anchor: 'bottom-right', at: [w, n], offset: [-2, -2] },
+        falsterbo: { anchor: 'right', at: [w, (so + n) / 2], offset: [-6, 0] },
+        fehmarn: { anchor: 'top', at: [(w + e) / 2, so], offset: [0, 4] }
+      };
+      const p = place[id] ?? { anchor: 'bottom', at: [(w + e) / 2, n], offset: [0, -4] };
+      return new Marker({ element: el, anchor: p.anchor, offset: p.offset }).setLngLat(p.at).addTo(this.map!);
     });
     this.applyVisibility();
   }
