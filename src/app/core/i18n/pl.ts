@@ -653,9 +653,10 @@ export const PL: Dict = {
         now: 'dziś'
       },
       recovery: {
-        caption: 'Łąki w wewnętrznej Zatoce Puckiej, km² (Węsławski i in. 2013).',
-        aria: 'Łąki w wewnętrznej Zatoce Puckiej: ok. 100 km² przed latami 50., 16 km² w 1987 r., ok. 48 km² w 2009 r.',
-        years: ['przed 1950', '1987', '2009']
+        caption: 'Łąki w wewnętrznej Zatoce Puckiej, km² (Węsławski i in. 2013). *2024–2026: estymata tej strony na podstawie zdjęć Sentinel-2, średnia z trzech lat (kreska: od 8 do 17 km²). To inna metoda: liczy całą roślinność na ok. 30 km² płytkiego dna widocznego z orbity i pomija stale gęste łąki, więc nie porównuj jej wprost z pomiarami. Nie dowodzi to ubytku.',
+        aria: 'Łąki w wewnętrznej Zatoce Puckiej: ok. 100 km² przed latami 50., 16 km² w 1987 r., ok. 48 km² w 2009 r. Osobno estymata z Sentinel-2 dla lat 2024–2026, liczona inną metodą: średnio ok. 12 km², od 8 do 17 km².',
+        years: ['przed 1950', '1987', '2009', '2024–2026'],
+        estimate: 'Sentinel-2*'
       }
     },
     sourceLabel: 'Źródła',

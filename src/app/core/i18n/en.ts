@@ -653,9 +653,10 @@ export const EN: Dict = {
         now: 'today'
       },
       recovery: {
-        caption: 'Meadows in inner Puck Bay, km² (Węsławski et al. 2013).',
-        aria: 'Meadows in inner Puck Bay: about 100 km² before the 1950s, 16 km² in 1987, about 48 km² in 2009.',
-        years: ['before 1950', '1987', '2009']
+        caption: 'Meadows in inner Puck Bay, km² (Węsławski et al. 2013). *2024–2026: this site’s estimate from Sentinel-2 images, mean of the three years (line: 8 to 17 km²). A different method: it counts all vegetation on about 30 km² of shallow seabed visible from orbit and misses permanently dense meadows, so do not compare it directly with the surveys. It is not evidence of a loss.',
+        aria: 'Meadows in inner Puck Bay: about 100 km² before the 1950s, 16 km² in 1987, about 48 km² in 2009. Separately, a Sentinel-2 estimate for 2024–2026 by a different method: about 12 km² on average, 8 to 17 km².',
+        years: ['before 1950', '1987', '2009', '2024–2026'],
+        estimate: 'Sentinel-2*'
       }
     },
     sourceLabel: 'Sources',

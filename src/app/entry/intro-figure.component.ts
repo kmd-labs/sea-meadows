@@ -161,13 +161,32 @@ const FRESH = '#d9a441';
     } @else if (id() === 'recovery') {
       @let c = recovery();
       <figure class="fig fig--chart">
-        <svg viewBox="0 0 520 172" role="img" [attr.aria-label]="f.recovery.aria">
-          <line class="axis" x1="110" x2="410" y1="140" y2="140" />
+        <svg viewBox="0 0 520 190" role="img" [attr.aria-label]="f.recovery.aria">
+          <defs>
+            <pattern id="rec-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="3" height="7" fill="#00b894" />
+            </pattern>
+          </defs>
+          <line class="axis" x1="60" x2="480" y1="140" y2="140" />
+          <!-- the estimate stands apart: another method, not to be read against the surveys -->
+          <line class="limit" x1="370" x2="370" y1="24" y2="184" />
           @for (b of c; track b.label) {
-            <rect [attr.x]="b.x - 32" [attr.y]="b.y" width="64" [attr.height]="140 - b.y" rx="3" [attr.fill]="b.color" [attr.fill-opacity]="b.alpha" />
-            <text class="t-value" [attr.x]="b.x" [attr.y]="b.y - 6" text-anchor="middle">{{ b.value }}</text>
-            <text class="t-tick" [attr.x]="b.x" y="157" text-anchor="middle">{{ b.label }}</text>
+            <rect
+              [attr.x]="b.x - 32"
+              [attr.y]="b.y"
+              width="64"
+              [attr.height]="140 - b.y"
+              rx="3"
+              [attr.fill]="b.range ? 'url(#rec-hatch)' : b.color"
+              [attr.fill-opacity]="b.alpha"
+              [attr.stroke]="b.range ? b.color : null" />
+            @if (b.range) {
+              <path class="whisker" [attr.d]="'M' + b.x + ' ' + b.range[0] + 'V' + b.range[1] + 'M' + (b.x - 7) + ' ' + b.range[0] + 'h14M' + (b.x - 7) + ' ' + b.range[1] + 'h14'" />
+            }
+            <text class="t-value" [attr.x]="b.x" [attr.y]="b.top - 6" text-anchor="middle">{{ b.value }}</text>
+            <text class="t-tick" [attr.x]="b.x" y="157" style="text-anchor: middle">{{ b.label }}</text>
           }
+          <text class="t-note" x="425" y="177" text-anchor="middle">{{ f.recovery.estimate }}</text>
         </svg>
         <figcaption>{{ f.recovery.caption }}</figcaption>
       </figure>
@@ -452,11 +471,23 @@ export class IntroFigureComponent {
     const f = this.i18n.t().primer.figures.recovery;
     const lang = this.i18n.lang();
     const y = (v: number) => 140 - v * 1.04;
-    const vals: [number, string, string, number][] = [
+    // the last one: this site's Sentinel-2 analysis of the Puck Bay frame (sites/puck/site.json), mean of 2024–2026 and
+    // the lowest and highest of the three years
+    const vals: [number, string, string, number, [number, number]?][] = [
       [100, `~${fmt(100, 0, lang)} km²`, THEN, 0.6],
       [16, `${fmt(16, 0, lang)} km²`, SAV, 0.9],
-      [48, `~${fmt(48, 0, lang)} km²`, SAV, 0.9]
+      [48, `~${fmt(48, 0, lang)} km²`, SAV, 0.9],
+      [11.8, `~${fmt(12, 0, lang)} km²*`, SAV, 1, [7.6, 16.5]]
     ];
-    return vals.map(([v, value, color, alpha], i) => ({ x: 160 + i * 110, y: y(v), value, color, alpha, label: f.years[i] ?? '' }));
+    return vals.map(([v, value, color, alpha, range], i) => ({
+      x: [105, 215, 320, 425][i],
+      y: y(v),
+      top: y(range ? range[1] : v),
+      range: range ? ([y(range[0]), y(range[1])] as const) : null,
+      value,
+      color,
+      alpha,
+      label: f.years[i] ?? ''
+    }));
   });
 }

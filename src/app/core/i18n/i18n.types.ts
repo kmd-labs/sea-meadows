@@ -35,7 +35,7 @@ export interface PrimerFigures {
   /** How deep meadows reach on Denmark's open coasts, then and now. */
   loss: { caption: string; aria: string; then: string; now: string };
   /** Meadows in inner Puck Bay, km². */
-  recovery: { caption: string; aria: string; years: string[] };
+  recovery: { caption: string; aria: string; years: string[]; estimate: string };
 }
 
 /** One card of the introduction. */
