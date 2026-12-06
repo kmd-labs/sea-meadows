@@ -445,7 +445,8 @@ export const PL: Dict = {
         title: 'Dlaczego nie ma ich na północy',
         text: [
           'Bałtyk to słona woda z Morza Północnego rozcieńczana przez rzeki. Przy płytkim dnie Kattegatu ma ok. 24 PSU, w Basenie Arkońskim ok. 9, w Basenie Gotlandzkim ok. 6, w Morzu Botnickim ok. 5, a na północnym krańcu Zatoki Botnickiej ok. 2.',
-          'Najdalej na północ trawę morską znaleziono w szkierach Raumy w Finlandii, przy 5,6 PSU. To nieco dalej, niż sięga model: warunki HELCOM (powyżej 6 PSU) kończą się ok. 60° N. Dalej woda jest dla niej za słodka, a zimą lód skuwa płytkie dno. Północ nie jest jednak pusta: łąki tworzą tam ramienice, rdestnice i inne rośliny słodkowodne.'
+          'Najdalej na północ trawę morską znaleziono w szkierach Raumy w Finlandii, przy 5,6 PSU. To nieco dalej, niż sięga model: warunki HELCOM (powyżej 6 PSU) kończą się ok. 60° N. Dalej woda jest dla niej za słodka, a zimą lód skuwa płytkie dno. Północ nie jest jednak pusta: łąki tworzą tam ramienice, rdestnice i inne rośliny słodkowodne.',
+          'Tę samą granicę ma Zatoka Fińska, tylko biegnie ona z północy na południe: woda słodnieje ku Newie, na wschód od ok. 27° E ma na powierzchni mniej niż 4,5 PSU, a przy ujściu mniej niż 2. Najdalej na wschód wysunięte kwadraty z trawą morską w HELCOM HOLAS 3 leżą ok. 26,6° E przy wybrzeżu Estonii, gdzie HOLAS 3 korzysta też z modelu HELCOM dla trawy morskiej.'
         ],
         fact: { value: '61° N', label: 'najdalej na północ znaleziona trawa morska w Bałtyku' },
         source: 'mediany zasolenia dna do 10 m wg danych HELCOM; Boström i in. 2014'
@@ -582,13 +583,15 @@ export const PL: Dict = {
     mapLabels: {
       puck: 'Zatoka Pucka',
       north: 'za słodko dla trawy morskiej',
+      gulf: 'za słodko',
       seen: 'najdalej na północ: łąka przy Raumie, 61,0° N',
+      east: 'najdalej na wschód: 26,6° E',
       laeso: 'Læsø',
       kaliningrad: 'obwód kaliningradzki'
     },
     salNote: {
       scale: 'Zasolenie powierzchni (PSU)',
-      text: 'Trawa morska potrzebuje zasolenia powyżej ok. 6 PSU. Tło: średnie zasolenie powierzchni wody wg HELCOM.',
+      text: 'Bursztyn: za słodko dla trawy morskiej, która potrzebuje ok. 6 PSU (biel). Skala jest rozciągnięta poniżej 10 PSU, gdzie Bałtyk zmienia się najbardziej. Średnie zasolenie powierzchni wg HELCOM.',
       marker: '6'
     },
     choice: {

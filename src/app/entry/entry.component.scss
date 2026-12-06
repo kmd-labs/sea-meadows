@@ -1068,11 +1068,6 @@ $move: 0.8s cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
 .entry--midnight .key__sw {
-  &--sal {
-    background: var(--sal-night);
-    box-shadow: inset 0 0 0 1px rgba(88, 196, 255, 0.35);
-  }
-
   &--now {
     background: rgb(217, 255, 240);
     box-shadow: 0 0 6px rgb(24, 245, 170);
@@ -1162,17 +1157,6 @@ $move: 0.8s cubic-bezier(0.22, 0.8, 0.24, 1);
 
   &__text {
     margin-top: 2px;
-  }
-}
-
-.entry--midnight .salnote {
-  &__bar {
-    background: var(--sal-night);
-    box-shadow: inset 0 0 0 1px rgba(88, 196, 255, 0.35);
-  }
-
-  &__mark {
-    background: #ffb347;
   }
 }
 
@@ -2386,6 +2370,11 @@ $move: 0.8s cubic-bezier(0.22, 0.8, 0.24, 1);
 
   // only the scale: the sentence would run over the names on the map, and the card says the same
   .salnote__text {
+    display: none;
+  }
+
+  // the narrow scale keeps 0, 4, 6, 10 and 20+
+  .salnote__minor {
     display: none;
   }
 }

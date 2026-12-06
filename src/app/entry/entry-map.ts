@@ -40,11 +40,19 @@ export interface Scene {
   sal?: number;
   /** A ring around one place, with its name, e.g. Puck Bay. */
   ring?: { at: [number, number]; label: string };
-  /** A name written on the map, e.g. over the too fresh north. */
-  label?: { at: [number, number]; text: string };
-  /** Lines of latitude across a stretch of sea, each with a name, e.g. the northernmost meadow. */
-  limits?: { lat: number; from: number; to: number; text: string; kind: 'seen' | 'model'; above: boolean }[];
+  /** Names written on the map, e.g. over the too fresh north and the too fresh eastern Gulf of Finland. */
+  labels?: { at: [number, number]; text: string }[];
+  /** Lines across a stretch of sea, each with a name: the northernmost meadow (a line of latitude) and the
+   * easternmost one in the Gulf of Finland (a meridian). */
+  limits?: Limit[];
 }
+
+/** A line of latitude (lat, from and to as longitudes) or a meridian (lon, from and to as latitudes). The name sits
+ * above or below a parallel, and beyond the north (above) or south end of a meridian. */
+export type Limit = { text: string; kind: 'seen' | 'model'; above: boolean } & (
+  | { lat: number; from: number; to: number }
+  | { lon: number; from: number; to: number }
+);
 
 export const SCENE_ALL: Scene = { now: 1, then: 1, chara: 0, cond: 0, fresh: 0 };
 
@@ -67,32 +75,47 @@ const flat = (pts: [number, number][]) => {
   return a;
 };
 
-/** Salinity colours (PSU → colour), pale and fresh to deep and salty; clipped at SAL_MAX. The scale on the screen reads the same stops. */
+/** Salinity scale, clipped at SAL_MAX PSU. Most of the Baltic's surface lies between 2 and 8 PSU, so the scale is
+ * stretched there: 0–10 PSU take 78% of it (SAL_AXIS), and the scale on the screen reads the same positions. */
 export const SAL_MAX = 20;
+const SAL_AXIS: [number, number][] = [
+  [0, 0],
+  [10, 0.78],
+  [20, 1]
+];
+
+/** Where a salinity (PSU) sits on the scale, 0–1. */
+export const salPos = (v: number) => {
+  const c = Math.min(Math.max(v, 0), SAL_MAX);
+  for (let i = 1; i < SAL_AXIS.length; i++) {
+    const [v0, p0] = SAL_AXIS[i - 1];
+    const [v1, p1] = SAL_AXIS[i];
+    if (c <= v1) return p0 + ((c - v0) / (v1 - v0)) * (p1 - p0);
+  }
+  return 1;
+};
+
+/** Diverging around the limit of seagrass (about 6 PSU): amber where the water is too fresh, near white at 5–6 PSU,
+ * blue where it is salty enough. Used in Atlas only (Midnight tints the fresh north instead). */
 export const SAL_RAMP = {
   paper: [
-    [0, '#f3f6fa'],
-    [2, '#dbe8f3'],
-    [4, '#bcd6ea'],
-    [6, '#98c0e0'],
-    [8, '#74a8d3'],
-    [12, '#4f8cc3'],
-    [20, '#2f6aa8']
-  ],
-  night: [
-    [0, '#0a1624'],
-    [2, '#0c2540'],
-    [4, '#0f3558'],
-    [6, '#144a7a'],
-    [8, '#1b6094'],
-    [12, '#2b82b2'],
-    [20, '#43b3cf']
+    [0, '#9c6316'],
+    [2, '#bb8530'],
+    [3.5, '#d5ab5e'],
+    [4.5, '#e8cd97'],
+    [5.5, '#f5ead2'],
+    [6, '#f2f5f8'],
+    [7, '#cde1f1'],
+    [8, '#a3c6e6'],
+    [10, '#73a7d5'],
+    [14, '#4785bf'],
+    [20, '#255d9a']
   ]
 } as const;
 
-/** The ramp as a CSS gradient from 0 to SAL_MAX PSU. */
+/** The ramp as a CSS gradient along the stretched scale. */
 export const salGradient = (ramp: readonly (readonly [number, string])[]) =>
-  `linear-gradient(to right, ${ramp.map(([v, c]) => `${c} ${((100 * v) / SAL_MAX).toFixed(1)}%`).join(', ')})`;
+  `linear-gradient(to right, ${ramp.map(([v, c]) => `${c} ${(100 * salPos(v)).toFixed(1)}%`).join(', ')})`;
 
 const PAPER = {
   sea: '#dfe8f2',
@@ -123,8 +146,6 @@ const NIGHT = {
   chara: '228, 216, 255',
   charaGlow: '150, 110, 255',
   cond: '24, 245, 170',
-  around: '88, 196, 255',
-  aroundAlpha: 0.34,
   fresh: 'rgba(255, 186, 96, 0.09)',
   freshLine: 'rgba(255, 186, 96, 0.5)',
   ink: '#e8f1ff',
@@ -142,7 +163,7 @@ export class EntryMap {
   private readonly chara: Float64Array;
   private readonly cond: Float64Array;
   private readonly box: [number, number, number, number];
-  private readonly sal: { paper: HTMLCanvasElement; night: HTMLCanvasElement; box: [number, number, number, number] } | null;
+  private readonly sal: { paper: HTMLCanvasElement; box: [number, number, number, number] } | null;
 
   constructor(
     d: EntryMapData,
@@ -168,7 +189,7 @@ export class EntryMap {
     this.sal = d.sal ? this.salinity(d.sal) : null;
   }
 
-  /** The salinity grid painted once in each look's colours (the map only scales it). */
+  /** The salinity grid painted once in the Atlas colours (the map only scales it; Midnight does not show it). */
   private salinity(s: NonNullable<EntryMapData['sal']>) {
     const bytes = Uint8Array.from(atob(s.d), c => c.charCodeAt(0));
     const paint = (stops: readonly (readonly [number, string])[]) => {
@@ -177,7 +198,7 @@ export class EntryMap {
       ramp.height = 1;
       const rg = ramp.getContext('2d')!;
       const grad = rg.createLinearGradient(0, 0, 256, 0);
-      for (const [v, c] of stops) grad.addColorStop(v / SAL_MAX, c);
+      for (const [v, c] of stops) grad.addColorStop(salPos(v), c);
       rg.fillStyle = grad;
       rg.fillRect(0, 0, 256, 1);
       const lut = rg.getImageData(0, 0, 256, 1).data;
@@ -187,7 +208,7 @@ export class EntryMap {
       const cx = cv.getContext('2d')!;
       const img = cx.createImageData(s.w, s.h);
       for (let i = 0; i < bytes.length; i++) {
-        const j = Math.min(255, Math.round((bytes[i] / s.k / SAL_MAX) * 255)) * 4;
+        const j = Math.round(salPos(bytes[i] / s.k) * 255) * 4;
         img.data.set([lut[j], lut[j + 1], lut[j + 2], 255], i * 4);
       }
       cx.putImageData(img, 0, 0);
@@ -196,13 +217,12 @@ export class EntryMap {
     const [lon0, lat0, lon1, lat1] = s.box;
     return {
       paper: paint(SAL_RAMP.paper),
-      night: paint(SAL_RAMP.night),
       box: [mercX(lon0), mercY(lat1), mercX(lon1), mercY(lat0)] as [number, number, number, number]
     };
   }
 
   /** The salinity ground, inside the sea's outline. */
-  private ground(x: CanvasRenderingContext2D, f: Fit, sea: Path2D, look: 'paper' | 'night', a: number) {
+  private ground(x: CanvasRenderingContext2D, f: Fit, sea: Path2D, look: 'paper', a: number) {
     if (!a || !this.sal) return;
     const [x0, y0, x1, y1] = this.sal.box;
     x.save();
@@ -276,8 +296,9 @@ export class EntryMap {
     return [mercX(lng) * f.k + f.ox, mercY(lat) * f.k + f.oy];
   }
 
-  /** The coasts around: thin lines that fade away from the Baltic, so they place it without competing with it. */
-  private around(x: CanvasRenderingContext2D, f: Fit, c: typeof PAPER | typeof NIGHT, a: number) {
+  /** The coasts around: thin lines that fade away from the Baltic, so they place it without competing with it.
+   * Atlas only: the Midnight look keeps its earlier colours, the Baltic alone on the dark ground. */
+  private around(x: CanvasRenderingContext2D, f: Fit, c: typeof PAPER, a: number) {
     if (!a || !this.coast.length) return;
     const [x0, y0, x1, y1] = this.box;
     const cx = ((x0 + x1) / 2) * f.k + f.ox;
@@ -336,21 +357,25 @@ export class EntryMap {
       write(scene.ring.label, px + rr + 6, py, 'left');
     }
     for (const l of scene.limits ?? []) {
-      const [x0, y] = this.at(f, [l.from, l.lat]);
-      const [x1] = this.at(f, [l.to, l.lat]);
+      const [a, b] = 'lat' in l ? [this.at(f, [l.from, l.lat]), this.at(f, [l.to, l.lat])] : [this.at(f, [l.lon, l.from]), this.at(f, [l.lon, l.to])];
       x.strokeStyle = l.kind === 'seen' ? c.ring : c.ink;
       x.lineWidth = 2;
       x.setLineDash(l.kind === 'seen' ? [] : [6, 4]);
       x.beginPath();
-      x.moveTo(x0, y);
-      x.lineTo(x1, y);
+      x.moveTo(a[0], a[1]);
+      x.lineTo(b[0], b[1]);
       x.stroke();
       x.setLineDash([]);
-      write(l.text, (x0 + x1) / 2, y + (l.above ? -10 : 10), 'center');
+      if ('lat' in l) write(l.text, (a[0] + b[0]) / 2, a[1] + (l.above ? -10 : 10), 'center');
+      else {
+        // beyond the north end (above) or the south end of the meridian
+        const [top, bottom] = a[1] < b[1] ? [a, b] : [b, a];
+        write(l.text, top[0], l.above ? top[1] - 10 : bottom[1] + 10, 'center');
+      }
     }
-    if (scene.label) {
-      const [px, py] = this.at(f, scene.label.at);
-      write(scene.label.text, px, py, 'center');
+    for (const lb of scene.labels ?? []) {
+      const [px, py] = this.at(f, lb.at);
+      write(lb.text, px, py, 'center');
     }
   }
 
@@ -390,15 +415,14 @@ export class EntryMap {
 
   private night(x: CanvasRenderingContext2D, g: CanvasRenderingContext2D, f: Fit, r: number, s: Scene) {
     const sea = this.path(this.sea, f);
-    this.around(x, f, NIGHT, s.coast ?? 0);
     x.fillStyle = NIGHT.sea;
     x.fill(sea, 'evenodd');
-    this.ground(x, f, sea, 'night', s.sal ?? 0);
     x.strokeStyle = NIGHT.coast;
     x.lineWidth = 0.8;
     x.lineJoin = 'round';
     x.stroke(sea);
-    this.freshArea(x, f, NIGHT.fresh, NIGHT.freshLine, s.fresh);
+    // Midnight keeps its earlier colours: where Atlas shows the salinity ground, the fresh north has its amber tint
+    this.freshArea(x, f, NIGHT.fresh, NIGHT.freshLine, Math.max(s.fresh, s.sal ?? 0));
     if (s.cond) {
       x.fillStyle = `rgba(${NIGHT.cond}, ${0.16 * s.cond})`;
       this.dots(x, this.cond, f, r * 1.6);

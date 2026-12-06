@@ -371,7 +371,8 @@ export interface Dict {
     /** What the map beside the card shows, as a small legend. */
     legend: { now: string; then: string; chara: string; cond: string; fresh: string; sal: string };
     /** Names written on the entry map. */
-    mapLabels: { puck: string; north: string; seen: string; laeso: string; kaliningrad: string };
+    /** Names on the intro's map; `gulf` marks the too fresh eastern Gulf of Finland and `east` its easternmost meadow. */
+    mapLabels: { puck: string; north: string; gulf: string; seen: string; east: string; laeso: string; kaliningrad: string };
     /** The note beside the map on the card about the north: what the salinity ground shows, and the 6 PSU the seagrass needs. */
     salNote: { scale: string; text: string; marker: string };
     /** The choice after the main story: read on (curiosities) or the quick guide to the map. */

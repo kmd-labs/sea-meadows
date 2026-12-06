@@ -33,7 +33,7 @@ import { FORMATS, IntroFormat, LOOKS, Look, LookService } from '../core/look';
 import { AppState } from '../core/state/app.state';
 import { assetUrl } from '../core/data/data.service';
 import { ScrollFadeDirective } from '../shared/scroll-fade.directive';
-import { EntryMap, EntryMapData, Insets, SAL_MAX, SAL_RAMP, SCENE_ALL, Scene, salGradient } from './entry-map';
+import { EntryMap, EntryMapData, Insets, SAL_RAMP, SCENE_ALL, Scene, salGradient, salPos } from './entry-map';
 import { IntroFigureComponent, PHOTOS } from './intro-figure.component';
 
 /** The entry map, fetched once per visit. */
@@ -68,6 +68,11 @@ const LAESO: [number, number] = [10.95, 57.27];
 const KALININGRAD: [number, number] = [20.2, 54.75];
 /** The northernmost meadow of HOLAS 3 (the Rauma archipelago). */
 const NORTHMOST = 61.04;
+/** The easternmost HOLAS 3 square with Zostera in the Gulf of Finland (centre 26.61° E, off the Estonian coast at
+ * 59.55° N, where HOLAS 3 includes HELCOM's eelgrass model), drawn as a meridian across the gulf. */
+const EASTMOST = 26.61;
+/** The too fresh eastern Gulf of Finland: under 4.5 PSU at the surface east of about 27° E, under 2 towards the Neva. */
+const GULF_EAST: [number, number] = [28.4, 60.02];
 
 /** What the map shows beside each card: the layers that stand out (1), stay faintly in the back (0.25) or are left out. */
 const SCENES: Record<PrimerSlide['id'], (t: Dict['primer']) => Scene> = {
@@ -82,8 +87,14 @@ const SCENES: Record<PrimerSlide['id'], (t: Dict['primer']) => Scene> = {
     cond: 0,
     fresh: 0,
     sal: 1,
-    label: { at: NORTH, text: t.mapLabels.north },
-    limits: [{ lat: NORTHMOST, from: 16.6, to: 22.0, text: t.mapLabels.seen, kind: 'seen', above: true }]
+    labels: [
+      { at: NORTH, text: t.mapLabels.north },
+      { at: GULF_EAST, text: t.mapLabels.gulf }
+    ],
+    limits: [
+      { lat: NORTHMOST, from: 16.6, to: 22.0, text: t.mapLabels.seen, kind: 'seen', above: true },
+      { lon: EASTMOST, from: 59.38, to: 60.42, text: t.mapLabels.east, kind: 'seen', above: false }
+    ]
   }),
   why: () => ({ now: 1, then: 0, chara: 0, cond: 0, fresh: 0 }),
   loss: () => SCENE_ALL,
@@ -154,12 +165,12 @@ export class EntryComponent {
   readonly keys = KEYS;
   /** The salinity colours as gradients, for the legend's swatch and the scale beside the map (the one source: entry-map.ts). */
   readonly salPaper = salGradient(SAL_RAMP.paper);
-  readonly salNight = salGradient(SAL_RAMP.night);
-  readonly salTicks = [0, 5, 10, 15, 20];
-  readonly salMax = SAL_MAX;
-  readonly salMark = 6;
-  /** The scale and note beside the map, on the cards whose scene has the salinity ground. */
-  readonly salShown = computed(() => this.step() === 'intro' && (this.scene().sal ?? 0) >= 1);
+  /** Ticks of the stretched scale (2 and 8 are left out on phones). */
+  readonly salTicks = [0, 2, 4, 6, 8, 10, 20].map(v => ({ v, at: 100 * salPos(v), minor: v === 2 || v === 8 }));
+  readonly salMarkAt = 100 * salPos(6);
+  /** The scale and note beside the map, on the cards whose scene has the salinity ground (Atlas only: Midnight keeps
+   * its earlier colours, with the fresh north tinted instead). */
+  readonly salShown = computed(() => this.step() === 'intro' && !this.look.midnight() && (this.scene().sal ?? 0) >= 1);
   readonly viewKeys = ['history', 'baltic', 'sites', 'numbers'] as const;
   readonly step = computed(() => this.state.entry() ?? 'intro');
 
@@ -209,8 +220,10 @@ export class EntryComponent {
   });
 
   /** The layers that stand out in a scene, as a small legend. */
-  private keysOf(s: Scene) {
+  private keysOf(scene: Scene) {
     const names = this.i18n.t().primer.legend;
+    // in Midnight the salinity ground is drawn as the tinted fresh north (entry-map.ts), and the legend says so
+    const s = this.look.midnight() ? { ...scene, fresh: Math.max(scene.fresh, scene.sal ?? 0), sal: 0 } : scene;
     return KEYS.filter(k => (s[k] ?? 0) >= 1).map(k => ({ key: k, label: names[k] }));
   }
 

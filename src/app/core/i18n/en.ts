@@ -445,7 +445,8 @@ export const EN: Dict = {
         title: 'Why there are none in the north',
         text: [
           'The Baltic is salt water from the North Sea, diluted by rivers. On the shallow seabed of the Kattegat it has about 24 PSU, in the Arkona Basin about 9, in the Gotland Basin about 6, in the Bothnian Sea about 5, and at the northern end of the Gulf of Bothnia about 2.',
-          'The northernmost seagrass was found in the Rauma archipelago in Finland, at 5.6 PSU. That is a little beyond the model’s reach: HELCOM’s conditions (above 6 PSU) end at about 60° N. Beyond it the water is too fresh, and in winter ice locks the shallow seabed. Yet the north is not empty: charophytes, pondweeds and other freshwater plants form its meadows.'
+          'The northernmost seagrass was found in the Rauma archipelago in Finland, at 5.6 PSU. That is a little beyond the model’s reach: HELCOM’s conditions (above 6 PSU) end at about 60° N. Beyond it the water is too fresh, and in winter ice locks the shallow seabed. Yet the north is not empty: charophytes, pondweeds and other freshwater plants form its meadows.',
+          'The Gulf of Finland has the same limit, running north–south: the water freshens towards the Neva, below 4.5 PSU at the surface east of about 27° E and below 2 near its mouth. The easternmost seagrass squares of HELCOM HOLAS 3 lie at about 26.6° E off the Estonian coast, where HOLAS 3 also uses HELCOM’s eelgrass model.'
         ],
         fact: { value: '61° N', label: 'the northernmost seagrass found in the Baltic' },
         source: 'median bottom salinity down to 10 m from HELCOM data; Boström et al. 2014'
@@ -582,13 +583,15 @@ export const EN: Dict = {
     mapLabels: {
       puck: 'Puck Bay',
       north: 'too fresh for seagrass',
+      gulf: 'too fresh',
       seen: 'northernmost meadow: near Rauma, 61.0° N',
+      east: 'easternmost meadow: 26.6° E',
       laeso: 'Læsø',
       kaliningrad: 'Kaliningrad Oblast'
     },
     salNote: {
       scale: 'Surface salinity (PSU)',
-      text: 'Seagrass needs a salinity above about 6 PSU. Ground: mean surface salinity of the water, HELCOM.',
+      text: 'Amber: too fresh for seagrass, which needs about 6 PSU (white). The scale is stretched below 10 PSU, where the Baltic changes most. Mean surface salinity, HELCOM.',
       marker: '6'
     },
     choice: {
