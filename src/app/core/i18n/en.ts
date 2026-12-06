@@ -469,7 +469,7 @@ export const EN: Dict = {
         kicker: 'Losses',
         title: 'How the meadows disappeared',
         text: [
-          'Before the 1950s meadows covered most of inner Puck Bay, about 100 km²; by 1987 16 km² were left. In Denmark a seagrass disease destroyed a large part of the meadows in the 1930s; today a model gives them about 2,200 km² of possible range against about 7,000 km² in the past.',
+          'Before the 1950s meadows covered most of the seabed of inner Puck Bay (about 103 km² in all); by 1987 16 km² were left. In Denmark a seagrass disease destroyed a large part of the meadows in the 1930s; today a model gives them about 2,200 km² of possible range against about 7,000 km² in the past.',
           'Meadows also end shallower: on Denmark’s open coasts they reached 7 m on average (1880–1930), today 4.3–5.4 m. Worldwide, close to 30% of known seagrass has disappeared since 1879.'
         ],
         fact: { value: '−84%', label: 'of the meadows in inner Puck Bay from the 1950s to 1987' },
@@ -653,10 +653,10 @@ export const EN: Dict = {
         now: 'today'
       },
       recovery: {
-        caption: 'Meadows in inner Puck Bay, km² (Węsławski et al. 2013). *2024–2026: this site’s estimate from Sentinel-2 images, mean of the three years (line: 8 to 17 km²). A different method: it counts all vegetation on about 30 km² of shallow seabed visible from orbit and misses permanently dense meadows, so do not compare it directly with the surveys. It is not evidence of a loss.',
-        aria: 'Meadows in inner Puck Bay: about 100 km² before the 1950s, 16 km² in 1987, about 48 km² in 2009. Separately, a Sentinel-2 estimate for 2024–2026 by a different method: about 12 km² on average, 8 to 17 km².',
-        years: ['before 1950', '1987', '2009', '2024–2026'],
-        estimate: 'Sentinel-2*'
+        caption: 'Meadows in inner Puck Bay (103 km²). Before the 1950s they covered most of the seabed; 1987: Kruk-Dowgiałło 1991; 2009: Węsławski et al. 2013.',
+        aria: 'Meadows in inner Puck Bay: most of the seabed before the 1950s, 16 km² in 1987, about 48 km² in 2009.',
+        years: ['before 1950', '1987', '2009'],
+        most: 'most of it'
       }
     },
     sourceLabel: 'Sources',

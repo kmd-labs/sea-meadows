@@ -469,7 +469,7 @@ export const PL: Dict = {
         kicker: 'Straty',
         title: 'Jak łąki znikały',
         text: [
-          'Przed latami 50. łąki pokrywały większość wewnętrznej Zatoki Puckiej, ok. 100 km²; w 1987 r. zostało ich 16 km². W Danii w latach 30. choroba trawy morskiej zniszczyła ogromną część łąk; dziś model daje im ok. 2200 km² możliwego zasięgu wobec ok. 7000 km² dawniej.',
+          'Przed latami 50. łąki pokrywały większość dna wewnętrznej Zatoki Puckiej (cała ma ok. 103 km²); w 1987 r. zostało ich 16 km². W Danii w latach 30. choroba trawy morskiej zniszczyła ogromną część łąk; dziś model daje im ok. 2200 km² możliwego zasięgu wobec ok. 7000 km² dawniej.',
           'Łąki schodzą też płycej: na otwartych wybrzeżach Danii sięgały średnio do 7 m (1880–1930), a dziś do 4,3–5,4 m. Na świecie od 1879 r. zniknęło blisko 30% znanych łąk.'
         ],
         fact: { value: '−84%', label: 'łąk w wewnętrznej Zatoce Puckiej od lat 50. do 1987 r.' },
@@ -653,10 +653,10 @@ export const PL: Dict = {
         now: 'dziś'
       },
       recovery: {
-        caption: 'Łąki w wewnętrznej Zatoce Puckiej, km² (Węsławski i in. 2013). *2024–2026: estymata tej strony na podstawie zdjęć Sentinel-2, średnia z trzech lat (kreska: od 8 do 17 km²). To inna metoda: liczy całą roślinność na ok. 30 km² płytkiego dna widocznego z orbity i pomija stale gęste łąki, więc nie porównuj jej wprost z pomiarami. Nie dowodzi to ubytku.',
-        aria: 'Łąki w wewnętrznej Zatoce Puckiej: ok. 100 km² przed latami 50., 16 km² w 1987 r., ok. 48 km² w 2009 r. Osobno estymata z Sentinel-2 dla lat 2024–2026, liczona inną metodą: średnio ok. 12 km², od 8 do 17 km².',
-        years: ['przed 1950', '1987', '2009', '2024–2026'],
-        estimate: 'Sentinel-2*'
+        caption: 'Łąki w wewnętrznej Zatoce Puckiej (103 km²). Przed latami 50. porastały większość dna; 1987 r.: Kruk-Dowgiałło 1991; 2009 r.: Węsławski i in. 2013.',
+        aria: 'Łąki w wewnętrznej Zatoce Puckiej: przed latami 50. większość dna, 16 km² w 1987 r., ok. 48 km² w 2009 r.',
+        years: ['przed 1950', '1987', '2009'],
+        most: 'większość dna'
       }
     },
     sourceLabel: 'Źródła',
