@@ -492,10 +492,11 @@ export const PL: Dict = {
         title: 'Jak łąki wracają',
         text: [
           'Najpierw trzeba usunąć przyczynę. W Zatoce Puckiej, gdy woda stała się czystsza, łąki odrosły same: w 2009 r. było ich znów ok. 48 km². Taki powrót wymaga pobliskiej łąki, z której przyjdą kłącza i nasiona, oraz spokojnego dna.',
+          'W latach 2012–2014 widziano nowe stanowiska, ale badanie z 2025 r. wskazuje na duży ubytek względem 1957 r., więc dzisiejsza powierzchnia łąk jest niepewna.',
           'Gdzie łąki zniknęły całkiem, nurkowie sadzą pędy z łąk-dawców. W światowym przeglądzie 1786 prób przetrwało ok. 37%; lepiej wypadały duże nasadzenia, miejsca bez dawnych zagrożeń i bliskość zdrowych łąk.'
         ],
         fact: { value: '16 → 48 km²', label: 'łąki w Zatoce Puckiej w 1987 i w 2009 r.' },
-        source: 'Węsławski i in. 2013; van Katwijk i in. 2016'
+        source: 'Węsławski i in. 2013; Jankowska, doktorat IO PAN; Remote Sensing 2025, 17: 3725; van Katwijk i in. 2016'
       },
       {
         id: 'choice',
@@ -668,8 +669,10 @@ export const PL: Dict = {
       { text: 'Boström C. i in. 2014. Distribution, structure and function of Nordic eelgrass (Zostera marina) ecosystems. Aquatic Conservation 24: 410–434', url: 'https://doi.org/10.1002/aqc.2424' },
       { text: 'Duarte C.M. 1991. Seagrass depth limits. Aquatic Botany 40: 363–377', url: 'https://doi.org/10.1016/0304-3770(91)90081-F' },
       { text: 'Fourqurean J.W. i in. 2012. Seagrass ecosystems as a globally significant carbon stock. Nature Geoscience 5: 505–509', url: 'https://doi.org/10.1038/ngeo1477' },
+      { text: 'Jankowska E.K. Structure and functioning of the benthic communities associated with macrophytes meadows in the Gulf of Gdańsk. Praca doktorska, IO PAN', url: 'https://www.vliz.be/imisdocs/publications/300397.pdf' },
       { text: 'Kanstinger P. i in. 2018. What is left? Macrophyte meadows and Atlantic herring spawning sites in the Greifswalder Bodden. Estuarine, Coastal and Shelf Science 201: 72–81', url: 'https://doi.org/10.1016/j.ecss.2016.03.004' },
       { text: 'Moksnes P.-O. i in. 2021. Major impacts and societal costs of seagrass loss on sediment carbon and nitrogen stocks. Ecosphere 12: e03658', url: 'https://doi.org/10.1002/ecs2.3658' },
+      { text: 'Predictive Benthic Habitat Mapping Reveals Significant Loss of Zostera marina in the Puck Lagoon, Baltic Sea, over Six Decades. Remote Sensing 17: 3725', url: 'https://doi.org/10.3390/rs17223725' },
       { text: 'Staehr P.A. i in. 2019. Habitat model of eelgrass in Danish coastal waters. Frontiers in Marine Science 6: 175', url: 'https://doi.org/10.3389/fmars.2019.00175' },
       { text: 'van Katwijk M.M. i in. 2016. Global analysis of seagrass restoration: the importance of large-scale planting. Journal of Applied Ecology 53: 567–578', url: 'https://doi.org/10.1111/1365-2664.12562' },
       { text: 'Waycott M. i in. 2009. Accelerating loss of seagrasses across the globe threatens coastal ecosystems. PNAS 106: 12377–12381', url: 'https://doi.org/10.1073/pnas.0905620106' },
