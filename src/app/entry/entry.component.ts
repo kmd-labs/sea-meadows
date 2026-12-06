@@ -33,7 +33,7 @@ import { FORMATS, IntroFormat, LOOKS, Look, LookService } from '../core/look';
 import { AppState } from '../core/state/app.state';
 import { assetUrl } from '../core/data/data.service';
 import { ScrollFadeDirective } from '../shared/scroll-fade.directive';
-import { EntryMap, EntryMapData, Insets, SCENE_ALL, Scene } from './entry-map';
+import { EntryMap, EntryMapData, Insets, SAL_MAX, SAL_RAMP, SCENE_ALL, Scene, salGradient } from './entry-map';
 import { IntroFigureComponent, PHOTOS } from './intro-figure.component';
 
 /** The entry map, fetched once per visit. */
@@ -66,9 +66,8 @@ const NORTH: [number, number] = [20.0, 62.6];
 const LAESO: [number, number] = [10.95, 57.27];
 /** The Kaliningrad Oblast's coast. */
 const KALININGRAD: [number, number] = [20.2, 54.75];
-/** The northernmost meadow of HOLAS 3 (the Rauma archipelago) and the northernmost cell with the model's conditions. */
+/** The northernmost meadow of HOLAS 3 (the Rauma archipelago). */
 const NORTHMOST = 61.04;
-const MODEL_LIMIT = 60.02;
 
 /** What the map shows beside each card: the layers that stand out (1), stay faintly in the back (0.25) or are left out. */
 const SCENES: Record<PrimerSlide['id'], (t: Dict['primer']) => Scene> = {
@@ -81,12 +80,10 @@ const SCENES: Record<PrimerSlide['id'], (t: Dict['primer']) => Scene> = {
     then: 0,
     chara: 1,
     cond: 0,
-    fresh: 1,
+    fresh: 0,
+    sal: 1,
     label: { at: NORTH, text: t.mapLabels.north },
-    limits: [
-      { lat: NORTHMOST, from: 16.6, to: 22.0, text: t.mapLabels.seen, kind: 'seen', above: true },
-      { lat: MODEL_LIMIT, from: 16.6, to: 22.0, text: t.mapLabels.model, kind: 'model', above: false }
-    ]
+    limits: [{ lat: NORTHMOST, from: 16.6, to: 22.0, text: t.mapLabels.seen, kind: 'seen', above: true }]
   }),
   why: () => ({ now: 1, then: 0, chara: 0, cond: 0, fresh: 0 }),
   loss: () => SCENE_ALL,
@@ -101,7 +98,7 @@ const SCENES: Record<PrimerSlide['id'], (t: Dict['primer']) => Scene> = {
 };
 
 /** The legend's order. */
-const KEYS = ['now', 'then', 'chara', 'cond', 'fresh'] as const;
+const KEYS = ['now', 'then', 'chara', 'cond', 'fresh', 'sal'] as const;
 
 /**
  * The entry, at the start of every visit, as in kmd-labs/watershed. First the look: one map of the Baltic with its
@@ -152,6 +149,14 @@ export class EntryComponent {
   /** The story's cover: a photo over the whole screen. */
   readonly cover = PHOTOS.cover!;
   readonly keys = KEYS;
+  /** The salinity colours as gradients, for the legend's swatch and the scale beside the map (the one source: entry-map.ts). */
+  readonly salPaper = salGradient(SAL_RAMP.paper);
+  readonly salNight = salGradient(SAL_RAMP.night);
+  readonly salTicks = [0, 5, 10, 15, 20];
+  readonly salMax = SAL_MAX;
+  readonly salMark = 6;
+  /** The scale and note beside the map, on the cards whose scene has the salinity ground. */
+  readonly salShown = computed(() => this.step() === 'intro' && (this.scene().sal ?? 0) >= 1);
   readonly viewKeys = ['history', 'baltic', 'sites', 'numbers'] as const;
   readonly step = computed(() => this.state.entry() ?? 'intro');
 
@@ -203,7 +208,7 @@ export class EntryComponent {
   /** The layers that stand out in a scene, as a small legend. */
   private keysOf(s: Scene) {
     const names = this.i18n.t().primer.legend;
-    return KEYS.filter(k => s[k] >= 1).map(k => ({ key: k, label: names[k] }));
+    return KEYS.filter(k => (s[k] ?? 0) >= 1).map(k => ({ key: k, label: names[k] }));
   }
 
   /** The legend under the cards: the scene on screen. */

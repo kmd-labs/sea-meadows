@@ -369,9 +369,11 @@ export interface Dict {
     /** The last card: one line per view of the app. */
     viewNotes: { history: string; baltic: string; sites: string; numbers: string };
     /** What the map beside the card shows, as a small legend. */
-    legend: { now: string; then: string; chara: string; cond: string; fresh: string };
+    legend: { now: string; then: string; chara: string; cond: string; fresh: string; sal: string };
     /** Names written on the entry map. */
-    mapLabels: { puck: string; north: string; seen: string; model: string; laeso: string; kaliningrad: string };
+    mapLabels: { puck: string; north: string; seen: string; laeso: string; kaliningrad: string };
+    /** The note beside the map on the card about the north: what the salinity ground shows, and the 6 PSU the seagrass needs. */
+    salNote: { scale: string; text: string; marker: string };
     /** The choice after the main story: read on (curiosities) or the quick guide to the map. */
     choice: { more: string; moreNote: string; guide: string; guideNote: string };
     /** Its entry in the view switcher, beside `view`. */

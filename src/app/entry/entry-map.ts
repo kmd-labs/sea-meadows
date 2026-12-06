@@ -13,6 +13,8 @@ export interface EntryMapData {
   then: [number, number][];
   chara: [number, number][];
   cond: [number, number][];
+  /** Mean surface salinity (HELCOM) on a small Web Mercator grid: bytes = PSU × k, 0 = none, base64. */
+  sal?: { w: number; h: number; box: [number, number, number, number]; k: number; d: string };
 }
 
 /** Where the map may sit, in CSS px from the edges of the screen. */
@@ -30,11 +32,13 @@ export interface Scene {
   chara: number;
   cond: number;
   fresh: number;
+  /** The sea's surface salinity as the ground of the map (1 shows it). */
+  sal?: number;
   /** A ring around one place, with its name, e.g. Puck Bay. */
   ring?: { at: [number, number]; label: string };
   /** A name written on the map, e.g. over the too fresh north. */
   label?: { at: [number, number]; text: string };
-  /** Lines of latitude across a stretch of sea, each with a name: the northernmost meadow, the model's limit. */
+  /** Lines of latitude across a stretch of sea, each with a name, e.g. the northernmost meadow. */
   limits?: { lat: number; from: number; to: number; text: string; kind: 'seen' | 'model'; above: boolean }[];
 }
 
@@ -58,6 +62,33 @@ const flat = (pts: [number, number][]) => {
   });
   return a;
 };
+
+/** Salinity colours (PSU → colour), pale and fresh to deep and salty; clipped at SAL_MAX. The scale on the screen reads the same stops. */
+export const SAL_MAX = 20;
+export const SAL_RAMP = {
+  paper: [
+    [0, '#f3f6fa'],
+    [2, '#dbe8f3'],
+    [4, '#bcd6ea'],
+    [6, '#98c0e0'],
+    [8, '#74a8d3'],
+    [12, '#4f8cc3'],
+    [20, '#2f6aa8']
+  ],
+  night: [
+    [0, '#0a1624'],
+    [2, '#0c2540'],
+    [4, '#0f3558'],
+    [6, '#144a7a'],
+    [8, '#1b6094'],
+    [12, '#2b82b2'],
+    [20, '#43b3cf']
+  ]
+} as const;
+
+/** The ramp as a CSS gradient from 0 to SAL_MAX PSU. */
+export const salGradient = (ramp: readonly (readonly [number, string])[]) =>
+  `linear-gradient(to right, ${ramp.map(([v, c]) => `${c} ${((100 * v) / SAL_MAX).toFixed(1)}%`).join(', ')})`;
 
 const PAPER = {
   sea: '#dfe8f2',
@@ -102,6 +133,7 @@ export class EntryMap {
   private readonly chara: Float64Array;
   private readonly cond: Float64Array;
   private readonly box: [number, number, number, number];
+  private readonly sal: { paper: HTMLCanvasElement; night: HTMLCanvasElement; box: [number, number, number, number] } | null;
 
   constructor(
     d: EntryMapData,
@@ -123,6 +155,53 @@ export class EntryMap {
         b[3] = Math.max(b[3], r[i + 1]);
       }
     this.box = b;
+    this.sal = d.sal ? this.salinity(d.sal) : null;
+  }
+
+  /** The salinity grid painted once in each look's colours (the map only scales it). */
+  private salinity(s: NonNullable<EntryMapData['sal']>) {
+    const bytes = Uint8Array.from(atob(s.d), c => c.charCodeAt(0));
+    const paint = (stops: readonly (readonly [number, string])[]) => {
+      const ramp = document.createElement('canvas');
+      ramp.width = 256;
+      ramp.height = 1;
+      const rg = ramp.getContext('2d')!;
+      const grad = rg.createLinearGradient(0, 0, 256, 0);
+      for (const [v, c] of stops) grad.addColorStop(v / SAL_MAX, c);
+      rg.fillStyle = grad;
+      rg.fillRect(0, 0, 256, 1);
+      const lut = rg.getImageData(0, 0, 256, 1).data;
+      const cv = document.createElement('canvas');
+      cv.width = s.w;
+      cv.height = s.h;
+      const cx = cv.getContext('2d')!;
+      const img = cx.createImageData(s.w, s.h);
+      for (let i = 0; i < bytes.length; i++) {
+        const j = Math.min(255, Math.round((bytes[i] / s.k / SAL_MAX) * 255)) * 4;
+        img.data.set([lut[j], lut[j + 1], lut[j + 2], 255], i * 4);
+      }
+      cx.putImageData(img, 0, 0);
+      return cv;
+    };
+    const [lon0, lat0, lon1, lat1] = s.box;
+    return {
+      paper: paint(SAL_RAMP.paper),
+      night: paint(SAL_RAMP.night),
+      box: [mercX(lon0), mercY(lat1), mercX(lon1), mercY(lat0)] as [number, number, number, number]
+    };
+  }
+
+  /** The salinity ground, inside the sea's outline. */
+  private ground(x: CanvasRenderingContext2D, f: Fit, sea: Path2D, look: 'paper' | 'night', a: number) {
+    if (!a || !this.sal) return;
+    const [x0, y0, x1, y1] = this.sal.box;
+    x.save();
+    x.clip(sea, 'evenodd');
+    x.globalAlpha = a;
+    x.imageSmoothingEnabled = true;
+    x.imageSmoothingQuality = 'high';
+    x.drawImage(this.sal[look], x0 * f.k + f.ox, y0 * f.k + f.oy, (x1 - x0) * f.k, (y1 - y0) * f.k);
+    x.restore();
   }
 
   /** The map's width over its height. */
@@ -248,6 +327,7 @@ export class EntryMap {
     const sea = this.path(this.sea, f);
     x.fillStyle = PAPER.sea;
     x.fill(sea, 'evenodd');
+    this.ground(x, f, sea, 'paper', s.sal ?? 0);
     x.strokeStyle = PAPER.coast;
     x.lineWidth = 0.8;
     x.lineJoin = 'round';
@@ -280,6 +360,7 @@ export class EntryMap {
     const sea = this.path(this.sea, f);
     x.fillStyle = NIGHT.sea;
     x.fill(sea, 'evenodd');
+    this.ground(x, f, sea, 'night', s.sal ?? 0);
     x.strokeStyle = NIGHT.coast;
     x.lineWidth = 0.8;
     x.lineJoin = 'round';

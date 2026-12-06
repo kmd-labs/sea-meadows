@@ -8,11 +8,15 @@ Karty wprowadzenia pokazują na tej mapie jeszcze trzy warstwy:
 * "chara": środki komórek 10 km z ramienicami w HOLAS 3 (rzadziej niż reszta: jest ich bardzo dużo),
 * "cond": środki kwadratów 5 km, w których model (baltic_model.py) ma co najmniej 1 km² dna z warunkami dla łąk
   morskich (HELCOM HUB AA.J1B7: fotyczne dno miękkie, 1–8 m, > 6 PSU),
-* "fresh": Morze Botnickie, Kvarken i Zatoka Botnicka, gdzie model nie znajduje warunków dla łąk (woda za słodka).
+* "fresh": Morze Botnickie, Kvarken i Zatoka Botnicka, gdzie model nie znajduje warunków dla łąk (woda za słodka),
+* "sal": średnie zasolenie powierzchni (HELCOM, predyktory 250 m) jako mała siatka w rzucie Web Mercator: bajty =
+  PSU × 8 (0 = brak danych), base64; tło karty o tym, dlaczego łąk nie ma na północy.
 
 Użycie:  py tools/pipeline/entry_map.py   (po baltic_model.py i holas_layers.py)
-Wynik:   src/assets/data/entry_map.json  {"sea", "fresh": [pierścienie], "now", "doubt", "then", "chara", "cond": [[lon, lat]]}
+Wynik:   src/assets/data/entry_map.json  {"sea", "fresh": [pierścienie], "now", "doubt", "then", "chara", "cond": [[lon, lat]],
+         "sal": {"w", "h", "box": [lon0, lat0, lon1, lat1], "k": 8, "d": base64}}
 """
+import base64
 import json
 import os
 
@@ -20,6 +24,8 @@ import geopandas as gpd
 import numpy as np
 import rasterio
 import shapely
+from rasterio.warp import Resampling, reproject
+from scipy import ndimage
 from shapely.geometry import MultiPolygon
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -29,6 +35,9 @@ NOW = os.path.join(DATA, "baltic", "zostera_now.geojson")
 THEN = os.path.join(DATA, "baltic", "zostera_then.geojson")
 CHARA = os.path.join(DATA, "baltic", "holas_charophytes.geojson")
 POT = os.path.join(ROOT, "data", "work", "baltic", "potential_3035.tif")
+SAL = os.path.join(ROOT, "data", "raw", "helcom", "surface_salinity_mean", "salinity_surface_mean_resample_250m.tif")
+SAL_W = 420                      # szerokość siatki zasolenia (px); rysowana gładko, więc nie musi być gęsta
+SAL_K = 8                        # bajt = PSU × 8 (do ok. 31,9 PSU)
 FRESH = ("Bothnian Sea", "The Quark", "Bothnian Bay")
 CELL = 5000
 CHARA_CELL = 10000
@@ -87,6 +96,25 @@ def cond_cells():
     return to_lonlat(T.c + (c + 0.5) * k * T.a, T.f + (r + 0.5) * k * T.e)
 
 
+def salinity(sea):
+    """Zasolenie powierzchni na siatce Web Mercator pokrywającej zarys morza; braki przy brzegu uzupełnia najbliższa wartość
+    (rysunek i tak jest przycięty do zarysu)."""
+    from rasterio.transform import from_bounds
+    x0, y0, x1, y1 = gpd.GeoSeries([sea], crs=4326).to_crs(3857).total_bounds
+    h = round(SAL_W * (y1 - y0) / (x1 - x0))
+    dst = np.full((h, SAL_W), np.nan, dtype="float32")
+    with rasterio.open(SAL) as ds:
+        reproject(rasterio.band(ds, 1), dst, dst_transform=from_bounds(x0, y0, x1, y1, SAL_W, h), dst_crs="EPSG:3857",
+                  resampling=Resampling.average, src_nodata=np.nan, dst_nodata=np.nan)
+    bad = ~np.isfinite(dst)
+    idx = ndimage.distance_transform_edt(bad, return_distances=False, return_indices=True)
+    dst = dst[tuple(idx)]
+    q = np.clip(np.round(dst * SAL_K), 1, 255).astype("uint8")
+    lon0, lat0, lon1, lat1 = gpd.GeoSeries(shapely.box(x0, y0, x1, y1), crs=3857).to_crs(4326).total_bounds
+    return {"w": SAL_W, "h": h, "box": [round(lon0, 4), round(lat0, 4), round(lon1, 4), round(lat1, 4)], "k": SAL_K,
+            "d": base64.b64encode(q.tobytes()).decode("ascii")}
+
+
 def main():
     sea = gpd.read_file(SUB).to_crs(3035).union_all().simplify(SIMPLIFY_M)
     parts = list(sea.geoms) if isinstance(sea, MultiPolygon) else [sea]
@@ -104,6 +132,7 @@ def main():
         "now": [xy for xy, p in now if not p.get("doubtful")],
         "doubt": [xy for xy, p in now if p.get("doubtful")],
         "then": [xy for xy, _ in centres(THEN)],
+        "sal": salinity(sea),
     }
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(data, f, separators=(",", ":"))

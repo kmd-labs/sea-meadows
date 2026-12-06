@@ -11,6 +11,8 @@
   [class.entry--lean-classic]="step() === 'look' && lean() === 'classic'"
   [class.entry--lean-midnight]="step() === 'look' && lean() === 'midnight'"
   [style.--split]="split() + '%'"
+  [style.--sal-paper]="salPaper"
+  [style.--sal-night]="salNight"
   role="dialog"
   aria-modal="true"
   [attr.aria-label]="dialogName()"
@@ -24,6 +26,22 @@
     </div>
     <i class="atlas__divider" aria-hidden="true"></i>
   </div>
+
+  <!-- A subtle note beside the map where the salinity is its ground: the scale, and what seagrass needs -->
+  @if (salShown()) {
+    <aside class="salnote" [attr.aria-label]="p.salNote.scale">
+      <span class="salnote__title">{{ p.salNote.scale }}</span>
+      <span class="salnote__bar" aria-hidden="true">
+        <i class="salnote__mark" [style.left.%]="(100 * salMark) / salMax"></i>
+      </span>
+      <span class="salnote__ticks" aria-hidden="true">
+        @for (v of salTicks; track v; let last = $last) {
+          <span [style.left.%]="(100 * v) / salMax">{{ v }}{{ last ? '+' : '' }}</span>
+        }
+      </span>
+      <span class="salnote__text">{{ p.salNote.text }}</span>
+    </aside>
+  }
 
   <!-- Step 1, the look: each half of the screen is one button -->
   <div class="halves" [inert]="step() !== 'look'">

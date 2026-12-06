@@ -575,15 +575,20 @@ export const PL: Dict = {
       then: 'rekordy sprzed 2000 r. (GBIF)',
       chara: 'ramienice (HOLAS 3)',
       cond: 'dno z warunkami dla łąk (model)',
-      fresh: 'za słodko dla trawy morskiej'
+      fresh: 'za słodko dla trawy morskiej',
+      sal: 'zasolenie powierzchni (HELCOM)'
     },
     mapLabels: {
       puck: 'Zatoka Pucka',
       north: 'za słodko dla trawy morskiej',
       seen: 'najdalej na północ: łąka przy Raumie, 61,0° N',
-      model: 'granica warunków wg modelu (> 6 PSU), ok. 60° N',
       laeso: 'Læsø',
       kaliningrad: 'obwód kaliningradzki'
+    },
+    salNote: {
+      scale: 'Zasolenie powierzchni (PSU)',
+      text: 'Trawa morska potrzebuje zasolenia powyżej ok. 6 PSU. Tło: średnie zasolenie powierzchni wody wg HELCOM.',
+      marker: '6'
     },
     choice: {
       more: 'Czytaj dalej',

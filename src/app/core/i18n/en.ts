@@ -575,15 +575,20 @@ export const EN: Dict = {
       then: 'records before 2000 (GBIF)',
       chara: 'charophytes (HOLAS 3)',
       cond: 'seabed with conditions for seagrass (model)',
-      fresh: 'too fresh for seagrass'
+      fresh: 'too fresh for seagrass',
+      sal: 'surface salinity (HELCOM)'
     },
     mapLabels: {
       puck: 'Puck Bay',
       north: 'too fresh for seagrass',
       seen: 'northernmost meadow: near Rauma, 61.0° N',
-      model: 'limit of the model’s conditions (> 6 PSU), about 60° N',
       laeso: 'Læsø',
       kaliningrad: 'Kaliningrad Oblast'
+    },
+    salNote: {
+      scale: 'Surface salinity (PSU)',
+      text: 'Seagrass needs a salinity above about 6 PSU. Ground: mean surface salinity of the water, HELCOM.',
+      marker: '6'
     },
     choice: {
       more: 'Read on',

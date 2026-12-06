@@ -1056,10 +1056,23 @@ $move: 0.8s cubic-bezier(0.22, 0.8, 0.24, 1);
       background: rgba(196, 150, 84, 0.3);
       border: 1px dashed rgba(160, 112, 40, 0.8);
     }
+
+    &--sal {
+      width: 26px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--sal-paper);
+      box-shadow: inset 0 0 0 1px rgba(64, 96, 136, 0.3);
+    }
   }
 }
 
 .entry--midnight .key__sw {
+  &--sal {
+    background: var(--sal-night);
+    box-shadow: inset 0 0 0 1px rgba(88, 196, 255, 0.35);
+  }
+
   &--now {
     background: rgb(217, 255, 240);
     box-shadow: 0 0 6px rgb(24, 245, 170);
@@ -1083,6 +1096,89 @@ $move: 0.8s cubic-bezier(0.22, 0.8, 0.24, 1);
   &--fresh {
     background: rgba(255, 186, 96, 0.14);
     border-color: rgba(255, 186, 96, 0.7);
+  }
+}
+
+// the scale beside the map where the salinity is its ground: small and quiet, in the corner the map leaves free
+.salnote {
+  position: absolute;
+  right: 28px;
+  bottom: 28px;
+  z-index: 3;
+  display: grid;
+  gap: 4px;
+  width: 210px;
+  font-size: font-size("xxs");
+  line-height: 1.4;
+  color: color("text-dim");
+  pointer-events: none;
+  animation: salnote-in 0.6s ease-out both;
+
+  &__title {
+    font-weight: font-weight("semibold");
+    letter-spacing: 0.04em;
+  }
+
+  &__bar {
+    position: relative;
+    display: block;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--sal-paper);
+    box-shadow: inset 0 0 0 1px rgba(64, 96, 136, 0.3);
+  }
+
+  // where the seagrass starts: a thin tick over the bar
+  &__mark {
+    position: absolute;
+    top: -3px;
+    bottom: -3px;
+    width: 2px;
+    margin-left: -1px;
+    border-radius: 1px;
+    background: #d37400;
+  }
+
+  &__ticks {
+    position: relative;
+    display: block;
+    height: 12px;
+    font-family: var(--font-family-mono);
+
+    span {
+      position: absolute;
+      top: 0;
+      transform: translateX(-50%);
+    }
+
+    span:first-child {
+      transform: none;
+    }
+
+    span:last-child {
+      transform: translateX(-100%);
+    }
+  }
+
+  &__text {
+    margin-top: 2px;
+  }
+}
+
+.entry--midnight .salnote {
+  &__bar {
+    background: var(--sal-night);
+    box-shadow: inset 0 0 0 1px rgba(88, 196, 255, 0.35);
+  }
+
+  &__mark {
+    background: #ffb347;
+  }
+}
+
+@keyframes salnote-in {
+  from {
+    opacity: 0;
   }
 }
 
@@ -2263,5 +2359,39 @@ $move: 0.8s cubic-bezier(0.22, 0.8, 0.24, 1);
   .atlas--ready .atlas__glow,
   .atlas--ready ~ .halves .half--midnight .half__name {
     animation: none;
+  }
+}
+
+// the scale beside the map: top left on upright tablets and phones (the corner the map leaves free); the legend row has it on a landscape phone
+@include respond-to("tablet") {
+  @media (orientation: portrait) {
+    .salnote {
+      top: 72px;
+      right: auto;
+      bottom: auto;
+      left: 16px;
+      width: 170px;
+    }
+  }
+}
+
+@include respond-to("mobile") {
+  .salnote {
+    top: 64px;
+    right: auto;
+    bottom: auto;
+    left: 12px;
+    width: 132px;
+  }
+
+  // only the scale: the sentence would run over the names on the map, and the card says the same
+  .salnote__text {
+    display: none;
+  }
+}
+
+@include respond-to("mobile-landscape") {
+  .salnote {
+    display: none;
   }
 }
