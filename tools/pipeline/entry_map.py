@@ -11,10 +11,12 @@ Karty wprowadzenia pokazują na tej mapie jeszcze trzy warstwy:
 * "fresh": Morze Botnickie, Kvarken i Zatoka Botnicka, gdzie model nie znajduje warunków dla łąk (woda za słodka),
 * "sal": średnie zasolenie powierzchni (HELCOM, predyktory 250 m) jako mała siatka w rzucie Web Mercator: bajty =
   PSU × 8 (0 = brak danych), base64; tło karty o tym, dlaczego łąk nie ma na północy.
+Ekran wyboru wyglądu ma jeszcze "coast": mocno uproszczone linie brzegowe otoczenia (Morze Północne, Skandynawia)
+z kontekstowej batymetrii EMODnet (context_fetch.py), bez brzegów Bałtyku (te rysuje zarys morza).
 
 Użycie:  py tools/pipeline/entry_map.py   (po baltic_model.py i holas_layers.py)
 Wynik:   src/assets/data/entry_map.json  {"sea", "fresh": [pierścienie], "now", "doubt", "then", "chara", "cond": [[lon, lat]],
-         "sal": {"w", "h", "box": [lon0, lat0, lon1, lat1], "k": 8, "d": base64}}
+         "sal": {"w", "h", "box": [lon0, lat0, lon1, lat1], "k": 8, "d": base64}, "coast": [linie [[lon, lat]]]}
 """
 import base64
 import json
@@ -38,6 +40,13 @@ POT = os.path.join(ROOT, "data", "work", "baltic", "potential_3035.tif")
 SAL = os.path.join(ROOT, "data", "raw", "helcom", "surface_salinity_mean", "salinity_surface_mean_resample_250m.tif")
 SAL_W = 420                      # szerokość siatki zasolenia (px); rysowana gładko, więc nie musi być gęsta
 SAL_K = 8                        # bajt = PSU × 8 (do ok. 31,9 PSU)
+CTX = os.path.join(ROOT, "data", "raw", "bathy", "emodnet_context.tif")
+COAST_BBOX = (-8.0, 49.5, 40.0, 72.5)   # wycinek otoczenia
+COAST_STEP = 5                          # co ile pikseli batymetrii (~5 km)
+COAST_SIMPLIFY_M = 5000
+COAST_MIN_ISLAND_KM2 = 600
+COAST_MIN_LINE_KM = 60
+COAST_OFF_SEA_M = 20000                 # brzegi bliżej Bałtyku pomijamy
 FRESH = ("Bothnian Sea", "The Quark", "Bothnian Bay")
 CELL = 5000
 CHARA_CELL = 10000
@@ -96,6 +105,30 @@ def cond_cells():
     return to_lonlat(T.c + (c + 0.5) * k * T.a, T.f + (r + 0.5) * k * T.e)
 
 
+def coast(sea):
+    """Linie brzegowe wokół Bałtyku (ląd = wysokość > 0 w batymetrii), uproszczone tak, by dało się tylko rozpoznać okolicę."""
+    from rasterio.features import shapes
+    from rasterio.windows import from_bounds as window_of
+    with rasterio.open(CTX) as ds:
+        win = window_of(*COAST_BBOX, ds.transform).round_offsets().round_lengths()
+        h, w = int(win.height) // COAST_STEP, int(win.width) // COAST_STEP
+        a = ds.read(1, window=win, out_shape=(h, w), resampling=Resampling.average)
+        T = ds.window_transform(win) * rasterio.Affine.scale(win.width / w, win.height / h)
+    land = (np.isfinite(a) & (a > 0)).astype("uint8")
+    polys = [shapely.geometry.shape(g) for g, v in shapes(land, mask=land == 1, transform=T)]
+    # zagęszczone w stopniach: długie proste (krawędzie wycinka) nie mogą po przeliczeniu odskoczyć od krawędzi
+    g = gpd.GeoSeries(shapely.segmentize(polys, 0.2), crs=4326).to_crs(3035)
+    g = g[g.area > COAST_MIN_ISLAND_KM2 * 1e6].simplify(COAST_SIMPLIFY_M)
+    lines = g.boundary.union_all()
+    # bez krawędzi wycinka (to nie brzegi) i bez brzegów Bałtyku
+    inner = gpd.GeoSeries([shapely.segmentize(shapely.box(*COAST_BBOX).buffer(-0.6), 0.5)], crs=4326).to_crs(3035).iloc[0]
+    baltic = gpd.GeoSeries([sea], crs=4326).to_crs(3035).buffer(COAST_OFF_SEA_M).iloc[0]
+    lines = shapely.line_merge(lines.intersection(inner).difference(baltic))
+    parts = [p for p in getattr(lines, "geoms", [lines]) if p.length > COAST_MIN_LINE_KM * 1000]
+    parts = gpd.GeoSeries(parts, crs=3035).to_crs(4326)
+    return [[[round(x, 2), round(y, 2)] for x, y in p.coords] for p in parts]
+
+
 def salinity(sea):
     """Zasolenie powierzchni na siatce Web Mercator pokrywającej zarys morza; braki przy brzegu uzupełnia najbliższa wartość
     (rysunek i tak jest przycięty do zarysu)."""
@@ -133,6 +166,7 @@ def main():
         "doubt": [xy for xy, p in now if p.get("doubtful")],
         "then": [xy for xy, _ in centres(THEN)],
         "sal": salinity(sea),
+        "coast": coast(sea),
     }
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(data, f, separators=(",", ":"))

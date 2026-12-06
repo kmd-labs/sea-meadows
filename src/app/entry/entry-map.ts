@@ -13,6 +13,8 @@ export interface EntryMapData {
   then: [number, number][];
   chara: [number, number][];
   cond: [number, number][];
+  /** Rough coastlines around the Baltic (North Sea, Scandinavia), as open lines: only to say where we are. */
+  coast?: [number, number][][];
   /** Mean surface salinity (HELCOM) on a small Web Mercator grid: bytes = PSU × k, 0 = none, base64. */
   sal?: { w: number; h: number; box: [number, number, number, number]; k: number; d: string };
 }
@@ -32,6 +34,8 @@ export interface Scene {
   chara: number;
   cond: number;
   fresh: number;
+  /** The faint coastlines around the Baltic (1 shows them): on the choice of look. */
+  coast?: number;
   /** The sea's surface salinity as the ground of the map (1 shows it). */
   sal?: number;
   /** A ring around one place, with its name, e.g. Puck Bay. */
@@ -98,6 +102,8 @@ const PAPER = {
   doubt: 'rgba(0, 150, 118, 0.3)',
   chara: '106, 76, 226',
   cond: '0, 150, 118',
+  around: '64, 96, 136',
+  aroundAlpha: 0.34,
   fresh: 'rgba(196, 150, 84, 0.2)',
   freshLine: 'rgba(160, 112, 40, 0.55)',
   ink: '#1f2a3a',
@@ -117,6 +123,8 @@ const NIGHT = {
   chara: '228, 216, 255',
   charaGlow: '150, 110, 255',
   cond: '24, 245, 170',
+  around: '88, 196, 255',
+  aroundAlpha: 0.34,
   fresh: 'rgba(255, 186, 96, 0.09)',
   freshLine: 'rgba(255, 186, 96, 0.5)',
   ink: '#e8f1ff',
@@ -127,6 +135,7 @@ const NIGHT = {
 export class EntryMap {
   private readonly sea: Float64Array[];
   private readonly fresh: Float64Array[];
+  private readonly coast: Float64Array[];
   private readonly now: Float64Array;
   private readonly doubt: Float64Array;
   private readonly then: Float64Array;
@@ -141,6 +150,7 @@ export class EntryMap {
   ) {
     this.sea = d.sea.map(flat);
     this.fresh = (d.fresh ?? []).map(flat);
+    this.coast = (d.coast ?? []).map(flat);
     this.now = flat(d.now);
     this.doubt = flat(d.doubt);
     this.then = flat(d.then);
@@ -266,6 +276,27 @@ export class EntryMap {
     return [mercX(lng) * f.k + f.ox, mercY(lat) * f.k + f.oy];
   }
 
+  /** The coasts around: thin lines that fade away from the Baltic, so they place it without competing with it. */
+  private around(x: CanvasRenderingContext2D, f: Fit, c: typeof PAPER | typeof NIGHT, a: number) {
+    if (!a || !this.coast.length) return;
+    const [x0, y0, x1, y1] = this.box;
+    const cx = ((x0 + x1) / 2) * f.k + f.ox;
+    const cy = ((y0 + y1) / 2) * f.k + f.oy;
+    const size = Math.max(x1 - x0, y1 - y0) * f.k;
+    const fade = x.createRadialGradient(cx, cy, size * 0.35, cx, cy, size * 1.15);
+    fade.addColorStop(0, `rgba(${c.around}, ${c.aroundAlpha * a})`);
+    fade.addColorStop(1, `rgba(${c.around}, 0)`);
+    x.strokeStyle = fade;
+    x.lineWidth = 0.8;
+    x.lineJoin = 'round';
+    x.beginPath();
+    for (const l of this.coast) {
+      x.moveTo(l[0] * f.k + f.ox, l[1] * f.k + f.oy);
+      for (let i = 2; i < l.length; i += 2) x.lineTo(l[i] * f.k + f.ox, l[i + 1] * f.k + f.oy);
+    }
+    x.stroke();
+  }
+
   /** The fresh north: a tint with a dashed edge. */
   private freshArea(x: CanvasRenderingContext2D, f: Fit, fill: string, line: string, a: number) {
     if (!a || !this.fresh.length) return;
@@ -325,6 +356,7 @@ export class EntryMap {
 
   private paper(x: CanvasRenderingContext2D, f: Fit, r: number, s: Scene) {
     const sea = this.path(this.sea, f);
+    this.around(x, f, PAPER, s.coast ?? 0);
     x.fillStyle = PAPER.sea;
     x.fill(sea, 'evenodd');
     this.ground(x, f, sea, 'paper', s.sal ?? 0);
@@ -358,6 +390,7 @@ export class EntryMap {
 
   private night(x: CanvasRenderingContext2D, g: CanvasRenderingContext2D, f: Fit, r: number, s: Scene) {
     const sea = this.path(this.sea, f);
+    this.around(x, f, NIGHT, s.coast ?? 0);
     x.fillStyle = NIGHT.sea;
     x.fill(sea, 'evenodd');
     this.ground(x, f, sea, 'night', s.sal ?? 0);

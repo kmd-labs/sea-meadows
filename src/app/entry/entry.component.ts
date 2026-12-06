@@ -97,6 +97,9 @@ const SCENES: Record<PrimerSlide['id'], (t: Dict['primer']) => Scene> = {
   map: () => SCENE_ALL
 };
 
+/** Behind the two choices: the whole map, with the coasts around it faintly, to say where we are. */
+const SCENE_CHOICE: Scene = { ...SCENE_ALL, coast: 1 };
+
 /** The legend's order. */
 const KEYS = ['now', 'then', 'chara', 'cond', 'fresh', 'sal'] as const;
 
@@ -199,7 +202,7 @@ export class EntryComponent {
 
   /** The map beside the card: everything on the two choices, the card's own scene on the introduction. */
   readonly scene = computed<Scene>(() => {
-    if (this.step() !== 'intro') return SCENE_ALL;
+    if (this.step() !== 'intro') return SCENE_CHOICE;
     const p = this.i18n.t().primer;
     const s = p.slides[this.index()];
     return s ? SCENES[s.id](p) : SCENE_ALL;
