@@ -423,15 +423,6 @@ export const OBS_EN: ObsDict = {
       holas2: { label: 'HOLAS II squares', note: '{n} of them also in HOLAS 3' },
       s2: { label: 'Sentinel-2 sites', note: 'one analysis a year, {a}–{b}' }
     },
-    modulesTitle: 'Modules',
-    modules: {
-      explorer: { title: 'Distribution explorer', text: 'Any two sources side by side, with what each one can say.', status: 'ready', state: 'ready' },
-      change: { title: 'Change over time', text: 'Yearly Sentinel-2 analyses of ten sites; the full module comes next.', status: 'in part', state: 'partial' },
-      potential: { title: 'Habitat potential', text: 'Where conditions allow seagrass and other rooted plants.', status: 'in part', state: 'partial' },
-      carbon: { title: 'Blue carbon', text: 'Carbon and nutrient burial estimates for the sites.', status: 'in part', state: 'partial' },
-      data: { title: 'Open data', text: 'Every dataset with its metadata, licence and downloads.', status: 'ready', state: 'ready' }
-    },
-    open: 'Open',
     legend: { holas3: 'HOLAS 3 square (2016–2021)' },
     mapHint: 'Click the map for all evidence at a place.',
     limitsTitle: 'Coverage and limits',

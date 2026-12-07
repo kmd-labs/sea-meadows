@@ -45,6 +45,27 @@ export interface Scene {
   /** Lines across a stretch of sea, each with a name: the northernmost meadow (a line of latitude) and the
    * easternmost one in the Gulf of Finland (a meridian). */
   limits?: Limit[];
+  /** Zooms the map to this box (west, south, east, north, in degrees) inside the map's place on the screen; the edges
+   * fade, so the zoom reads as a closer look rather than a crop. */
+  focus?: [number, number, number, number];
+  /** HELCOM sub-basins by status: the named ones (e.g. chlorophyll in good status) tinted, the rest hatched. */
+  status?: { good: string[] };
+  /** Numbered pins, e.g. the restoration projects of the card's list. */
+  pins?: { at: [number, number]; n: string }[];
+  /** A figure drawn in the map's place and in its look, instead of the map: grids of the map's squares. */
+  viz?: Viz;
+}
+
+/** Grids of squares, the map's own unit, side by side: each lights `cells` squares (and `half` more, faintly, for a
+ * range), out of `total` when given. Tone: `then` (the past, as the records before 2000) or `now` (as today's meadows). */
+export interface Viz {
+  items: { label: string; cells: number; half?: number; total?: number; cols: number; tone: 'then' | 'now' }[];
+  note: string;
+}
+
+/** HELCOM sub-basins (assets/data/baltic/subbasins.geojson), by name. */
+export interface SubbasinShapes {
+  features: { properties: { name: string }; geometry: { type: string; coordinates: any } }[];
 }
 
 /** A line of latitude (lat, from and to as longitudes) or a meridian (lon, from and to as latitudes). The name sits
@@ -131,7 +152,11 @@ const PAPER = {
   freshLine: 'rgba(160, 112, 40, 0.55)',
   ink: '#1f2a3a',
   halo: 'rgba(245, 247, 251, 0.92)',
-  ring: '#d37400'
+  ring: '#d37400',
+  // a figure's squares that are not lit, and the hatching of sub-basins not in good status
+  cell: 'rgba(64, 96, 136, 0.16)',
+  hatch: 'rgba(64, 96, 136, 0.32)',
+  border: 'rgba(64, 96, 136, 0.42)'
 };
 
 const NIGHT = {
@@ -150,7 +175,10 @@ const NIGHT = {
   freshLine: 'rgba(255, 186, 96, 0.5)',
   ink: '#e8f1ff',
   halo: 'rgba(8, 18, 31, 0.9)',
-  ring: '#ffb347'
+  ring: '#ffb347',
+  cell: 'rgba(88, 196, 255, 0.14)',
+  hatch: 'rgba(88, 196, 255, 0.3)',
+  border: 'rgba(88, 196, 255, 0.4)'
 };
 
 export class EntryMap {
@@ -164,6 +192,7 @@ export class EntryMap {
   private readonly cond: Float64Array;
   private readonly box: [number, number, number, number];
   private readonly sal: { paper: HTMLCanvasElement; box: [number, number, number, number] } | null;
+  private subbasins: { name: string; rings: Float64Array[] }[] = [];
 
   constructor(
     d: EntryMapData,
@@ -187,6 +216,14 @@ export class EntryMap {
       }
     this.box = b;
     this.sal = d.sal ? this.salinity(d.sal) : null;
+  }
+
+  /** HELCOM sub-basins, for the scenes that colour them by status (loaded separately; optional). */
+  setSubbasins(fc: SubbasinShapes) {
+    this.subbasins = fc.features.map(ft => {
+      const polys: [number, number][][][] = ft.geometry.type === 'Polygon' ? [ft.geometry.coordinates] : ft.geometry.coordinates;
+      return { name: ft.properties.name, rings: polys.flatMap(p => p.map(flat)) };
+    });
   }
 
   /** The salinity grid painted once in the Atlas colours (the map only scales it; Midnight does not show it). */
@@ -242,11 +279,190 @@ export class EntryMap {
 
   /** Paper and night, both for a screen of w × h CSS px with the map inside the insets. */
   draw(paper: HTMLCanvasElement, night: HTMLCanvasElement, glow: HTMLCanvasElement, w: number, h: number, inset: Insets, scene = SCENE_ALL) {
-    const f = this.fit(w, h, inset);
-    // dots grow with the map, within limits
-    const r = Math.min(2.6, Math.max(1.1, f.k / 7000));
-    this.paper(this.ctx(paper, w, h), f, r, scene);
-    this.night(this.ctx(night, w, h), this.ctx(glow, w, h), f, r, scene);
+    const whole = this.fit(w, h, inset);
+    const [bx0, by0, bx1, by1] = this.box;
+    // the map's place on the screen: where the whole Baltic sits; a zoom or a figure fills the same place
+    const place = { x: bx0 * whole.k + whole.ox, y: by0 * whole.k + whole.oy, w: (bx1 - bx0) * whole.k, h: (by1 - by0) * whole.k };
+    const px = this.ctx(paper, w, h);
+    const nx = this.ctx(night, w, h);
+    const gx = this.ctx(glow, w, h);
+    if (scene.viz) {
+      this.figure(px, null, place, scene.viz, PAPER);
+      this.figure(nx, gx, place, scene.viz, NIGHT);
+      return;
+    }
+    const f = scene.focus ? this.fitBox(place, scene.focus) : whole;
+    // dots grow with the map, within limits (larger in a closer look, where a square is several pixels wide)
+    const r = Math.min(scene.focus ? 4.6 : 2.6, Math.max(1.1, f.k / 7000));
+    this.paper(px, f, r, scene);
+    this.night(nx, gx, f, r, scene);
+    if (scene.focus) for (const x of [px, nx, gx]) this.fade(x, place);
+  }
+
+  /** A box of degrees fitted into the map's place, centred. */
+  private fitBox(place: { x: number; y: number; w: number; h: number }, [w, so, e, n]: [number, number, number, number]): Fit {
+    const x0 = mercX(w);
+    const x1 = mercX(e);
+    const y0 = mercY(n);
+    const y1 = mercY(so);
+    const k = Math.min(place.w / (x1 - x0), place.h / (y1 - y0));
+    return { k, ox: place.x + (place.w - (x1 - x0) * k) / 2 - x0 * k, oy: place.y + (place.h - (y1 - y0) * k) / 2 - y0 * k };
+  }
+
+  /** The edges of a closer look fade out, from the map's place outwards. */
+  private fade(x: CanvasRenderingContext2D, p: { x: number; y: number; w: number; h: number }) {
+    const m = Math.min(p.w, p.h) * 0.12;
+    x.save();
+    x.globalCompositeOperation = 'destination-in';
+    const hz = x.createLinearGradient(p.x - m, 0, p.x + p.w + m, 0);
+    const span = p.w + 2 * m;
+    hz.addColorStop(0, 'rgba(0,0,0,0)');
+    hz.addColorStop((2 * m) / span, 'rgba(0,0,0,1)');
+    hz.addColorStop(1 - (2 * m) / span, 'rgba(0,0,0,1)');
+    hz.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = hz;
+    x.fillRect(0, 0, x.canvas.width, x.canvas.height);
+    const vt = x.createLinearGradient(0, p.y - m, 0, p.y + p.h + m);
+    const vspan = p.h + 2 * m;
+    vt.addColorStop(0, 'rgba(0,0,0,0)');
+    vt.addColorStop((2 * m) / vspan, 'rgba(0,0,0,1)');
+    vt.addColorStop(1 - (2 * m) / vspan, 'rgba(0,0,0,1)');
+    vt.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = vt;
+    x.fillRect(0, 0, x.canvas.width, x.canvas.height);
+    x.restore();
+  }
+
+  /**
+   * Grids of squares in the map's place: each item a block of the map's squares, lit in its tone, with its label above
+   * and the unit under all. Side by side where the place is wide, one above the other where it is tall.
+   */
+  private figure(
+    x: CanvasRenderingContext2D,
+    g: CanvasRenderingContext2D | null,
+    p: { x: number; y: number; w: number; h: number },
+    viz: Viz,
+    c: typeof PAPER | typeof NIGHT
+  ) {
+    const items = viz.items;
+    const rows = items.map(it => Math.ceil((it.total ?? it.cells + (it.half ?? 0)) / it.cols));
+    const side = p.w >= p.h * 1.05;
+    const gapItems = 36;
+    const narrow = p.w < 520;
+    const labelH = narrow ? 60 : 34;
+    // the size of one square: the largest that lets every block, its label and the unit line fit in most of the place
+    const n = items.length;
+    const W = p.w * 0.88;
+    const H = p.h * 0.86 - 32;
+    const sumCols = items.reduce((a, it) => a + it.cols, 0);
+    const sumRows = rows.reduce((a, r) => a + r, 0);
+    let cell = side
+      ? Math.min((W - gapItems * (n - 1)) / sumCols, (H - labelH) / Math.max(...rows))
+      : Math.min(W / Math.max(...items.map(it => it.cols)), (H - gapItems * (n - 1) - n * labelH) / sumRows);
+    cell = Math.max(3, Math.min(cell, 22));
+    const gap = Math.max(1, cell * 0.18);
+    const sq = cell - gap;
+    const blockW = (it: Viz['items'][number]) => it.cols * cell;
+    const blockH = (i: number) => rows[i] * cell + labelH;
+    const totalW = side ? items.reduce((a, it) => a + blockW(it), 0) + gapItems * (items.length - 1) : Math.max(...items.map(blockW));
+    const totalH = side ? Math.max(...items.map((_, i) => blockH(i))) : items.reduce((a, _, i) => a + blockH(i), 0) + gapItems * (items.length - 1);
+    let ox = p.x + (p.w - totalW) / 2;
+    let oy = p.y + (p.h - totalH - 24) / 2;
+    const night = c === NIGHT;
+    x.font = `500 ${narrow ? 12 : 13}px ${this.font}`;
+    x.textBaseline = 'alphabetic';
+    items.forEach((it, i) => {
+      const bx = ox;
+      const by = oy + labelH;
+      x.textAlign = 'left';
+      x.fillStyle = c.ink;
+      // the label, wrapped to the block's width (at most two lines), its last line just above the squares
+      // one above the other, the label may use the figure's whole width, centred over its block
+      const wrapW = side ? blockW(it) : W;
+      const lines: string[] = [];
+      for (const word of it.label.split(' ')) {
+        const last = lines[lines.length - 1];
+        if (last !== undefined && x.measureText(last + ' ' + word).width <= wrapW) lines[lines.length - 1] = last + ' ' + word;
+        else lines.push(word);
+      }
+      const shown = lines.length > 3 ? [...lines.slice(0, 2), lines.slice(2).join(' ')] : lines;
+      x.textAlign = side ? 'left' : 'center';
+      const tx = side ? bx : bx + blockW(it) / 2;
+      shown.forEach((ln, li) => x.fillText(ln, tx, oy + labelH - 12 - (shown.length - 1 - li) * 15, wrapW));
+      const rgb = it.tone === 'then' ? c.then : c.now;
+      const n = it.total ?? it.cells + (it.half ?? 0);
+      for (let k = 0; k < n; k++) {
+        const cx = bx + (k % it.cols) * cell;
+        const cy = by + Math.floor(k / it.cols) * cell;
+        const lit = k < it.cells;
+        const faint = !lit && k < it.cells + (it.half ?? 0);
+        x.fillStyle = lit ? `rgba(${rgb}, ${night ? 0.95 : 0.9})` : faint ? `rgba(${rgb}, 0.4)` : c.cell;
+        x.fillRect(cx, cy, sq, sq);
+        if (g && (lit || faint)) {
+          const glowRgb = it.tone === 'then' ? NIGHT.thenGlow : NIGHT.nowGlow;
+          g.globalCompositeOperation = 'lighter';
+          g.shadowColor = `rgba(${glowRgb}, ${lit ? 0.9 : 0.4})`;
+          g.shadowBlur = Math.max(4, sq * 0.8);
+          g.fillStyle = `rgba(${glowRgb}, ${lit ? 0.85 : 0.35})`;
+          g.fillRect(cx, cy, sq, sq);
+        }
+      }
+      // a block with only a square or two lit: a ring shows where they are
+      if (it.cells + (it.half ?? 0) <= 3) {
+        const span = (it.cells + (it.half ?? 0)) * cell - gap;
+        x.strokeStyle = c.ring;
+        x.lineWidth = 1.5;
+        x.beginPath();
+        x.arc(bx + span / 2, by + sq / 2, Math.max(9, span * 0.9), 0, Math.PI * 2);
+        x.stroke();
+      }
+      if (side) ox += blockW(it) + gapItems;
+      else oy += blockH(i) + gapItems;
+    });
+    if (g) {
+      g.shadowBlur = 0;
+      g.shadowColor = 'transparent';
+      g.globalCompositeOperation = 'source-over';
+    }
+    // the unit, under the blocks
+    x.font = `400 12px ${this.font}`;
+    x.textAlign = 'center';
+    x.fillStyle = night ? 'rgba(232, 241, 255, 0.7)' : 'rgba(31, 42, 58, 0.66)';
+    x.fillText(viz.note, p.x + p.w / 2, (side ? oy + totalH : oy - gapItems) + 22);
+  }
+
+  /** HELCOM sub-basins by status, inside the sea: the good ones tinted in the meadows' colour, the others hatched. */
+  private statusAreas(x: CanvasRenderingContext2D, f: Fit, sea: Path2D, st: { good: string[] }, c: typeof PAPER | typeof NIGHT) {
+    if (!this.subbasins.length) return;
+    const good = new Set(st.good);
+    x.save();
+    x.clip(sea, 'evenodd');
+    // the hatching, once over the not-good sub-basins
+    const pat = document.createElement('canvas');
+    pat.width = pat.height = 7;
+    const pc = pat.getContext('2d')!;
+    pc.strokeStyle = c.hatch;
+    pc.lineWidth = 1;
+    pc.beginPath();
+    pc.moveTo(0, 7);
+    pc.lineTo(7, 0);
+    pc.stroke();
+    const hatch = x.createPattern(pat, 'repeat')!;
+    for (const sb of this.subbasins) {
+      const p = this.path(sb.rings, f);
+      if (good.has(sb.name)) {
+        // the meadows' colour of each look: green ink on paper, the neon glow at night
+        x.fillStyle = c === NIGHT ? `rgba(${NIGHT.nowGlow}, 0.26)` : `rgba(${PAPER.now}, 0.3)`;
+        x.fill(p, 'evenodd');
+      } else {
+        x.fillStyle = hatch;
+        x.fill(p, 'evenodd');
+      }
+      x.strokeStyle = c.border;
+      x.lineWidth = 0.7;
+      x.stroke(p);
+    }
+    x.restore();
   }
 
   private fit(w: number, h: number, inset: Insets): Fit {
@@ -377,6 +593,23 @@ export class EntryMap {
       const [px, py] = this.at(f, lb.at);
       write(lb.text, px, py, 'center');
     }
+    // numbered pins: a small disc in the ring's colour, its number in the ground's colour
+    for (const pin of scene.pins ?? []) {
+      const [px, py] = this.at(f, pin.at);
+      const rr = pin.n.length > 1 ? 10 : 8.5;
+      x.beginPath();
+      x.arc(px, py, rr, 0, Math.PI * 2);
+      x.fillStyle = c.ring;
+      x.fill();
+      x.lineWidth = 2;
+      x.strokeStyle = c.halo;
+      x.stroke();
+      x.font = `700 ${pin.n.length > 2 ? 9 : 10.5}px ${this.font}`;
+      x.textAlign = 'center';
+      x.fillStyle = c === NIGHT ? '#08121f' : '#ffffff';
+      x.fillText(pin.n, px, py + 0.5);
+      x.font = `600 12px ${this.font}`;
+    }
   }
 
   private paper(x: CanvasRenderingContext2D, f: Fit, r: number, s: Scene) {
@@ -390,6 +623,7 @@ export class EntryMap {
     x.lineJoin = 'round';
     x.stroke(sea);
     this.freshArea(x, f, PAPER.fresh, PAPER.freshLine, s.fresh);
+    if (s.status) this.statusAreas(x, f, sea, s.status, PAPER);
     if (s.cond) {
       x.fillStyle = `rgba(${PAPER.cond}, ${0.22 * s.cond})`;
       this.dots(x, this.cond, f, r * 1.6);
@@ -423,6 +657,7 @@ export class EntryMap {
     x.stroke(sea);
     // Midnight keeps its earlier colours: where Atlas shows the salinity ground, the fresh north has its amber tint
     this.freshArea(x, f, NIGHT.fresh, NIGHT.freshLine, Math.max(s.fresh, s.sal ?? 0));
+    if (s.status) this.statusAreas(x, f, sea, s.status, NIGHT);
     if (s.cond) {
       x.fillStyle = `rgba(${NIGHT.cond}, ${0.16 * s.cond})`;
       this.dots(x, this.cond, f, r * 1.6);

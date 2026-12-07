@@ -76,6 +76,20 @@ const EASTMOST = 26.61;
 /** The too fresh eastern Gulf of Finland: under 4.5 PSU at the surface east of about 27° E, under 2 towards the Neva. */
 const GULF_EAST: [number, number] = [28.4, 60.02];
 
+/** The places named on the card about restoration, numbered as its list: Geltinger Bucht (GEOMAR's first planting),
+ * Greifswald Bay (IOW), Horsens Fjord (SDU), Hakefjorden near Gothenburg (ZORRO), Nåttarö, Lauttasaari (Helsinki),
+ * Prangli and Puck Bay (two projects). Project 4 plants at many Danish sites, so it has no pin. */
+const RESTORE_PINS: { at: [number, number]; n: string }[] = [
+  { at: [9.93, 54.76], n: '1' },
+  { at: [13.45, 54.22], n: '2' },
+  { at: [10.05, 55.85], n: '3' },
+  { at: [11.75, 57.87], n: '5' },
+  { at: [18.1, 58.86], n: '6' },
+  { at: [24.87, 60.15], n: '7' },
+  { at: [24.99, 59.62], n: '8' },
+  { at: [18.55, 54.72], n: '9·10' }
+];
+
 /** What the map shows beside each card: the layers that stand out (1), stay faintly in the back (0.25) or are left out. */
 const SCENES: Record<PrimerSlide['id'], (t: Dict['primer']) => Scene> = {
   cover: () => SCENE_ALL,
@@ -98,17 +112,48 @@ const SCENES: Record<PrimerSlide['id'], (t: Dict['primer']) => Scene> = {
       { lon: EASTMOST, from: 59.38, to: 60.42, text: t.mapLabels.east, kind: 'seen', above: false }
     ]
   }),
-  why: () => ({ now: 1, then: 0, chara: 0, cond: 0, fresh: 0 }),
-  loss: () => SCENE_ALL,
-  pressures: () => ({ now: 1, then: 0.25, chara: 0, cond: 0, fresh: 0 }),
-  recovery: t => ({ now: 1, then: 0, chara: 0, cond: 0, fresh: 0, ring: { at: PUCK, label: t.mapLabels.puck } }),
-  // who restores meadows: today's meadows, with the seabed that has the conditions for them
-  restore: () => ({ now: 1, then: 0, chara: 0, cond: 1, fresh: 0 }),
+  // the second half of the story: each card its own picture, in the map's squares and colours
+  // why they matter: the share of the ocean floor against the share of the carbon buried (the card's figures)
+  why: t => ({
+    now: 0,
+    then: 0,
+    chara: 0,
+    cond: 0,
+    fresh: 0,
+    viz: {
+      items: [
+        { label: t.viz.floor, cells: 1, half: 1, total: 1000, cols: 40, tone: 'now' },
+        { label: t.viz.carbon, cells: 100, total: 1000, cols: 40, tone: 'now' }
+      ],
+      note: t.viz.shareNote
+    }
+  }),
+  // the losses in Denmark: the past range against the possible range today, in HELCOM's 5 km squares (25 km² each)
+  loss: t => ({
+    now: 0,
+    then: 0,
+    chara: 0,
+    cond: 0,
+    fresh: 0,
+    viz: {
+      items: [
+        { label: t.viz.past, cells: Math.round(7000 / 25), cols: 20, tone: 'then' },
+        { label: t.viz.today, cells: Math.round(2200 / 25), cols: 20, tone: 'now' }
+      ],
+      note: t.viz.areaNote
+    }
+  }),
+  // light: chlorophyll in good status only in the Kattegat and Kiel Bay (HELCOM, as the card says)
+  pressures: () => ({ now: 0.25, then: 0, chara: 0, cond: 0, fresh: 0, status: { good: ['Kattegat', 'Kiel Bay'] } }),
+  recovery: t => ({ now: 1, then: 0, chara: 0, cond: 0, fresh: 0, focus: [13.8, 53.85, 22.4, 56.4], ring: { at: PUCK, label: t.mapLabels.puck } }),
+  // who restores meadows: the places the card names, numbered as its list (no. 4 plants all around Denmark: no pin)
+  restore: () => ({ now: 0.25, then: 0, chara: 0, cond: 0, fresh: 0, focus: [8.4, 53.75, 26.6, 61.2], pins: RESTORE_PINS }),
   choice: () => SCENE_ALL,
-  curio1: t => ({ now: 1, then: 0, chara: 0, cond: 0, fresh: 0, ring: { at: LAESO, label: t.mapLabels.laeso } }),
+  curio1: t => ({ now: 1, then: 0, chara: 0, cond: 0, fresh: 0, focus: [8.6, 55.3, 13.3, 58.2], ring: { at: LAESO, label: t.mapLabels.laeso } }),
   curio2: () => ({ now: 1, then: 0, chara: 0, cond: 0, fresh: 0 }),
-  curio3: () => ({ now: 1, then: 0, chara: 0, cond: 0, fresh: 0 }),
-  curio4: t => ({ now: 1, then: 0, chara: 0, cond: 0, fresh: 0, ring: { at: KALININGRAD, label: t.mapLabels.kaliningrad } }),
+  // the pipefish: the meadows of the Danish straits and the western Baltic, closer
+  curio3: () => ({ now: 1, then: 0, chara: 0, cond: 0, fresh: 0, focus: [8.6, 53.9, 14.2, 57.2] }),
+  curio4: t => ({ now: 1, then: 0, chara: 0, cond: 0, fresh: 0, focus: [18.4, 54.15, 22.6, 55.75], ring: { at: KALININGRAD, label: t.mapLabels.kaliningrad } }),
   map: () => SCENE_ALL
 };
 
@@ -175,7 +220,7 @@ export class EntryComponent {
   /** The scale and note beside the map, on the cards whose scene has the salinity ground (Atlas only: Midnight keeps
    * its earlier colours, with the fresh north tinted instead). */
   readonly salShown = computed(() => this.step() === 'intro' && !this.look.midnight() && (this.scene().sal ?? 0) >= 1);
-  readonly viewKeys = ['history', 'observatory', 'baltic', 'sites', 'numbers', 'data'] as const;
+  readonly viewKeys = ['observatory', 'history', 'baltic', 'sites', 'numbers', 'data'] as const;
 
   /** Names of the views as the view switcher has them. */
   viewLabel(v: (typeof this.viewKeys)[number]) {
@@ -270,7 +315,12 @@ export class EntryComponent {
     const names = this.i18n.t().primer.legend;
     // in Midnight the salinity ground is drawn as the tinted fresh north (entry-map.ts), and the legend says so
     const s = this.look.midnight() ? { ...scene, fresh: Math.max(scene.fresh, scene.sal ?? 0), sal: 0 } : scene;
-    return KEYS.filter(k => (s[k] ?? 0) >= 1).map(k => ({ key: k, label: names[k] }));
+    // a figure in the map's place carries its own labels
+    if (scene.viz) return [];
+    const keys: { key: string; label: string }[] = KEYS.filter(k => (s[k] ?? 0) >= 1).map(k => ({ key: k, label: names[k] }));
+    if (scene.status) keys.push({ key: 'good', label: names.good }, { key: 'notGood', label: names.notGood });
+    if (scene.pins) keys.push({ key: 'pin', label: names.pin });
+    return keys;
   }
 
   /** The legend under the cards: the scene on screen. */
@@ -371,6 +421,14 @@ export class EntryComponent {
         if (!map) {
           map = new EntryMap(d, this.theme.getFontFamily());
           draw();
+          // the sub-basins, for the card that colours them by status (the map works without them)
+          fetch(assetUrl('assets/data/baltic/subbasins.geojson'))
+            .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+            .then(fc => {
+              map?.setSubbasins(fc);
+              if (untracked(this.scene).status) draw();
+            })
+            .catch(() => undefined);
           resize.observe(this.stage().nativeElement);
           return;
         }

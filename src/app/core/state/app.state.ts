@@ -21,8 +21,8 @@ export type BalticLayer =
 /** Single source of truth for what the map shows. */
 @Injectable({ providedIn: 'root' })
 export class AppState {
-  /** Comparing data sources (the multi-source explorer) is the first view after the entry. */
-  readonly view = signal<View>('history');
+  /** The Observatory is the first view after the entry. */
+  readonly view = signal<View>('observatory');
   readonly site = signal<SiteId>('puck');
   readonly year = signal<number>(2025);
   /** The yearly analyses open on the change from the year before (the user's choice). */

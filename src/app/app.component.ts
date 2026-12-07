@@ -181,8 +181,8 @@ export class AppComponent implements AfterViewInit {
   readonly viewOptions = computed<DropdownOption<View | 'intro' | 'guide'>[]>(() => {
     const t = this.i18n.t();
     return [
-      { value: 'history', label: t.obs.views.explorer, icon: Columns2 },
       { value: 'observatory', label: t.obs.views.observatory, icon: Telescope },
+      { value: 'history', label: t.obs.views.explorer, icon: Columns2 },
       { value: 'baltic', label: t.views.baltic, icon: MapIcon },
       { value: 'sites', label: t.views.sites, icon: Satellite },
       { value: 'numbers', label: t.views.numbers, icon: ChartColumnBig },

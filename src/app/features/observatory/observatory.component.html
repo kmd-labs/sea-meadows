@@ -26,23 +26,9 @@
 
 @if (open() || !bp.mobile()) {
 
-  <nav class="mods" [attr.aria-label]="ob.modulesTitle">
-    @for (m of modules; track m) {
-      @let md = ob.modules[m];
-      <button type="button" class="mod" (click)="go(m)">
-        <span class="mod__top">
-          <span class="mod__title">{{ md.title }}</span>
-          <span class="mod__status" [attr.data-s]="md.state">{{ md.status }}</span>
-        </span>
-        <span class="mod__text">{{ md.text }}</span>
-        <span class="mod__go">{{ ob.open }} <lucide-icon [img]="icons.go" [size]="12" aria-hidden="true"></lucide-icon></span>
-      </button>
-    }
-  </nav>
-
   <div class="foot">
     <ul class="legend">
-      <li><i class="mk mk--square" [style.--c]="colors.holas3"></i>{{ ob.legend.holas3 }}</li>
+      <li><i class="mk mk--square" [style.--c]="meadow()"></i>{{ ob.legend.holas3 }}</li>
       <li class="dim">{{ ob.mapHint }}</li>
     </ul>
     <details class="limits">

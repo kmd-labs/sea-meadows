@@ -719,8 +719,8 @@ export const PL: Dict = {
       }
     ],
     viewNotes: {
-      observatory: 'przegląd: kwadraty HOLAS 3 na jednej mapie, z liczbami, modułami i tym, co dane mogą, a czego nie mogą powiedzieć.',
-      history: 'początek: dowolne dwa zbiory danych obok siebie z suwakiem między nimi, od zapisów sprzed 2000 r. wobec HOLAS 3 po mapy siedlisk EMODnet.',
+      observatory: 'początek: kwadraty HOLAS 3 na jednej mapie, z najważniejszymi liczbami i tym, co dane mogą, a czego nie mogą powiedzieć.',
+      history: 'dowolne dwa zbiory danych obok siebie z suwakiem między nimi, od zapisów sprzed 2000 r. wobec HOLAS 3 po mapy siedlisk EMODnet.',
       baltic: 'gdzie dno ma warunki dla łąk morskich i ramienic według definicji HELCOM.',
       sites: 'dziesięć ramek 20×20 km, w których co roku liczymy roślinność dna ze zdjęć Sentinel-2.',
       numbers: 'wzrost łąk, węgiel, azot i fosfor zakopane w dnie, weryfikacja i scenariusz czystej wody.',
@@ -732,7 +732,18 @@ export const PL: Dict = {
       chara: 'ramienice (HOLAS 3)',
       cond: 'dno z warunkami dla łąk (model)',
       fresh: 'za słodko dla trawy morskiej',
-      sal: 'zasolenie powierzchni (HELCOM)'
+      sal: 'zasolenie powierzchni (HELCOM)',
+      good: 'chlorofil w dobrym stanie (HELCOM, 2016–2021)',
+      notGood: 'stan niedobry',
+      pin: 'miejsce projektu, numer jak na liście (nr 4 sadzi wokół całej Danii)'
+    },
+    viz: {
+      floor: 'Dno oceanów: trawy morskie zajmują ok. 0,1–0,2%',
+      carbon: 'Węgiel organiczny zakopywany co roku w osadach morskich: ok. 10% pod trawami',
+      shareNote: 'Jeden kwadrat = 0,1%, po 1000 w każdym bloku (Fourqurean i in. 2012)',
+      past: 'Zostera w wodach Danii dawniej: ok. 7000 km²',
+      today: 'Możliwy zasięg dziś według modelu: ok. 2200 km²',
+      areaNote: 'Jeden kwadrat = 5 × 5 km, kwadrat map HELCOM (Staehr i in. 2019)'
     },
     mapLabels: {
       puck: 'Zatoka Pucka',

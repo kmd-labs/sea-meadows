@@ -417,15 +417,6 @@ export const OBS_PL: ObsDict = {
       holas2: { label: 'Kwadraty HOLAS II', note: 'z tego {n} także w HOLAS 3' },
       s2: { label: 'Miejsca Sentinel-2', note: 'analiza co rok, {a}–{b}' }
     },
-    modulesTitle: 'Moduły',
-    modules: {
-      explorer: { title: 'Eksplorator rozmieszczenia', text: 'Dowolne dwa źródła obok siebie, z tym, co każde z nich może powiedzieć.', status: 'gotowe', state: 'ready' },
-      change: { title: 'Zmiany w czasie', text: 'Coroczne analizy Sentinel-2 dziesięciu miejsc; pełny moduł w kolejnym etapie.', status: 'częściowo', state: 'partial' },
-      potential: { title: 'Potencjał siedliska', text: 'Gdzie warunki pozwalają na trawy morskie i inne rośliny zakorzenione.', status: 'częściowo', state: 'partial' },
-      carbon: { title: 'Błękitny węgiel', text: 'Szacunki pochówku węgla i biogenów dla miejsc.', status: 'częściowo', state: 'partial' },
-      data: { title: 'Otwarte dane', text: 'Każdy zbiór z metadanymi, licencją i plikami do pobrania.', status: 'gotowe', state: 'ready' }
-    },
-    open: 'Otwórz',
     legend: { holas3: 'kwadrat HOLAS 3 (2016–2021)' },
     mapHint: 'Kliknij mapę, by zobaczyć wszystkie dowody w danym miejscu.',
     limitsTitle: 'Zasięg i ograniczenia',

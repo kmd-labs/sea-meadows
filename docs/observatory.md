@@ -7,10 +7,10 @@ Status on 2026-12-07. This covers two pieces of work: the multi-source upgrade o
 | Module | Status | Where |
 | :--- | :--- | :--- |
 | Shared dataset registry | done | `src/app/core/registry/datasets.ts` |
-| Distribution explorer (multi-source split map) | done | view "Compare data sources" (`history`, the default view), `features/explorer/` |
+| Distribution explorer (multi-source split map) | done | view "Compare data sources" (`history`), `features/explorer/` |
 | Area profile (all evidence at a clicked place) | done | `features/explorer/area-profile.component.*` |
 | "About this dataset" | done | `features/explorer/dataset-about.component.ts` |
-| Observatory landing panel | done | view "Observatory", `features/observatory/` |
+| Observatory landing panel | done | view "Observatory" (the default view), `features/observatory/` |
 | Open data (browse, filter, metadata, downloads, method, attribution) | done | view "Open data", `features/open-data/` |
 | Change over time (separate measurement types, Sentinel-2) | partly: yearly Sentinel-2 analyses of ten sites exist; the module is Phase 2 | view "Yearly analyses" |
 | Habitat potential explorer with four classes | partly: three-class potential map exists; Phase 2 | view "Baltic potential" |
@@ -77,7 +77,7 @@ Every field of the registry comes from the provider's metadata record as read on
 
 - **Build:** `npx ng build` passes.
 - **Headless Chrome on the built app**, at 1440 × 900 and 390 × 844, in Atlas and Midnight. Checked:
-  - Observatory figures, clusters and modules.
+  - Observatory figures and the HOLAS 3 squares (green since 2026-12-07; the module cards and the clusters were removed at the user's request).
   - Explorer presets A, B and D: squares on both sides, the "pending" side, and the EMODnet WMS image (verified against the same GetMap request fetched directly).
   - Area profiles on land and at sea: sub-basin, squares, EMODnet records, EUSeaMap class and confidence.
   - The Open Data cards and filters.

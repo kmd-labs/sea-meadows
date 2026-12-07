@@ -66,8 +66,13 @@ export const MAP_COLORS = {
   hard: '#968c78',
   holasZostera: '#ee7fac',
   holasCharophytes: '#6a4ce2',
-  /** Zostera noltei records (GBIF): same hue family as Zostera marina, darker, drawn as points */
-  noltei: '#b5179e',
+  /**
+   * Zostera noltei records (GBIF), drawn as points: the species' identification colour, a muted sage. It is a key for
+   * the species, not a claim about the plant's colour; the one value every map, chip and legend reads.
+   */
+  noltei: '#a4b879',
+  /** The outline of the Zostera noltei points: dark enough to hold the light sage on the light sea and on the dark one. */
+  nolteiEdge: '#2f3a22',
   /** then and now: records before 2000 (left of the divider); the right side is HOLAS 3 in holasZostera pink */
   then: '#3b7de0',
   gain: '#257de0',
@@ -442,7 +447,7 @@ export class MapService {
       paint: {
         'circle-color': MAP_COLORS.noltei,
         'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 2.5, 9, 4.5, 13, 6],
-        'circle-stroke-color': '#ffffff',
+        'circle-stroke-color': MAP_COLORS.nolteiEdge,
         'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 4, 0.5, 9, 1.2]
       }
     });

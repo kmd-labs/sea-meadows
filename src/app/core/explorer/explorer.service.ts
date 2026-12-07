@@ -28,6 +28,9 @@ export const DATASET_COLORS: Partial<Record<DatasetId, string>> = {
   novana: '#287f3c'
 };
 
+/** Today's meadows in the Observatory: green, as on the introduction's map (its paper ink, and a lighter green on dark). */
+export const meadowColor = (dark: boolean) => (dark ? '#2fcf9f' : '#009676');
+
 const SQUARE_STYLES: Record<'hist' | 'holas3' | 'holas2', SquareStyle> = {
   hist: { color: '#3b7de0', fill: 0.5, line: 1, faintFill: 0.5, faintLine: 1 },
   holas3: { color: '#ee7fac', fill: 0.6, line: 1, faintFill: 0.15, faintLine: 0.45 },
@@ -98,10 +101,10 @@ export class ExplorerService {
   readonly comparison = computed(() => comparability(this.left(), this.right()));
 
   /** Datasets on the two canvases in the current view: the divider in the explorer; in the Observatory HOLAS 3 alone, whole. */
-  readonly shown = computed<{ ids: [DatasetId, DatasetId | null]; split: boolean } | null>(() => {
+  readonly shown = computed<{ ids: [DatasetId, DatasetId | null]; split: boolean; meadow?: boolean } | null>(() => {
     const v = this.state.view();
     if (v === 'history') return { ids: [this.left(), this.right()], split: true };
-    if (v === 'observatory') return { ids: ['holas3', null], split: false };
+    if (v === 'observatory') return { ids: ['holas3', null], split: false, meadow: true };
     return null;
   });
 
@@ -209,7 +212,7 @@ export class ExplorerService {
     });
   }
 
-  private apply(shown: { ids: [DatasetId, DatasetId | null]; split: boolean } | null, area: number | null, subs: FeatureCollection | null, dark: boolean) {
+  private apply(shown: { ids: [DatasetId, DatasetId | null]; split: boolean; meadow?: boolean } | null, area: number | null, subs: FeatureCollection | null, dark: boolean) {
     const o = this.overlay;
     if (!o) return;
     if (!shown) {
@@ -246,10 +249,10 @@ export class ExplorerService {
         continue;
       }
       this.setState(side, 'loading');
-      const key = `${id}|${sub ? area : '-'}|${dark ? 'd' : 'l'}`;
+      const key = `${id}|${sub ? area : '-'}|${dark ? 'd' : 'l'}|${shown.meadow ? 'm' : ''}`;
       let pr = this.renderers.get(key);
       if (!pr) {
-        pr = this.build(id, sub, dark);
+        pr = this.build(id, sub, dark, !!shown.meadow);
         pr.catch(() => this.renderers.delete(key));
         this.renderers.set(key, pr);
       }
@@ -271,7 +274,7 @@ export class ExplorerService {
     }
   }
 
-  private async build(id: DatasetId, sub: Feature | null, dark: boolean): Promise<Renderer | null> {
+  private async build(id: DatasetId, sub: Feature | null, dark: boolean, meadow = false): Promise<Renderer | null> {
     const d = DATASET[id];
     const render = d.render;
     if (render.kind !== 'squares' && render.kind !== 'points') return null;
@@ -284,7 +287,10 @@ export class ExplorerService {
           return inGeometry(sub.geometry, x, y);
         }
       : undefined;
-    if (render.kind === 'squares') return new SquaresRenderer(fc, SQUARE_STYLES[render.style], keep);
+    if (render.kind === 'squares') {
+      const style = meadow ? { ...SQUARE_STYLES[render.style], color: meadowColor(dark) } : SQUARE_STYLES[render.style];
+      return new SquaresRenderer(fc, style, keep);
+    }
     return new PointsRenderer(
       fc,
       {

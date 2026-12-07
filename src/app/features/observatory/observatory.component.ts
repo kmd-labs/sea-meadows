@@ -1,17 +1,15 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { LucideAngularModule, ChevronDown, ChevronUp, ArrowRight } from 'lucide-angular';
-import { BreakpointService } from '@kmd/design-system';
+import { BreakpointService, ThemeService } from '@kmd/design-system';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { AppState } from '../../core/state/app.state';
 import { SITE_IDS, YEARS } from '../../core/data/data.service';
-import { DATASET_COLORS, ExplorerService } from '../../core/explorer/explorer.service';
+import { ExplorerService, meadowColor } from '../../core/explorer/explorer.service';
 import { fmt } from '../../shared/format';
 
-type ModuleId = 'explorer' | 'change' | 'potential' | 'carbon' | 'data';
-
 /**
- * The Observatory's landing panel over the map (HOLAS 3 squares under the historical records): what it is, figures
- * read from the data files, the modules and how far each is built, and what the data can and cannot say.
+ * The Observatory's landing panel over the map (the HOLAS 3 squares, in the meadows' green): what it is, figures read
+ * from the data files, and what the data can and cannot say.
  */
 @Component({
   selector: 'app-observatory',
@@ -26,12 +24,13 @@ export class ObservatoryComponent {
   readonly state = inject(AppState);
   readonly explorer = inject(ExplorerService);
   readonly bp = inject(BreakpointService);
+  private readonly theme = inject(ThemeService);
 
   readonly icons = { down: ChevronDown, up: ChevronUp, go: ArrowRight };
-  readonly colors = DATASET_COLORS;
+  /** The meadows' colour on this map (green, as in the introduction), the one the legend shows. */
+  readonly meadow = computed(() => meadowColor(this.theme.mode() === 'dark'));
   /** The intro opens on demand; phones show only the title and the figures until opened. */
   readonly open = signal(false);
-  readonly modules: ModuleId[] = ['explorer', 'change', 'potential', 'carbon', 'data'];
 
   /** Figures from the data files (nothing typed in by hand). */
   readonly numbers = computed(() => {
@@ -49,11 +48,4 @@ export class ObservatoryComponent {
     ];
   });
 
-  go(m: ModuleId) {
-    if (m === 'explorer') this.state.view.set('history');
-    else if (m === 'change') this.state.view.set('sites');
-    else if (m === 'potential') this.state.view.set('baltic');
-    else if (m === 'carbon') this.state.openNumbers('budget');
-    else this.state.view.set('data');
-  }
 }

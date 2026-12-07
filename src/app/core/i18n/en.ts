@@ -719,8 +719,8 @@ export const EN: Dict = {
       }
     ],
     viewNotes: {
-      observatory: 'an overview: HOLAS 3 squares on one map, with figures, the modules and what the data can and cannot say.',
-      history: 'the start: any two datasets side by side with a divider between them, from records before 2000 against HOLAS 3 to EMODnet habitat maps.',
+      observatory: 'the start: HOLAS 3 squares on one map, with key figures and what the data can and cannot say.',
+      history: 'any two datasets side by side with a divider between them, from records before 2000 against HOLAS 3 to EMODnet habitat maps.',
       baltic: 'where the seabed has the conditions for seagrass and charophytes in HELCOM’s definitions.',
       sites: 'ten 20×20 km frames where we measure seabed vegetation each year from Sentinel-2 images.',
       numbers: 'meadow growth, carbon, nitrogen and phosphorus buried in the seabed, the validation and a clean-water scenario.',
@@ -732,7 +732,18 @@ export const EN: Dict = {
       chara: 'charophytes (HOLAS 3)',
       cond: 'seabed with conditions for seagrass (model)',
       fresh: 'too fresh for seagrass',
-      sal: 'surface salinity (HELCOM)'
+      sal: 'surface salinity (HELCOM)',
+      good: 'chlorophyll in good status (HELCOM, 2016–2021)',
+      notGood: 'not in good status',
+      pin: 'project site, numbered as in the list (no. 4 plants all around Denmark)'
+    },
+    viz: {
+      floor: 'The ocean floor: seagrass covers about 0.1–0.2%',
+      carbon: 'Organic carbon buried in marine sediments each year: about 10% under seagrass',
+      shareNote: 'One square = 0.1%, 1,000 in each block (Fourqurean et al. 2012)',
+      past: 'Eelgrass in Danish waters in the past: about 7,000 km²',
+      today: 'Possible range today, by a model: about 2,200 km²',
+      areaNote: 'One square = 5 × 5 km, the square of HELCOM’s maps (Staehr et al. 2019)'
     },
     mapLabels: {
       puck: 'Puck Bay',

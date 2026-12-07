@@ -22,14 +22,6 @@ export interface DatasetText {
   };
 }
 
-/** A module of the Observatory and how far it is built. */
-export interface ObsModule {
-  title: string;
-  text: string;
-  status: string;
-  state: 'ready' | 'partial' | 'planned';
-}
-
 /** Texts of the Baltic Seagrass Observatory: the landing panel, the multi-source explorer, area profiles, Open Data. */
 export interface ObsDict {
   brand: string;
@@ -162,9 +154,6 @@ export interface ObsDict {
       holas2: { label: string; note: string };
       s2: { label: string; note: string };
     };
-    modulesTitle: string;
-    modules: { explorer: ObsModule; change: ObsModule; potential: ObsModule; carbon: ObsModule; data: ObsModule };
-    open: string;
     legend: { holas3: string };
     mapHint: string;
     limitsTitle: string;
