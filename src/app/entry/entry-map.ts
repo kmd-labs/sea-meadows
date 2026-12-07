@@ -398,6 +398,9 @@ export class EntryMap {
       shown.forEach((ln, li) => x.fillText(ln, tx, oy + labelH - 12 - (shown.length - 1 - li) * 15, wrapW));
       const rgb = it.tone === 'then' ? c.then : c.now;
       const n = it.total ?? it.cells + (it.half ?? 0);
+      // the glow is one blurred fill per kind of square: a blur per square took seconds on the blocks of hundreds
+      const litPath = new Path2D();
+      const faintPath = new Path2D();
       for (let k = 0; k < n; k++) {
         const cx = bx + (k % it.cols) * cell;
         const cy = by + Math.floor(k / it.cols) * cell;
@@ -405,13 +408,17 @@ export class EntryMap {
         const faint = !lit && k < it.cells + (it.half ?? 0);
         x.fillStyle = lit ? `rgba(${rgb}, ${night ? 0.95 : 0.9})` : faint ? `rgba(${rgb}, 0.4)` : c.cell;
         x.fillRect(cx, cy, sq, sq);
-        if (g && (lit || faint)) {
-          const glowRgb = it.tone === 'then' ? NIGHT.thenGlow : NIGHT.nowGlow;
-          g.globalCompositeOperation = 'lighter';
-          g.shadowColor = `rgba(${glowRgb}, ${lit ? 0.9 : 0.4})`;
-          g.shadowBlur = Math.max(4, sq * 0.8);
-          g.fillStyle = `rgba(${glowRgb}, ${lit ? 0.85 : 0.35})`;
-          g.fillRect(cx, cy, sq, sq);
+        if (lit) litPath.rect(cx, cy, sq, sq);
+        else if (faint) faintPath.rect(cx, cy, sq, sq);
+      }
+      if (g) {
+        const glowRgb = it.tone === 'then' ? NIGHT.thenGlow : NIGHT.nowGlow;
+        g.globalCompositeOperation = 'lighter';
+        g.shadowBlur = Math.max(4, sq * 0.8);
+        for (const [path, on] of [[litPath, true], [faintPath, false]] as const) {
+          g.shadowColor = `rgba(${glowRgb}, ${on ? 0.9 : 0.4})`;
+          g.fillStyle = `rgba(${glowRgb}, ${on ? 0.85 : 0.35})`;
+          g.fill(path);
         }
       }
       // a block with only a square or two lit: a ring shows where they are
