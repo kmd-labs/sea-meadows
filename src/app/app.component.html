@@ -94,7 +94,7 @@
       @case ('observatory') {
         <footer class="dock-wrap">
           <div #dock class="dock dock--obs">
-            <app-observatory class="main glass-panel"></app-observatory>
+            <app-observatory class="main glass-panel glass-panel--quiet"></app-observatory>
           </div>
         </footer>
       }
@@ -103,7 +103,7 @@
       @case ('history') {
         <footer class="dock-wrap">
           <div #dock class="dock dock--explorer">
-            <app-explorer-dock class="main glass-panel"></app-explorer-dock>
+            <app-explorer-dock class="main glass-panel glass-panel--quiet"></app-explorer-dock>
           </div>
         </footer>
       }
@@ -112,7 +112,7 @@
       @case ('baltic') {
         <footer class="dock-wrap">
           <div #dock class="dock dock--baltic">
-            <div class="main glass-panel">
+            <div class="main glass-panel glass-panel--quiet">
               <div class="chips" role="group" scrollFade [attr.aria-label]="t.balticLayersAria">
                 @for (row of balticToggles(); track row.id) {
                   <span class="chip" [class.chip--on]="row.on">
@@ -145,7 +145,7 @@
       @case ('conditions') {
         <footer class="dock-wrap">
           <div #dock class="dock dock--baltic">
-            <div class="main glass-panel" role="region" [attr.aria-label]="t.squares.aria">
+            <div class="main glass-panel glass-panel--quiet" role="region" [attr.aria-label]="t.squares.aria">
               <app-conditions-dock />
             </div>
           </div>
@@ -157,7 +157,7 @@
         @let r = readout();
         <footer class="dock-wrap">
           <div #dock class="dock dock--sites">
-            <div class="main glass-panel">
+            <div class="main glass-panel glass-panel--quiet">
               <div class="controls">
                 <div class="controls__site">
                   <app-dropdown

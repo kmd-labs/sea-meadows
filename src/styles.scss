@@ -231,3 +231,14 @@ html app-tooltip .ui-tooltip.ui-tooltip {
 .viewport--numbers .maplibregl-ctrl-top-right {
   display: none;
 }
+
+// ── A muted glass panel ──────────────────────────────────────────────────────
+// For surfaces that are read rather than glanced at (docks full of figures and charts, the figures and open-data
+// sheets, the source menu): nearly opaque, without the blur, with a softer shadow. The small header pills keep the
+// glass. Without the blur the map behind also repaints less while it pans.
+.glass-panel.glass-panel--quiet {
+  background: color("panel-bg-heavy");
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 4px 18px color("shadow-panel");
+}

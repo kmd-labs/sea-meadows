@@ -36,7 +36,7 @@ export const EN: Dict = {
     ofShallow: 'of {km2} km² at 1–8 m',
     noShallowHere: 'No seabed at 1–8 m in this square: no room for seagrass.',
     where: '{sub} · {lat}° N, {lon}° E',
-    bars: { depth: '1–8 m deep', light: 'light', salinity: 'salinity', substrate: 'soft seabed', all: 'all four' },
+    bars: { depth: '1⁠–⁠8 m deep', light: 'light', salinity: 'salinity', substrate: 'soft seabed', all: 'all four' },
     tips: {
       depth: 'Share of the square’s sea that is 1–8 m deep: the room seagrass has. Most of the Baltic is deeper, so this bar is short almost everywhere.',
       light: 'Share of the seabed at 1–8 m where light reaches the bottom: depth no more than 2.5 × the mean Secchi depth.',

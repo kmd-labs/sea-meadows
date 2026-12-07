@@ -36,7 +36,7 @@ export const PL: Dict = {
     ofShallow: 'z {km2} km² na głębokości 1–8 m',
     noShallowHere: 'W tym kwadracie nie ma dna na głębokości 1–8 m: brak miejsca dla trawy morskiej.',
     where: '{sub} · {lat}° N, {lon}° E',
-    bars: { depth: 'głębokość 1–8 m', light: 'światło', salinity: 'zasolenie', substrate: 'dno miękkie', all: 'wszystkie cztery' },
+    bars: { depth: 'głębokość 1⁠–⁠8 m', light: 'światło', salinity: 'zasolenie', substrate: 'dno miękkie', all: 'wszystkie cztery' },
     tips: {
       depth: 'Odsetek morza w kwadracie o głębokości 1–8 m: miejsce, jakie ma trawa morska. Większość Bałtyku jest głębsza, więc ten słupek prawie wszędzie jest niski.',
       light: 'Odsetek dna na 1–8 m, do którego dociera światło: głębokość nie większa niż 2,5 × średnia głębokość Secchiego.',

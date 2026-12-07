@@ -31,7 +31,7 @@ import { DATASET_COLORS, ExplorerService } from '../../core/explorer/explorer.se
       <lucide-icon [img]="icons.down" [size]="14" aria-hidden="true"></lucide-icon>
     </button>
     @if (open()) {
-      <div class="menu glass-panel" role="listbox" [attr.aria-label]="label()" (keydown)="onMenuKey($event)">
+      <div class="menu glass-panel glass-panel--quiet" role="listbox" [attr.aria-label]="label()" (keydown)="onMenuKey($event)">
         @for (g of groups(); track g.id) {
           <div class="menu__group" role="group" [attr.aria-label]="o.groups[g.id]">
             <div class="menu__head">{{ o.groups[g.id] }}</div>

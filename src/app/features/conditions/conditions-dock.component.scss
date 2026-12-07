@@ -193,8 +193,10 @@
     border-radius: 4px 4px 0 0;
   }
 
+  // every label two lines tall, so the tracks stand on one line whatever wraps
   &__label {
     max-width: 100%;
+    min-height: 2.4em;
     color: color("text-desc");
     font-size: 11px;
     line-height: 1.2;
