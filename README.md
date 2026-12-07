@@ -23,7 +23,7 @@ Six parts open with a photo and four carry a small chart drawn from the figures 
 | Part | Photo | Author | Licence |
 | --- | --- | --- | --- |
 | Cover | [Seagrass meadow (Zostera marina), Falckensteiner Strand, Kiel Fjord (Germany)](https://commons.wikimedia.org/wiki/File:Seaweed-field_-_(Zostera_marina)_at_Baltic_Sea.jpg) | Genet | CC BY-SA 4.0 |
-| What a meadow is | [Zostera marina washed up at Stoltera near Rostock (Germany)](https://commons.wikimedia.org/wiki/File:Zostera_marina.jpeg) | Kristian Peters | CC BY-SA 3.0 |
+| What a meadow is | [Zostera marina, Flora Danica, fasc. 1, tab. 15 (1761), Royal Danish Library](https://commons.wikimedia.org/wiki/File:Flora_Danica_Hft_01_Tab_0015.tif); the library's scale-bar label is painted over | Flora Danica | Public domain |
 | Charophytes | [Tolypella nidifica, Puck Bay shore of the Hel Peninsula (Poland)](https://commons.wikimedia.org/wiki/File:Tolypella_nidifica_-_Dawid_Juszczak_-_665321519.jpeg) | Dawid Juszczak | CC BY 4.0 |
 | Why they matter | [Lesser pipefish (Syngnathus rostellatus), Lübeck Bay (Germany)](https://commons.wikimedia.org/wiki/File:Syngnathus_rostellatus_(Kleine_Seenadel,_lesser_pipefish)_(28765189446).jpg) | Lars Behnke | CC BY-SA 2.0 |
 | Curiosity: roofs | [A house with an eelgrass roof, Læsø (Denmark)](https://commons.wikimedia.org/wiki/File:Tangtag_paa_Laesoe_2011_ubt-032.JPG) | Tomasz Sienicki | CC BY 3.0 |

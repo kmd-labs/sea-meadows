@@ -17,6 +17,8 @@ export interface IntroPhoto {
   wide?: string;
   /** pixel size of the larger copy, so the browser reserves its box before it loads */
   wideSize?: [number, number];
+  /** a drawing shown whole (not cropped), a little taller, on a mat of its paper's colour; credited as a plate */
+  mat?: string;
 }
 
 export const PHOTOS: Partial<Record<PrimerSlide['id'], IntroPhoto>> = {
@@ -37,12 +39,14 @@ export const PHOTOS: Partial<Record<PrimerSlide['id'], IntroPhoto>> = {
     page: 'https://commons.wikimedia.org/wiki/File:Tangtag_paa_Laesoe_2011_ubt-032.JPG',
     pos: '50% 55%'
   },
+  // Flora Danica, fasc. 1, tab. 15 (1761), Royal Danish Library; the library's scale-bar label is painted over
   what: {
-    src: 'assets/img/intro/zostera-rostock.webp',
-    by: 'Kristian Peters',
-    license: 'CC BY-SA 3.0',
-    page: 'https://commons.wikimedia.org/wiki/File:Zostera_marina.jpeg',
-    pos: '50% 60%'
+    src: 'assets/img/intro/zostera-flora-danica.webp',
+    by: 'Flora Danica, tab. 15 (1761)',
+    license: null,
+    page: 'https://commons.wikimedia.org/wiki/File:Flora_Danica_Hft_01_Tab_0015.tif',
+    pos: '50% 50%',
+    mat: '#e2dac2'
   },
   chara: {
     src: 'assets/img/intro/tolypella-puck-bay.webp',
@@ -92,10 +96,17 @@ const FRESH = '#d9a441';
     @let f = i18n.t().primer.figures;
     @if (photo(); as ph) {
       <figure class="fig fig--photo">
-        <img [src]="ph.src" [alt]="ph.alt" [style.object-position]="ph.pos" loading="lazy" decoding="async" />
+        <img
+          [src]="ph.src"
+          [alt]="ph.alt"
+          [class.mat]="!!ph.mat"
+          [style.background]="ph.mat ?? null"
+          [style.object-position]="ph.pos"
+          loading="lazy"
+          decoding="async" />
         <figcaption>
           {{ ph.caption }}
-          <a [href]="ph.page" target="_blank" rel="noopener">{{ f.photoBy }} {{ ph.by }}, {{ ph.license }}</a>
+          <a [href]="ph.page" target="_blank" rel="noopener">{{ ph.mat ? f.plateBy : f.photoBy }} {{ ph.by }}, {{ ph.license }}</a>
         </figcaption>
       </figure>
     } @else if (id() === 'needs') {
@@ -203,6 +214,14 @@ const FRESH = '#d9a441';
       object-fit: cover;
       border-radius: 12px;
       background: var(--color-surface-muted, rgba(127, 127, 127, 0.15));
+    }
+
+    /* a botanical plate: whole, on its own paper, a little taller than the photos */
+    .fig--photo img.mat {
+      height: calc(var(--fig-h, 160px) * 1.4);
+      padding: 6px 10px;
+      box-sizing: border-box;
+      object-fit: contain;
     }
 
     .fig--chart svg {

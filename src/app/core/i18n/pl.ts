@@ -855,6 +855,7 @@ export const PL: Dict = {
     basedOnLink: 'Zobacz źródła',
     figures: {
       photoBy: 'Fot.',
+      plateBy: 'Rycina:',
       publicDomain: 'domena publiczna',
       cover: {
         alt: 'Podwodna łąka: gęste, długie liście trawy morskiej w zielonej bałtyckiej wodzie.',
@@ -865,8 +866,8 @@ export const PL: Dict = {
         caption: 'Dom z dachem z trawy morskiej na wyspie Læsø (Dania).'
       },
       what: {
-        alt: 'Cała roślina zostery na piasku: wąskie zielone liście, jasne kłącze i cienkie korzenie.',
-        caption: 'Zostera morska (Zostera marina) wyrzucona na brzeg w Stoltera koło Rostocku (Niemcy): liście, kłącze i korzenie.'
+        alt: 'Ręcznie kolorowana rycina botaniczna zostery: po lewej pęd z wieloma wąskimi liśćmi i korzeniami na końcu, po prawej długie liście z żółtym kłosem kwiatowym w pochwie liściowej.',
+        caption: 'Zostera morska (Zostera marina) we Flora Danica (1761): pęd z korzeniami oraz liście z kłosem kwiatowym.'
       },
       chara: {
         alt: 'Dłoń trzymająca splątane, cienkie, rozgałęzione zielone ramienice nad płytką wodą.',

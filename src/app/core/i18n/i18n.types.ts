@@ -22,6 +22,8 @@ export interface PrimerPhoto {
 export interface PrimerFigures {
   /** Before the author's name. */
   photoBy: string;
+  /** The credit of a drawing (a botanical plate). */
+  plateBy: string;
   publicDomain: string;
   cover: PrimerPhoto;
   what: PrimerPhoto;

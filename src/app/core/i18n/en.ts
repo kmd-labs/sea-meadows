@@ -855,6 +855,7 @@ export const EN: Dict = {
     basedOnLink: 'See the sources',
     figures: {
       photoBy: 'Photo:',
+      plateBy: 'Plate:',
       publicDomain: 'public domain',
       cover: {
         alt: 'An underwater meadow: dense, long seagrass blades in green Baltic water.',
@@ -865,8 +866,8 @@ export const EN: Dict = {
         caption: 'A house with an eelgrass roof on the island of Læsø (Denmark).'
       },
       what: {
-        alt: 'A whole eelgrass plant on sand: narrow green leaves, a pale rhizome and fine roots.',
-        caption: 'Eelgrass (Zostera marina) washed up at Stoltera near Rostock (Germany): leaves, rhizome and roots.'
+        alt: 'A hand-coloured botanical plate of eelgrass: on the left a shoot with many narrow leaves and roots at its end, on the right long leaves with a yellow flower spike in a leaf sheath.',
+        caption: 'Eelgrass (Zostera marina) in Flora Danica (1761): a shoot with its roots, and leaves with a flower spike.'
       },
       chara: {
         alt: 'A hand holding a tangle of thin, branched green stoneworts above shallow water.',
