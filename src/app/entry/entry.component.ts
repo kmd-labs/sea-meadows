@@ -151,8 +151,8 @@ const SCENES: Record<PrimerSlide['id'], (t: Dict['primer']) => Scene> = {
   choice: () => SCENE_ALL,
   curio1: t => ({ now: 1, then: 0, chara: 0, cond: 0, fresh: 0, focus: [8.6, 55.3, 13.3, 58.2], ring: { at: LAESO, label: t.mapLabels.laeso } }),
   curio2: () => ({ now: 1, then: 0, chara: 0, cond: 0, fresh: 0 }),
-  // the pipefish: the meadows of the Danish straits and the western Baltic, closer
-  curio3: () => ({ now: 1, then: 0, chara: 0, cond: 0, fresh: 0, focus: [8.6, 53.9, 14.2, 57.2] }),
+  // the pipefish: a sketch of the fish (a male, with its brood pouch) in the map's place
+  curio3: t => ({ now: 0, then: 0, chara: 0, cond: 0, fresh: 0, fish: t.fish }),
   curio4: t => ({ now: 1, then: 0, chara: 0, cond: 0, fresh: 0, focus: [18.4, 54.15, 22.6, 55.75], ring: { at: KALININGRAD, label: t.mapLabels.kaliningrad } }),
   map: () => SCENE_ALL
 };
@@ -247,7 +247,8 @@ export class EntryComponent {
   private readonly mapData = signal<EntryMapData | null>(null);
 
   /** The form of the introduction: the last choice, the story by default. */
-  readonly mode = computed<IntroFormat>(() => this.look.format() ?? 'scroll');
+  /** The introduction has one form, the scrolling story (the cards were removed: nobody used them). */
+  readonly mode = computed<IntroFormat>(() => 'scroll');
   /** How far the story has been scrolled (0–1), for the thin bar at the top. */
   readonly storyProgress = signal(0);
 
@@ -315,8 +316,8 @@ export class EntryComponent {
     const names = this.i18n.t().primer.legend;
     // in Midnight the salinity ground is drawn as the tinted fresh north (entry-map.ts), and the legend says so
     const s = this.look.midnight() ? { ...scene, fresh: Math.max(scene.fresh, scene.sal ?? 0), sal: 0 } : scene;
-    // a figure in the map's place carries its own labels
-    if (scene.viz) return [];
+    // a figure or a sketch in the map's place carries its own labels
+    if (scene.viz || scene.fish) return [];
     const keys: { key: string; label: string }[] = KEYS.filter(k => (s[k] ?? 0) >= 1).map(k => ({ key: k, label: names[k] }));
     if (scene.status) keys.push({ key: 'good', label: names.good }, { key: 'notGood', label: names.notGood });
     if (scene.pins) keys.push({ key: 'pin', label: names.pin });
@@ -447,7 +448,8 @@ export class EntryComponent {
     effect(onCleanup => {
       const el = this.story()?.nativeElement;
       const below = this.bp.tablet() && !this.bp.mobileLandscape();
-      if (!el) return;
+      // observed once the story is on screen (it is in the page, hidden, from the choice of look on)
+      if (!el || this.step() !== 'intro') return;
       const sheet = below && window.innerHeight > window.innerWidth;
       const io = new IntersectionObserver(
         entries => {
@@ -484,32 +486,20 @@ export class EntryComponent {
   pick(look: Look) {
     this.look.set(look);
     this.lean.set(null);
-    this.state.entry.set('format');
-    // the choice of form fades in after the divider has swept aside
-    setTimeout(() => this.focus('.format[aria-current="true"], .format'), SWEEP_MS);
-  }
-
-  /** The form of the introduction, from its first part. */
-  pickFormat(f: IntroFormat) {
-    this.look.setFormat(f);
+    // straight into the story (its one form), from its first part, once the divider has swept aside
     this.state.entry.set('intro');
     this.goTo(0, false);
     this.storyProgress.set(0);
     setTimeout(() => {
       const el = this.story()?.nativeElement;
       if (el) el.scrollTop = 0;
-      this.focus(f === 'scroll' ? '.story .slide__title' : '.primer .slide__title');
-    }, 0);
+      this.focus('.story .slide__title');
+    }, SWEEP_MS);
   }
 
   toLooks() {
     this.state.entry.set('look');
     setTimeout(() => this.dialog().nativeElement.focus(), 0);
-  }
-
-  toFormats() {
-    this.state.entry.set('format');
-    setTimeout(() => this.focus('.format[aria-current="true"], .format'), 0);
   }
 
   private focus(selector: string) {

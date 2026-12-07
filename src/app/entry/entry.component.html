@@ -73,112 +73,7 @@
     }
   </div>
 
-  <!-- Step 2, the form of the introduction: cards or one scrolling story; each with a small preview -->
-  <section class="formats" [inert]="step() !== 'format'" aria-labelledby="formats-title">
-    <div class="formats__in">
-      <p class="formats__kicker">{{ e.formatKicker }}</p>
-      <h2 id="formats-title" class="formats__title">{{ e.formatTitle }}</h2>
-      <p class="formats__lead">{{ e.formatLead }}</p>
-      <div class="formats__row">
-        @for (f of formats; track f) {
-          <button
-            type="button"
-            class="format format--{{ f }}"
-            [attr.aria-label]="e.formats[f].name + ' — ' + e.formats[f].kind + '. ' + e.formats[f].note"
-            [attr.aria-current]="look.format() === f ? 'true' : null"
-            (click)="pickFormat(f)">
-            <span class="format__pv" aria-hidden="true">
-              <svg viewBox="0 0 220 132">
-                <defs>
-                  <clipPath [attr.id]="'pv-ph-' + f"><rect x="20" y="20" width="72" height="32" rx="4" /></clipPath>
-                  @if (f === 'scroll') {
-                    <clipPath id="pv-col"><rect x="8" y="8" width="102" height="116" rx="6" /></clipPath>
-                  }
-                </defs>
-                <rect class="pv__bg" width="220" height="132" rx="12" />
-                @if (mini(); as m) {
-                  <g transform="translate(120 12) scale(0.98)">
-                    <path class="pv__sea" [attr.d]="m.path" />
-                    @for (d of m.dots; track $index) {
-                      <circle class="pv__dot" [attr.cx]="d.x" [attr.cy]="d.y" r="1.3" />
-                    }
-                  </g>
-                }
-                @if (f === 'cards') {
-                  <g class="pv__next">
-                    <rect class="pv__card pv__card--back" x="30" y="20" width="84" height="94" rx="7" />
-                  </g>
-                  <g class="pv__cur">
-                    <rect class="pv__card" x="14" y="14" width="84" height="104" rx="7" />
-                    <image
-                      href="assets/img/intro/meadow-kiel-fjord.webp"
-                      x="20"
-                      y="20"
-                      width="72"
-                      height="32"
-                      preserveAspectRatio="xMidYMid slice"
-                      [attr.clip-path]="'url(#pv-ph-' + f + ')'" />
-                    <rect class="pv__head" x="20" y="58" width="52" height="5" rx="2.5" />
-                    <rect class="pv__line" x="20" y="68" width="70" height="3" rx="1.5" />
-                    <rect class="pv__line" x="20" y="75" width="64" height="3" rx="1.5" />
-                    <rect class="pv__line" x="20" y="82" width="68" height="3" rx="1.5" />
-                    <rect class="pv__line" x="20" y="89" width="40" height="3" rx="1.5" />
-                    <rect class="pv__pip pv__pip--on" x="30" y="105" width="10" height="4" rx="2" />
-                    @for (k of [0, 1, 2, 3, 4]; track k) {
-                      <circle class="pv__pip" [attr.cx]="46 + k * 7" cy="107" r="2" />
-                    }
-                  </g>
-                } @else {
-                  <g clip-path="url(#pv-col)">
-                    <g class="pv__col">
-                      <image
-                        href="assets/img/intro/meadow-kiel-fjord.webp"
-                        x="20"
-                        y="20"
-                        width="72"
-                        height="32"
-                        preserveAspectRatio="xMidYMid slice"
-                        [attr.clip-path]="'url(#pv-ph-' + f + ')'" />
-                      <rect class="pv__head" x="20" y="58" width="56" height="5" rx="2.5" />
-                      @for (b of [0, 1, 2]; track b) {
-                        <rect class="pv__card" x="14" [attr.y]="74 + b * 46" width="84" height="38" rx="6" />
-                        <rect class="pv__head" x="20" [attr.y]="80 + b * 46" width="40" height="4" rx="2" />
-                        <rect class="pv__line" x="20" [attr.y]="89 + b * 46" width="68" height="3" rx="1.5" />
-                        <rect class="pv__line" x="20" [attr.y]="96 + b * 46" width="56" height="3" rx="1.5" />
-                        <rect class="pv__line" x="20" [attr.y]="103 + b * 46" width="62" height="3" rx="1.5" />
-                      }
-                    </g>
-                  </g>
-                  <rect class="pv__track" x="110" y="14" width="2.5" height="104" rx="1.25" />
-                  <rect class="pv__thumb" x="110" y="14" width="2.5" height="26" rx="1.25" />
-                }
-              </svg>
-            </span>
-            <span class="format__kind">
-              <lucide-icon [img]="$any(icons.formats[f])" [size]="13"></lucide-icon>
-              {{ e.formats[f].kind }}
-              @if ($first) {
-                <em class="format__rec">{{ e.formatRecommended }}</em>
-              }
-            </span>
-            <span class="format__name">{{ e.formats[f].name }}</span>
-            <span class="format__note">{{ e.formats[f].note }}</span>
-            <span class="format__foot">
-              <span class="format__cta">
-                <span>{{ e.formatPick }}</span>
-                <lucide-icon [img]="icons.arrow" [size]="15"></lucide-icon>
-              </span>
-              @if (look.format() === f) {
-                <em class="format__now">{{ e.formatCurrent }}</em>
-              }
-            </span>
-          </button>
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- One part of the story, shared by the two forms: a photo on top, or a chart under the words -->
+  <!-- One part of the story: a photo on top, or a chart under the words -->
   <ng-template #slideBody let-s let-i="i" let-story="story">
     @if (photoIds.has(s.id)) {
       <app-intro-figure [id]="s.id" />
@@ -298,88 +193,6 @@
     }
   </ng-template>
 
-  @if (mode() === 'cards') {
-    <!-- Step 3, as cards: the story of seagrass meadows in ten cards; the map beside them changes with each card -->
-    <section
-      class="primer"
-      [inert]="step() !== 'intro'"
-      aria-roledescription="{{ p.carousel }}"
-      [attr.aria-label]="p.slides[0].title">
-      <div class="primer__panel">
-        <div class="primer__head">
-          <span class="primer__count">{{ progress() }}</span>
-          @if (!last()) {
-            <button type="button" class="primer__skip" (click)="enter()">{{ p.skip }}</button>
-          }
-        </div>
-
-        <div
-          class="primer__viewport"
-          (pointerdown)="down($event)"
-          (pointermove)="move($event)"
-          (pointerup)="up()"
-          (pointercancel)="cancel()">
-          <div
-            class="primer__track"
-            [class.primer__track--drag]="drag() !== 0"
-            [style.transform]="'translateX(calc(' + -index() * 100 + '% + ' + drag() + 'px))'">
-            @for (s of p.slides; track s.id; let i = $index) {
-              <article
-                class="slide slide--{{ s.id }}"
-                role="group"
-                aria-roledescription="{{ p.slide }}"
-                [attr.aria-label]="goToLabel(i)"
-                [inert]="i !== index()"
-                [attr.aria-hidden]="i !== index() ? 'true' : null"
-                scrollFade="y">
-                <div class="slide__in">
-                  <ng-container *ngTemplateOutlet="slideBody; context: { $implicit: s, i: i }" />
-                </div>
-              </article>
-            }
-          </div>
-        </div>
-
-        @if (legend().length && step() === 'intro' && !plain()) {
-          <div class="key" [attr.aria-label]="p.onMap" role="group">
-            <span class="key__title">{{ p.onMap }}</span>
-            @for (k of legend(); track k.key) {
-              <span class="key__item"><i class="key__sw key__sw--{{ k.key }}" aria-hidden="true"></i>{{ k.label }}</span>
-            }
-          </div>
-        }
-
-        <div class="primer__foot">
-          <button
-            type="button"
-            class="primer__prev"
-            [disabled]="index() === 0"
-            [attr.aria-label]="p.prev"
-            [title]="p.prev"
-            (click)="go(-1)">
-            <lucide-icon [img]="icons.prev" [size]="18"></lucide-icon>
-          </button>
-          <div class="dots">
-            @for (s of p.slides; track s.id; let i = $index) {
-              <button
-                type="button"
-                class="dots__dot"
-                [class.dots__dot--on]="i === index()"
-                [class.dots__dot--seen]="i < index()"
-                [attr.aria-label]="goToLabel(i)"
-                [attr.aria-current]="i === index() ? 'step' : null"
-                (click)="goTo(i)"></button>
-            }
-          </div>
-          <button type="button" class="primer__cta" (click)="forward()">
-            <span>{{ index() === 0 ? p.start : last() ? p.cta : p.next }}</span>
-            <lucide-icon [img]="icons.arrow" [size]="16"></lucide-icon>
-          </button>
-        </div>
-        <p class="vh" aria-live="polite">{{ announce() }}</p>
-      </div>
-    </section>
-  } @else {
     <!-- Step 3, as a story: one page that scrolls over the map; the part crossing the screen sets the map's scene -->
     @let c = p.slides[0];
     <section #story class="story" [inert]="step() !== 'intro'" [attr.aria-label]="c.title" (scroll)="onStoryScroll()">
@@ -461,20 +274,14 @@
     @if (step() === 'intro') {
       <div class="story-bar" aria-hidden="true"><i [style.transform]="'scaleX(' + storyProgress() + ')'"></i></div>
     }
-  }
 
-  <!-- Logotype, the way back to the looks and the forms, language and (once a look is chosen) close -->
+  <!-- Logotype, the way back to the looks, language and (once a look is chosen) close -->
   <div class="entry__bar">
     <img class="entry__logo" [src]="logo()" alt="KMD" width="72" height="20" />
     <div class="entry__tools">
       @if (step() !== 'look') {
         <button type="button" class="entry__round" [attr.aria-label]="e.lookChange" [title]="e.lookChange" (click)="toLooks()">
           <lucide-icon [img]="icons.mode" [size]="16"></lucide-icon>
-        </button>
-      }
-      @if (step() === 'intro') {
-        <button type="button" class="entry__round" [attr.aria-label]="e.formatChange" [title]="e.formatChange" (click)="toFormats()">
-          <lucide-icon [img]="$any(icons.formats[mode()])" [size]="16"></lucide-icon>
         </button>
       }
       <div class="entry__langs" role="group" [attr.aria-label]="t.changeLanguage">

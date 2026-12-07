@@ -54,6 +54,8 @@ export interface Scene {
   pins?: { at: [number, number]; n: string }[];
   /** A figure drawn in the map's place and in its look, instead of the map: grids of the map's squares. */
   viz?: Viz;
+  /** A sketch of the broad-nosed pipefish in the map's place, with its labels. */
+  fish?: { snout: string; rings: string; fin: string; pouch: string; caption: string };
 }
 
 /** Grids of squares, the map's own unit, side by side: each lights `cells` squares (and `half` more, faintly, for a
@@ -291,6 +293,11 @@ export class EntryMap {
       this.figure(nx, gx, place, scene.viz, NIGHT);
       return;
     }
+    if (scene.fish) {
+      this.pipefish(px, null, place, scene.fish, PAPER);
+      this.pipefish(nx, gx, place, scene.fish, NIGHT);
+      return;
+    }
     const f = scene.focus ? this.fitBox(place, scene.focus) : whole;
     // dots grow with the map, within limits (larger in a closer look, where a square is several pixels wide)
     const r = Math.min(scene.focus ? 4.6 : 2.6, Math.max(1.1, f.k / 7000));
@@ -429,6 +436,183 @@ export class EntryMap {
     x.textAlign = 'center';
     x.fillStyle = night ? 'rgba(232, 241, 255, 0.7)' : 'rgba(31, 42, 58, 0.66)';
     x.fillText(viz.note, p.x + p.w / 2, (side ? oy + totalH : oy - gapItems) + 22);
+  }
+
+  /**
+   * A sketch of a male broad-nosed pipefish, drawn like the map: a slender body of bony rings from the long snout to the
+   * tail, a small dorsal fin, and the brood pouch under the tail with the embryos in the meadows' colour. Not to scale.
+   */
+  private pipefish(
+    x: CanvasRenderingContext2D,
+    g: CanvasRenderingContext2D | null,
+    p: { x: number; y: number; w: number; h: number },
+    lb: NonNullable<Scene['fish']>,
+    c: typeof PAPER | typeof NIGHT
+  ) {
+    const night = c === NIGHT;
+    const L = Math.min(p.w * 0.9, p.h * 1.6);
+    const x0 = p.x + (p.w - L) / 2;
+    const cy = p.y + p.h * 0.48;
+    const H = L * 0.05;
+    // the centre line: a gentle S, as a pipefish holds itself among the leaves
+    const at = (t: number): [number, number] => [x0 + t * L, cy + Math.sin(t * Math.PI * 1.6 + 0.4) * L * 0.035];
+    // half the body's depth along it: thin snout, the head, the trunk, a long tapering tail
+    const half = (t: number) => {
+      if (t < 0.13) return H * 0.18;
+      if (t < 0.2) return H * (0.18 + ((t - 0.13) / 0.07) * 0.72);
+      if (t < 0.42) return H * (0.9 + Math.sin(((t - 0.2) / 0.22) * Math.PI) * 0.12);
+      return H * (0.9 - ((t - 0.42) / 0.55) * 0.78);
+    };
+    const N = 220;
+    const top: [number, number][] = [];
+    const bot: [number, number][] = [];
+    for (let i = 0; i <= N; i++) {
+      const t = (i / N) * 0.97;
+      const [px, py] = at(t);
+      const [qx, qy] = at(Math.min(1, t + 0.002));
+      const len = Math.hypot(qx - px, qy - py) || 1;
+      const nx = -(qy - py) / len;
+      const ny = (qx - px) / len;
+      const hh = half(t);
+      // the normal points down on the canvas (y grows downwards): the back is on the other side
+      top.push([px - nx * hh, py - ny * hh]);
+      bot.push([px + nx * hh, py + ny * hh]);
+    }
+    const ink = night ? 'rgba(160, 225, 255, 0.95)' : c.ink;
+    const body = new Path2D();
+    body.moveTo(top[0][0], top[0][1]);
+    for (const q of top) body.lineTo(q[0], q[1]);
+    for (let i = bot.length - 1; i >= 0; i--) body.lineTo(bot[i][0], bot[i][1]);
+    body.closePath();
+    x.fillStyle = night ? 'rgba(20, 44, 66, 0.9)' : '#e6eef6';
+    x.fill(body);
+    // the bony rings: short strokes across the body
+    x.strokeStyle = night ? 'rgba(120, 200, 255, 0.45)' : 'rgba(64, 96, 136, 0.5)';
+    x.lineWidth = 0.9;
+    x.beginPath();
+    for (let t = 0.21; t < 0.95; t += 0.017) {
+      const i = Math.round((t / 0.97) * N);
+      x.moveTo(top[i][0], top[i][1]);
+      x.lineTo(bot[i][0], bot[i][1]);
+    }
+    x.stroke();
+    // the brood pouch, under the front of the tail, with the embryos
+    const pouch: [number, number][] = [];
+    const embryos: [number, number][] = [];
+    for (let t = 0.45; t <= 0.66; t += 0.003) {
+      const i = Math.round((t / 0.97) * N);
+      const [bx, by] = bot[i];
+      const bulge = Math.sin(((t - 0.45) / 0.21) * Math.PI) * H * 0.55;
+      pouch.push([bx, by + bulge]);
+    }
+    for (let t = 0.47; t <= 0.64; t += 0.0135) {
+      const i = Math.round((t / 0.97) * N);
+      const [bx, by] = bot[i];
+      const bulge = Math.sin(((t - 0.45) / 0.21) * Math.PI) * H * 0.55;
+      embryos.push([bx, by + bulge * 0.45]);
+    }
+    const pp = new Path2D();
+    const iA = Math.round((0.45 / 0.97) * N);
+    pp.moveTo(bot[iA][0], bot[iA][1]);
+    for (const q of pouch) pp.lineTo(q[0], q[1]);
+    x.fillStyle = night ? 'rgba(24, 245, 170, 0.12)' : 'rgba(0, 150, 118, 0.12)';
+    x.fill(pp);
+    x.strokeStyle = night ? 'rgba(24, 245, 170, 0.7)' : 'rgba(0, 150, 118, 0.8)';
+    x.lineWidth = 1.2;
+    x.stroke(pp);
+    const er = Math.max(1.8, H * 0.13);
+    x.fillStyle = night ? `rgba(${NIGHT.now}, 0.95)` : `rgba(${PAPER.now}, 0.92)`;
+    x.beginPath();
+    for (const [ex, ey] of embryos) {
+      x.moveTo(ex + er, ey);
+      x.arc(ex, ey, er, 0, Math.PI * 2);
+    }
+    x.fill();
+    if (g) {
+      g.globalCompositeOperation = 'lighter';
+      g.shadowColor = `rgba(${NIGHT.nowGlow}, 0.95)`;
+      g.shadowBlur = er * 3;
+      g.fillStyle = `rgba(${NIGHT.nowGlow}, 0.9)`;
+      g.beginPath();
+      for (const [ex, ey] of embryos) {
+        g.moveTo(ex + er, ey);
+        g.arc(ex, ey, er, 0, Math.PI * 2);
+      }
+      g.fill();
+      g.shadowColor = NIGHT.coastGlow;
+      g.shadowBlur = 6;
+      g.strokeStyle = NIGHT.coastGlow;
+      g.lineWidth = 0.8;
+      g.stroke(body);
+      g.shadowBlur = 0;
+      g.shadowColor = 'transparent';
+      g.globalCompositeOperation = 'source-over';
+    }
+    // the dorsal fin on the back, fine rays; the small tail fin at the end
+    const fin = (t0: number, t1: number, up: boolean, size: number) => {
+      x.beginPath();
+      for (let t = t0; t <= t1; t += (t1 - t0) / 9) {
+        const i = Math.round((Math.min(t, 0.97) / 0.97) * N);
+        const [bx, by] = up ? top[i] : bot[i];
+        const [cx0, cy0] = at(Math.min(t, 0.97));
+        const dx = bx - cx0;
+        const dy = by - cy0;
+        const k = size / (Math.hypot(dx, dy) || 1);
+        x.moveTo(bx, by);
+        x.lineTo(bx + dx * k, by + dy * k);
+      }
+      x.stroke();
+    };
+    x.strokeStyle = ink;
+    x.lineWidth = 0.8;
+    fin(0.3, 0.42, true, H * 0.75);
+    const tail = at(0.97);
+    x.beginPath();
+    for (let a = -0.6; a <= 0.6; a += 0.2) {
+      x.moveTo(tail[0], tail[1]);
+      x.lineTo(tail[0] + Math.cos(a) * H * 0.9, tail[1] + Math.sin(a) * H * 0.9);
+    }
+    x.stroke();
+    // the outline, the eye and the mouth
+    x.strokeStyle = ink;
+    x.lineWidth = 1.3;
+    x.stroke(body);
+    const iEye = Math.round((0.17 / 0.97) * N);
+    const [ecx, ecy] = at(0.17);
+    const eyeY = (ecy + top[iEye][1]) / 2;
+    x.beginPath();
+    x.arc(ecx, eyeY, H * 0.2, 0, Math.PI * 2);
+    x.fillStyle = ink;
+    x.fill();
+
+    // the labels, with thin leader lines, above and below the fish
+    x.font = `500 12px ${this.font}`;
+    x.textBaseline = 'middle';
+    const note = (text: string, from: [number, number], to: [number, number], align: CanvasTextAlign) => {
+      x.strokeStyle = night ? 'rgba(160, 225, 255, 0.55)' : 'rgba(31, 42, 58, 0.45)';
+      x.lineWidth = 0.8;
+      x.beginPath();
+      x.moveTo(from[0], from[1]);
+      x.lineTo(to[0], to[1]);
+      x.stroke();
+      x.textAlign = align;
+      x.fillStyle = night ? 'rgba(232, 241, 255, 0.92)' : c.ink;
+      x.fillText(text, to[0] + (align === 'left' ? 4 : align === 'right' ? -4 : 0), to[1] + (align === 'center' ? (to[1] < from[1] ? -8 : 8) : 0));
+    };
+    const iSnout = Math.round((0.05 / 0.97) * N);
+    note(lb.snout, top[iSnout], [top[iSnout][0], top[iSnout][1] - H * 2.6], 'center');
+    const iFin = Math.round((0.36 / 0.97) * N);
+    note(lb.fin, [top[iFin][0], top[iFin][1] - H * 0.8], [top[iFin][0], top[iFin][1] - H * 3.2], 'center');
+    const iRing = Math.round((0.8 / 0.97) * N);
+    note(lb.rings, top[iRing], [top[iRing][0], top[iRing][1] - H * 2.6], 'center');
+    const iPouch = Math.round((0.55 / 0.97) * N);
+    const pb = pouch[Math.floor(pouch.length / 2)] ?? bot[iPouch];
+    note(lb.pouch, pb, [pb[0], pb[1] + H * 2.4], 'center');
+    // the caption under all
+    x.font = `400 12px ${this.font}`;
+    x.textAlign = 'center';
+    x.fillStyle = night ? 'rgba(232, 241, 255, 0.7)' : 'rgba(31, 42, 58, 0.66)';
+    x.fillText(lb.caption, p.x + p.w / 2, cy + H * 6.2);
   }
 
   /** HELCOM sub-basins by status, inside the sea: the good ones tinted in the meadows' colour, the others hatched. */

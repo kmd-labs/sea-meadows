@@ -389,6 +389,8 @@ export interface Dict {
     legend: { now: string; then: string; chara: string; cond: string; fresh: string; sal: string; good: string; notGood: string; pin: string };
     /** The figures drawn in the map's place on two cards (in the map's squares and colours). */
     viz: { floor: string; carbon: string; shareNote: string; past: string; today: string; areaNote: string };
+    /** The drawing of the pipefish beside its card. */
+    fish: { snout: string; rings: string; fin: string; pouch: string; caption: string };
     /** Names written on the entry map. */
     /** Names on the intro's map; `gulf` marks the too fresh eastern Gulf of Finland and `east` its easternmost meadow. */
     mapLabels: { puck: string; north: string; gulf: string; seen: string; east: string; laeso: string; kaliningrad: string };

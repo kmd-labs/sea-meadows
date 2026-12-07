@@ -689,10 +689,23 @@ export const PL: Dict = {
         title: 'Ciąża samca',
         text: [
           'Iglicznia z łąk morskich, bliska krewniaczka ryby ze zdjęcia na jednej z wcześniejszych kart, ma odwrócone role: kilka samic przekazuje ikrę do zamkniętej kieszeni lęgowej na ogonie samca, a on ją zapładnia i przez kilka tygodni zaopatruje zarodki w tlen i pokarm.',
-          'Żyje wśród trawy morskiej, a HELCOM zauważa, że łąki, które są jej siedliskiem, w regionie Bałtyku wyraźnie się pogorszyły.'
+          'Żyje wśród trawy morskiej, a HELCOM zauważa, że łąki, które są jej siedliskiem, w regionie Bałtyku wyraźnie się pogorszyły.',
+          'Iglicznia żyje też w innych morzach. Dwa inne organizmy nie występują nigdzie poza Bałtykiem:'
+        ],
+        points: [
+          {
+            title: 'Morszczyn wąski (Fucus radicans)',
+            text: 'Jedyny gatunek glonu znany tylko z Bałtyku, opisany w 2005 r. ze szwedzkiego wybrzeża Morza Botnickiego. Oddzielił się od morszczynu pęcherzykowatego już po powstaniu Bałtyku: według jednego oszacowania genetycznego w ciągu ostatnich 400 lat, według późniejszych badań dawniej.',
+            url: 'https://doi.org/10.1186/1471-2148-9-70'
+          },
+          {
+            title: 'Foka obrączkowana bałtycka (Pusa hispida botnica)',
+            text: 'Podgatunek foki obrączkowanej, który żyje tylko w Morzu Bałtyckim.',
+            url: 'https://www.gbif.org/species/5219373'
+          }
         ],
         fact: { value: 'kilka tygodni', label: 'tyle samiec iglicznia nosi zarodki w kieszeni lęgowej' },
-        source: 'Czerwona lista HELCOM: Syngnathus typhle'
+        source: 'Czerwona lista HELCOM: Syngnathus typhle; Bergström i in. 2005; Pereyra i in. 2009; GBIF: Pusa hispida botnica'
       },
       {
         id: 'curio4',
@@ -744,6 +757,13 @@ export const PL: Dict = {
       past: 'Zostera w wodach Danii dawniej: ok. 7000 km²',
       today: 'Możliwy zasięg dziś według modelu: ok. 2200 km²',
       areaNote: 'Jeden kwadrat = 5 × 5 km, kwadrat map HELCOM (Staehr i in. 2019)'
+    },
+    fish: {
+      snout: 'długi, rurkowaty pysk',
+      rings: 'ciało w kostnych pierścieniach',
+      fin: 'płetwa grzbietowa',
+      pouch: 'kieszeń lęgowa samca z zarodkami',
+      caption: 'Iglicznia (Syngnathus typhle), samiec; szkic, nie w skali'
     },
     mapLabels: {
       puck: 'Zatoka Pucka',

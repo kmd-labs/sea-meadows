@@ -689,10 +689,23 @@ export const EN: Dict = {
         title: 'The pregnant father',
         text: [
           'The broad-nosed pipefish of the meadows, a close relative of the fish in the photo on one of the earlier cards, has its roles reversed: several females pass their eggs into a closed brood pouch on the male’s tail, and he fertilises them and for several weeks supplies the embryos with oxygen and food.',
-          'It lives among seagrass, and HELCOM notes that the meadows that are its habitat have clearly deteriorated in the Baltic region.'
+          'It lives among seagrass, and HELCOM notes that the meadows that are its habitat have clearly deteriorated in the Baltic region.',
+          'The pipefish lives in other seas too. Two other kinds of life are found nowhere but in the Baltic:'
+        ],
+        points: [
+          {
+            title: 'Narrow wrack (Fucus radicans)',
+            text: 'The only seaweed species known only from the Baltic, described in 2005 from the Swedish coast of the Bothnian Sea. It split from bladder wrack after the Baltic formed: within the last 400 years by one genetic estimate, longer ago by later studies.',
+            url: 'https://doi.org/10.1186/1471-2148-9-70'
+          },
+          {
+            title: 'Baltic ringed seal (Pusa hispida botnica)',
+            text: 'A subspecies of the ringed seal that lives only in the Baltic Sea.',
+            url: 'https://www.gbif.org/species/5219373'
+          }
         ],
         fact: { value: 'weeks', label: 'how long a male pipefish carries the embryos in his brood pouch' },
-        source: 'HELCOM Red List: Syngnathus typhle'
+        source: 'HELCOM Red List: Syngnathus typhle; Bergström et al. 2005; Pereyra et al. 2009; GBIF: Pusa hispida botnica'
       },
       {
         id: 'curio4',
@@ -744,6 +757,13 @@ export const EN: Dict = {
       past: 'Eelgrass in Danish waters in the past: about 7,000 km²',
       today: 'Possible range today, by a model: about 2,200 km²',
       areaNote: 'One square = 5 × 5 km, the square of HELCOM’s maps (Staehr et al. 2019)'
+    },
+    fish: {
+      snout: 'long, tube-like snout',
+      rings: 'body in bony rings',
+      fin: 'dorsal fin',
+      pouch: 'the male’s brood pouch, with the embryos',
+      caption: 'Broad-nosed pipefish (Syngnathus typhle), male; a sketch, not to scale'
     },
     mapLabels: {
       puck: 'Puck Bay',
