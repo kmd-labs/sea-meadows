@@ -194,7 +194,11 @@
                     }
                   </div>
                 </div>
-                <div class="timeline__slider" [class.timeline__slider--off]="state.siteLayer() === 'periods' || state.siteLayer() === 'years'">
+                @if (state.siteLayer() === 'years' && yearsSeen(); as ys) {
+                  <!-- meadow occurrence shows no single year: hectares by the number of years vegetated instead of the slider -->
+                  <app-years-bars class="timeline__bars" [bars]="ys.bars" [label]="ys.caption + ' · ha'" />
+                } @else {
+                <div class="timeline__slider" [class.timeline__slider--off]="state.siteLayer() === 'periods'">
                   <app-year-line></app-year-line>
                   <app-timeline-slider
                     [min]="YEARS[0]"
@@ -208,6 +212,7 @@
                     (markerClick)="setYear($event.value)">
                   </app-timeline-slider>
                 </div>
+                }
               </div>
 
               <div class="info">

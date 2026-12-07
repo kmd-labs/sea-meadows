@@ -40,6 +40,7 @@ import { InfoTipComponent } from './shared/info-tip.component';
 import { ScrollFadeDirective } from './shared/scroll-fade.directive';
 import { EntryComponent } from './entry/entry.component';
 import { YearLineComponent } from './features/charts/year-line.component';
+import { YearsBarsComponent } from './features/charts/years-bars.component';
 import { LookService } from './core/look';
 import { DATASET } from './core/registry/datasets';
 import { DATASET_COLORS, ExplorerService } from './core/explorer/explorer.service';
@@ -69,6 +70,7 @@ const PLAY_MS = 1600;
     ScrollFadeDirective,
     EntryComponent,
     YearLineComponent,
+    YearsBarsComponent,
     NumbersComponent,
     ExplorerDockComponent,
     ObservatoryComponent,
@@ -359,6 +361,8 @@ export class AppComponent implements AfterViewInit {
       n: ys.n,
       bare: { color: ys.bare, tip: tip(0) },
       steps: ys.colors.map((color, i) => ({ color, tip: tip(i + 1) })),
+      // the bars in the classes' colours, solid (the map draws the rarer classes translucent)
+      bars: ys.colors.map((color, i) => ({ k: i + 1, ha: ys.ha[i + 1] ?? 0, color: color.slice(0, 7), tip: tip(i + 1) })),
       ever: ys.ha.slice(1).reduce((a, b) => a + b, 0),
       half: ys.half_ha,
       everColor: ys.colors[0],

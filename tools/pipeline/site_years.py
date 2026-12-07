@@ -30,7 +30,7 @@ BARE = (185, 192, 199)
 BARE_ALPHA = 120
 # the ramp's stops: a pale sage for one year to the vegetation green for every year, and the opacity rising with them, so
 # the permanent meadows are the most vivid (decision of 2026-12-07; it was lime to deep blue, and the permanent ones were lost)
-STOPS = [(218, 228, 206), (118, 204, 152), (0, 184, 148)]
+STOPS = [(238, 226, 140), (170, 210, 80), (60, 185, 105), (0, 160, 150)]  # pale yellow, yellow-green, green, teal: the classes part by hue too (2026-12-07)
 ALPHA = (90, 255)
 
 
