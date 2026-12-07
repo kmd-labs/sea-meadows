@@ -432,15 +432,42 @@ export const OBS_EN: ObsDict = {
   observatory: {
     collapse: 'Show less',
     expand: 'Show more',
+    minimize: 'Minimise the panel',
+    restore: 'Open the Observatory panel',
     intro:
       'Seagrass meadows in the Baltic Sea, seen through every kind of evidence we could find: historical records, HELCOM assessments, field monitoring, habitat maps, models and satellite images. Each source keeps its own meaning: records are not meadow area, models are not presence, and a place without data is not a place without seagrass.',
     numbers: {
-      gbif: { label: 'Records before 2000', note: '{a}–{b}, from {d} GBIF datasets' },
-      holas3: { label: 'HOLAS 3 squares', note: '5 km, 2016–2021' },
-      holas2: { label: 'HOLAS II squares', note: '{n} of them also in HOLAS 3' },
-      s2: { label: 'Sentinel-2 sites', note: 'one analysis a year, {a}–{b}' }
+      records: { kind: 'Occurrence records', source: 'GBIF, before 2000', unit: 'records', note: '{a}–{b}, from {d} datasets. Points where the plant was found, not meadow area.' },
+      assessment: {
+        kind: 'HELCOM assessments',
+        source: '5 × 5 km squares with Zostera marina',
+        unit: 'squares',
+        holas3: 'HOLAS 3 · 2016–2021',
+        holas2: 'HOLAS II · 2011–2016',
+        shared: 'in both',
+        only3: 'only in HOLAS 3',
+        only2: 'only in HOLAS II',
+        note: 'The two assessments share most of their data, so they are not two independent snapshots.'
+      },
+      satellite: { kind: 'Satellite analysis', source: 'Sentinel-2, 20 × 20 km frames', unit: 'frames', note: 'one analysis a year, {a}–{b}; submerged vegetation, not a species' }
     },
-    legend: { holas3: 'HOLAS 3 square (2016–2021)' },
+    legend: {
+      title: 'On the map',
+      toggle: 'Show or hide: {layer}',
+      holas3: 'HOLAS 3 square with Zostera marina',
+      holas3Doubt: 'the same, where bottom salinity is below 5 PSU',
+      holas3DoubtShort: 'below 5 PSU (doubtful)',
+      subbasins: 'HELCOM sub-basin borders',
+      frames: 'Sentinel-2 analysis frames',
+      limit: 'Limit of the Baltic (HELCOM)',
+      meta: {
+        holas3: 'Assessment · HELCOM HOLAS 3 (2023) · 5 km squares · records 2000–2021',
+        holas3Doubt: 'Assessment, doubtful: too fresh for seagrass by the HELCOM salinity predictor',
+        subbasins: 'Reference · HELCOM sub-basins 2022 (17)',
+        frames: 'Satellite analysis · Sentinel-2 · 20 × 20 km · 2017–2026',
+        limit: 'Reference · HELCOM, the Skagerrak line'
+      }
+    },
     mapHint: 'Click the map for all evidence at a place.',
     limitsTitle: 'Coverage and limits',
     limits: [

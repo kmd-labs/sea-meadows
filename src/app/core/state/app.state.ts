@@ -33,6 +33,8 @@ export class AppState {
   readonly yearsSel = signal<number[]>([]);
   /** The square picked in the conditions view (its id in the grid), or none. */
   readonly square = signal<string | null>(null);
+  /** The Observatory panel: expanded (all of it), compact (title, figures, legend) or minimized (a small button). */
+  readonly obsPanel = signal<'expanded' | 'compact' | 'minimized'>('compact');
   /** Layers of the overview maps (the Observatory, the explorer, the yearly analyses): records, frames, sub-basins. */
   private readonly overviewLayers = signal<Record<BalticLayer, boolean>>({
     seagrass: true,

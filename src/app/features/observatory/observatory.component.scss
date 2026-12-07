@@ -13,6 +13,39 @@
   line-height: 1.45;
 }
 
+// minimized: the panel shrinks to its one button, centred under the map
+:host(.is-min) {
+  align-self: center;
+  width: auto;
+  padding: 4px;
+  overflow: visible;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: color("text-main");
+  font: inherit;
+  font-size: font-size("xs");
+  font-weight: font-weight("medium");
+  cursor: pointer;
+
+  &:hover {
+    background: color("btn-hover");
+  }
+
+  &:focus-visible {
+    outline: 2px solid color("accent");
+    outline-offset: 1px;
+  }
+}
+
 .head {
   display: flex;
   align-items: flex-start;
@@ -21,6 +54,12 @@
 
   &__text {
     min-width: 0;
+  }
+
+  &__ctl {
+    display: flex;
+    flex: none;
+    gap: 2px;
   }
 }
 
@@ -36,74 +75,36 @@
 .title {
   margin: 2px 0 0;
   color: color("text-bright");
-  font-size: 20px;
+  font-size: 19px;
   font-weight: font-weight("semibold");
   letter-spacing: -0.015em;
   line-height: 1.2;
 
   @include respond-to("mobile") {
-    font-size: 17px;
+    font-size: 16px;
   }
 }
 
-.toggle {
-  flex: none;
+.ctl {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 30px;
   height: 30px;
   border: 0;
-  border-radius: 50%;
-  background: color("panel-inset");
+  border-radius: 8px;
+  background: none;
   color: color("text-desc");
   cursor: pointer;
 
-  &:hover,
-  &:focus-visible {
+  &:hover {
     color: color("text-bright");
     background: color("btn-hover");
-    outline: none;
-  }
-}
-
-.nums {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px 14px;
-  margin: 0;
-
-  @include respond-to("mobile") {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  &__item {
-    min-width: 0;
-  }
-
-  dt {
-    color: color("text-dim");
-    font-size: 11px;
-    line-height: 1.3;
-  }
-
-  dd {
-    display: flex;
-    flex-direction: column;
-    margin: 2px 0 0;
-  }
-
-  b {
-    color: color("text-bright");
-    font-size: 20px;
-    font-weight: font-weight("semibold");
-    line-height: 1.1;
-  }
-
-  &__note {
-    color: color("text-dim");
-    font-size: 11px;
-    line-height: 1.3;
+  &:focus-visible {
+    outline: 2px solid color("accent");
+    outline-offset: 1px;
   }
 }
 
@@ -113,59 +114,291 @@
   color: color("text-desc");
 }
 
-.foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 6px 16px;
+// the figures: three kinds of evidence side by side, set apart by hairlines rather than boxes
+.ev {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr) minmax(0, 0.8fr);
+  border-top: 1px solid color("line");
+  border-bottom: 1px solid color("line");
+
+  @include respond-to("mobile") {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  &__group {
+    min-width: 0;
+    padding: 9px 14px 10px;
+
+    &:first-child {
+      padding-left: 0;
+    }
+
+    &:last-child {
+      padding-right: 0;
+    }
+
+    & + & {
+      border-left: 1px solid color("line");
+    }
+
+    @include respond-to("mobile") {
+      padding: 7px 0;
+
+      & + & {
+        border-left: 0;
+        border-top: 1px solid color("line");
+      }
+    }
+  }
+
+  &__kind {
+    margin: 0;
+    color: color("text-bright");
+    font-size: 12px;
+    font-weight: font-weight("semibold");
+  }
+
+  &__src {
+    margin: 0;
+    color: color("text-dim");
+    font-size: 11px;
+  }
+
+  &__val {
+    margin: 4px 0 0;
+
+    b {
+      color: color("text-bright");
+      font-size: 20px;
+      font-weight: font-weight("medium");
+      line-height: 1.1;
+    }
+  }
+
+  &__unit {
+    margin-left: 0.3em;
+    color: color("text-desc");
+    font-size: 12px;
+  }
+
+  &__note {
+    margin: 3px 0 0;
+    color: color("text-dim");
+    font-size: 11px;
+    line-height: 1.35;
+
+    // the compact panel keeps the values and drops the explanations
+    :host(:not(.is-open)) & {
+      display: none;
+    }
+  }
+
+  &__more {
+    display: block;
+    margin-top: 3px;
+    color: color("text-desc");
+  }
 }
 
-.legend {
+// the two assessments on one axis of 5 km squares: shared, then only in one of them
+.rows {
+  display: grid;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 8.5em) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+
+  &__label {
+    color: color("text-desc");
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+
+  &__val b {
+    color: color("text-bright");
+    font-size: 16px;
+    font-weight: font-weight("medium");
+  }
+
+  &__bar {
+    display: flex;
+    gap: 1px;
+    height: 8px;
+  }
+}
+
+.seg {
+  display: block;
+  height: 100%;
+
+  &:first-child {
+    border-radius: 2px 0 0 2px;
+  }
+
+  &:last-child {
+    border-radius: 0 2px 2px 0;
+  }
+
+  &--shared {
+    background: color("text-desc");
+    opacity: 0.55;
+  }
+}
+
+.sw {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-radius: 2px;
+  vertical-align: 0;
+
+  &--shared {
+    background: color("text-desc");
+    opacity: 0.55;
+  }
+}
+
+// the legend: every layer on the map, by its symbol
+.key {
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
   gap: 2px 14px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  color: color("text-desc");
-  font-size: font-size("xs");
 
-  li {
+  &__title {
+    margin: 0;
+    color: color("text-dim");
+    font-size: 11px;
+    font-weight: font-weight("semibold");
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__item--off &__label {
+    color: color("text-dim");
+    text-decoration: line-through;
+    text-decoration-color: color("line-strong");
+  }
+
+  &__item--off .sym {
+    opacity: 0.3;
+  }
+
+  &__btn,
+  &__static {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
+    min-height: 26px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: color("text-desc");
+    font: inherit;
+    font-size: font-size("xs");
+    text-align: left;
+  }
+
+  &__btn {
+    cursor: pointer;
+    border-radius: 4px;
+
+    &:hover .key__label {
+      color: color("text-bright");
+    }
+
+    &:focus-visible {
+      outline: 2px solid color("accent");
+      outline-offset: 2px;
+    }
+  }
+
+  &__meta {
+    margin: -3px 0 4px 21px;
+    color: color("text-dim");
+    font-size: 11px;
+  }
+
+  // expanded: one layer per line, each with its kind of evidence, source and period
+  &--full {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  &--full &__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px 18px;
+
+    @include respond-to("mobile") {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 }
 
-.mk {
+// map symbols, drawn as on the map: a filled square, a faint one, an outlined frame, a dashed border, a line
+.sym {
   display: inline-block;
-  width: 10px;
-  height: 10px;
-  background: var(--c);
+  flex: none;
+  width: 12px;
+  height: 12px;
 
   &--square {
+    background: var(--c);
     border-radius: 2px;
-    opacity: 0.75;
+    opacity: 0.8;
   }
 
-  &--dot {
-    border-radius: 50%;
-    box-shadow: 0 0 0 1px #fff;
+  &--faint {
+    background: color-mix(in srgb, var(--c) 18%, transparent);
+    border: 1px solid color-mix(in srgb, var(--c) 50%, transparent);
+    border-radius: 2px;
+  }
+
+  &--frame {
+    border: 2px solid var(--c);
+    border-radius: 1px;
+  }
+
+  &--dash {
+    height: 0;
+    border-top: 2px dashed color("text-desc");
+  }
+
+  &--line {
+    height: 0;
+    border-top: 2px solid color("text-main");
   }
 }
 
 .limits {
   font-size: 12px;
 
-  summary {
-    color: color("text-bright");
-    font-weight: font-weight("medium");
-    cursor: pointer;
-  }
-
   ul {
-    margin: 6px 0 0;
+    margin: 4px 0 0;
     padding-left: 18px;
     color: color("text-desc");
   }
@@ -175,6 +408,13 @@
   }
 }
 
+.hint {
+  margin: 0;
+  align-self: center;
+  color: color("text-dim");
+  font-size: 11.5px;
+}
+
 .note {
   margin: 0;
   color: color("text-desc");
@@ -182,11 +422,85 @@
   font-style: italic;
 }
 
-.dim {
-  color: color("text-dim");
-}
-
 .num {
   font-family: var(--font-family-mono);
   font-variant-numeric: tabular-nums;
+}
+
+// phones, compact: the three figures in one row, the legend in one swipeable row; sources, bars and hints once expanded
+@include respond-to("mobile") {
+  :host(:not(.is-open)) {
+    gap: 8px;
+
+    .ev {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ev__group {
+      padding: 6px 8px;
+
+      &:first-child {
+        padding-left: 0;
+      }
+
+      & + .ev__group {
+        border-top: 0;
+        border-left: 1px solid color("line");
+      }
+    }
+
+    .ev__src,
+    .rows,
+    .hint {
+      display: none;
+    }
+
+    .ev__kind {
+      font-size: 11px;
+      line-height: 1.25;
+    }
+
+    .ev__val {
+      margin-top: 2px;
+
+      b {
+        font-size: 16px;
+      }
+    }
+
+    .ev__unit {
+      display: block;
+      margin-left: 0;
+      font-size: 11px;
+    }
+
+    .key {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .key__list {
+      flex-wrap: nowrap;
+    }
+
+    .key__label {
+      white-space: nowrap;
+    }
+
+    .note {
+      font-size: 11px;
+    }
+  }
+}
+
+// the short figure of the assessments exists for the compact phone panel only
+.ev__val--short {
+  display: none;
+
+  @include respond-to("mobile") {
+    :host(:not(.is-open)) & {
+      display: block;
+    }
+  }
 }

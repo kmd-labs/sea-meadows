@@ -148,7 +148,11 @@ export class AppComponent implements AfterViewInit {
     });
     // the dock's height as --dock-h, so map controls on narrower screens can sit above it
     const root = document.documentElement.style;
-    const dockObserver = new ResizeObserver(([e]) => root.setProperty('--dock-h', `${Math.round(e.target.getBoundingClientRect().height)}px`));
+    const dockObserver = new ResizeObserver(([e]) => {
+      root.setProperty('--dock-h', `${Math.round(e.target.getBoundingClientRect().height)}px`);
+      // the site names on the map keep clear of the dock
+      this.map.refreshLabels();
+    });
     effect(onCleanup => {
       const el = this.dock()?.nativeElement;
       if (!el) {

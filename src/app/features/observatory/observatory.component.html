@@ -1,42 +1,127 @@
 @let o = i18n.t().obs;
 @let ob = o.observatory;
+@let n = ob.numbers;
+@let ev = evidence();
 
-<div class="head">
-  <div class="head__text">
-    <p class="kicker">{{ o.brand }}</p>
-    <h1 class="title">{{ o.tagline }}</h1>
-  </div>
-  <button type="button" class="toggle" [attr.aria-expanded]="open()" [attr.aria-label]="open() ? ob.collapse : ob.expand" (click)="open.set(!open())">
-    <lucide-icon [img]="open() ? icons.down : icons.up" [size]="16" aria-hidden="true"></lucide-icon>
+@if (mode() === 'minimized') {
+  <!-- minimized: one small button, the map free -->
+  <button type="button" class="pill" [attr.aria-label]="ob.restore" (click)="setMode('compact')">
+    <lucide-icon [img]="icons.scope" [size]="15" aria-hidden="true"></lucide-icon>
+    <span>{{ o.brand }}</span>
+    <lucide-icon [img]="icons.up" [size]="15" aria-hidden="true"></lucide-icon>
   </button>
-</div>
-
-<dl class="nums">
-  @for (n of numbers(); track n.id) {
-    <div class="nums__item">
-      <dt>{{ n.label }}</dt>
-      <dd><b class="num">{{ n.value }}</b><span class="nums__note">{{ n.note }}</span></dd>
+} @else {
+  <div class="head">
+    <div class="head__text">
+      <p class="kicker">{{ o.brand }}</p>
+      <h1 class="title">{{ o.tagline }}</h1>
     </div>
+    <div class="head__ctl">
+      <button
+        type="button"
+        class="ctl"
+        [attr.aria-expanded]="mode() === 'expanded'"
+        [attr.aria-label]="mode() === 'expanded' ? ob.collapse : ob.expand"
+        [attr.title]="mode() === 'expanded' ? ob.collapse : ob.expand"
+        (click)="setMode(mode() === 'expanded' ? 'compact' : 'expanded')">
+        <lucide-icon [img]="mode() === 'expanded' ? icons.down : icons.up" [size]="16" aria-hidden="true"></lucide-icon>
+      </button>
+      <button type="button" class="ctl" [attr.aria-label]="ob.minimize" [attr.title]="ob.minimize" (click)="setMode('minimized')">
+        <lucide-icon [img]="icons.min" [size]="16" aria-hidden="true"></lucide-icon>
+      </button>
+    </div>
+  </div>
+
+  @if (mode() === 'expanded') {
+    <p class="intro">{{ ob.intro }}</p>
   }
-</dl>
 
-@if (open()) {
-  <p class="intro">{{ ob.intro }}</p>
-}
+  <!-- the figures by kind of evidence, each in its own unit: never comparable with each other -->
+  <div class="ev">
+    <section class="ev__group">
+      <p class="ev__kind">{{ n.records.kind }}</p>
+      <p class="ev__src">{{ n.records.source }}</p>
+      <p class="ev__val"><b class="num">{{ ev.records.value }}</b> <span class="ev__unit">{{ n.records.unit }}</span></p>
+      <p class="ev__note">{{ ev.records.note }}</p>
+    </section>
 
-@if (open() || !bp.mobile()) {
+    <section class="ev__group ev__group--wide">
+      <p class="ev__kind">{{ n.assessment.kind }}</p>
+      <p class="ev__src">{{ n.assessment.source }}</p>
+      @if (ev.assessment; as a) {
+        <!-- phones, compact: HOLAS 3 alone; the two assessments and their overlap once expanded -->
+        <p class="ev__val ev__val--short"><b class="num">{{ a.rows[0].value }}</b> <span class="ev__unit">{{ n.assessment.unit }} · HOLAS 3</span></p>
+        <div class="rows">
+          @for (r of a.rows; track r.id) {
+            <div class="row">
+              <span class="row__label">{{ r.label }}</span>
+              <span class="row__val"><b class="num">{{ r.value }}</b> <span class="ev__unit">{{ n.assessment.unit }}</span></span>
+              <span class="row__bar" role="img" [attr.aria-label]="a.shared + ' ' + n.assessment.shared + ', ' + r.onlyN + ' ' + r.only">
+                <i class="seg seg--shared" [style.width.%]="r.bar.shared"></i>
+                <i class="seg" [style.width.%]="r.bar.only" [style.background]="r.id === 'holas3' ? meadow() : holas2Color"></i>
+              </span>
+            </div>
+          }
+        </div>
+        <p class="ev__note ev__note--bars">
+          <i class="sw sw--shared"></i>{{ a.shared }} {{ n.assessment.shared }}
+          @for (r of a.rows; track r.id) {
+            · <i class="sw" [style.background]="r.id === 'holas3' ? meadow() : holas2Color"></i>{{ r.onlyN }} {{ r.only }}
+          }
+          @if (mode() === 'expanded') {
+            <span class="ev__more">{{ n.assessment.note }}</span>
+          }
+        </p>
+      } @else {
+        <p class="ev__val"><b class="num">…</b></p>
+      }
+    </section>
 
-  <div class="foot">
-    <ul class="legend">
-      <li><i class="mk mk--square" [style.--c]="meadow()"></i>{{ ob.legend.holas3 }}</li>
-      <li class="dim">{{ ob.mapHint }}</li>
+    <section class="ev__group">
+      <p class="ev__kind">{{ n.satellite.kind }}</p>
+      <p class="ev__src">{{ n.satellite.source }}</p>
+      <p class="ev__val"><b class="num">{{ ev.satellite.value }}</b> <span class="ev__unit">{{ n.satellite.unit }}</span></p>
+      <p class="ev__note">{{ ev.satellite.note }}</p>
+    </section>
+  </div>
+
+  <!-- every layer on the map; borders and frames switch here -->
+  <div class="key" [class.key--full]="mode() === 'expanded'">
+    <p class="key__title">{{ ob.legend.title }}</p>
+    <ul class="key__list">
+      @for (x of layers(); track x.key) {
+        @if (mode() === 'expanded' || !x.fullOnly) {
+        <li class="key__item" [class.key__item--off]="x.toggle && !x.toggle.on">
+          @if (x.toggle; as tg) {
+            <button type="button" class="key__btn" [attr.aria-pressed]="tg.on" [attr.aria-label]="toggleAria(x.label)" (click)="toggleLayer(tg.id, !tg.on)">
+              <i class="sym sym--{{ x.sym }}" [style.--c]="x.sym === 'frame' ? frameColor : meadow()"></i>
+              <span class="key__label">{{ x.label }}</span>
+            </button>
+          } @else {
+            <span class="key__static">
+              <i class="sym sym--{{ x.sym }}" [style.--c]="meadow()"></i>
+              <span class="key__label">{{ mode() !== 'expanded' && x.short ? x.short : x.label }}</span>
+            </span>
+          }
+          @if (mode() === 'expanded') {
+            <span class="key__meta">{{ x.meta }}</span>
+          }
+        </li>
+        }
+      }
     </ul>
-    <details class="limits">
-      <summary>{{ ob.limitsTitle }}</summary>
+    @if (mode() !== 'expanded') {
+      <span class="hint">{{ ob.mapHint }}</span>
+    }
+  </div>
+
+  @if (mode() === 'expanded') {
+    <div class="limits">
+      <p class="key__title">{{ ob.limitsTitle }}</p>
       <ul>
         @for (x of ob.limits; track $index) { <li>{{ x }}</li> }
       </ul>
-    </details>
-  </div>
+    </div>
+  }
+  <p class="note" role="note">{{ o.note }}</p>
 }
-<p class="note" role="note">{{ o.note }}</p>

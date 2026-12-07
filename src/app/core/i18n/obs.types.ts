@@ -147,14 +147,27 @@ export interface ObsDict {
   observatory: {
     collapse: string;
     expand: string;
+    minimize: string;
+    restore: string;
     intro: string;
+    /** The figures by kind of evidence, each with its own unit (they are not comparable with each other). */
     numbers: {
-      gbif: { label: string; note: string };
-      holas3: { label: string; note: string };
-      holas2: { label: string; note: string };
-      s2: { label: string; note: string };
+      records: { kind: string; source: string; unit: string; note: string };
+      assessment: { kind: string; source: string; unit: string; holas3: string; holas2: string; shared: string; only3: string; only2: string; note: string };
+      satellite: { kind: string; source: string; unit: string; note: string };
     };
-    legend: { holas3: string };
+    /** Every layer on the Observatory's map: name, then kind of evidence, source, period and unit. */
+    legend: {
+      title: string;
+      toggle: string;
+      holas3: string;
+      holas3Doubt: string;
+      holas3DoubtShort: string;
+      subbasins: string;
+      frames: string;
+      limit: string;
+      meta: { holas3: string; holas3Doubt: string; subbasins: string; frames: string; limit: string };
+    };
     mapHint: string;
     limitsTitle: string;
     limits: string[];

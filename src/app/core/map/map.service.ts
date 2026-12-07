@@ -211,6 +211,14 @@ export class MapService {
       this.i18n.lang();
       untracked(() => this.updateMarkers());
     });
+    // the Observatory panel compacted or minimized: the map takes the room it left (expanded, it is read over the map)
+    effect(() => {
+      const mode = this.state.obsPanel();
+      untracked(() => {
+        if (mode === 'expanded' || this.state.view() !== 'observatory') return;
+        requestAnimationFrame(() => this.fly('observatory', this.state.site()));
+      });
+    });
     effect(() => {
       const id = this.state.square();
       untracked(() => {
@@ -269,6 +277,11 @@ export class MapService {
         this.map!.once('idle', () => this.zone.run(() => this.onReady?.()));
       });
     });
+  }
+
+  /** The panels changed size: the site names find their place again. */
+  refreshLabels() {
+    this.queueLabels();
   }
 
   destroy() {
@@ -615,7 +628,8 @@ export class MapService {
     if (view === 'baltic' || view === 'history' || view === 'observatory' || view === 'conditions') {
       // the zoom-out limit follows the dock of the view being opened
       this.constrain();
-      this.map.fitBounds(window.innerWidth <= 640 ? BALTIC_BOUNDS : REGION, opts);
+      // the Baltic itself fills the room between the header and the dock (the region beyond stays reachable by panning)
+      this.map.fitBounds(BALTIC_BOUNDS, opts);
     } else {
       const b = this.data.sites()[site]?.bbox;
       if (b) this.map.fitBounds([[b[0], b[1]], [b[2], b[3]]], opts);

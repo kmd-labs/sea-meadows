@@ -426,15 +426,42 @@ export const OBS_PL: ObsDict = {
   observatory: {
     collapse: 'Pokaż mniej',
     expand: 'Pokaż więcej',
+    minimize: 'Zminimalizuj panel',
+    restore: 'Otwórz panel Obserwatorium',
     intro:
       'Łąki traw morskich w Bałtyku widziane przez wszystkie rodzaje dowodów, jakie udało się znaleźć: zapisy historyczne, oceny HELCOM, monitoring terenowy, mapy siedlisk, modele i obrazy satelitarne. Każde źródło zachowuje swoje znaczenie: zapisy to nie powierzchnia łąk, modele to nie obecność, a miejsce bez danych to nie miejsce bez trawy.',
     numbers: {
-      gbif: { label: 'Zapisy sprzed 2000', note: '{a}–{b}, z {d} zbiorów GBIF' },
-      holas3: { label: 'Kwadraty HOLAS 3', note: '5 km, 2016–2021' },
-      holas2: { label: 'Kwadraty HOLAS II', note: 'z tego {n} także w HOLAS 3' },
-      s2: { label: 'Miejsca Sentinel-2', note: 'analiza co rok, {a}–{b}' }
+      records: { kind: 'Zapisy występowania', source: 'GBIF, sprzed 2000', unit: 'zapisów', note: '{a}–{b}, z {d} zbiorów. Miejsca, gdzie roślinę znaleziono, nie powierzchnia łąk.' },
+      assessment: {
+        kind: 'Oceny HELCOM',
+        source: 'kwadraty 5 × 5 km z Zostera marina',
+        unit: 'kwadratów',
+        holas3: 'HOLAS 3 · 2016–2021',
+        holas2: 'HOLAS II · 2011–2016',
+        shared: 'w obu',
+        only3: 'tylko w HOLAS 3',
+        only2: 'tylko w HOLAS II',
+        note: 'Obie oceny dzielą większość danych, więc nie są dwoma niezależnymi obrazami.'
+      },
+      satellite: { kind: 'Analiza satelitarna', source: 'Sentinel-2, ramki 20 × 20 km', unit: 'ramki', note: 'analiza co rok, {a}–{b}; roślinność podwodna, nie gatunek' }
     },
-    legend: { holas3: 'kwadrat HOLAS 3 (2016–2021)' },
+    legend: {
+      title: 'Na mapie',
+      toggle: 'Pokaż lub ukryj: {layer}',
+      holas3: 'kwadrat HOLAS 3 z Zostera marina',
+      holas3Doubt: 'to samo, gdzie zasolenie przy dnie jest poniżej 5 PSU',
+      holas3DoubtShort: 'poniżej 5 PSU (wątpliwe)',
+      subbasins: 'granice podakwenów HELCOM',
+      frames: 'ramki analiz Sentinel-2',
+      limit: 'granica Bałtyku (HELCOM)',
+      meta: {
+        holas3: 'Ocena · HELCOM HOLAS 3 (2023) · kwadraty 5 km · zapisy 2000–2021',
+        holas3Doubt: 'Ocena, wątpliwa: według predyktora zasolenia HELCOM woda jest dla trawy morskiej zbyt słodka',
+        subbasins: 'Odniesienie · podakweny HELCOM 2022 (17)',
+        frames: 'Analiza satelitarna · Sentinel-2 · 20 × 20 km · 2017–2026',
+        limit: 'Odniesienie · HELCOM, linia w Skagerraku'
+      }
+    },
     mapHint: 'Kliknij mapę, by zobaczyć wszystkie dowody w danym miejscu.',
     limitsTitle: 'Zasięg i ograniczenia',
     limits: [
