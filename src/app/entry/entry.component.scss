@@ -714,6 +714,16 @@ $move: 0.8s cubic-bezier(0.22, 0.8, 0.24, 1);
     color: palette("warning-700");
   }
 
+  &__part {
+    margin-right: 8px;
+    padding-right: 8px;
+    border-right: 1px solid color("line-strong");
+    color: color("text-dim");
+    font-family: var(--font-family-mono);
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
   &__title {
     margin: 0 0 14px;
     font-size: clamp(1.6rem, 2.3vw, 2.25rem);
@@ -1821,6 +1831,11 @@ $move: 0.8s cubic-bezier(0.22, 0.8, 0.24, 1);
     z-index: 2;
     max-width: 720px;
     padding: 0 48px 44px;
+
+    // between the tablet and the desktop breakpoints the words would run onto the brightest part of the photo
+    @include respond-to("desktop") {
+      max-width: min(720px, 60vw);
+    }
   }
 
   &__hero-foot {
@@ -1847,9 +1862,10 @@ $move: 0.8s cubic-bezier(0.22, 0.8, 0.24, 1);
     white-space: nowrap;
     cursor: pointer;
 
+    // a few nudges to say the page goes on, then still
     lucide-icon {
       display: inline-flex;
-      animation: story-bob 1.8s ease-in-out infinite;
+      animation: story-bob 1.8s ease-in-out 0.8s 3;
     }
 
     &:focus-visible {
@@ -1876,7 +1892,6 @@ $move: 0.8s cubic-bezier(0.22, 0.8, 0.24, 1);
 
     a {
       color: inherit;
-      white-space: nowrap;
       text-decoration: underline;
       text-decoration-color: color("line-strong");
       text-underline-offset: 2px;
@@ -1920,6 +1935,148 @@ $move: 0.8s cubic-bezier(0.22, 0.8, 0.24, 1);
     > :last-child:not(.key) {
       margin-bottom: 22px;
     }
+  }
+
+  // between the tablet and the desktop breakpoints the meadow keeps less of the width, so the words stay on plain ground
+  @include respond-to("desktop") {
+    &__hero::before {
+      background:
+        linear-gradient(
+          to right,
+          color("bg-deep") 0%,
+          color-mix(in srgb, #{color("bg-deep")} 90%, transparent) 46%,
+          color-mix(in srgb, #{color("bg-deep")} 55%, transparent) 64%,
+          transparent 82%
+        ),
+        linear-gradient(to top, color-mix(in srgb, #{color("bg-deep")} 70%, transparent) 0%, transparent 28%);
+    }
+  }
+
+  // the cover's first paragraph is what the story is about; the second says what follows, quieter
+  &__lead {
+    font-size: clamp(1.0625rem, 0.95rem + 0.35vw, 1.25rem);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  &__sub {
+    max-width: 600px;
+    color: color("text-desc");
+    font-size: font-size("sm");
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  &__skip {
+    min-height: 40px;
+    padding: 0 spacing("md");
+    font-size: font-size("sm");
+  }
+
+  &__meta {
+    color: color("text-dim");
+    font-size: font-size("xs");
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  // the parts of the story, each a way into it; one swipeable row on phones
+  &__outline {
+    margin-top: 26px;
+    padding-top: 14px;
+    border-top: 1px solid color("line");
+    max-width: 600px;
+  }
+
+  &__outline-title {
+    margin: 0 0 6px !important;
+    color: color("text-dim");
+    font-size: font-size("xxs");
+    font-weight: font-weight("semibold");
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  &__parts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__part {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    width: 100%;
+    min-height: 32px;
+    padding: 5px 0;
+    border: 0;
+    background: none;
+    color: color("text-main");
+    font: inherit;
+    font-size: font-size("xs");
+    line-height: 1.3;
+    text-align: left;
+    cursor: pointer;
+    transition: color transition("fast");
+
+    &:hover {
+      color: color("accent");
+    }
+
+    &:focus-visible {
+      outline: 2px solid color("accent");
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+  }
+
+  &__no {
+    flex: none;
+    min-width: 1.4em;
+    color: palette("warning-700");
+    font-family: var(--font-family-mono);
+    font-size: 0.92em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__based {
+    max-width: 600px;
+    margin: 12px 0 0 !important;
+    color: color("text-dim");
+    font-size: font-size("xs");
+    line-height: 1.5;
+  }
+
+  &__based-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: color("text-desc");
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-color: color("line-strong");
+    text-underline-offset: 2px;
+    cursor: pointer;
+
+    &:hover {
+      color: color("text-bright");
+    }
+
+    &:focus-visible {
+      outline: 2px solid color("accent");
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+  }
+
+  &__credit a:focus-visible {
+    outline: 2px solid color("accent");
+    outline-offset: 2px;
+    border-radius: 3px;
   }
 
   &__cta {
@@ -1998,6 +2155,10 @@ $move: 0.8s cubic-bezier(0.22, 0.8, 0.24, 1);
     padding: 32px;
   }
 
+  .story__parts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   // narrower, upright: the words over the sky at the top of the cover photo, the meadow under them
   .story__hero {
     align-items: flex-start;
@@ -2055,6 +2216,58 @@ $move: 0.8s cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
 @include respond-to("mobile") {
+  .story__hero-in {
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-bottom: 96px;
+  }
+
+  .story__parts {
+    display: flex;
+    gap: 6px;
+    margin: 0 -20px;
+    padding: 0 20px 2px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    li {
+      flex: none;
+    }
+
+    &[data-fade="end"] {
+      mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+    }
+
+    &[data-fade="start"] {
+      mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent);
+    }
+
+    &[data-fade="both"] {
+      mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+    }
+  }
+
+  .story__part {
+    width: auto;
+    min-height: 34px;
+    padding: 6px 12px;
+    border: 1px solid color("line");
+    border-radius: radius("pill");
+    background: color-mix(in srgb, #{color("panel-bg-solid")} 70%, transparent);
+    white-space: nowrap;
+  }
+
+  .story__credit {
+    left: 12px;
+    right: 12px;
+    max-width: none;
+  }
+
   .entry__bar {
     padding: spacing("md") spacing("lg");
   }
@@ -2430,6 +2643,7 @@ $move: 0.8s cubic-bezier(0.22, 0.8, 0.24, 1);
   .format__cta,
   .story,
   .story__down lucide-icon,
+  .story__part,
   .pv__cur,
   .pv__next,
   .pv__col,

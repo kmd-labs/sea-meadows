@@ -175,7 +175,7 @@ export class EntryComponent {
   /** The scale and note beside the map, on the cards whose scene has the salinity ground (Atlas only: Midnight keeps
    * its earlier colours, with the fresh north tinted instead). */
   readonly salShown = computed(() => this.step() === 'intro' && !this.look.midnight() && (this.scene().sal ?? 0) >= 1);
-  readonly viewKeys = ['observatory', 'history', 'baltic', 'sites', 'numbers', 'data'] as const;
+  readonly viewKeys = ['history', 'observatory', 'baltic', 'sites', 'numbers', 'data'] as const;
 
   /** Names of the views as the view switcher has them. */
   viewLabel(v: (typeof this.viewKeys)[number]) {
@@ -213,6 +213,42 @@ export class EntryComponent {
   readonly announce = signal('');
 
   readonly count = computed(() => this.i18n.t().primer.slides.length);
+
+  /** The main story: the parts between the cover and the choice (read on, or the guide), numbered for the cover's list. */
+  readonly parts = computed(() => {
+    const slides = this.i18n.t().primer.slides;
+    const end = slides.findIndex(s => s.id === 'choice');
+    return slides.slice(1, end < 0 ? slides.length : end).map((s, k) => ({ id: s.id, kicker: s.kicker, no: k + 1 }));
+  });
+
+  /** How long the story is, for the cover: its parts, and the reading time of their words at 200 words a minute. */
+  readonly meta = computed(() => {
+    const p = this.i18n.t().primer;
+    const ids = new Set<string>(this.parts().map(x => x.id));
+    const words = p.slides
+      .filter(s => ids.has(s.id) || s.id === 'cover')
+      .flatMap(s => [s.title, ...s.text, ...(s.points ?? []).flatMap(pt => [pt.title, pt.text])])
+      .join(' ')
+      .split(/\s+/)
+      .filter(Boolean).length;
+    // the cover counts as a part too, as the README and the cards' counter have it
+    return p.meta.replace('{n}', String(this.parts().length + 1)).replace('{min}', String(Math.max(1, Math.round(words / 200))));
+  });
+
+  /** The number of a part of the main story (1 for the first after the cover), or 0. */
+  partNo(id: PrimerSlide['id']) {
+    return this.parts().find(x => x.id === id)?.no ?? 0;
+  }
+
+  /** From the cover to the full list of sources on the last card, opened. */
+  toSources() {
+    this.jump('map');
+    requestAnimationFrame(() =>
+      this.dialog()
+        .nativeElement.querySelectorAll<HTMLDetailsElement>('.slide--map details.refs')
+        .forEach(d => (d.open = true))
+    );
+  }
   readonly last = computed(() => this.index() === this.count() - 1);
   readonly progress = computed(() =>
     this.i18n

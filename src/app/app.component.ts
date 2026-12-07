@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, DestroyRef, ElementRef, NgZone, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
-import { LucideAngularModule, LucideIconData, Settings, MapIcon, Satellite, Play, Pause, ChartLine, Table2, BookOpen, Library, Layers, ChartColumnBig, MapPin, ChevronLeft, ChevronRight, Gauge, Sprout, CircleHelp, Telescope, Columns2, Database } from 'lucide-angular';
+import { LucideAngularModule, LucideIconData, Settings, MapIcon, Satellite, Play, Pause, ChartLine, Table2, BookOpen, Library, Layers, ChartColumnBig, MapPin, ChevronLeft, ChevronRight, Gauge, Sprout, CircleHelp, Telescope, Columns2, Database, Share2 } from 'lucide-angular';
 import {
   BrandComponent,
   ButtonComponent,
@@ -18,6 +18,7 @@ import {
   ThemeService,
   TooltipComponent,
   TooltipDirective,
+  TooltipService,
   BreakpointService,
   SeoService
 } from '@kmd/design-system';
@@ -46,6 +47,7 @@ import { ExplorerDockComponent } from './features/explorer/explorer-dock.compone
 import { ObsPopups } from './features/explorer/obs-popups.service';
 import { ObservatoryComponent } from './features/observatory/observatory.component';
 import { OpenDataComponent } from './features/open-data/open-data.component';
+import { ViewUrlService } from './core/state/view-url.service';
 
 const PLAY_MS = 1600;
 
@@ -90,6 +92,9 @@ export class AppComponent implements AfterViewInit {
   readonly map = inject(MapService);
   readonly explorer = inject(ExplorerService);
   private readonly obsPopups = inject(ObsPopups);
+  /** Keeps the address bar in step with the view (each view has its own URL). */
+  private readonly viewUrl = inject(ViewUrlService);
+  private readonly tooltip = inject(TooltipService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly stage = viewChild.required<ElementRef<HTMLElement>>('stage');
   private readonly dock = viewChild<ElementRef<HTMLElement>>('dock');
@@ -176,8 +181,8 @@ export class AppComponent implements AfterViewInit {
   readonly viewOptions = computed<DropdownOption<View | 'intro' | 'guide'>[]>(() => {
     const t = this.i18n.t();
     return [
-      { value: 'observatory', label: t.obs.views.observatory, icon: Telescope },
       { value: 'history', label: t.obs.views.explorer, icon: Columns2 },
+      { value: 'observatory', label: t.obs.views.observatory, icon: Telescope },
       { value: 'baltic', label: t.views.baltic, icon: MapIcon },
       { value: 'sites', label: t.views.sites, icon: Satellite },
       { value: 'numbers', label: t.views.numbers, icon: ChartColumnBig },
@@ -204,9 +209,12 @@ export class AppComponent implements AfterViewInit {
     const v = this.state.view();
     const narrow = this.bp.tablet();
     const a: { id: string; label: string; icon: LucideIconData; iconOnly: boolean; run: () => void }[] = [];
-    if (v === 'numbers' || v === 'data') return a;
+    // every view can be shared: its own URL
+    const share = { id: 'share', label: t.buttons.share, icon: Share2, iconOnly: true, run: () => this.share() };
+    if (v === 'numbers' || v === 'data') return [share];
     if (v === 'observatory') {
       a.push({ id: 'sources', label: t.buttons.sources, icon: Library, iconOnly: narrow, run: () => this.openInfo('sources') });
+      a.push(share);
       return a;
     }
     a.push({ id: 'key', label: t.buttons.keyNumbers, icon: Gauge, iconOnly: false, run: () => this.openKeyNumbers(v) });
@@ -217,9 +225,47 @@ export class AppComponent implements AfterViewInit {
     if (v === 'baltic') a.push({ id: 'subbasins', label: t.buttons.subbasins, icon: Layers, iconOnly: narrow, run: () => this.openSubbasins(null) });
     a.push({ id: 'method', label: t.buttons.method, icon: BookOpen, iconOnly: narrow, run: () => this.openInfo(v === 'sites' ? 'method-sites' : v === 'baltic' ? 'method-baltic' : 'method-history') });
     a.push({ id: 'sources', label: t.buttons.sources, icon: Library, iconOnly: this.upToDesktop(), run: () => this.openInfo('sources') });
+    a.push(share);
     return a;
   });
   readonly isPopupOpen = computed(() => this.popup.config() !== null);
+
+  /**
+   * Shares the link of the current view: the system share sheet on phones (where it exists), otherwise the link is
+   * copied and a short note says so beside the button.
+   */
+  async share() {
+    const t = this.i18n.t();
+    const url = this.viewUrl.current();
+    if (this.bp.mobile() && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title: document.title, url });
+        return;
+      } catch (e) {
+        // the user closed the sheet: nothing to say
+        if ((e as DOMException)?.name === 'AbortError') return;
+      }
+    }
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(url);
+      ok = true;
+    } catch {
+      // where the Clipboard API is refused (no focus, an older browser), the selection is copied the old way
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.append(ta);
+      ta.select();
+      ok = document.execCommand('copy');
+      ta.remove();
+    }
+    const el = document.querySelector('.header__actions [data-action="share"]') ?? document.querySelector('.header__actions');
+    const r = el?.getBoundingClientRect();
+    if (r) this.tooltip.show(ok ? t.buttons.shareCopied : t.buttons.shareFailed, r.left + r.width / 2, r.bottom + 8, 'bottom', 2600);
+  }
 
   openSettings() {
     const t = this.i18n.t();

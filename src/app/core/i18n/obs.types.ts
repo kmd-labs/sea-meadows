@@ -165,7 +165,7 @@ export interface ObsDict {
     modulesTitle: string;
     modules: { explorer: ObsModule; change: ObsModule; potential: ObsModule; carbon: ObsModule; data: ObsModule };
     open: string;
-    legend: { holas3: string; gbif: string };
+    legend: { holas3: string };
     mapHint: string;
     limitsTitle: string;
     limits: string[];

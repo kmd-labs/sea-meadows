@@ -432,7 +432,7 @@ export const OBS_EN: ObsDict = {
       data: { title: 'Open data', text: 'Every dataset with its metadata, licence and downloads.', status: 'ready', state: 'ready' }
     },
     open: 'Open',
-    legend: { holas3: 'HOLAS 3 square (2016–2021)', gbif: 'record before 2000 (circles: several)' },
+    legend: { holas3: 'HOLAS 3 square (2016–2021)' },
     mapHint: 'Click the map for all evidence at a place.',
     limitsTitle: 'Coverage and limits',
     limits: [

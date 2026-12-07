@@ -4,7 +4,7 @@ import { I18nService } from '../core/i18n/i18n.service';
 import { PrimerSlide } from '../core/i18n/i18n.types';
 import { fmt } from '../shared/format';
 
-/** A photo of the introduction, from Wikimedia Commons; only public domain, CC0 and CC BY. */
+/** A photo of the introduction, from Wikimedia Commons: public domain, CC0, CC BY or CC BY-SA, with its credit shown. */
 export interface IntroPhoto {
   src: string;
   by: string;
@@ -15,6 +15,8 @@ export interface IntroPhoto {
   pos: string;
   /** a larger copy, for the story's full-screen cover */
   wide?: string;
+  /** pixel size of the larger copy, so the browser reserves its box before it loads */
+  wideSize?: [number, number];
 }
 
 export const PHOTOS: Partial<Record<PrimerSlide['id'], IntroPhoto>> = {
@@ -22,6 +24,7 @@ export const PHOTOS: Partial<Record<PrimerSlide['id'], IntroPhoto>> = {
     src: 'assets/img/intro/meadow-kiel-fjord.webp',
     // the original is 1352 px wide; it is not enlarged for the full-screen cover
     wide: 'assets/img/intro/meadow-kiel-fjord-wide.webp',
+    wideSize: [1352, 947],
     by: 'Genet',
     license: 'CC BY-SA 4.0',
     page: 'https://commons.wikimedia.org/wiki/File:Seaweed-field_-_(Zostera_marina)_at_Baltic_Sea.jpg',
@@ -216,9 +219,9 @@ const FRESH = '#d9a441';
       line-height: 1.45;
       color: var(--color-text-dim);
 
+      /* a long credit wraps on narrow screens instead of widening the page */
       a {
         color: inherit;
-        white-space: nowrap;
         text-decoration: underline;
         text-decoration-color: var(--color-line-strong);
         text-underline-offset: 2px;

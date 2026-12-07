@@ -179,11 +179,16 @@
   </section>
 
   <!-- One part of the story, shared by the two forms: a photo on top, or a chart under the words -->
-  <ng-template #slideBody let-s let-i="i">
+  <ng-template #slideBody let-s let-i="i" let-story="story">
     @if (photoIds.has(s.id)) {
       <app-intro-figure [id]="s.id" />
     }
-    <p class="slide__kicker">{{ s.kicker }}</p>
+    <p class="slide__kicker">
+      @if (story && partNo(s.id); as no) {
+        <span class="slide__part">{{ p.progress.replace('{i}', '' + no).replace('{n}', '' + parts().length) }}</span>
+      }
+      {{ s.kicker }}
+    </p>
     <h2 class="slide__title" tabindex="-1">{{ s.title }}</h2>
     @for (para of s.text; track $index) {
       <!-- on the choice, its last paragraph (where the story can be found again) comes after the buttons -->
@@ -379,20 +384,47 @@
     @let c = p.slides[0];
     <section #story class="story" [inert]="step() !== 'intro'" [attr.aria-label]="c.title" (scroll)="onStoryScroll()">
       <header class="story__card story__hero" data-i="0">
-        <img class="story__photo" [src]="cover.wide ?? cover.src" [alt]="fg.cover.alt" [style.object-position]="cover.pos" decoding="async" />
+        <img
+          class="story__photo"
+          [src]="cover.wide ?? cover.src"
+          [attr.width]="cover.wideSize?.[0] ?? null"
+          [attr.height]="cover.wideSize?.[1] ?? null"
+          [alt]="fg.cover.alt"
+          [style.object-position]="cover.pos"
+          fetchpriority="high"
+          decoding="async" />
         <div class="story__hero-in">
           <p class="slide__kicker">{{ c.kicker }}</p>
-          <h2 class="slide__title" tabindex="-1">{{ c.title }}</h2>
-          @for (para of c.text; track $index) {
-            <p class="slide__lead">{{ para }}</p>
+          <!-- the one heading of the dialog's first screen; the parts below are h2 -->
+          <h1 class="slide__title" tabindex="-1">{{ c.title }}</h1>
+          <p class="slide__lead story__lead">{{ c.text[0] }}</p>
+          @for (para of c.text.slice(1); track $index) {
+            <p class="story__sub">{{ para }}</p>
           }
           <div class="story__hero-foot">
             <button type="button" class="story__down" (click)="storyDown()">
               <span>{{ p.scrollHint }}</span>
-              <lucide-icon [img]="icons.down" [size]="16"></lucide-icon>
+              <lucide-icon [img]="icons.down" [size]="16" aria-hidden="true"></lucide-icon>
             </button>
-            <button type="button" class="primer__skip" (click)="enter()">{{ p.skip }}</button>
+            <button type="button" class="primer__skip story__skip" (click)="enter()">{{ p.skip }}</button>
+            <span class="story__meta">{{ meta() }}</span>
           </div>
+          <nav class="story__outline" [attr.aria-label]="p.outline">
+            <p class="story__outline-title" aria-hidden="true">{{ p.outline }}</p>
+            <ol class="story__parts" scrollFade>
+              @for (pt of parts(); track pt.id) {
+                <li>
+                  <button type="button" class="story__part" (click)="jump(pt.id)">
+                    <span class="story__no" aria-hidden="true">{{ pt.no }}</span>{{ pt.kicker }}
+                  </button>
+                </li>
+              }
+            </ol>
+          </nav>
+          <p class="story__based">
+            {{ p.basedOn.replace('{n}', '' + p.refs.length) }}
+            <button type="button" class="story__based-link" (click)="toSources()">{{ p.basedOnLink }}</button>
+          </p>
         </div>
         <p class="story__credit">
           {{ fg.cover.caption }}
@@ -404,7 +436,7 @@
         @if (i > 0) {
           <div class="story__step">
             <article class="story__card story__panel slide slide--{{ s.id }}" [attr.data-i]="i" [attr.aria-label]="s.title" role="group">
-              <ng-container *ngTemplateOutlet="slideBody; context: { $implicit: s, i: i }" />
+              <ng-container *ngTemplateOutlet="slideBody; context: { $implicit: s, i: i, story: true }" />
               @if (i === count() - 1) {
                 <button type="button" class="primer__cta story__cta" (click)="enter()">
                   <span>{{ p.cta }}</span>

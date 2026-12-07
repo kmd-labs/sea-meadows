@@ -97,11 +97,11 @@ export class ExplorerService {
   });
   readonly comparison = computed(() => comparability(this.left(), this.right()));
 
-  /** Datasets on the two canvases in the current view: the divider in the explorer; in the Observatory HOLAS 3 under the records, whole. */
-  readonly shown = computed<{ ids: [DatasetId, DatasetId]; split: boolean } | null>(() => {
+  /** Datasets on the two canvases in the current view: the divider in the explorer; in the Observatory HOLAS 3 alone, whole. */
+  readonly shown = computed<{ ids: [DatasetId, DatasetId | null]; split: boolean } | null>(() => {
     const v = this.state.view();
     if (v === 'history') return { ids: [this.left(), this.right()], split: true };
-    if (v === 'observatory') return { ids: ['holas3', 'gbif-hist'], split: false };
+    if (v === 'observatory') return { ids: ['holas3', null], split: false };
     return null;
   });
 
@@ -209,7 +209,7 @@ export class ExplorerService {
     });
   }
 
-  private apply(shown: { ids: [DatasetId, DatasetId]; split: boolean } | null, area: number | null, subs: FeatureCollection | null, dark: boolean) {
+  private apply(shown: { ids: [DatasetId, DatasetId | null]; split: boolean } | null, area: number | null, subs: FeatureCollection | null, dark: boolean) {
     const o = this.overlay;
     if (!o) return;
     if (!shown) {
@@ -225,6 +225,12 @@ export class ExplorerService {
     for (const side of [0, 1] as const) {
       const id = shown.ids[side];
       const token = ++this.seq[side];
+      if (!id) {
+        this.drawn[side] = null;
+        o.setRenderer(side, null);
+        this.setState(side, 'idle');
+        continue;
+      }
       const d = DATASET[id];
       if (!this.available(id) || d.render.kind === 'none') {
         this.drawn[side] = null;
@@ -306,6 +312,7 @@ export class ExplorerService {
     for (const i of side === null ? ([1, 0] as const) : [side]) {
       const r = this.drawn[i];
       const id = shown.ids[i];
+      if (!id) continue;
       if (r instanceof SquaresRenderer) {
         const f = r.hit(px, py, v);
         if (f) hits.push({ kind: 'square', id, feature: f });

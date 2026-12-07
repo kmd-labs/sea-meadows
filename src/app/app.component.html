@@ -31,6 +31,7 @@
             <app-button
               variant="ghost"
               size="sm"
+              [attr.data-action]="a.id"
               [iconOnly]="a.iconOnly"
               [ariaLabel]="a.label"
               [appTooltip]="a.iconOnly ? a.label : null"

@@ -170,6 +170,10 @@ export interface Dict {
   /** Short flag for a low-contrast site; the full text (lowContrast) is in its info tip. */
   siteFlag: string;
   buttons: {
+    /** Shares the link of the current view (system share sheet on phones, else copied). */
+    share: string;
+    shareCopied: string;
+    shareFailed: string;
     chart: string;
     data: string;
     method: string;
@@ -404,6 +408,14 @@ export interface Dict {
     onMap: string;
     /** Under the first part of the scrolling story. */
     scrollHint: string;
+    /** Under the cover's buttons: how long the story is ({n} parts, about {min} minutes; both counted from the texts). */
+    meta: string;
+    /** The list of the story's parts on the cover. */
+    outline: string;
+    /** What the story rests on; {n} is the number of cited sources (the list on the last card). */
+    basedOn: string;
+    /** The link from the cover to that list. */
+    basedOnLink: string;
     figures: PrimerFigures;
     sourceLabel: string;
     carousel: string;

@@ -426,7 +426,7 @@ export const OBS_PL: ObsDict = {
       data: { title: 'Otwarte dane', text: 'Każdy zbiór z metadanymi, licencją i plikami do pobrania.', status: 'gotowe', state: 'ready' }
     },
     open: 'Otwórz',
-    legend: { holas3: 'kwadrat HOLAS 3 (2016–2021)', gbif: 'zapis sprzed 2000 (kółka: kilka)' },
+    legend: { holas3: 'kwadrat HOLAS 3 (2016–2021)' },
     mapHint: 'Kliknij mapę, by zobaczyć wszystkie dowody w danym miejscu.',
     limitsTitle: 'Zasięg i ograniczenia',
     limits: [

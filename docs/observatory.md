@@ -7,10 +7,10 @@ Status on 2026-12-07. This covers two pieces of work: the multi-source upgrade o
 | Module | Status | Where |
 | :--- | :--- | :--- |
 | Shared dataset registry | done | `src/app/core/registry/datasets.ts` |
-| Distribution explorer (multi-source split map) | done | view "Compare data sources" (`history`), `features/explorer/` |
+| Distribution explorer (multi-source split map) | done | view "Compare data sources" (`history`, the default view), `features/explorer/` |
 | Area profile (all evidence at a clicked place) | done | `features/explorer/area-profile.component.*` |
 | "About this dataset" | done | `features/explorer/dataset-about.component.ts` |
-| Observatory landing panel | done | view "Observatory" (default), `features/observatory/` |
+| Observatory landing panel | done | view "Observatory", `features/observatory/` |
 | Open data (browse, filter, metadata, downloads, method, attribution) | done | view "Open data", `features/open-data/` |
 | Change over time (separate measurement types, Sentinel-2) | partly: yearly Sentinel-2 analyses of ten sites exist; the module is Phase 2 | view "Yearly analyses" |
 | Habitat potential explorer with four classes | partly: three-class potential map exists; Phase 2 | view "Baltic potential" |
