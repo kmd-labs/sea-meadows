@@ -2,7 +2,7 @@
 
 Status on 2026-12-07. This is the annual satellite product recommended by the compositing evaluation in `docs/research/s2-compositing/` (`literature.md`, `experiment.md`). It is built by `tools/pipeline/s2_mosaic.mjs` and shown in the yearly analyses as three layers: **Mosaic**, **Observation quality** and **Observation dates**.
 
-Coverage: so far it covers Puck Bay and Fehmarn, 2024–2026. Every other site keeps the earlier single-scene analysis. The vegetation, change and meadow-occurrence layers still come from that single-scene analysis (`site_analysis.py`) at every site.
+Coverage: Puck Bay 2017–2026 and Fehmarn 2024–2026; the app shows only these two sites for now. In 2017 Puck Bay had only 8 usable scenes, none of them good, and in 2021 only one good one; the quality layer shows this as limited visibility or insufficient optical evidence. The test below was run on 2024–2026, before the earlier years were added; adding them changed the persistent false-cloud and water masks slightly. The vegetation, change and meadow-occurrence layers still come from that single-scene analysis (`site_analysis.py`) at every site.
 
 ## Method
 
