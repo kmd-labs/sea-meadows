@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { LucideAngularModule, ArrowLeftRight, MapPin, RotateCw, Info } from 'lucide-angular';
 import { BreakpointService, DropdownComponent, DropdownOption, SwitcherComponent, SwitcherOption, TooltipDirective } from '@kmd/design-system';
 import { I18nService } from '../../core/i18n/i18n.service';
@@ -15,6 +15,8 @@ import { ObsPopups } from './obs-popups.service';
 
 interface LegendItem {
   label: string;
+  /** the species, set in italics after the label (from the registry) */
+  taxon?: string;
   shape: 'square' | 'faint' | 'dot' | 'disc' | 'ring' | 'ramp' | 'img';
   color?: string;
   colors?: readonly string[];
@@ -81,6 +83,9 @@ export class ExplorerDockComponent {
     });
   });
 
+  /** The comparison's further notes are shown on request (the first two always). */
+  readonly allNotes = signal(false);
+
   readonly compare = computed(() => {
     const o = this.i18n.t().obs.explorer.compare;
     const c = this.explorer.comparison();
@@ -88,7 +93,7 @@ export class ExplorerDockComponent {
     const notes = c.notes.map(k =>
       o.notes[k].replace('{n}', s ? String(s.in_holas3) : '…').replace('{m}', s ? String(s.squares) : '…').replace('{k}', s ? String(s.holas3_only) : '…')
     );
-    return { level: c.level, label: o.levels[c.level], text: notes.join(' ') };
+    return { level: c.level, label: o.levels[c.level], text: notes.join(' '), notes };
   });
 
   readonly toggles = computed(() => {
@@ -108,7 +113,9 @@ export class ExplorerDockComponent {
     const r = d.render;
     const color = DATASET_COLORS[id];
     if (r.kind === 'squares') {
-      const items: LegendItem[] = [{ label: lg.square, shape: 'square', color }];
+      // the species by its Latin name, from the registry's taxon ("Zostera marina L. (GBIF taxon …)")
+      const taxon = /^[A-Z][a-z]+ [a-z]+/.exec(d.taxon)?.[0];
+      const items: LegendItem[] = [{ label: lg.square, taxon, shape: 'square', color }];
       if (r.style === 'holas3') items.push({ label: lg.doubtful, shape: 'faint', color, tip: lg.doubtfulTip });
       return items;
     }

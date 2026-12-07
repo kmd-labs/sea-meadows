@@ -82,9 +82,10 @@
     }
   }
 
+  // the same columns on both sides, so that position, kind, count and description line up
   &__head {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
     align-items: center;
     gap: 4px 8px;
     margin-bottom: 4px;
@@ -114,14 +115,123 @@
   color: color("danger");
 }
 
+// a side without data: said plainly, with the same dashed mark as an empty map
 .pending {
-  margin: 0;
-  padding: 4px 8px;
-  border: 1px dashed color("line-strong");
-  border-radius: 6px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 2px 0;
   color: color("text-desc");
   font-size: 11.5px;
   line-height: 1.4;
+
+  .mk {
+    margin-top: 3px;
+  }
+
+  &__title {
+    margin: 0;
+    color: color("text-main");
+    font-weight: font-weight("medium");
+  }
+
+  &__text {
+    margin: 0;
+  }
+}
+
+.taxon {
+  font-style: italic;
+}
+
+// interpretation: its own band under the data, with a quiet label
+.read {
+  display: grid;
+  grid-template-columns: 9.5em minmax(0, 1fr);
+  gap: 6px 14px;
+  padding-top: 7px;
+  border-top: 1px solid color("line");
+  font-size: font-size("xs");
+
+  @include respond-to("tablet") {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+  }
+
+  &__title {
+    margin: 0;
+    color: color("text-dim");
+    font-size: 10.5px;
+    font-weight: font-weight("semibold");
+    letter-spacing: 0.07em;
+    line-height: 1.6;
+    text-transform: uppercase;
+  }
+
+  &__body {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    gap: 4px 12px;
+    min-width: 0;
+
+    @include respond-to("mobile") {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__verdict {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin: 0;
+  }
+
+  // the reasons sit in the text on wider screens; on phones only in the tip
+  &__tip {
+    @media (min-width: 641px) {
+      display: none;
+    }
+  }
+
+  &__notes {
+    margin: 0;
+    color: color("text-desc");
+    line-height: 1.45;
+
+    .link {
+      font-size: inherit;
+    }
+
+    @include respond-to("mobile") {
+      display: none;
+    }
+  }
+
+  &__nodata {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 6px;
+    grid-column: 1 / -1;
+    margin: 0;
+    color: color("text-dim");
+
+    b {
+      color: color("text-main");
+      font-weight: font-weight("medium");
+    }
+
+    .mk {
+      align-self: center;
+    }
+  }
+
+  &__nodata-text {
+    @include respond-to("mobile") {
+      display: none;
+    }
+  }
 }
 
 .legend {
@@ -225,15 +335,17 @@
   font-size: font-size("xs");
 }
 
+// the verdict on the pair: a small outlined label, coloured only when it warns
 .cmp {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 1px 4px 1px 9px;
-  border-radius: radius("pill");
-  background: color("panel-inset");
+  padding: 1px 8px;
+  border: 1px solid color("line-strong");
+  border-radius: 6px;
   color: color("text-bright");
   font-weight: font-weight("medium");
+  white-space: nowrap;
 
   &[data-level="notComparable"] {
     color: color("danger");

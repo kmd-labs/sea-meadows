@@ -345,7 +345,7 @@ export const OBS_EN: ObsDict = {
       }
     },
     legend: {
-      square: '5 km square with the species',
+      square: '5 km square with',
       doubtful: 'bottom fresher than 5 PSU',
       doubtfulTip: 'Squares reported by HOLAS 3 where the median bottom salinity is below 5 PSU, too fresh for Zostera marina by the usual limit; drawn faint, not removed.',
       record: 'one record',
@@ -369,6 +369,10 @@ export const OBS_EN: ObsDict = {
     retry: 'Retry',
     pendingTag: 'pending',
     pendingText: 'This dataset is described but not loaded: its data are not publicly available. Nothing is simulated in its place.',
+    pendingTitle: 'No data in the app',
+    readTitle: 'Reading this comparison',
+    moreNotes: 'more ({n})',
+    lessNotes: 'less',
     modelledTag: 'model',
     area: { aria: 'Area: HELCOM sub-basin', all: 'Whole Baltic', remoteNote: 'Only the layers drawn by the app are cut to the sub-basin; EMODnet layers show the whole view.' },
     otherLayers: 'Other map layers',

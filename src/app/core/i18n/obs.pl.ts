@@ -340,7 +340,7 @@ export const OBS_PL: ObsDict = {
       }
     },
     legend: {
-      square: 'kwadrat 5 km z gatunkiem',
+      square: 'kwadrat 5 km z',
       doubtful: 'przy dnie poniżej 5 PSU',
       doubtfulTip: 'Kwadraty z HOLAS 3, gdzie mediana zasolenia przy dnie jest poniżej 5 PSU, czyli według zwykłej granicy za słodko dla Zostera marina; są blade, nie usunięte.',
       record: 'jeden zapis',
@@ -363,6 +363,10 @@ export const OBS_PL: ObsDict = {
     retry: 'Ponów',
     pendingTag: 'oczekuje',
     pendingText: 'Ten zbiór jest opisany, ale niewczytany: jego dane nie są publicznie dostępne. Nic nie jest symulowane w jego miejsce.',
+    pendingTitle: 'Brak danych w aplikacji',
+    readTitle: 'Jak czytać to porównanie',
+    moreNotes: 'więcej ({n})',
+    lessNotes: 'mniej',
     modelledTag: 'model',
     area: { aria: 'Obszar: basen HELCOM', all: 'Cały Bałtyk', remoteNote: 'Do basenu przycinane są tylko warstwy rysowane przez aplikację; warstwy EMODnet pokazują cały widok.' },
     otherLayers: 'Inne warstwy mapy',

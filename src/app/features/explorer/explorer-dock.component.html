@@ -47,7 +47,13 @@
         </button>
       </div>
       @if (s.state === 'pending') {
-        <p class="pending">{{ e.pendingText }}</p>
+        <div class="pending">
+          <i class="mk" data-shape="none" aria-hidden="true"></i>
+          <div>
+            <p class="pending__title">{{ e.pendingTitle }}</p>
+            <p class="pending__text">{{ e.pendingText }}</p>
+          </div>
+        </div>
       } @else {
         <ul class="legend">
           @for (it of s.legend; track it.label) {
@@ -59,7 +65,7 @@
                 }
                 @default { <i class="mk" [attr.data-shape]="it.shape" [style.--c]="it.color ?? null"></i> }
               }
-              {{ it.label }}
+              <span>{{ it.label }}@if (it.taxon) {&nbsp;<i class="taxon">{{ it.taxon }}</i>}</span>
               @if (it.tip) { <app-info-tip [text]="it.tip" /> }
             </li>
           }
@@ -69,15 +75,35 @@
   }
 </div>
 
+<!-- interpretation, set apart from the data above: what the pair allows, and what an empty map does not mean -->
+<section class="read" [attr.data-level]="cmp.level" [attr.aria-label]="e.readTitle">
+  <p class="read__title">{{ e.readTitle }}</p>
+  <div class="read__body">
+    <p class="read__verdict">
+      <span class="cmp" [attr.data-level]="cmp.level">{{ cmp.label }}</span>
+      <!-- phones keep the reasons in the tip; wider screens show them -->
+      @if (cmp.text) { <app-info-tip class="read__tip" [text]="cmp.text" /> }
+    </p>
+    @if (cmp.notes.length) {
+      <p class="read__notes">
+        @for (x of cmp.notes; track $index; let i = $index) {
+          @if (i < 2 || allNotes()) { <span>{{ x }} </span> }
+        }
+        @if (cmp.notes.length > 2) {
+          <button type="button" class="link" [attr.aria-expanded]="allNotes()" (click)="allNotes.set(!allNotes())">
+            {{ allNotes() ? e.lessNotes : e.moreNotes.replace('{n}', '' + (cmp.notes.length - 2)) }}
+          </button>
+        }
+      </p>
+    }
+    <p class="read__nodata">
+      <i class="mk" data-shape="none" aria-hidden="true"></i><b>{{ e.legend.noData }}</b>
+      <span class="read__nodata-text">{{ e.legend.noDataTip }}</span>
+    </p>
+  </div>
+</section>
+
 <div class="foot">
-  <span class="cmp" [attr.data-level]="cmp.level">
-    {{ cmp.label }}
-    @if (cmp.text) { <app-info-tip [text]="cmp.text" /> }
-  </span>
-  <span class="nodata">
-    <i class="mk" data-shape="none"></i>{{ e.legend.noData }}
-    <app-info-tip [text]="e.legend.noDataTip" />
-  </span>
   <span class="area">
     <app-dropdown
       variant="ghost"

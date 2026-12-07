@@ -93,6 +93,10 @@ export interface ObsDict {
     retry: string;
     pendingTag: string;
     pendingText: string;
+    pendingTitle: string;
+    readTitle: string;
+    moreNotes: string;
+    lessNotes: string;
     modelledTag: string;
     area: { aria: string; all: string; remoteNote: string };
     otherLayers: string;
