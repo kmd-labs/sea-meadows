@@ -1,3 +1,5 @@
+import { ObsDict } from './obs.types';
+
 export type Lang = 'en' | 'pl';
 
 export interface SourceItem {
@@ -39,12 +41,23 @@ export interface PrimerFigures {
 }
 
 /** One card of the introduction. */
+/** An expandable block of a card: a title, an optional lead, items with an optional link, and an optional closing note. */
+export interface PrimerMore {
+  title: string;
+  intro?: string;
+  items: { title: string; text: string; url?: string }[];
+  note?: string;
+}
+
 export interface PrimerSlide {
-  id: 'cover' | 'what' | 'chara' | 'needs' | 'north' | 'why' | 'loss' | 'pressures' | 'recovery' | 'choice' | 'curio1' | 'curio2' | 'curio3' | 'curio4' | 'map';
+  id: 'cover' | 'what' | 'chara' | 'needs' | 'north' | 'why' | 'loss' | 'pressures' | 'recovery' | 'restore' | 'choice' | 'curio1' | 'curio2' | 'curio3' | 'curio4' | 'map';
   kicker: string;
   title: string;
   text: string[];
-  points?: { title: string; text: string }[];
+  /** A point's title links to `url` when given (e.g. the organisation that does the work). */
+  points?: { title: string; text: string; url?: string }[];
+  /** Extra information the reader can open (e.g. where to snorkel over a meadow), each block with linked items. */
+  more?: PrimerMore[];
   /** A figure in large type, with what it counts. */
   fact?: { value: string; label: string };
   /** Short citations; the full references are listed on the last card. */
@@ -367,7 +380,7 @@ export interface Dict {
     /** The cards in order; their ids pick the map scene (entry.component.ts). */
     slides: PrimerSlide[];
     /** The last card: one line per view of the app. */
-    viewNotes: { history: string; baltic: string; sites: string; numbers: string };
+    viewNotes: { observatory: string; history: string; baltic: string; sites: string; numbers: string; data: string };
     /** What the map beside the card shows, as a small legend. */
     legend: { now: string; then: string; chara: string; cond: string; fresh: string; sal: string };
     /** Names written on the entry map. */
@@ -400,4 +413,6 @@ export interface Dict {
     /** The full references of the cards (author year, title, journal), each with its DOI or page. */
     refs: { text: string; url: string }[];
   };
+  /** The Baltic Seagrass Observatory: landing panel, multi-source explorer, area profiles, open data. */
+  obs: ObsDict;
 }

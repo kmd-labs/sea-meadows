@@ -1,0 +1,175 @@
+@let o = i18n.t().obs;
+@let p = o.profile;
+@let k = o.panel.keys;
+
+<div class="prof">
+  <p class="where">
+    <span class="num">{{ coords() }}</span>
+    @if (subbasin() === null) {
+      · <span class="dim">{{ p.outside }}</span>
+    } @else if (subbasin(); as s) {
+      · <button type="button" class="link" (click)="openSubbasin()(s.sid)">{{ s.name }}</button>&nbsp;<span class="dim">({{ s.code }})</span>
+    }
+  </p>
+
+  <!-- what the click hit on the drawn layers -->
+  @if (hits().length) {
+    <section class="sec">
+      <h3 class="sec__title">{{ o.panel.feature }}</h3>
+      @for (h of hits(); track $index) {
+        @let tx = o.datasets[h.id];
+        <article class="hit">
+          <header class="hit__head">
+            <i class="sw" [attr.data-kind]="D[h.id].render.kind" [style.--sw]="colors[h.id] ?? null"></i>
+            <b>{{ tx.name }}</b>
+          </header>
+          @switch (h.kind) {
+            @case ('square') {
+              @let pr = h.feature.properties;
+              <dl class="kv">
+                @if (pr['n'] !== undefined) {
+                  <div><dt>{{ k.records }}</dt><dd class="num">{{ pr['n'] }}</dd></div>
+                  <div><dt>{{ k.years }}</dt><dd class="num">{{ pr['first'] === pr['last'] ? pr['first'] : pr['first'] + '–' + pr['last'] }}</dd></div>
+                }
+                @if (pr['doubtful'] !== undefined) {
+                  <div><dt>{{ k.doubtful }}</dt><dd>{{ pr['doubtful'] ? o.panel.yes : o.panel.no }}</dd></div>
+                }
+                @if (pr['in_holas3'] !== undefined) {
+                  <div><dt>{{ k.inHolas3 }}</dt><dd>{{ pr['in_holas3'] ? o.panel.yes : o.panel.no }}</dd></div>
+                  <div><dt>{{ k.square }}</dt><dd class="num">{{ pr['id'] }}</dd></div>
+                }
+              </dl>
+              <p class="dim small">{{ tx.represents }}</p>
+            }
+            @case ('cluster') {
+              @let ms = h.cluster.members;
+              @if (ms.length > 1) {
+                <p class="row">
+                  {{ fill(o.panel.cluster, { n: ms.length }) }} · <span class="num">{{ years(ms) }}</span>
+                  <button type="button" class="link" (click)="zoom()(h.cluster)">
+                    <lucide-icon [img]="icons.zoom" [size]="13" aria-hidden="true"></lucide-icon>{{ o.panel.zoomIn }}
+                  </button>
+                </p>
+              }
+              <ul class="recs">
+                @for (f of latest(ms, ms.length > 1 ? 5 : 1); track f.properties['key'] ?? $index) {
+                  @let pr = f.properties;
+                  @let ds = datasetOf(f);
+                  <li class="rec">
+                    <div class="rec__top">
+                      <b class="num">{{ pr['date'] ?? pr['year'] }}</b>
+                      <span class="dim">{{ basis(pr['basis']) }}</span>
+                      @if (pr['key']) {
+                        <a class="link" [href]="gbifUrl(f)" target="_blank" rel="noopener">
+                          {{ o.panel.openRecord }}<lucide-icon [img]="icons.link" [size]="12" aria-hidden="true"></lucide-icon>
+                        </a>
+                      }
+                    </div>
+                    <div class="rec__meta">
+                      {{ k.uncertainty }}: {{ uncertainty(f) }}
+                      @if (pr['inst']) { · {{ pr['inst'] }} }
+                      @if (pr['country']) { · {{ pr['country'] }} }
+                    </div>
+                    @if (ds) {
+                      <div class="rec__meta">{{ k.dataset }}: {{ ds.title }} · {{ pr['lic'] }}</div>
+                    }
+                    @if (pr['cover'] !== undefined) {
+                      <div class="rec__meta">{{ k.cover }}: <span class="num">{{ pr['cover'] }}</span>% · {{ k.depth }}: <span class="num">{{ pr['depth'] }}</span> m · {{ k.transect }}: {{ pr['transect'] }}</div>
+                    }
+                  </li>
+                }
+              </ul>
+              @if (ms.length > 5) { <p class="dim small">{{ fill(o.panel.more, { n: ms.length - 5 }) }}</p> }
+            }
+            @case ('remote') {
+              <p class="dim small">{{ o.panel.remote }}</p>
+            }
+          }
+        </article>
+      }
+    </section>
+  }
+
+  <!-- every dataset at this place -->
+  <section class="sec">
+    <h3 class="sec__title">{{ o.panel.profile }}</h3>
+    <p class="absence">{{ p.absence }}</p>
+    <ul class="ev">
+      @for (id of ids; track id) {
+        @let d = D[id];
+        @let tx = o.datasets[id];
+        @let e = entries()[id];
+        <li class="ev__row" [attr.data-cat]="d.category">
+          <div class="ev__head">
+            <span class="cat" [attr.data-cat]="d.category">{{ o.categories[d.category] }}</span>
+            <span class="ev__name">{{ tx.name }}</span>
+            <button type="button" class="ev__info" [attr.aria-label]="o.about.button + ': ' + tx.name" [appTooltip]="o.about.button" (click)="openAbout()(id)">
+              <lucide-icon [img]="icons.info" [size]="13" aria-hidden="true"></lucide-icon>
+            </button>
+          </div>
+          <div class="ev__val">
+            @if (!e) {
+              <span class="dim">{{ p.loading }}</span>
+            } @else {
+              @switch (e.kind) {
+                @case ('error') { <span class="warn">{{ p.error }}</span> }
+                @case ('pending') { <span class="dim">{{ p.pending }}</span> }
+                @case ('records') {
+                  @if (e.records.length) {
+                    <span>{{ fill(p.records, { n: e.records.length, km: e.km }) }} · <span class="num">{{ years(e.records) }}</span></span>
+                  } @else {
+                    <span class="dim">{{ fill(p.noRecords, { km: e.km }) }}</span>
+                  }
+                }
+                @case ('square') {
+                  @if (e.square) {
+                    <span class="yes">{{ p.inSquare }}</span>
+                    @if (e.square.properties['doubtful']) { <span class="dim"> · {{ k.doubtful }}</span> }
+                    @if (e.square.properties['n']) { <span class="dim"> · {{ fill(o.panel.cluster, { n: e.square.properties['n'] }) }}, {{ e.square.properties['first'] }}–{{ e.square.properties['last'] }}</span> }
+                  } @else {
+                    <span class="dim">{{ p.noSquare }}</span>
+                  }
+                }
+                @case ('eov') {
+                  @if (e.polygons.length) {
+                    <span class="yes">{{ fill(p.eovPolygon, { map: e.polygons[0]['map_id'] || e.polygons[0]['source'] || '—' }) }}</span>
+                  }
+                  @if (e.points.length) {
+                    <span>{{ fill(p.eovPoints, { n: e.points.length >= eovMax ? eovMax + '+' : e.points.length, km: e.km }) }}: {{ tally(e.points) }}</span>
+                  }
+                  @if (!e.polygons.length && !e.points.length) { <span class="dim">{{ fill(p.eovNone, { km: e.km }) }}</span> }
+                }
+                @case ('hub') {
+                  @if (e.polygons.length) {
+                    <span class="yes">{{ fill(p.hubYes, { code: e.polygons[0]['hab_type'] }) }}</span>
+                  } @else if (e.inMapped) {
+                    <span class="dim">{{ p.hubNone }}</span>
+                  } @else {
+                    <span class="dim">{{ p.hubOutside }}</span>
+                  }
+                }
+                @case ('eusm') {
+                  @if (e.cls) {
+                    <span>{{ e.cls['regionald'] }}</span>
+                    <span class="dim"> · {{ e.cls['biozone'] }}, {{ e.cls['substrate'] }}, {{ e.cls['salinity'] }}</span>
+                  } @else {
+                    <span class="dim">{{ p.eusmNone }}</span>
+                  }
+                }
+                @case ('conf') {
+                  @if (e.value) {
+                    <span>{{ confLabel(e.value) }}</span> <span class="dim">({{ e.value }}/3)</span>
+                  } @else {
+                    <span class="dim">{{ p.confNone }}</span>
+                  }
+                }
+              }
+            }
+          </div>
+        </li>
+      }
+    </ul>
+    <p class="note">{{ o.note }}</p>
+    <p class="dim small">{{ p.method }}</p>
+  </section>
+</div>

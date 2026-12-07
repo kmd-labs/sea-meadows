@@ -1,0 +1,404 @@
+@use "variables" as *;
+@use "./explorer-shared" as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: color("text-main");
+  font-size: font-size("sm");
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.pair {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 360px;
+
+  app-source-picker {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+}
+
+.swap {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: color("text-desc");
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: color("btn-hover");
+    color: color("text-bright");
+    outline: none;
+  }
+}
+
+.presets {
+  flex: none;
+  max-width: 100%;
+}
+
+.sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid color("line");
+
+  @include respond-to("mobile") {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+.side {
+  min-width: 0;
+
+  &--right {
+    padding-left: 10px;
+    border-left: 1px solid color("line");
+
+    @include respond-to("mobile") {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    margin-bottom: 4px;
+  }
+
+  &__pos {
+    color: color("text-dim");
+    font-size: 10.5px;
+    font-weight: font-weight("semibold");
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  &__about {
+    margin-left: auto;
+  }
+}
+
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+}
+
+.err {
+  color: color("danger");
+}
+
+.pending {
+  margin: 0;
+  padding: 4px 8px;
+  border: 1px dashed color("line-strong");
+  border-radius: 6px;
+  color: color("text-desc");
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: color("text-dim");
+  font-size: font-size("xs");
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+}
+
+// legend marks, drawn like the map draws them
+.mk {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--c);
+
+  &[data-shape="square"] {
+    opacity: 0.75;
+    box-shadow: inset 0 0 0 1px var(--c);
+  }
+
+  &[data-shape="faint"] {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--c);
+    opacity: 0.55;
+  }
+
+  &[data-shape="dot"] {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px #fff;
+  }
+
+  &[data-shape="disc"] {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    opacity: 0.85;
+    box-shadow: 0 0 0 1.5px #fff;
+  }
+
+  &[data-shape="ring"] {
+    background: transparent;
+    border: 1.5px solid color("text-desc");
+    border-radius: 2px;
+  }
+
+  &[data-shape="none"] {
+    background: transparent;
+    border: 1px dashed color("text-dim");
+  }
+}
+
+.ramp {
+  display: inline-flex;
+  gap: 1px;
+
+  i {
+    display: block;
+    width: 10px;
+    height: 10px;
+
+    &:first-child {
+      border-radius: 2px 0 0 2px;
+    }
+
+    &:last-child {
+      border-radius: 0 2px 2px 0;
+    }
+  }
+}
+
+.lg-img {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  padding-top: 6px;
+  border-top: 1px solid color("line");
+  font-size: font-size("xs");
+}
+
+.cmp {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 4px 1px 9px;
+  border-radius: radius("pill");
+  background: color("panel-inset");
+  color: color("text-bright");
+  font-weight: font-weight("medium");
+
+  &[data-level="notComparable"] {
+    color: color("danger");
+  }
+
+  &[data-level="caution"] {
+    color: color("warning");
+  }
+}
+
+.nodata {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: color("text-dim");
+}
+
+.area {
+  display: inline-flex;
+  align-items: center;
+}
+
+.note {
+  margin: 0;
+  color: color("text-desc");
+  font-size: 11.5px;
+  font-style: italic;
+  line-height: 1.4;
+
+  .hint {
+    font-style: normal;
+    color: color("text-dim");
+  }
+
+  @include respond-to("mobile") {
+    .hint {
+      display: none;
+    }
+  }
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: color("accent");
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+    outline: none;
+  }
+}
+
+.dim {
+  color: color("text-dim");
+}
+
+.num {
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+// the other map layers, as chips (same look as the other docks)
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-left: auto;
+  min-width: 0;
+
+  @include respond-to("mobile") {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-left: 0;
+    width: 100%;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    &[data-fade="end"] {
+      mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+    }
+
+    &[data-fade="start"] {
+      mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent);
+    }
+
+    &[data-fade="both"] {
+      mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+    }
+  }
+}
+
+.chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 26px;
+  padding: 0 8px 0 0;
+  border-radius: radius("pill");
+  color: color("text-desc");
+
+  &:hover {
+    background: color("btn-hover");
+  }
+
+  &--on,
+  &--on:hover {
+    background: color("text-bright");
+    color: color("bg-deep");
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 100%;
+    padding: 0 4px 0 10px;
+    border: 0;
+    border-radius: radius("pill");
+    background: none;
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: font-weight("medium");
+    white-space: nowrap;
+    color: inherit;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid color("accent");
+      outline-offset: 1px;
+    }
+  }
+
+  &__sw {
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    flex: none;
+    background: var(--sw, currentColor);
+
+    &[data-layer="noltei"] {
+      border-radius: 50%;
+    }
+
+    &[data-layer="frames"] {
+      background: transparent;
+      border: 2px solid var(--sw);
+      border-radius: 2px;
+    }
+
+    &[data-layer="subbasins"] {
+      height: 0;
+      border-top: 2px dashed currentColor;
+      border-radius: 0;
+      background: none;
+    }
+  }
+}

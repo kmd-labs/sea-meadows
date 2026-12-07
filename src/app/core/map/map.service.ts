@@ -19,6 +19,7 @@ import { DataService, SITE_IDS, assetUrl } from '../data/data.service';
 import { SiteId } from '../data/data.types';
 import { I18nService } from '../i18n/i18n.service';
 import { CompareOverlay } from './compare-overlay';
+import { ExplorerService } from '../explorer/explorer.service';
 
 /** MapLibre 6 resolves its worker next to `import.meta.url`; the bundle copies it here (angular.json). */
 const WORKER_ASSET_PATH = 'assets/maplibre/maplibre-gl-worker.mjs';
@@ -138,6 +139,9 @@ export class MapService {
   private readonly data = inject(DataService);
   private readonly i18n = inject(I18nService);
   private readonly tooltip = inject(TooltipService);
+  private readonly explorer = inject(ExplorerService);
+  /** A click on the map in the explorer or the Observatory: the place and the screen point (set by the app). */
+  onInspect?: (lng: number, lat: number, x: number, y: number) => void;
   private map?: MlMap;
   private loaded = false;
   private markers: Marker[] = [];
@@ -156,6 +160,7 @@ export class MapService {
     effect(() => {
       this.state.view();
       this.state.balticLayers();
+      this.explorer.shown();
       untracked(() => this.applyVisibility());
     });
     effect(() => {
@@ -177,7 +182,9 @@ export class MapService {
     });
     effect(() => {
       const x = this.state.compareX();
-      untracked(() => this.compare?.setSplit(x));
+      const shown = this.explorer.shown();
+      // no divider in the Observatory: both layers whole
+      untracked(() => this.compare?.setSplit(shown && !shown.split ? null : x));
     });
   }
 
@@ -207,13 +214,13 @@ export class MapService {
       this.map.on('load', () => {
         this.loaded = true;
         this.addDataLayers();
-        this.compare = new CompareOverlay(
-          this.map!,
-          { color: MAP_COLORS.then, fill: 0.5, line: 1, faintFill: 0.5, faintLine: 1 },
-          { color: MAP_COLORS.holasZostera, fill: 0.6, line: 1, faintFill: 0.15, faintLine: 0.45 }
-        );
-        this.compare.setSplit(this.state.compareX());
-        void this.compare.load(assetUrl('assets/data/baltic/zostera_then.geojson'), assetUrl('assets/data/baltic/zostera_now.geojson'));
+        // the look may have been chosen on the entry screen while the map was loading
+        this.applyTheme(this.theme.mode() === 'dark');
+        // the two sides of the divider; the explorer decides what each draws
+        this.compare = new CompareOverlay(this.map!);
+        const shown = this.explorer.shown();
+        this.compare.setSplit(shown && !shown.split ? null : this.state.compareX());
+        this.explorer.attach(this.map!, this.compare, b => this.fitTo(b));
         this.applyVisibility();
         this.updateSiteImages();
         this.updateMarkers();
@@ -445,8 +452,15 @@ export class MapService {
       const id = e.features?.[0]?.properties?.id as SiteId | undefined;
       if (id) this.zone.run(() => this.state.openSite(id));
     });
+    // in the explorer and the Observatory a click opens the area profile (which names the sub-basin) instead
+    m.on('click', (e: MapMouseEvent) => {
+      const v = this.state.view();
+      if (v !== 'history' && v !== 'observatory') return;
+      if (this.state.balticLayers().frames && m.queryRenderedFeatures(e.point, { layers: ['frames-fill'] }).length) return;
+      this.zone.run(() => this.onInspect?.(e.lngLat.lng, e.lngLat.lat, e.point.x, e.point.y));
+    });
     m.on('click', 'subbasins-fill', (e: MapMouseEvent & { features?: any[] }) => {
-      if (!this.overview()) return;
+      if (this.state.view() !== 'baltic') return;
       if (m.queryRenderedFeatures(e.point, { layers: ['frames-fill'] }).length) return;
       const sid = Number(e.features?.[0]?.properties?.sid);
       if (sid && this.onSubbasin) this.zone.run(() => this.onSubbasin!(sid));
@@ -461,10 +475,20 @@ export class MapService {
     if (this.map?.getLayer(id)) this.map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
   }
 
-  /** The two whole-Baltic views: then and now, and the potential map. */
+  /** The whole-Baltic views: the Observatory, the explorer and the potential map. */
   private overview() {
     const v = this.state.view();
-    return v === 'history' || v === 'baltic';
+    return v === 'history' || v === 'baltic' || v === 'observatory';
+  }
+
+  /** Fits the map to bounds (a sub-basin, a cluster of records), or back to the whole region with null. */
+  private fitTo(b: [[number, number], [number, number]] | null) {
+    if (!this.map || !this.loaded) return;
+    if (!b) {
+      this.fly(this.state.view(), this.state.site());
+      return;
+    }
+    this.map.fitBounds(b, { padding: this.padding(), duration: 900, maxZoom: 11 });
   }
 
   private applyVisibility() {
@@ -472,7 +496,8 @@ export class MapService {
     const baltic = this.state.view() === 'baltic';
     const overview = this.overview();
     const l = this.state.balticLayers();
-    this.compare?.setVisible(this.state.view() === 'history');
+    const v = this.state.view();
+    this.compare?.setVisible(v === 'history' || v === 'observatory');
     this.setVis('potential-seagrass', baltic && l.seagrass);
     this.setVis('potential-rooted', baltic && l.rooted);
     this.setVis('potential-hard', baltic && l.hard);
@@ -481,7 +506,8 @@ export class MapService {
     this.setVis('holas-zostera-fill', baltic && l.holasZostera);
     this.setVis('holas-zostera-line', baltic && l.holasZostera);
     this.setVis('holas-zostera-doubt', baltic && l.holasZostera);
-    this.setVis('noltei', l.noltei && this.state.view() !== 'numbers');
+    // dwarf eelgrass is another species: kept off the Observatory, where the records of Zostera marina are drawn
+    this.setVis('noltei', l.noltei && v !== 'numbers' && v !== 'data' && v !== 'observatory');
     this.setVis('holas-charophytes-fill', baltic && l.holasCharophytes);
     this.setVis('holas-charophytes-line', baltic && l.holasCharophytes);
     this.setVis('subbasins-line', overview && l.subbasins);
@@ -490,15 +516,15 @@ export class MapService {
     this.setVis('frames-line', !overview || l.frames);
     this.markers.forEach(mk => (mk.getElement().style.display = overview && l.frames ? '' : 'none'));
     // the (?) goes with the HOLAS 3 squares: then and now, or the potential map with that layer on
-    const holas = this.state.view() === 'history' || (baltic && l.holasZostera);
+    const holas = !!this.explorer.shown()?.ids.includes('holas3') || (baltic && l.holasZostera);
     if (this.helpMarker) this.helpMarker.getElement().style.display = holas ? '' : 'none';
     this.queueLabels();
   }
 
   private fly(view: string, site: SiteId, instant = false) {
-    if (!this.map || !this.loaded || view === 'numbers') return;
+    if (!this.map || !this.loaded || view === 'numbers' || view === 'data') return;
     const opts = { padding: this.padding(), duration: instant ? 0 : 1400 };
-    if (view === 'baltic' || view === 'history') {
+    if (view === 'baltic' || view === 'history' || view === 'observatory') {
       // the zoom-out limit follows the dock of the view being opened
       this.constrain();
       this.map.fitBounds(window.innerWidth <= 640 ? BALTIC_BOUNDS : REGION, opts);

@@ -1,0 +1,117 @@
+@let o = i18n.t().obs;
+@let od = o.data;
+@let f = o.fields;
+
+<div class="sheet glass-panel" role="region" [attr.aria-label]="od.title">
+  <div class="sheet__inner">
+    <header class="hero">
+      <p class="kicker">{{ o.brand }}</p>
+      <h1 class="hero__title">{{ od.title }}</h1>
+      <p class="hero__intro">{{ od.intro }}</p>
+      <div class="filters" role="group" [attr.aria-label]="od.filtersAria">
+        <label class="flt"><span>{{ od.filters.source }}</span>
+          <app-dropdown variant="ghost" size="sm" [options]="groupOptions()" [value]="group()" [ariaLabel]="od.filters.source" (valueChange)="group.set($event)"></app-dropdown>
+        </label>
+        <label class="flt"><span>{{ od.filters.category }}</span>
+          <app-dropdown variant="ghost" size="sm" [options]="categoryOptions()" [value]="category()" [ariaLabel]="od.filters.category" (valueChange)="category.set($event)"></app-dropdown>
+        </label>
+        <label class="flt"><span>{{ od.filters.region }}</span>
+          <app-dropdown variant="ghost" size="sm" [options]="regionOptions()" [value]="region()" [ariaLabel]="od.filters.region" (valueChange)="region.set($event)"></app-dropdown>
+        </label>
+        <label class="flt"><span>{{ od.filters.period }}</span>
+          <app-dropdown variant="ghost" size="sm" [options]="periodOptions()" [value]="period()" [ariaLabel]="od.filters.period" (valueChange)="period.set($event)"></app-dropdown>
+        </label>
+        @if (filtered()) {
+          <button type="button" class="link" (click)="reset()"><lucide-icon [img]="icons.reset" [size]="13" aria-hidden="true"></lucide-icon>{{ od.filters.reset }}</button>
+        }
+        <span class="count" aria-live="polite">{{ count() }}</span>
+      </div>
+    </header>
+
+    <section class="sec">
+      @if (!list().length) { <p class="dim">{{ od.none }}</p> }
+      <div class="grid">
+        @for (d of list(); track d.id) {
+          @let tx = o.datasets[d.id];
+          @let avail = explorer.available(d.id);
+          <article class="card" [class.card--pending]="!avail">
+            <header class="card__head">
+              <i class="sw" [attr.data-kind]="avail ? d.render.kind : 'pending'" [style.--sw]="colors[d.id] ?? null"></i>
+              <h2 class="card__title">{{ tx.name }}</h2>
+            </header>
+            <p class="tags">
+              <span class="cat" [attr.data-cat]="d.category">{{ o.categories[d.category] }}</span>
+              <span class="cat">{{ o.groups[d.group] }}</span>
+              <span class="cat" [class.cat--pending]="!avail">{{ avail ? o.status.available : o.status.pending }}</span>
+            </p>
+            <p class="card__text">{{ tx.represents }}</p>
+            <dl class="meta">
+              <div><dt>{{ f.publisher }}</dt><dd>{{ d.publisher }}</dd></div>
+              <div><dt>{{ f.observationPeriod }}</dt><dd>{{ d.observationPeriod ?? f.notStated }}</dd></div>
+              @if (d.assessmentPeriod) { <div><dt>{{ f.assessmentPeriod }}</dt><dd>{{ d.assessmentPeriod }}</dd></div> }
+              <div><dt>{{ f.coverage }}</dt><dd>{{ tx.coverage }}</dd></div>
+              <div><dt>{{ f.resolution }}</dt><dd>{{ d.resolution ?? f.notStated }}</dd></div>
+              <div><dt>{{ f.geometry }}</dt><dd>{{ o.geometry[d.geometry] }}</dd></div>
+              <div><dt>{{ f.licence }}</dt><dd>{{ d.licence }}</dd></div>
+              <div><dt>{{ f.retrieved }}</dt><dd class="num">{{ d.retrieved }}</dd></div>
+            </dl>
+            <footer class="card__foot">
+              @if (!avail) {
+                <p class="pending">{{ od.pending }}</p>
+              }
+              <div class="dls">
+                @for (dl of d.downloads; track dl.format + dl.url) {
+                  @if (dl.derived) {
+                    <button type="button" class="btn" [disabled]="busy() === d.id" (click)="csv(d, dl)" [attr.aria-label]="od.download + ' CSV: ' + tx.name">
+                      <lucide-icon [img]="icons.dl" [size]="13" aria-hidden="true"></lucide-icon>CSV
+                    </button>
+                  } @else if (dl.remote) {
+                    <a class="btn btn--ext" [href]="dl.url" target="_blank" rel="noopener" [attr.aria-label]="od.official + ' (' + formatLabel(dl) + '): ' + tx.name">
+                      <lucide-icon [img]="icons.ext" [size]="13" aria-hidden="true"></lucide-icon>{{ od.official }} · {{ formatLabel(dl) }}
+                    </a>
+                  } @else {
+                    <a class="btn" [href]="assetUrl(dl.url)" download [attr.aria-label]="od.download + ' ' + formatLabel(dl) + ': ' + tx.name">
+                      <lucide-icon [img]="icons.dl" [size]="13" aria-hidden="true"></lucide-icon>{{ formatLabel(dl) }}
+                    </a>
+                  }
+                }
+                @if (!d.downloads.length && avail) {
+                  <a class="btn btn--ext" [href]="d.sourceUrl" target="_blank" rel="noopener">
+                    <lucide-icon [img]="icons.ext" [size]="13" aria-hidden="true"></lucide-icon>{{ od.noRedistribution }}
+                  </a>
+                }
+              </div>
+              <div class="acts">
+                @if (d.explorer) {
+                  <button type="button" class="link" (click)="viewOnMap(d)"><lucide-icon [img]="icons.pin" [size]="13" aria-hidden="true"></lucide-icon>{{ od.viewOnMap }}</button>
+                }
+                <button type="button" class="link" (click)="about(d)"><lucide-icon [img]="icons.info" [size]="13" aria-hidden="true"></lucide-icon>{{ od.metadata }}</button>
+                <a class="link" [href]="d.sourceUrl" target="_blank" rel="noopener"><lucide-icon [img]="icons.ext" [size]="13" aria-hidden="true"></lucide-icon>{{ f.source }}</a>
+              </div>
+            </footer>
+          </article>
+        }
+      </div>
+      <p class="note">{{ od.derivedCsv }}</p>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec__title">{{ od.methodTitle }}</h2>
+      <ol class="steps">
+        @for (s of od.method; track $index) { <li>{{ s }}</li> }
+      </ol>
+      <p class="note">{{ o.note }}</p>
+    </section>
+
+    <section class="sec sec--last">
+      <h2 class="sec__title">{{ od.attributionTitle }}</h2>
+      <p class="sec__lead">{{ od.attribution }}</p>
+      <ul class="attr">
+        @for (d of list(); track d.id) {
+          <li><b>{{ o.datasets[d.id].short }}</b>: {{ d.attribution }}</li>
+        }
+      </ul>
+      <p class="note">{{ od.exportsPending }}</p>
+    </section>
+  </div>
+</div>

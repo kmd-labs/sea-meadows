@@ -1,0 +1,110 @@
+@use "variables" as *;
+:host {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+}
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  max-width: 100%;
+  height: $control-height;
+  padding: 0 10px 0 11px;
+  border: 1px solid color("line");
+  border-radius: radius("pill");
+  background: color("panel-inset");
+  color: color("text-bright");
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: font-weight("medium");
+  cursor: pointer;
+  &:hover { background: color("btn-hover"); }
+  &:focus-visible { outline: 2px solid color("accent"); outline-offset: 1px; }
+  &__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+.sw {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--sw, color("text-dim"));
+  &[data-kind="points"] { border-radius: 50%; }
+  &[data-kind="wms"] {
+    background: repeating-linear-gradient(45deg, var(--sw) 0 2px, transparent 2px 4px);
+    box-shadow: inset 0 0 0 1px var(--sw);
+  }
+  &[data-kind="pending"] { background: transparent; box-shadow: inset 0 0 0 1.5px var(--sw); border-radius: 50%; }
+}
+.menu {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  z-index: 40;
+  width: min(380px, calc(100vw - 24px));
+  max-height: min(62vh, 520px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  border-radius: 12px;
+  scrollbar-width: thin;
+  :host(.right) & { left: auto; right: 0; }
+  &__group + &__group { margin-top: 4px; padding-top: 4px; border-top: 1px solid color("line"); }
+  &__head {
+    padding: 6px 8px 4px;
+    color: color("text-dim");
+    font-size: 10.5px;
+    font-weight: font-weight("semibold");
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+}
+.opt {
+  display: flex;
+  align-items: stretch;
+  border-radius: 8px;
+  &:hover { background: color("btn-hover"); }
+  &--on { background: color("panel-inset"); }
+  &__btn {
+    flex: 1;
+    display: flex;
+    gap: 9px;
+    min-width: 0;
+    padding: 7px 4px 7px 8px;
+    border: 0;
+    background: none;
+    color: color("text-main");
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 8px;
+    .sw { margin-top: 4px; }
+    &:focus-visible { outline: 2px solid color("accent"); outline-offset: -2px; }
+  }
+  &__body { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  &__name { color: color("text-bright"); font-size: 12.5px; font-weight: font-weight("medium"); line-height: 1.3; }
+  &__meta { color: color("text-dim"); font-size: 11px; line-height: 1.35; }
+  &__info {
+    flex: none;
+    width: 30px;
+    border: 0;
+    background: none;
+    color: color("text-dim");
+    cursor: pointer;
+    border-radius: 8px;
+    &:hover, &:focus-visible { color: color("text-bright"); outline: none; background: color("btn-hover"); }
+  }
+}
+.tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 6px;
+  border: 1px solid color("line");
+  border-radius: radius("pill");
+  color: color("text-desc");
+  font-size: 10px;
+  font-weight: font-weight("medium");
+  vertical-align: 1px;
+  &--pending { border-style: dashed; }
+}

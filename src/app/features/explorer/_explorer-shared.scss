@@ -1,0 +1,45 @@
+@use "variables" as *;
+
+// Swatch of a dataset: squares (filled), points (round), EMODnet layers (hatched), pending (hollow ring).
+.sw {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--sw, color("text-dim"));
+
+  &[data-kind="points"] {
+    border-radius: 50%;
+  }
+
+  &[data-kind="wms"] {
+    background: repeating-linear-gradient(45deg, var(--sw, #2a9d8f) 0 2px, transparent 2px 4px);
+    box-shadow: inset 0 0 0 1px var(--sw, #2a9d8f);
+  }
+
+  &[data-kind="pending"],
+  &[data-kind="none"] {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--sw, color("text-dim"));
+    border-radius: 50%;
+  }
+}
+
+// Kind of evidence, as a small label; the colour marks observed versus modelled.
+.cat {
+  flex: none;
+  padding: 0 7px;
+  border: 1px solid color("line");
+  border-radius: radius("pill");
+  color: color("text-desc");
+  font-size: 10px;
+  font-weight: font-weight("semibold");
+  letter-spacing: 0.02em;
+  line-height: 17px;
+  white-space: nowrap;
+
+  &[data-cat="model"] {
+    border-style: dashed;
+  }
+}

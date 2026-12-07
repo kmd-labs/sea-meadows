@@ -1,5 +1,6 @@
 import { Dict } from './i18n.types';
 import { SOURCES_COMMON } from './sources';
+import { OBS_PL } from './obs.pl';
 
 export const PL: Dict = {
   htmlLang: 'pl',
@@ -463,7 +464,41 @@ export const PL: Dict = {
           { title: 'Żłobek dla ryb', text: 'Śledź przykleja ikrę do roślin dna, a młode ryby chowają się między liśćmi przed drapieżnikami.' },
           { title: 'Czystsza woda', text: 'Liście wyhamowują fale i prądy, korzenie wiążą piasek, a łąka zatrzymuje w dnie azot i fosfor.' }
         ],
-        source: 'Fourqurean i in. 2012; Kanstinger i in. 2018; Moksnes i in. 2021'
+        source: 'Fourqurean i in. 2012; Kanstinger i in. 2018; Moksnes i in. 2021',
+        more: [
+          {
+            title: 'Co ludzie robili z trawy morskiej',
+            intro: 'Prawie zawsze z zostery wyrzuconej przez morze, a nie z żywych łąk.',
+            items: [
+              {
+                title: 'Dachy na Læsø (Dania)',
+                text: 'Dachy z wyrzuconej na brzeg zostery, kładzionej grubą warstwą, która izoluje; sól w trawie ponoć utrudnia jej zapalenie.',
+                url: 'https://videnskab.dk/naturvidenskab/aalegraes-er-vaerdifuldt-paa-din-havbund-og-paa-dit-hus/'
+              },
+              {
+                title: 'Materace (Holandia)',
+                text: 'Suszona zostera wypełniała materace; na Wieringen i Texel wiele rodzin żyło z jej zbierania.',
+                url: 'https://www.bnnvara.nl/vroegevogels/artikelen/hoe-zeegras-uit-onze-zeeen-verdween'
+              },
+              {
+                title: 'Wały (Zuiderzee)',
+                text: 'Wały z ubitej zostery trzymanej drewnianymi palami; ostatni zachował się na Wieringen.',
+                url: 'https://en.hhnk.nl/steenglooiing-westzaner-zeedijk'
+              },
+              {
+                title: 'Panele akustyczne (Dania)',
+                text: 'Søuld robi panele wygłuszające z zostery zbieranej na duńskich plażach, około 200 ton rocznie.',
+                url: 'https://www.sould.dk/'
+              },
+              {
+                title: 'Izolacja (Dania)',
+                text: 'Maty izolacyjne z zostery z Læsø: klasa ogniowa E bez impregnacji, izolują mniej więcej jak wełna mineralna (raport duńskiej agencji ochrony środowiska, 2018).',
+                url: 'https://www2.mst.dk/Udgiv/publikationer/2018/06/978-87-93710-35-1.pdf'
+              }
+            ],
+            note: 'Żywe łąki są chronione: w Niemczech jako biotopy (§ 30 BNatSchG), w Finlandii jako typ siedliska od ustawy o ochronie przyrody z 2023 r., a w Szwecji można je objąć ochroną biotopu.'
+          }
+        ]
       },
       {
         id: 'loss',
@@ -498,6 +533,120 @@ export const PL: Dict = {
         ],
         fact: { value: '16 → 48 km²', label: 'łąki w Zatoce Puckiej w 1987 i w 2009 r.' },
         source: 'Węsławski i in. 2013; Jankowska, doktorat IO PAN; Remote Sensing 2025, 17: 3725; van Katwijk i in. 2016'
+      },
+      {
+        id: 'restore',
+        kicker: 'Odtwarzanie',
+        title: 'Kto przywraca łąki',
+        text: [
+          'Wokół Bałtyku instytuty badawcze, fundacje, organizacje pozarządowe i wolontariusze sadzą zosterę tam, gdzie zniknęła. Najczęściej przenoszą pędy ręcznie, jeden po drugim, ze zdrowej łąki dawczej; wysiew nasion na razie słabo się sprawdza: w duńskich próbach przepadło do 99,9% nasion. Każdy projekt poniżej prowadzi do swojej strony.'
+        ],
+        points: [
+          {
+            title: 'GEOMAR, Kilonia (Niemcy)',
+            text: 'ZOBLUC: wolontariusze nurkowie, przeszkoleni w programie nauki obywatelskiej, przesadzają pędy jeden po drugim, około 8 na m², na dziewięciu obszarach od Holnis po Fehmarn, z Sea Shepherd Germany, Mission Förde, Lake Divers, SeaGCon i Greenpeace.',
+            url: 'https://www.geomar.de/en/news/article/start-in-die-unterwasser-pflanzsaison'
+          },
+          {
+            title: 'IOW, Warnemünde (Niemcy)',
+            text: 'SEAGUARD-HIGHRES (2025–2029, finansowany przez WWF Niemcy) szczegółowo modeluje Zatokę Greifswaldzką, by wskazać miejsca, gdzie trawa może się utrzymać.',
+            url: 'https://www.iow.de/project/383/seaguard-highres.html'
+          },
+          {
+            title: 'Uniwersytet Południowej Danii',
+            text: 'W fiordzie Horsens posadzono 14 400 pędów na 51 × 78 m; po dwóch latach łąka była około 70 razy gęstsza. W fiordzie Vejle 84 000 pędów trafiło na 3,4 ha.',
+            url: 'https://www.sdu.dk/da/nyheder/forskningsnyheder/endelig-breder-aalegraesset-sig'
+          },
+          {
+            title: 'Tænketanken Hav: Danmark Planter Ålegræs',
+            text: 'Snorkelujący i wolontariusze sadzą zosterę i zbierają dane z Uniwersytetem Południowej Danii; w latach 2024–2026 ponad 4000 osób posadziło 2,3 ha w 91 nasadzeniach.',
+            url: 'https://www.taenketankenhav.dk/aalegraes'
+          },
+          {
+            title: 'Uniwersytet w Göteborgu: ZORRO (Szwecja)',
+            text: 'Od 2011 r.: przykrywanie dna piaskiem, sadzenie przez nurków, monitoring z dronów i satelitów; podręcznik z 2025 r. podsumowuje 59 nasadzeń w 37 miejscach na zachodnim wybrzeżu i nad Bałtykiem.',
+            url: 'https://www.gu.se/en/research/zorro'
+          },
+          {
+            title: 'Skärgårdsstiftelsen i WWF Szwecja',
+            text: '„Skydd under ytan” (2019–2022): 25 boi cumowniczych przy Nåttarö w archipelagu sztokholmskim, by łodzie nie kotwiczyły w łące, i próba ponownego sadzenia zostery.',
+            url: 'https://skargardsstiftelsen.se/app/uploads/2023/01/Slutrapport-Skydd-under-ytan-2022.pdf'
+          },
+          {
+            title: 'Fundacja Johna Nurminena, Metsähallitus i Helsinki',
+            text: 'Zostera posadzona w latach 2024–2025 przy Lauttasaari, w naturalnym osadzie i na nawiezionym piasku, pierwsza taka próba w Finlandii; pierwsze wyniki są ostrożnie pozytywne.',
+            url: 'https://www.hel.fi/fi/uutiset/vedenalaisia-niittyja-helsingin-edustalle'
+          },
+          {
+            title: 'Uniwersytet w Tartu (Estonia)',
+            text: 'W 2022 r. zosterę z pobliskiej łąki posadzono na głębokości 2–5 m w trzech miejscach przy wyspie Prangli.',
+            url: 'https://sisu.ut.ee/v66rliikidejakliimamuutustem6ju/climate-change-effects/?lang=en'
+          },
+          {
+            title: 'Uniwersytet Gdański i Fundacja MARE (Polska)',
+            text: '2025: pilotażowe sadzenie siewek zostery w Zatoce Puckiej, z porównaniem sposobów przesadzania.',
+            url: 'https://www.ug.edu.pl/news/en/node/9175'
+          },
+          {
+            title: 'Projekt ZOSTERA, Zatoka Pucka (Polska)',
+            text: '2010–2015: Celowy Związek Gmin Zatoki Puckiej, Morski Instytut Rybacki i IO PAN pracowały nad przywróceniem naturalnego zasięgu łąk zostery w Zatoce Puckiej wewnętrznej.',
+            url: 'https://old.iopan.pl/projects/Zostera/'
+          }
+        ],
+        more: [
+          {
+            title: 'Gdzie zobaczyć łąkę na własne oczy',
+            intro: 'Oznakowane szlaki do snorkelingu nad bałtyckimi łąkami. Są płytkie, ale nigdy nie pływaj sam.',
+            items: [
+              {
+                title: 'Szlak Kolaviken, Hanko (Finlandia)',
+                text: 'Około 500 m długości i 1–2,5 m głębokości, sześć stacji nad łąkami trawy morskiej z iglicznią i flądrą; prowadzi go stacja badawcza w Tvärminne.',
+                url: 'https://www.helsinki.fi/en/research-stations/tvarminne-zoological-station/visitors/kolaviken-snorkel-trail'
+              },
+              {
+                title: 'Nåttarö, archipelag sztokholmski (Szwecja)',
+                text: 'Tablice na dnie opowiadają o łąkach zostery, pasach morszczynu i lasach ramienic; szlak znaczą żółte boje.',
+                url: 'https://www.naturkartan.se/sv/stockholms-lan/badplats-bp7'
+              },
+              {
+                title: 'Stora Karlsö, Gotlandia (Szwecja)',
+                text: 'Szlak do snorkelingu z morszczynem pęcherzykowatym, zosterą, skorupiakami, ślimakami i małymi rybami.',
+                url: 'https://www.lansstyrelsen.se/gotland/om-oss/nyheter-och-press/nyheter---gotland/2026-07-30-utforska-gotland-under-vattenytan.html'
+              },
+              {
+                title: 'Stenderup Hage, Mały Bełt (Dania)',
+                text: 'Miejsce do nurkowania i snorkelingu na 0–6 m, pełne życia w zosterze: iglicznie, babki, cierniki i flądry. Oznacz się na powierzchni: pływają tu wędkarze i łodzie.',
+                url: 'https://www.visitdenmark.com/denmark/plan-your-trip/stenderup-hage-gdk1078136'
+              },
+              {
+                title: 'Podwodna ścieżka w Kalvehave, południowa Zelandia (Dania)',
+                text: 'Czerwone boje prowadzą nad piaskiem, rafą z kamieni, zosterą i wodorostami; otwarta cały rok, dobra dla początkujących i dzieci.',
+                url: 'https://www.visitdenmark.com/denmark/plan-your-trip/underwater-path-near-kalvehave-harbour-gdk1110664'
+              }
+            ]
+          },
+          {
+            title: 'Jak nie szkodzić łące',
+            items: [
+              {
+                title: 'Nie kotwicz w niej',
+                text: 'Kotwica wyrywa kłącza i pędy; kotwicz na gołym piasku albo przy boi.',
+                url: 'https://www.schleswig-holstein.de/DE/landesregierung/themen/kueste-wasser-meer/aktionsplan-ostseeschutz/oekosystem/pflanzen/seegras'
+              },
+              {
+                title: 'Unoś się, nie stawaj',
+                text: 'Utrzymuj pływalność, płyń spokojnie, by nie wzbijać mułu, nie klękaj ani nie stawaj na roślinach i wchodź do wody po piasku.',
+                url: 'https://bsac.com/advice-and-support/protect-our-seas/diver-snorkeller-guidelines'
+              },
+              {
+                title: 'Zostaw rośliny',
+                text: 'Nie wyrywaj trawy morskiej: w Niemczech niszczenie łąki jest zakazane prawem.',
+                url: 'https://www.gesetze-im-internet.de/bnatschg_2009/__30.html'
+              }
+            ]
+          }
+        ],
+        source: 'strony projektów podlinkowane wyżej'
       },
       {
         id: 'choice',
@@ -536,7 +685,7 @@ export const PL: Dict = {
         kicker: 'Ciekawostka',
         title: 'Ciąża samca',
         text: [
-          'Iglicznia, ryba ze zdjęcia na jednej z wcześniejszych kart, ma odwrócone role: kilka samic przekazuje ikrę do zamkniętej kieszeni lęgowej na ogonie samca, a on ją zapładnia i przez kilka tygodni zaopatruje zarodki w tlen i pokarm.',
+          'Iglicznia z łąk morskich, bliska krewniaczka ryby ze zdjęcia na jednej z wcześniejszych kart, ma odwrócone role: kilka samic przekazuje ikrę do zamkniętej kieszeni lęgowej na ogonie samca, a on ją zapładnia i przez kilka tygodni zaopatruje zarodki w tlen i pokarm.',
           'Żyje wśród trawy morskiej, a HELCOM zauważa, że łąki, które są jej siedliskiem, w regionie Bałtyku wyraźnie się pogorszyły.'
         ],
         fact: { value: 'kilka tygodni', label: 'tyle samiec iglicznia nosi zarodki w kieszeni lęgowej' },
@@ -557,7 +706,7 @@ export const PL: Dict = {
         id: 'map',
         kicker: 'Instrukcja',
         title: 'Jak korzystać z mapy',
-        text: ['Mapa jest głównym elementem aplikacji i kilka gestów wystarcza, by ją czytać. Cztery widoki przełączasz menu w prawym górnym rogu:'],
+        text: ['Mapa jest głównym elementem aplikacji i kilka gestów wystarcza, by ją czytać. Widoki przełączasz menu w prawym górnym rogu:'],
         points: [
           { title: 'Warstwy i legenda', text: 'Na dolnej belce włączasz i wyłączasz warstwy. Legenda mówi, co znaczą kolory, a znaczek (i) rozwija dłuższy opis.' },
           { title: 'Dawniej i dziś', text: 'Przeciągnij suwak na mapie, aby porównać rekordy sprzed 2000 r. z dzisiejszymi obserwacjami.' },
@@ -567,10 +716,12 @@ export const PL: Dict = {
       }
     ],
     viewNotes: {
-      history: 'rekordy sprzed 2000 r. (GBIF) obok obserwacji HELCOM HOLAS 3, z suwakiem między nimi.',
+      observatory: 'początek: kwadraty HOLAS 3 i dawne zapisy na jednej mapie, z liczbami, modułami i tym, co dane mogą, a czego nie mogą powiedzieć.',
+      history: 'dowolne dwa zbiory danych obok siebie z suwakiem między nimi, od zapisów sprzed 2000 r. wobec HOLAS 3 po mapy siedlisk EMODnet.',
       baltic: 'gdzie dno ma warunki dla łąk morskich i ramienic według definicji HELCOM.',
       sites: 'dziesięć ramek 20×20 km, w których co roku liczymy roślinność dna ze zdjęć Sentinel-2.',
-      numbers: 'wzrost łąk, węgiel, azot i fosfor zakopane w dnie, weryfikacja i scenariusz czystej wody.'
+      numbers: 'wzrost łąk, węgiel, azot i fosfor zakopane w dnie, weryfikacja i scenariusz czystej wody.',
+      data: 'każdy zbiór danych z metadanymi, licencją i plikami do pobrania.'
     },
     legend: {
       now: 'łąki morskie dziś (HOLAS 3)',
@@ -613,24 +764,24 @@ export const PL: Dict = {
       photoBy: 'Fot.',
       publicDomain: 'domena publiczna',
       cover: {
-        alt: 'Podwodna łąka: gęste liście trawy morskiej pod błękitną wodą, a nad nimi ławica ryb w smugach światła.',
-        caption: 'Łąka trawy morskiej (Posidonia oceanica) i ławica ryb, Calanque de Sormiou koło Marsylii (Morze Śródziemne).'
+        alt: 'Podwodna łąka: gęste, długie liście trawy morskiej w zielonej bałtyckiej wodzie.',
+        caption: 'Łąka trawy morskiej (Zostera marina) przy Falckensteiner Strand w Zatoce Kilońskiej (Bałtyk, Niemcy).'
       },
       curio1: {
         alt: 'Biały dom szachulcowy z ogromnym, porośniętym trawą dachem z trawy morskiej, który zwisa nisko nad ścianami.',
         caption: 'Dom z dachem z trawy morskiej na wyspie Læsø (Dania).'
       },
       what: {
-        alt: 'Podwodna łąka: gęste, wąskie liście trawy morskiej wyrastają z piaszczystego dna, nad nimi zielonkawa woda.',
-        caption: 'Łąka trawy morskiej (Zostera marina) w zatoce Dżarylhacz na Morzu Czarnym.'
+        alt: 'Cała roślina zostery na piasku: wąskie zielone liście, jasne kłącze i cienkie korzenie.',
+        caption: 'Zostera morska (Zostera marina) wyrzucona na brzeg w Stoltera koło Rostocku (Niemcy): liście, kłącze i korzenie.'
       },
       chara: {
-        alt: 'Zbliżenie ramienicy pod wodą: jasne, rozgałęzione łodyżki z okółkami krótkich ramion na piaszczystym dnie.',
-        caption: 'Ramienica Chara tomentosa w jeziorze na Litwie; ten gatunek rośnie też w płytkich zatokach Bałtyku.'
+        alt: 'Dłoń trzymająca splątane, cienkie, rozgałęzione zielone ramienice nad płytką wodą.',
+        caption: 'Ramienica Tolypella nidifica z brzegu Zatoki Puckiej na Półwyspie Helskim (Polska).'
       },
       why: {
-        alt: 'Iglicznia, cienka ryba podobna do patyczka, wśród liści trawy morskiej.',
-        caption: 'Iglicznia (Syngnathus typhle) w trawie morskiej, wyspa Rab (Chorwacja); ta sama ryba żyje w łąkach Bałtyku.'
+        alt: 'Smukła iglicznia o długim pysku nad piaszczystym dnem.',
+        caption: 'Iglicznia mała (Syngnathus rostellatus), krewniaczka igliczni z łąk morskich, w Zatoce Lubeckiej (Niemcy).'
       },
       pressures: {
         alt: 'Zdjęcie satelitarne Bałtyku: jasnozielone smugi zakwitu wirują w ciemnej wodzie.',
@@ -686,5 +837,6 @@ export const PL: Dict = {
       { text: 'VisitDenmark: Læsø Tangtage (seaweed roofs)', url: 'https://www.visitdenmark.com/denmark/plan-your-trip/laeso-tangtage-as-gdk1125455' },
       { text: 'HELCOM Map and Data Service: HOLAS 3, HELCOM HUB, Red List', url: 'https://maps.helcom.fi/website/mapservice/' }
     ]
-  }
+  },
+  obs: OBS_PL
 };

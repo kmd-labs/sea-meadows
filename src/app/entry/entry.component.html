@@ -111,7 +111,7 @@
                   <g class="pv__cur">
                     <rect class="pv__card" x="14" y="14" width="84" height="104" rx="7" />
                     <image
-                      href="assets/img/intro/meadow-posidonia.webp"
+                      href="assets/img/intro/meadow-kiel-fjord.webp"
                       x="20"
                       y="20"
                       width="72"
@@ -132,7 +132,7 @@
                   <g clip-path="url(#pv-col)">
                     <g class="pv__col">
                       <image
-                        href="assets/img/intro/meadow-posidonia.webp"
+                        href="assets/img/intro/meadow-kiel-fjord.webp"
                         x="20"
                         y="20"
                         width="72"
@@ -220,7 +220,7 @@
         @for (v of viewKeys; track v) {
           <li class="views__item">
             <span class="views__icon" aria-hidden="true"><lucide-icon [img]="icons.views[v]" [size]="16"></lucide-icon></span>
-            <span><b>{{ t.views[v] }}</b> — {{ p.viewNotes[v] }}</span>
+            <span><b>{{ viewLabel(v) }}</b> — {{ p.viewNotes[v] }}</span>
           </li>
         }
       </ul>
@@ -234,12 +234,36 @@
               <span class="points__icon" aria-hidden="true"><lucide-icon [img]="$any(ic)" [size]="17"></lucide-icon></span>
             }
             <span class="points__text">
-              <b>{{ pt.title }}</b>
+              @if (pt.url) {
+                <b><a class="points__link" [href]="pt.url" target="_blank" rel="noopener">{{ pt.title }}<lucide-icon [img]="icons.link" [size]="12" aria-hidden="true"></lucide-icon></a></b>
+              } @else {
+                <b>{{ pt.title }}</b>
+              }
               <span>{{ pt.text }}</span>
             </span>
           </li>
         }
       </ul>
+    }
+
+    @for (m of s.more ?? []; track m.title) {
+      <details class="more">
+        <summary>{{ m.title }}</summary>
+        @if (m.intro) { <p class="more__intro">{{ m.intro }}</p> }
+        <ul class="more__list">
+          @for (it of m.items; track it.title) {
+            <li>
+              @if (it.url) {
+                <a [href]="it.url" target="_blank" rel="noopener"><b>{{ it.title }}</b><lucide-icon [img]="icons.link" [size]="11" aria-hidden="true"></lucide-icon></a>
+              } @else {
+                <b>{{ it.title }}</b>
+              }
+              <span>{{ it.text }}</span>
+            </li>
+          }
+        </ul>
+        @if (m.note) { <p class="more__note">{{ m.note }}</p> }
+      </details>
     }
 
     @if (s.fact; as f) {

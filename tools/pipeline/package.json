@@ -1,0 +1,16 @@
+{
+  "name": "sea-meadows-pipeline-js",
+  "private": true,
+  "type": "module",
+  "description": "Node steps of the data pipeline (the multi-source explorer); the Python steps are listed in the README.",
+  "scripts": {
+    "explorer:gbif": "node explorer_gbif_hist.mjs",
+    "explorer:holas2": "node explorer_holas2.mjs",
+    "explorer:novana": "node novana_ingest.mjs"
+  },
+  "dependencies": {
+    "fflate": "^0.8.2",
+    "geotiff": "^2.1.3",
+    "proj4": "^2.15.0"
+  }
+}

@@ -1,5 +1,6 @@
 import { Dict } from './i18n.types';
 import { SOURCES_COMMON } from './sources';
+import { OBS_EN } from './obs.en';
 
 export const EN: Dict = {
   htmlLang: 'en',
@@ -463,7 +464,41 @@ export const EN: Dict = {
           { title: 'A nursery for fish', text: 'Herring glue their eggs to plants on the seabed, and young fish hide among the leaves from predators.' },
           { title: 'Clearer water', text: 'The leaves slow waves and currents, the roots bind the sand, and the meadow locks nitrogen and phosphorus into the seabed.' }
         ],
-        source: 'Fourqurean et al. 2012; Kanstinger et al. 2018; Moksnes et al. 2021'
+        source: 'Fourqurean et al. 2012; Kanstinger et al. 2018; Moksnes et al. 2021',
+        more: [
+          {
+            title: 'What people have made from seagrass',
+            intro: 'Almost always from eelgrass washed ashore, not from living meadows.',
+            items: [
+              {
+                title: 'Roofs on Læsø (Denmark)',
+                text: 'Roofs of washed-up eelgrass, laid in a thick layer that insulates; the salt in the grass is said to make it hard to burn.',
+                url: 'https://videnskab.dk/naturvidenskab/aalegraes-er-vaerdifuldt-paa-din-havbund-og-paa-dit-hus/'
+              },
+              {
+                title: 'Mattresses (Netherlands)',
+                text: 'Dried eelgrass filled mattresses; on Wieringen and Texel many families lived from gathering it.',
+                url: 'https://www.bnnvara.nl/vroegevogels/artikelen/hoe-zeegras-uit-onze-zeeen-verdween'
+              },
+              {
+                title: 'Dikes (Zuiderzee)',
+                text: 'Dikes of compacted eelgrass held by wooden stakes; the last one survives on Wieringen.',
+                url: 'https://en.hhnk.nl/steenglooiing-westzaner-zeedijk'
+              },
+              {
+                title: 'Acoustic panels (Denmark)',
+                text: 'Søuld makes sound-absorbing panels from eelgrass gathered on Danish shores, about 200 tonnes a year.',
+                url: 'https://www.sould.dk/'
+              },
+              {
+                title: 'Insulation (Denmark)',
+                text: 'Insulation batts of eelgrass from Læsø: fire class E without treatment, insulating about as well as mineral wool (Danish EPA report, 2018).',
+                url: 'https://www2.mst.dk/Udgiv/publikationer/2018/06/978-87-93710-35-1.pdf'
+              }
+            ],
+            note: 'Living meadows are protected: in Germany as biotopes (§ 30 BNatSchG), in Finland as a habitat type since the 2023 Nature Conservation Act, and in Sweden they can be designated biotope protection areas.'
+          }
+        ]
       },
       {
         id: 'loss',
@@ -498,6 +533,120 @@ export const EN: Dict = {
         ],
         fact: { value: '16 → 48 km²', label: 'of meadows in Puck Bay in 1987 and in 2009' },
         source: 'Węsławski et al. 2013; Jankowska, PhD thesis, IO PAN; Remote Sensing 2025, 17: 3725; van Katwijk et al. 2016'
+      },
+      {
+        id: 'restore',
+        kicker: 'Restoration',
+        title: 'Who brings meadows back',
+        text: [
+          'Around the Baltic, research institutes, foundations, NGOs and volunteers plant eelgrass where it has gone. Most move shoots by hand, one at a time, from a healthy donor meadow; seeding has so far worked poorly: in Danish trials up to 99.9% of the seeds were lost. Each project below links to its own page.'
+        ],
+        points: [
+          {
+            title: 'GEOMAR, Kiel (Germany)',
+            text: 'ZOBLUC: volunteer divers trained in a citizen-science programme replant shoots one by one, about 8 per m², in nine areas from Holnis to Fehmarn, with Sea Shepherd Germany, Mission Förde, Lake Divers, SeaGCon and Greenpeace.',
+            url: 'https://www.geomar.de/en/news/article/start-in-die-unterwasser-pflanzsaison'
+          },
+          {
+            title: 'IOW, Warnemünde (Germany)',
+            text: 'SEAGUARD-HIGHRES (2025–2029, funded by WWF Germany) models Greifswald Bay in fine detail to pick the places where seagrass can last.',
+            url: 'https://www.iow.de/project/383/seaguard-highres.html'
+          },
+          {
+            title: 'University of Southern Denmark',
+            text: 'In Horsens Fjord 14,400 shoots were planted on 51 × 78 m; two years later the meadow was about 70 times denser. In Vejle Fjord 84,000 shoots went on 3.4 ha.',
+            url: 'https://www.sdu.dk/da/nyheder/forskningsnyheder/endelig-breder-aalegraesset-sig'
+          },
+          {
+            title: 'Tænketanken Hav: Danmark Planter Ålegræs',
+            text: 'Snorkellers and volunteers plant eelgrass and collect data with the University of Southern Denmark; in 2024–2026 more than 4,000 people planted 2.3 ha in 91 plantings.',
+            url: 'https://www.taenketankenhav.dk/aalegraes'
+          },
+          {
+            title: 'University of Gothenburg: ZORRO (Sweden)',
+            text: 'Since 2011: sand capping, planting by divers, drone and satellite monitoring; a 2025 handbook sums up 59 plantings at 37 sites on the west coast and in the Baltic.',
+            url: 'https://www.gu.se/en/research/zorro'
+          },
+          {
+            title: 'Skärgårdsstiftelsen and WWF Sweden',
+            text: '“Skydd under ytan” (2019–2022): 25 mooring buoys at Nåttarö in the Stockholm archipelago, so boats need not anchor in the meadow, and a trial of replanting eelgrass.',
+            url: 'https://skargardsstiftelsen.se/app/uploads/2023/01/Slutrapport-Skydd-under-ytan-2022.pdf'
+          },
+          {
+            title: 'John Nurminen Foundation, Metsähallitus and Helsinki',
+            text: 'Eelgrass planted in 2024–2025 off Lauttasaari, in natural sediment and on imported sand, the first such trial in Finland; the first results are cautiously positive.',
+            url: 'https://www.hel.fi/fi/uutiset/vedenalaisia-niittyja-helsingin-edustalle'
+          },
+          {
+            title: 'University of Tartu (Estonia)',
+            text: 'In 2022 eelgrass from a nearby meadow was planted at 2–5 m at three sites off the island of Prangli.',
+            url: 'https://sisu.ut.ee/v66rliikidejakliimamuutustem6ju/climate-change-effects/?lang=en'
+          },
+          {
+            title: 'University of Gdańsk and the MARE Foundation (Poland)',
+            text: '2025: a pilot planting of eelgrass seedlings in Puck Bay, comparing ways of transplanting.',
+            url: 'https://www.ug.edu.pl/news/en/node/9175'
+          },
+          {
+            title: 'ZOSTERA project, Puck Bay (Poland)',
+            text: '2010–2015: the Inter-municipal Association of Puck Bay, the National Marine Fisheries Research Institute and IO PAN worked to bring back the natural range of eelgrass in inner Puck Bay.',
+            url: 'https://old.iopan.pl/projects/Zostera/'
+          }
+        ],
+        more: [
+          {
+            title: 'Where to see a meadow yourself',
+            intro: 'Marked snorkel trails over Baltic meadows. They are shallow, but never snorkel alone.',
+            items: [
+              {
+                title: 'Kolaviken snorkel trail, Hanko (Finland)',
+                text: 'About 500 m long and 1–2.5 m deep, six stations over seagrass beds with straight-nosed pipefish and flounder; run by Tvärminne Zoological Station.',
+                url: 'https://www.helsinki.fi/en/research-stations/tvarminne-zoological-station/visitors/kolaviken-snorkel-trail'
+              },
+              {
+                title: 'Nåttarö, Stockholm archipelago (Sweden)',
+                text: 'Signs on the seabed tell about eelgrass meadows, wrack belts and charophyte forests; the trail is marked by yellow buoys.',
+                url: 'https://www.naturkartan.se/sv/stockholms-lan/badplats-bp7'
+              },
+              {
+                title: 'Stora Karlsö, Gotland (Sweden)',
+                text: 'A snorkel trail with bladder wrack, eelgrass, crustaceans, snails and small fish.',
+                url: 'https://www.lansstyrelsen.se/gotland/om-oss/nyheter-och-press/nyheter---gotland/2026-07-30-utforska-gotland-under-vattenytan.html'
+              },
+              {
+                title: 'Stenderup Hage, Little Belt (Denmark)',
+                text: 'A dive and snorkel site at 0–6 m with much life in the eelgrass: pipefish, blennies, sticklebacks and flatfish. Mark yourself at the surface: anglers and boats use it.',
+                url: 'https://www.visitdenmark.com/denmark/plan-your-trip/stenderup-hage-gdk1078136'
+              },
+              {
+                title: 'Kalvehave underwater path, South Zealand (Denmark)',
+                text: 'Red buoys lead over sand, a stone reef, eelgrass and seaweed; open all year and fine for beginners and children.',
+                url: 'https://www.visitdenmark.com/denmark/plan-your-trip/underwater-path-near-kalvehave-harbour-gdk1110664'
+              }
+            ]
+          },
+          {
+            title: 'How not to harm a meadow',
+            items: [
+              {
+                title: 'Do not anchor in it',
+                text: 'Anchors tear up rhizomes and shoots; anchor on bare sand or use a mooring buoy.',
+                url: 'https://www.schleswig-holstein.de/DE/landesregierung/themen/kueste-wasser-meer/aktionsplan-ostseeschutz/oekosystem/pflanzen/seegras'
+              },
+              {
+                title: 'Float, do not stand',
+                text: 'Keep good buoyancy, fin gently so you do not stir up silt, do not kneel or stand on plants, and enter the water over sand.',
+                url: 'https://bsac.com/advice-and-support/protect-our-seas/diver-snorkeller-guidelines'
+              },
+              {
+                title: 'Leave the plants',
+                text: 'Do not pull up seagrass: in Germany destroying a meadow is forbidden by law.',
+                url: 'https://www.gesetze-im-internet.de/bnatschg_2009/__30.html'
+              }
+            ]
+          }
+        ],
+        source: 'the project pages linked above'
       },
       {
         id: 'choice',
@@ -536,7 +685,7 @@ export const EN: Dict = {
         kicker: 'A curiosity',
         title: 'The pregnant father',
         text: [
-          'The pipefish, the fish in the photo on one of the earlier cards, has its roles reversed: several females pass their eggs into a closed brood pouch on the male’s tail, and he fertilises them and for several weeks supplies the embryos with oxygen and food.',
+          'The broad-nosed pipefish of the meadows, a close relative of the fish in the photo on one of the earlier cards, has its roles reversed: several females pass their eggs into a closed brood pouch on the male’s tail, and he fertilises them and for several weeks supplies the embryos with oxygen and food.',
           'It lives among seagrass, and HELCOM notes that the meadows that are its habitat have clearly deteriorated in the Baltic region.'
         ],
         fact: { value: 'weeks', label: 'how long a male pipefish carries the embryos in his brood pouch' },
@@ -557,7 +706,7 @@ export const EN: Dict = {
         id: 'map',
         kicker: 'A guide',
         title: 'How to use the map',
-        text: ['The map is the main part of the app, and a few gestures are enough to read it. You switch between its four views with the menu in the top right corner:'],
+        text: ['The map is the main part of the app, and a few gestures are enough to read it. You switch between its views with the menu in the top right corner:'],
         points: [
           { title: 'Layers and legend', text: 'The bar at the bottom switches layers on and off. The legend tells what the colours mean, and the (i) sign opens a longer description.' },
           { title: 'Then and now', text: 'Drag the divider on the map to compare records from before 2000 with today’s observations.' },
@@ -567,10 +716,12 @@ export const EN: Dict = {
       }
     ],
     viewNotes: {
-      history: 'records before 2000 (GBIF) next to HELCOM HOLAS 3 observations, with a divider between them.',
+      observatory: 'the start: HOLAS 3 squares and historical records on one map, with figures, the modules and what the data can and cannot say.',
+      history: 'any two datasets side by side with a divider between them, from records before 2000 against HOLAS 3 to EMODnet habitat maps.',
       baltic: 'where the seabed has the conditions for seagrass and charophytes in HELCOM’s definitions.',
       sites: 'ten 20×20 km frames where we measure seabed vegetation each year from Sentinel-2 images.',
-      numbers: 'meadow growth, carbon, nitrogen and phosphorus buried in the seabed, the validation and a clean-water scenario.'
+      numbers: 'meadow growth, carbon, nitrogen and phosphorus buried in the seabed, the validation and a clean-water scenario.',
+      data: 'every dataset with its metadata, licence and downloads.'
     },
     legend: {
       now: 'seagrass today (HOLAS 3)',
@@ -613,24 +764,24 @@ export const EN: Dict = {
       photoBy: 'Photo:',
       publicDomain: 'public domain',
       cover: {
-        alt: 'An underwater meadow: dense seagrass blades under blue water, with a school of fish above in shafts of light.',
-        caption: 'A seagrass meadow (Posidonia oceanica) with a school of fish, Calanque de Sormiou near Marseille (Mediterranean).'
+        alt: 'An underwater meadow: dense, long seagrass blades in green Baltic water.',
+        caption: 'A seagrass meadow (Zostera marina) at Falckensteiner Strand in the Kiel Fjord (Baltic Sea, Germany).'
       },
       curio1: {
         alt: 'A white half-timbered house under a huge, grass-grown eelgrass roof that hangs low over its walls.',
         caption: 'A house with an eelgrass roof on the island of Læsø (Denmark).'
       },
       what: {
-        alt: 'An underwater meadow: dense, narrow seagrass leaves rise from a sandy seabed under greenish water.',
-        caption: 'A seagrass (Zostera marina) meadow in Dzharylhach Bay on the Black Sea.'
+        alt: 'A whole eelgrass plant on sand: narrow green leaves, a pale rhizome and fine roots.',
+        caption: 'Eelgrass (Zostera marina) washed up at Stoltera near Rostock (Germany): leaves, rhizome and roots.'
       },
       chara: {
-        alt: 'A close-up of a charophyte underwater: pale branched stems with whorls of short branches on a sandy bottom.',
-        caption: 'The charophyte Chara tomentosa in a lake in Lithuania; it also grows in shallow Baltic bays.'
+        alt: 'A hand holding a tangle of thin, branched green stoneworts above shallow water.',
+        caption: 'A charophyte, Tolypella nidifica, on the Puck Bay shore of the Hel Peninsula (Poland).'
       },
       why: {
-        alt: 'A pipefish, a thin stick-like fish, among seagrass leaves.',
-        caption: 'A broad-nosed pipefish (Syngnathus typhle) in seagrass, Rab (Croatia); the same fish lives in Baltic meadows.'
+        alt: 'A slender pipefish with a long snout over a sandy seabed.',
+        caption: 'A lesser pipefish (Syngnathus rostellatus), a relative of the broad-nosed pipefish of the meadows, in Lübeck Bay (Germany).'
       },
       pressures: {
         alt: 'A satellite image of the Baltic: bright green streaks of a bloom swirl in dark water.',
@@ -686,5 +837,6 @@ export const EN: Dict = {
       { text: 'VisitDenmark: Læsø Tangtage (seaweed roofs)', url: 'https://www.visitdenmark.com/denmark/plan-your-trip/laeso-tangtage-as-gdk1125455' },
       { text: 'HELCOM Map and Data Service: HOLAS 3, HELCOM HUB, Red List', url: 'https://maps.helcom.fi/website/mapservice/' }
     ]
-  }
+  },
+  obs: OBS_EN
 };

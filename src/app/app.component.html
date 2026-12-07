@@ -1,7 +1,7 @@
 @let t = i18n.t();
 @let l = i18n.lang();
 
-<main class="viewport" [class.viewport--numbers]="state.view() === 'numbers'">
+<main class="viewport" [class.viewport--numbers]="state.view() === 'numbers' || state.view() === 'data'">
   <!-- the app, inert while the entry screen is over it -->
   <div class="app" [inert]="state.entry() !== null">
   <app-splash></app-splash>
@@ -60,17 +60,15 @@
   <!-- Fullscreen map -->
   <section #stage class="stage" [attr.aria-label]="t.stageAriaLabel"></section>
 
-  <!-- Then and now: divider over the map; left of it records before 2000, right of it HOLAS 3 -->
+  <!-- The explorer: divider over the map, a dataset on each side -->
   @if (data.ready() && state.view() === 'history') {
     <div class="swipe" [style.transform]="'translateX(' + state.compareX() * 100 + 'vw)'">
-      <span class="swipe__tag swipe__tag--left">
-        <i class="sw" [style.background]="c.then"></i><span class="swipe__text">{{ bp.mobile() ? t.compare.leftShort : t.compare.left }}</span>
-        <app-info-tip [text]="t.layerHints.then" />
-      </span>
-      <span class="swipe__tag swipe__tag--right">
-        <i class="sw" [style.background]="c.holasZostera"></i><span class="swipe__text">{{ bp.mobile() ? t.compare.rightShort : t.compare.right }}</span>
-        <app-info-tip [text]="t.layerHints.now" />
-      </span>
+      @for (tg of tags(); track $index) {
+        <span class="swipe__tag" [class.swipe__tag--left]="$index === 0" [class.swipe__tag--right]="$index === 1">
+          <i class="sw" [class.sw--dot]="tg.kind === 'points'" [class.sw--hatch]="tg.kind === 'wms'" [class.sw--ring]="tg.kind === 'pending'" [style.--c]="tg.color" [style.background]="tg.kind === 'squares' || tg.kind === 'points' ? tg.color : null"></i><span class="swipe__text">{{ tg.short }}</span>
+          <app-info-tip [text]="tg.tip" />
+        </span>
+      }
       <button
         type="button"
         class="swipe__handle"
@@ -91,32 +89,20 @@
 
   @if (data.ready()) {
     @switch (state.view()) {
-      <!-- ── Seagrass then and now (main view) ──────────────────────────────── -->
+      <!-- ── Observatory (landing) ───────────────────────────────────────── -->
+      @case ('observatory') {
+        <footer class="dock-wrap">
+          <div #dock class="dock dock--obs">
+            <app-observatory class="main glass-panel"></app-observatory>
+          </div>
+        </footer>
+      }
+
+      <!-- ── Explorer: any two datasets side by side ─────────────────────── -->
       @case ('history') {
         <footer class="dock-wrap">
-          <div #dock class="dock dock--baltic">
-            <div class="main glass-panel">
-              <div class="chips" role="group" scrollFade [attr.aria-label]="t.balticLayersAria">
-                @for (row of historyToggles(); track row.id) {
-                  <span class="chip" [class.chip--on]="row.on">
-                    <button type="button" class="chip__btn" [attr.aria-pressed]="row.on" (click)="state.toggleBaltic(row.id, !row.on)">
-                      <span class="chip__sw" [attr.data-layer]="row.id" [style.--sw]="row.swatch"></span>
-                      {{ row.label }}
-                    </button>
-                    <app-info-tip [text]="row.hint" />
-                  </span>
-                }
-              </div>
-              <ul class="legend">
-                @for (item of historyLegend(); track item.label) {
-                  <li>
-                    <i class="sw" [class.sw--faint]="item.faint" [class.sw--line]="item.line" [class.sw--dashed]="item.line && item.faint" [style.background]="item.line ? null : item.color" [style.border-color]="item.line ? item.color : null"></i>
-                    {{ item.label }}
-                    @if (item.tip) { <app-info-tip [text]="item.tip" /> }
-                  </li>
-                }
-              </ul>
-            </div>
+          <div #dock class="dock dock--explorer">
+            <app-explorer-dock class="main glass-panel"></app-explorer-dock>
           </div>
         </footer>
       }
@@ -316,6 +302,11 @@
       <!-- ── Meadows in numbers ───────────────────────────────────────────── -->
       @case ('numbers') {
         <app-numbers></app-numbers>
+      }
+
+      <!-- ── Open data ────────────────────────────────────────────────────── -->
+      @case ('data') {
+        <app-open-data></app-open-data>
       }
     }
   }

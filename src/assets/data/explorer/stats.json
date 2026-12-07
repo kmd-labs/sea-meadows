@@ -1,0 +1,44 @@
+{
+ "holas2": {
+  "squares": 947,
+  "cells_1km": 71719,
+  "in_holas3": 930,
+  "holas3_squares": 1256,
+  "holas3_only": 326,
+  "holas2_only": 17,
+  "holas2_only_no_shallow": 0,
+  "grid": "EPSG:3035 5 km, x origin 0, y origin 2 km (as HOLAS 3)",
+  "retrieved": "2026-12-06"
+ },
+ "gbif_hist": {
+  "records": 1163,
+  "api_records": 2096,
+  "dropped_uncertainty": 613,
+  "dropped_outside_helcom": 320,
+  "dropped_edna": 0,
+  "datasets": 35,
+  "year_min": 1818,
+  "year_max": 1999,
+  "no_year": 0,
+  "by_decade": {
+   "1810": 2,
+   "1840": 4,
+   "1850": 1,
+   "1860": 3,
+   "1870": 11,
+   "1880": 6,
+   "1890": 5,
+   "1900": 10,
+   "1910": 11,
+   "1920": 10,
+   "1930": 13,
+   "1940": 12,
+   "1950": 25,
+   "1960": 93,
+   "1970": 41,
+   "1980": 166,
+   "1990": 750
+  },
+  "retrieved": "2026-12-06"
+ }
+}

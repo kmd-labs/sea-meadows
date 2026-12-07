@@ -1,0 +1,57 @@
+@let o = i18n.t().obs;
+@let ob = o.observatory;
+
+<div class="head">
+  <div class="head__text">
+    <p class="kicker">{{ o.brand }}</p>
+    <h1 class="title">{{ o.tagline }}</h1>
+  </div>
+  <button type="button" class="toggle" [attr.aria-expanded]="open()" [attr.aria-label]="open() ? ob.collapse : ob.expand" (click)="open.set(!open())">
+    <lucide-icon [img]="open() ? icons.down : icons.up" [size]="16" aria-hidden="true"></lucide-icon>
+  </button>
+</div>
+
+<dl class="nums">
+  @for (n of numbers(); track n.id) {
+    <div class="nums__item">
+      <dt>{{ n.label }}</dt>
+      <dd><b class="num">{{ n.value }}</b><span class="nums__note">{{ n.note }}</span></dd>
+    </div>
+  }
+</dl>
+
+@if (open()) {
+  <p class="intro">{{ ob.intro }}</p>
+}
+
+@if (open() || !bp.mobile()) {
+
+  <nav class="mods" [attr.aria-label]="ob.modulesTitle">
+    @for (m of modules; track m) {
+      @let md = ob.modules[m];
+      <button type="button" class="mod" (click)="go(m)">
+        <span class="mod__top">
+          <span class="mod__title">{{ md.title }}</span>
+          <span class="mod__status" [attr.data-s]="md.state">{{ md.status }}</span>
+        </span>
+        <span class="mod__text">{{ md.text }}</span>
+        <span class="mod__go">{{ ob.open }} <lucide-icon [img]="icons.go" [size]="12" aria-hidden="true"></lucide-icon></span>
+      </button>
+    }
+  </nav>
+
+  <div class="foot">
+    <ul class="legend">
+      <li><i class="mk mk--square" [style.--c]="colors.holas3"></i>{{ ob.legend.holas3 }}</li>
+      <li><i class="mk mk--dot" [style.--c]="colors['gbif-hist']"></i>{{ ob.legend.gbif }}</li>
+      <li class="dim">{{ ob.mapHint }}</li>
+    </ul>
+    <details class="limits">
+      <summary>{{ ob.limitsTitle }}</summary>
+      <ul>
+        @for (x of ob.limits; track $index) { <li>{{ x }}</li> }
+      </ul>
+    </details>
+  </div>
+}
+<p class="note" role="note">{{ o.note }}</p>

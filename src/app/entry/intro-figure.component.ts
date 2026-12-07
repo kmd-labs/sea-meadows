@@ -19,12 +19,13 @@ export interface IntroPhoto {
 
 export const PHOTOS: Partial<Record<PrimerSlide['id'], IntroPhoto>> = {
   cover: {
-    src: 'assets/img/intro/meadow-posidonia.webp',
-    wide: 'assets/img/intro/meadow-posidonia-wide.webp',
-    by: 'Karim Saari',
-    license: 'CC BY 4.0',
-    page: 'https://commons.wikimedia.org/wiki/File:Posidonia_oceanica_meadow_and_school_of_Salema_porgy_-_Exploration_and_observation_-_Calanque_de_Sormiou_-_June_2022.jpg',
-    pos: '50% 50%'
+    src: 'assets/img/intro/meadow-kiel-fjord.webp',
+    // the original is 1352 px wide; it is not enlarged for the full-screen cover
+    wide: 'assets/img/intro/meadow-kiel-fjord-wide.webp',
+    by: 'Genet',
+    license: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:Seaweed-field_-_(Zostera_marina)_at_Baltic_Sea.jpg',
+    pos: '50% 60%'
   },
   curio1: {
     src: 'assets/img/intro/laeso-roof.webp',
@@ -34,25 +35,25 @@ export const PHOTOS: Partial<Record<PrimerSlide['id'], IntroPhoto>> = {
     pos: '50% 55%'
   },
   what: {
-    src: 'assets/img/intro/meadow-black-sea.webp',
-    by: 'Sofia Sadogurska',
-    license: 'CC BY 4.0',
-    page: 'https://commons.wikimedia.org/wiki/File:Seagrass_Zostera_marina_(Dzharylhach_island).jpg',
-    pos: '50% 70%'
+    src: 'assets/img/intro/zostera-rostock.webp',
+    by: 'Kristian Peters',
+    license: 'CC BY-SA 3.0',
+    page: 'https://commons.wikimedia.org/wiki/File:Zostera_marina.jpeg',
+    pos: '50% 60%'
   },
   chara: {
-    src: 'assets/img/intro/chara-tomentosa.webp',
-    by: 'Tomas Pocius',
-    license: 'CC0',
-    page: 'https://commons.wikimedia.org/wiki/File:Chara_tomentosa_42779057.jpg',
-    pos: '50% 45%'
+    src: 'assets/img/intro/tolypella-puck-bay.webp',
+    by: 'Dawid Juszczak',
+    license: 'CC BY 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:Tolypella_nidifica_-_Dawid_Juszczak_-_665321519.jpeg',
+    pos: '50% 40%'
   },
   why: {
-    src: 'assets/img/intro/pipefish.webp',
-    by: 'Roberto Pillon',
-    license: 'CC BY 3.0',
-    page: 'https://commons.wikimedia.org/wiki/File:Syngnathus_typhle_Rab.JPG',
-    pos: '50% 50%'
+    src: 'assets/img/intro/pipefish-lubeck-bay.webp',
+    by: 'Lars Behnke',
+    license: 'CC BY-SA 2.0',
+    page: 'https://commons.wikimedia.org/wiki/File:Syngnathus_rostellatus_(Kleine_Seenadel,_lesser_pipefish)_(28765189446).jpg',
+    pos: '60% 50%'
   },
   pressures: {
     src: 'assets/img/intro/bloom-landsat.webp',

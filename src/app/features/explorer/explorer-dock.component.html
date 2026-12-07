@@ -1,0 +1,108 @@
+@let o = i18n.t().obs;
+@let e = o.explorer;
+@let cmp = compare();
+
+<div class="top">
+  <div class="pair">
+    <app-source-picker [side]="0" [value]="explorer.left()" [label]="e.sideAria.left" (pick)="explorer.setSide(0, $event)" (about)="about($event)" />
+    <button type="button" class="swap" [attr.aria-label]="e.swap" [appTooltip]="e.swap" (click)="explorer.swap()">
+      <lucide-icon [img]="icons.swap" [size]="14" aria-hidden="true"></lucide-icon>
+    </button>
+    <app-source-picker [side]="1" [value]="explorer.right()" [label]="e.sideAria.right" (pick)="explorer.setSide(1, $event)" (about)="about($event)" />
+  </div>
+  <app-switcher
+    class="presets"
+    [options]="presetOptions()"
+    [value]="explorer.preset()"
+    size="sm"
+    [compact]="bp.tablet()"
+    [ariaLabel]="e.presetsAria"
+    (valueChange)="pickPreset($event)">
+  </app-switcher>
+</div>
+
+<div class="sides">
+  @for (s of sides(); track s.side) {
+    <section class="side" [class.side--right]="s.side === 1" [attr.aria-label]="s.side === 0 ? e.sideAria.left : e.sideAria.right">
+      <div class="side__head">
+        <span class="side__pos">{{ s.side === 0 ? e.left : e.right }}</span>
+        <span class="cat" [attr.data-cat]="s.d.category">{{ o.categories[s.d.category] }}</span>
+        <span class="state" aria-live="polite">
+          @switch (s.state) {
+            @case ('loading') { <span class="dim">{{ e.loading }}</span> }
+            @case ('error') {
+              <span class="err">{{ e.error }}</span>
+              <button type="button" class="link" (click)="explorer.retry(s.side)">
+                <lucide-icon [img]="icons.retry" [size]="12" aria-hidden="true"></lucide-icon>{{ e.retry }}
+              </button>
+            }
+            @case ('pending') { <span class="dim">{{ e.pendingTag }}</span> }
+            @default {
+              @if (s.count) { <span class="num dim">{{ s.count }}</span> }
+            }
+          }
+        </span>
+        <button type="button" class="link side__about" (click)="about(s.id)">
+          <lucide-icon [img]="icons.info" [size]="12" aria-hidden="true"></lucide-icon>{{ o.about.button }}
+        </button>
+      </div>
+      @if (s.state === 'pending') {
+        <p class="pending">{{ e.pendingText }}</p>
+      } @else {
+        <ul class="legend">
+          @for (it of s.legend; track it.label) {
+            <li>
+              @switch (it.shape) {
+                @case ('img') { <img class="lg-img" [src]="it.img" alt="" width="12" height="12" loading="lazy" /> }
+                @case ('ramp') {
+                  <span class="ramp">@for (c of it.colors; track c) { <i [style.background]="c"></i> }</span>
+                }
+                @default { <i class="mk" [attr.data-shape]="it.shape" [style.--c]="it.color ?? null"></i> }
+              }
+              {{ it.label }}
+              @if (it.tip) { <app-info-tip [text]="it.tip" /> }
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  }
+</div>
+
+<div class="foot">
+  <span class="cmp" [attr.data-level]="cmp.level">
+    {{ cmp.label }}
+    @if (cmp.text) { <app-info-tip [text]="cmp.text" /> }
+  </span>
+  <span class="nodata">
+    <i class="mk" data-shape="none"></i>{{ e.legend.noData }}
+    <app-info-tip [text]="e.legend.noDataTip" />
+  </span>
+  <span class="area">
+    <app-dropdown
+      variant="ghost"
+      size="sm"
+      direction="up"
+      [options]="areaOptions()"
+      [value]="explorer.area() ?? -1"
+      [icon]="icons.pin"
+      [ariaLabel]="e.area.aria"
+      menuMinWidth="250px"
+      (valueChange)="pickArea($event)">
+    </app-dropdown>
+    @if (explorer.area() !== null) { <app-info-tip [text]="e.area.remoteNote" /> }
+  </span>
+  <div class="chips" role="group" scrollFade [attr.aria-label]="e.otherLayers">
+    @for (row of toggles(); track row.id) {
+      <span class="chip" [class.chip--on]="row.on">
+        <button type="button" class="chip__btn" [attr.aria-pressed]="row.on" (click)="state.toggleBaltic(row.id, !row.on)">
+          <span class="chip__sw" [attr.data-layer]="row.id" [style.--sw]="row.swatch"></span>
+          {{ row.label }}
+        </button>
+        <app-info-tip [text]="row.hint" />
+      </span>
+    }
+  </div>
+</div>
+
+<p class="note" role="note">{{ o.note }} <span class="hint">{{ e.clickHint }}</span></p>

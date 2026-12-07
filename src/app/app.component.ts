@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, DestroyRef, ElementRef, NgZone, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
-import { LucideAngularModule, LucideIconData, Settings, MapIcon, Satellite, Play, Pause, ChartLine, Table2, BookOpen, Library, Layers, ChartColumnBig, MapPin, ChevronLeft, ChevronRight, History, Gauge, Sprout, CircleHelp } from 'lucide-angular';
+import { LucideAngularModule, LucideIconData, Settings, MapIcon, Satellite, Play, Pause, ChartLine, Table2, BookOpen, Library, Layers, ChartColumnBig, MapPin, ChevronLeft, ChevronRight, Gauge, Sprout, CircleHelp, Telescope, Columns2, Database } from 'lucide-angular';
 import {
   BrandComponent,
   ButtonComponent,
@@ -40,6 +40,12 @@ import { ScrollFadeDirective } from './shared/scroll-fade.directive';
 import { EntryComponent } from './entry/entry.component';
 import { YearLineComponent } from './features/charts/year-line.component';
 import { LookService } from './core/look';
+import { DATASET } from './core/registry/datasets';
+import { DATASET_COLORS, ExplorerService } from './core/explorer/explorer.service';
+import { ExplorerDockComponent } from './features/explorer/explorer-dock.component';
+import { ObsPopups } from './features/explorer/obs-popups.service';
+import { ObservatoryComponent } from './features/observatory/observatory.component';
+import { OpenDataComponent } from './features/open-data/open-data.component';
 
 const PLAY_MS = 1600;
 
@@ -61,7 +67,10 @@ const PLAY_MS = 1600;
     ScrollFadeDirective,
     EntryComponent,
     YearLineComponent,
-    NumbersComponent
+    NumbersComponent,
+    ExplorerDockComponent,
+    ObservatoryComponent,
+    OpenDataComponent
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
@@ -79,6 +88,8 @@ export class AppComponent implements AfterViewInit {
   readonly data = inject(DataService);
   readonly state = inject(AppState);
   readonly map = inject(MapService);
+  readonly explorer = inject(ExplorerService);
+  private readonly obsPopups = inject(ObsPopups);
   private readonly destroyRef = inject(DestroyRef);
   private readonly stage = viewChild.required<ElementRef<HTMLElement>>('stage');
   private readonly dock = viewChild<ElementRef<HTMLElement>>('dock');
@@ -135,6 +146,9 @@ export class AppComponent implements AfterViewInit {
       dockObserver.observe(el);
       onCleanup(() => dockObserver.unobserve(el));
     });
+    // a click on the map in the explorer or the Observatory: what was hit, and what every dataset says about the place
+    this.map.onInspect = (lng, lat, x, y) => this.obsPopups.profile(lng, lat, this.explorer.hits(x, y).hits);
+    this.obsPopups.openSubbasin = sid => this.openSubbasins(sid);
     this.destroyRef.onDestroy(() => {
       this.stopPlay();
       dockObserver.disconnect();
@@ -158,14 +172,16 @@ export class AppComponent implements AfterViewInit {
 
   // ── Header ────────────────────────────────────────────────────────────────
 
-  /** The four views, and last the story of seagrass meadows and the guide to the map (they open over the current view). */
+  /** The views, and last the story of seagrass meadows and the guide to the map (they open over the current view). */
   readonly viewOptions = computed<DropdownOption<View | 'intro' | 'guide'>[]>(() => {
     const t = this.i18n.t();
     return [
-      { value: 'history', label: t.views.history, icon: History },
+      { value: 'observatory', label: t.obs.views.observatory, icon: Telescope },
+      { value: 'history', label: t.obs.views.explorer, icon: Columns2 },
       { value: 'baltic', label: t.views.baltic, icon: MapIcon },
       { value: 'sites', label: t.views.sites, icon: Satellite },
       { value: 'numbers', label: t.views.numbers, icon: ChartColumnBig },
+      { value: 'data', label: t.obs.views.data, icon: Database },
       { value: 'intro', label: t.primer.view, icon: Sprout },
       { value: 'guide', label: t.primer.guideView, icon: CircleHelp }
     ];
@@ -188,7 +204,11 @@ export class AppComponent implements AfterViewInit {
     const v = this.state.view();
     const narrow = this.bp.tablet();
     const a: { id: string; label: string; icon: LucideIconData; iconOnly: boolean; run: () => void }[] = [];
-    if (v === 'numbers') return a;
+    if (v === 'numbers' || v === 'data') return a;
+    if (v === 'observatory') {
+      a.push({ id: 'sources', label: t.buttons.sources, icon: Library, iconOnly: narrow, run: () => this.openInfo('sources') });
+      return a;
+    }
     a.push({ id: 'key', label: t.buttons.keyNumbers, icon: Gauge, iconOnly: false, run: () => this.openKeyNumbers(v) });
     if (v === 'sites') {
       a.push({ id: 'chart', label: t.buttons.chart, icon: ChartLine, iconOnly: narrow, run: () => this.openChart() });
@@ -320,24 +340,18 @@ export class AppComponent implements AfterViewInit {
     this.state.playing.set(false);
   }
 
-  // ── Then-and-now dock ─────────────────────────────────────────────────────
+  // ── Explorer: tags on the divider ─────────────────────────────────────────
 
-  readonly historyToggles = computed(() => {
-    const t = this.i18n.t();
-    const on = this.state.balticLayers();
-    const rows: { id: BalticLayer; label: string; hint: string; swatch: string | null }[] = [
-      { id: 'noltei', label: t.legend.noltei, hint: t.layerHints.noltei, swatch: MAP_COLORS.noltei },
-      { id: 'subbasins', label: t.legend.subbasins, hint: t.layerHints.subbasins, swatch: null },
-      { id: 'frames', label: t.legend.frames, hint: t.layerHints.frames, swatch: MAP_COLORS.frame }
-    ];
-    return rows.map(r => ({ ...r, on: on[r.id] }));
-  });
-
-  /** The two sides are named by the tags on the divider; the legend keeps only the squares the tags do not explain. */
-  readonly historyLegend = computed(() => {
-    const t = this.i18n.t();
-    const c = MAP_COLORS;
-    return [{ label: t.legend.holasDoubtful, color: c.holasZostera, tip: t.layerHints.doubtful, faint: true, line: true }];
+  /** The dataset on each side of the divider, named on its tag, with what one feature stands for. */
+  readonly tags = computed(() => {
+    const o = this.i18n.t().obs;
+    return [this.explorer.left(), this.explorer.right()].map(id => ({
+      id,
+      short: o.datasets[id].short,
+      tip: o.datasets[id].represents,
+      color: DATASET_COLORS[id] ?? null,
+      kind: this.explorer.available(id) ? DATASET[id].render.kind : 'pending'
+    }));
   });
 
   // ── Baltic dock ───────────────────────────────────────────────────────────

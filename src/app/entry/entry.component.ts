@@ -12,7 +12,9 @@ import {
   ExternalLink,
   Fish,
   GalleryHorizontalEnd,
-  History,
+  Columns2,
+  Database,
+  Telescope,
   Layers,
   LucideAngularModule,
   Map as MapIcon,
@@ -100,6 +102,8 @@ const SCENES: Record<PrimerSlide['id'], (t: Dict['primer']) => Scene> = {
   loss: () => SCENE_ALL,
   pressures: () => ({ now: 1, then: 0.25, chara: 0, cond: 0, fresh: 0 }),
   recovery: t => ({ now: 1, then: 0, chara: 0, cond: 0, fresh: 0, ring: { at: PUCK, label: t.mapLabels.puck } }),
+  // who restores meadows: today's meadows, with the seabed that has the conditions for them
+  restore: () => ({ now: 1, then: 0, chara: 0, cond: 1, fresh: 0 }),
   choice: () => SCENE_ALL,
   curio1: t => ({ now: 1, then: 0, chara: 0, cond: 0, fresh: 0, ring: { at: LAESO, label: t.mapLabels.laeso } }),
   curio2: () => ({ now: 1, then: 0, chara: 0, cond: 0, fresh: 0 }),
@@ -154,7 +158,7 @@ export class EntryComponent {
       why: [Sprout, Fish, Waves],
       map: [Layers, ArrowLeftRight, MousePointerClick, CircleHelp]
     } as Partial<Record<PrimerSlide['id'], unknown[]>>,
-    views: { history: History, baltic: MapIcon, sites: Satellite, numbers: ChartColumnBig }
+    views: { observatory: Telescope, history: Columns2, baltic: MapIcon, sites: Satellite, numbers: ChartColumnBig, data: Database }
   };
   readonly looks = LOOKS;
   readonly formats = FORMATS;
@@ -171,7 +175,13 @@ export class EntryComponent {
   /** The scale and note beside the map, on the cards whose scene has the salinity ground (Atlas only: Midnight keeps
    * its earlier colours, with the fresh north tinted instead). */
   readonly salShown = computed(() => this.step() === 'intro' && !this.look.midnight() && (this.scene().sal ?? 0) >= 1);
-  readonly viewKeys = ['history', 'baltic', 'sites', 'numbers'] as const;
+  readonly viewKeys = ['observatory', 'history', 'baltic', 'sites', 'numbers', 'data'] as const;
+
+  /** Names of the views as the view switcher has them. */
+  viewLabel(v: (typeof this.viewKeys)[number]) {
+    const t = this.i18n.t();
+    return v === 'observatory' ? t.obs.views.observatory : v === 'history' ? t.obs.views.explorer : v === 'data' ? t.obs.views.data : t.views[v];
+  }
   readonly step = computed(() => this.state.entry() ?? 'intro');
 
   private readonly dialog = viewChild.required<ElementRef<HTMLElement>>('dialog');

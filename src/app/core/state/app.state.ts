@@ -1,7 +1,8 @@
 import { Injectable, signal } from '@angular/core';
 import { SiteId } from '../data/data.types';
 
-export type View = 'history' | 'baltic' | 'sites' | 'numbers';
+/** observatory: the landing panel; history: the multi-source explorer (then and now is its first preset); data: open data. */
+export type View = 'observatory' | 'history' | 'baltic' | 'sites' | 'numbers' | 'data';
 export type SiteLayer = 'cls' | 'rgb' | 'chg' | 'periods' | 'years';
 /** The entry screen: the choice of look, then of the introduction's form (cards or a scrolling story), then the introduction. */
 export type EntryStep = 'look' | 'format' | 'intro';
@@ -20,8 +21,8 @@ export type BalticLayer =
 /** Single source of truth for what the map shows. */
 @Injectable({ providedIn: 'root' })
 export class AppState {
-  /** Seagrass then and now is the main view. */
-  readonly view = signal<View>('history');
+  /** The Observatory's landing panel is the first view after the entry. */
+  readonly view = signal<View>('observatory');
   readonly site = signal<SiteId>('puck');
   readonly year = signal<number>(2025);
   /** The yearly analyses open on the change from the year before (the user's choice). */
