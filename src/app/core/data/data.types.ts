@@ -79,6 +79,25 @@ export interface SiteData {
   };
   robust: { rho: { blue: number; red: number }; blue: Record<string, number>; red: Record<string, number> };
   /** How many reliable years each pixel was vegetated (tools/pipeline/site_years.py). */
+  /** Quality-screened annual mosaic (tools/pipeline/s2_mosaic.mjs): per year, the screening of every scene, the
+   * shares of the shallow zone with a reliable, limited or no reliable observation, and the images. */
+  mosaic?: {
+    method: string;
+    resolution_m: number;
+    primary: [string, string];
+    extended: [string, string];
+    years: Record<
+      string,
+      {
+        scenes: { id: string; date: string; window: 'primary' | 'extended'; cls: 'good' | 'limited' | 'unsuitable'; why: string[]; used: boolean }[];
+        counts: { good: number; limited: number; unsuitable: number; primary: number };
+        extended_used: boolean;
+        shallow: { reliable: number; limited: number; none: number };
+        dates: { p10: string; median: string; p90: string } | null;
+        assets: { rgb: string; quality: string; dates: string };
+      }
+    >;
+  };
   years_seen?: {
     /** the site's reliable years (as trend.years), and their count */
     n: number;

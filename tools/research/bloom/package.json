@@ -1,0 +1,14 @@
+{
+  "name": "sea-meadows-bloom-research",
+  "private": true,
+  "type": "module",
+  "description": "Throwaway helpers used to test anonymous access to water-quality / bloom datasets (docs/research/bloom/sources.md).",
+  "dependencies": {
+    "fflate": "^0.8.3",
+    "geotiff": "^3.0.5",
+    "h5wasm": "^0.10.3",
+    "netcdfjs": "^4.0.0",
+    "numcodecs": "^0.3.2",
+    "pdfjs-dist": "^4.10.38"
+  }
+}

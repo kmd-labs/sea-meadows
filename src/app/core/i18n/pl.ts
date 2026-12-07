@@ -26,7 +26,22 @@ export const PL: Dict = {
   views: { history: 'Łąki morskie dawniej i dziś', baltic: 'Potencjał Bałtyku', sites: 'Analizy roczne', numbers: 'Łąki w liczbach' },
   siteAria: 'Lokalizacja',
   siteLayerAria: 'Warstwa mapy',
-  siteLayers: { cls: 'Roślinność', rgb: 'Zdjęcie', chg: 'Zmiana', periods: 'Okresy', years: 'Występowanie łąk' },
+  siteLayers: { cls: 'Roślinność', rgb: 'Zdjęcie', chg: 'Zmiana', periods: 'Okresy', years: 'Występowanie łąk', mosaic: 'Mozaika', mquality: 'Jakość obserwacji', mdate: 'Daty obserwacji' },
+  mosaic: {
+    none: 'brak jeszcze mozaiki dla tego roku',
+    scenes: 'sceny: {good} dobrych, {limited} ograniczonych, {unsuitable} nieprzydatnych',
+    shallow: 'wiarygodna obserwacja na {p}% płytkiego dna',
+    dates: 'mediana daty {d}',
+    extended: 'luki uzupełnione scenami z czerwca lub października',
+    reliable: 'wiarygodna obserwacja',
+    limited: 'ograniczona widoczność dna',
+    noObs: 'za mało danych optycznych',
+    noObsTip: 'W sezonie nie ma przydatnej obserwacji satelitarnej tego dna. Nie mówi to nic o trawie morskiej: to nie jest jej ubytek.',
+    datesFrom: 'czerwiec',
+    datesTo: 'październik',
+    about:
+      'Jakość obserwacji satelitarnych. Mozaika to mediana czystych obserwacji Sentinel-2 z 15 lipca – 30 września, po sprawdzeniu każdej sceny pod kątem chmur i ich cieni, odblasku słońca, mętnej lub zakwitniętej wody oraz podejrzanej korekcji atmosferycznej. Wiarygodna: co najmniej trzy dobre obserwacje. Ograniczona widoczność dna: mniej albo ograniczone. Za mało danych optycznych: brak; nigdy nie oznacza braku trawy.'
+  },
   balticLayersAria: 'Warstwy mapy Bałtyku',
   mapNotes: {
     kaliningradLabel: 'Dlaczego obwód kaliningradzki wygląda tak dziwnie?',

@@ -291,6 +291,10 @@ export class AppComponent implements AfterViewInit {
   // ── Yearly analyses dock ──────────────────────────────────────────────────
 
   readonly site = computed(() => this.data.sites()[this.state.site()] ?? null);
+  private readonly mosaicLayerGuard = effect(() => {
+    const l = this.state.siteLayer();
+    if ((l === 'mosaic' || l === 'mquality' || l === 'mdate') && this.site() && !this.site()!.mosaic) untracked(() => this.state.siteLayer.set('years'));
+  });
 
   readonly siteOptions = computed<DropdownOption<SiteId>[]>(() => {
     const lang = this.i18n.lang();
@@ -302,7 +306,9 @@ export class AppComponent implements AfterViewInit {
 
   readonly layerOptions = computed<SwitcherOption<SiteLayer>[]>(() => {
     const l = this.i18n.t().siteLayers;
-    return (['chg', 'cls', 'rgb', 'periods', 'years'] as SiteLayer[]).map(value => ({ value, label: l[value] }));
+    const base: SiteLayer[] = ['years', 'chg', 'cls', 'rgb', 'periods'];
+    const all: SiteLayer[] = this.site()?.mosaic ? [...base, 'mosaic', 'mquality', 'mdate'] : base;
+    return all.map(value => ({ value, label: l[value] }));
   });
 
   readonly yearMarkers = computed<TimelineMarker[]>(() => {
@@ -360,6 +366,23 @@ export class AppComponent implements AfterViewInit {
       span: `${short(ys.years[0])}–${short(ys.years[ys.years.length - 1])}`,
       caption: t.yearsCaption.replace('{n}', String(ys.n)),
       reliable: this.i18n.t().readout.yearsReliable.replace('{n}', String(ys.n))
+    };
+  });
+
+  /** The mosaic's layers: its image, its observation quality, its observation dates. */
+  readonly mosaicLayer = computed(() => ['mosaic', 'mquality', 'mdate'].includes(this.state.siteLayer()));
+
+  /** The mosaic of the selected year: its scenes, shares and dates, in words (null where there is none). */
+  readonly mosaicNow = computed(() => {
+    const m = this.site()?.mosaic?.years[String(this.state.year())];
+    if (!m) return null;
+    const t = this.i18n.t().mosaic;
+    const l = this.i18n.lang();
+    return {
+      scenes: t.scenes.replace('{good}', String(m.counts.good)).replace('{limited}', String(m.counts.limited)).replace('{unsuitable}', String(m.counts.unsuitable)),
+      shallow: t.shallow.replace('{p}', fmt(100 * m.shallow.reliable, 0, l)),
+      dates: m.dates ? t.dates.replace('{d}', m.dates.median) : null,
+      extended: m.extended_used ? t.extended : null
     };
   });
 

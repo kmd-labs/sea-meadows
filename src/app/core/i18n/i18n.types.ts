@@ -91,7 +91,22 @@ export interface Dict {
   views: { history: string; baltic: string; sites: string; numbers: string };
   siteAria: string;
   siteLayerAria: string;
-  siteLayers: { cls: string; rgb: string; chg: string; periods: string; years: string };
+  siteLayers: { cls: string; rgb: string; chg: string; periods: string; years: string; mosaic: string; mquality: string; mdate: string };
+  /** The quality-screened annual mosaic in the yearly analyses. */
+  mosaic: {
+    none: string;
+    scenes: string;
+    shallow: string;
+    dates: string;
+    extended: string;
+    reliable: string;
+    limited: string;
+    noObs: string;
+    noObsTip: string;
+    datesFrom: string;
+    datesTo: string;
+    about: string;
+  };
   balticLayersAria: string;
   /** Notes pinned on the map: a (?) whose text shows on hover, focus or tap. */
   mapNotes: {

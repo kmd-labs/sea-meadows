@@ -1,0 +1,82 @@
+{
+ "site": "puck",
+ "years": {
+  "2024": {
+   "screened": {
+    "coverage": 1,
+    "auc_zos_sand": null,
+    "auc_holas": 0.796
+   },
+   "plain": {
+    "coverage": 1,
+    "auc_zos_sand": null,
+    "auc_holas": 0.804
+   }
+  },
+  "2025": {
+   "screened": {
+    "coverage": 1,
+    "auc_zos_sand": null,
+    "auc_holas": 0.489
+   },
+   "plain": {
+    "coverage": 1,
+    "auc_zos_sand": null,
+    "auc_holas": 0.503
+   }
+  },
+  "2026": {
+   "screened": {
+    "coverage": 1,
+    "auc_zos_sand": null,
+    "auc_holas": 0.711
+   },
+   "plain": {
+    "coverage": 1,
+    "auc_zos_sand": null,
+    "auc_holas": 0.742
+   }
+  }
+ },
+ "pairs": [
+  {
+   "pair": "2024-2025",
+   "screened": {
+    "r": 0.876,
+    "mad": 0.0027,
+    "n": 411520
+   },
+   "plain": {
+    "r": 0.872,
+    "mad": 0.0039,
+    "n": 411520
+   }
+  },
+  {
+   "pair": "2024-2026",
+   "screened": {
+    "r": 0.851,
+    "mad": 0.0023,
+    "n": 411520
+   },
+   "plain": {
+    "r": 0.876,
+    "mad": 0.0022,
+    "n": 411520
+   }
+  },
+  {
+   "pair": "2025-2026",
+   "screened": {
+    "r": 0.808,
+    "mad": 0.0039,
+    "n": 411520
+   },
+   "plain": {
+    "r": 0.812,
+    "mad": 0.0044,
+    "n": 411520
+   }
+  }
+ ]
+}

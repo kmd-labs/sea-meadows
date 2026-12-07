@@ -1,0 +1,82 @@
+{
+ "site": "fehmarn",
+ "years": {
+  "2024": {
+   "screened": {
+    "coverage": 1,
+    "auc_zos_sand": 0.658,
+    "auc_holas": 0.742
+   },
+   "plain": {
+    "coverage": 1,
+    "auc_zos_sand": 0.652,
+    "auc_holas": 0.735
+   }
+  },
+  "2025": {
+   "screened": {
+    "coverage": 1,
+    "auc_zos_sand": 0.685,
+    "auc_holas": 0.628
+   },
+   "plain": {
+    "coverage": 1,
+    "auc_zos_sand": 0.656,
+    "auc_holas": 0.671
+   }
+  },
+  "2026": {
+   "screened": {
+    "coverage": 1,
+    "auc_zos_sand": 0.618,
+    "auc_holas": 0.685
+   },
+   "plain": {
+    "coverage": 1,
+    "auc_zos_sand": 0.597,
+    "auc_holas": 0.669
+   }
+  }
+ },
+ "pairs": [
+  {
+   "pair": "2024-2025",
+   "screened": {
+    "r": 0.906,
+    "mad": 0.0033,
+    "n": 394514
+   },
+   "plain": {
+    "r": 0.915,
+    "mad": 0.0024,
+    "n": 394514
+   }
+  },
+  {
+   "pair": "2024-2026",
+   "screened": {
+    "r": 0.895,
+    "mad": 0.0019,
+    "n": 394514
+   },
+   "plain": {
+    "r": 0.902,
+    "mad": 0.0017,
+    "n": 394514
+   }
+  },
+  {
+   "pair": "2025-2026",
+   "screened": {
+    "r": 0.887,
+    "mad": 0.0031,
+    "n": 394514
+   },
+   "plain": {
+    "r": 0.889,
+    "mad": 0.0026,
+    "n": 394514
+   }
+  }
+ ]
+}

@@ -26,7 +26,22 @@ export const EN: Dict = {
   views: { history: 'Seagrass then and now', baltic: 'Baltic potential', sites: 'Yearly analyses', numbers: 'Meadows in numbers' },
   siteAria: 'Site',
   siteLayerAria: 'Map layer',
-  siteLayers: { cls: 'Vegetation', rgb: 'Image', chg: 'Change', periods: 'Periods', years: 'Meadow occurrence' },
+  siteLayers: { cls: 'Vegetation', rgb: 'Image', chg: 'Change', periods: 'Periods', years: 'Meadow occurrence', mosaic: 'Mosaic', mquality: 'Observation quality', mdate: 'Observation dates' },
+  mosaic: {
+    none: 'no mosaic for this year yet',
+    scenes: '{good} good, {limited} limited, {unsuitable} unsuitable scenes',
+    shallow: 'reliable observation on {p}% of the shallow seabed',
+    dates: 'median date {d}',
+    extended: 'June or October scenes fill gaps',
+    reliable: 'reliable observation',
+    limited: 'limited seabed visibility',
+    noObs: 'insufficient optical evidence',
+    noObsTip: 'No usable satellite observation of this seabed in the season. It says nothing about seagrass: it is not seagrass loss.',
+    datesFrom: 'June',
+    datesTo: 'October',
+    about:
+      'Satellite observation quality. The mosaic is the median of the clear Sentinel-2 observations of 15 July – 30 September, after every scene was screened for clouds and their shadows, sun glint, turbid or bloom-affected water and a suspect atmospheric correction. Reliable: at least three good observations. Limited seabed visibility: fewer, or limited ones. Insufficient optical evidence: none; this is never read as the absence of seagrass.'
+  },
   balticLayersAria: 'Baltic map layers',
   mapNotes: {
     kaliningradLabel: 'Why does the Kaliningrad Oblast look so odd?',

@@ -1,0 +1,17 @@
+{
+  "name": "sea-meadows-s2-compositing-research",
+  "private": true,
+  "type": "module",
+  "description": "Research experiment: Sentinel-2 seasonal windows and compositing methods for annual shallow-water (Zostera) products. Not part of the app.",
+  "scripts": {
+    "inventory": "node 01_inventory.mjs",
+    "fetch": "node 02_fetch_bands.mjs",
+    "validation": "node 03_validation.mjs",
+    "analyze": "node 04_analyze.mjs"
+  },
+  "dependencies": {
+    "fflate": "^0.8.2",
+    "geotiff": "^2.1.3",
+    "proj4": "^2.15.0"
+  }
+}

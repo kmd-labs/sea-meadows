@@ -185,6 +185,8 @@
                   <div class="year__sub">
                     @if (state.siteLayer() === 'years') {
                       {{ yearsSeen()?.reliable }}
+                    } @else if (mosaicLayer()) {
+                      {{ mosaicNow()?.dates ?? t.mosaic.none }}
                     } @else if (r?.yr; as y) {
                       {{ y.date }}
                     } @else {
@@ -214,6 +216,17 @@
                     @if (siteWarn(); as w) {
                       <span class="flag flag--tip" role="note">{{ t.siteFlag }}<app-info-tip [text]="w" /></span>
                     }
+                    @if (mosaicLayer()) {
+                      @if (mosaicNow(); as m) {
+                        <span class="readout__item">{{ m.scenes }}</span>
+                        <span class="readout__item dim">{{ m.shallow }}</span>
+                        @if (m.dates) { <span class="readout__item dim">{{ m.dates }}</span> }
+                        @if (m.extended) { <span class="flag">{{ m.extended }}</span> }
+                        <app-info-tip [text]="t.mosaic.about" />
+                      } @else {
+                        <span class="readout__item dim">{{ t.mosaic.none }}</span>
+                      }
+                    } @else {
                     @switch (state.siteLayer()) {
                       @case ('chg') {
                         @if (r.chg) {
@@ -249,10 +262,11 @@
                         }
                       }
                     }
+                    }
                   </div>
                 }
 
-                @if (state.siteLayer() !== 'rgb') {
+                @if (state.siteLayer() !== 'rgb' && state.siteLayer() !== 'mosaic') {
                   <ul class="legend legend--right">
                     @if (state.balticLayers().noltei && nolteiHere()) {
                       <li><i class="sw sw--dot" [style.background]="c.noltei"></i>{{ t.legend.noltei }}</li>
@@ -284,6 +298,19 @@
                             <app-info-tip [text]="t.layerHints.years" />
                           </li>
                         }
+                      }
+                      @case ('mquality') {
+                        <li><i class="sw" style="background: rgb(64, 132, 196)"></i>{{ t.mosaic.reliable }}</li>
+                        <li><i class="sw" style="background: rgb(224, 160, 56)"></i>{{ t.mosaic.limited }}</li>
+                        <li><i class="sw" style="background: rgb(128, 128, 128)"></i>{{ t.mosaic.noObs }}<app-info-tip [text]="t.mosaic.noObsTip" /></li>
+                      }
+                      @case ('mdate') {
+                        <li class="ramp">
+                          <span>{{ t.mosaic.datesFrom }}</span>
+                          <i class="date-ramp" aria-hidden="true"></i>
+                          <span>{{ t.mosaic.datesTo }}</span>
+                          <app-info-tip [text]="t.mosaic.about" />
+                        </li>
                       }
                       @case ('periods') {
                         <li><i class="sw" [style.background]="c.gain"></i>{{ t.legend.periodsGain }}</li>

@@ -1,0 +1,57 @@
+{
+ "file": "puck_2024_D_obs_count.tif",
+ "origin": [
+  332560,
+  6075380,
+  0
+ ],
+ "resolution": [
+  20,
+  -20,
+  0
+ ],
+ "bbox": [
+  332560,
+  6055380,
+  352560,
+  6075380
+ ],
+ "epsg": 32634,
+ "size": [
+  1000,
+  1000
+ ],
+ "pixels_differing_from_source": 0,
+ "files": [
+  "s2_compositing\\geotiff\\puck_2024_D_obs_count.tif",
+  "s2_compositing\\geotiff\\puck_2024_D_best_doy.tif",
+  "s2_compositing\\geotiff\\puck_2024_D_cloud_dist_m.tif",
+  "s2_compositing\\geotiff\\puck_2024_D_confidence.tif",
+  "s2_compositing\\geotiff\\puck_2024_D_valid_obs_fraction.tif",
+  "s2_compositing\\geotiff\\puck_2025_D_obs_count.tif",
+  "s2_compositing\\geotiff\\puck_2025_D_best_doy.tif",
+  "s2_compositing\\geotiff\\puck_2025_D_cloud_dist_m.tif",
+  "s2_compositing\\geotiff\\puck_2025_D_confidence.tif",
+  "s2_compositing\\geotiff\\puck_2025_D_valid_obs_fraction.tif",
+  "s2_compositing\\geotiff\\puck_2026_D_obs_count.tif",
+  "s2_compositing\\geotiff\\puck_2026_D_best_doy.tif",
+  "s2_compositing\\geotiff\\puck_2026_D_cloud_dist_m.tif",
+  "s2_compositing\\geotiff\\puck_2026_D_confidence.tif",
+  "s2_compositing\\geotiff\\puck_2026_D_valid_obs_fraction.tif",
+  "s2_compositing\\geotiff\\fehmarn_2024_D_obs_count.tif",
+  "s2_compositing\\geotiff\\fehmarn_2024_D_best_doy.tif",
+  "s2_compositing\\geotiff\\fehmarn_2024_D_cloud_dist_m.tif",
+  "s2_compositing\\geotiff\\fehmarn_2024_D_confidence.tif",
+  "s2_compositing\\geotiff\\fehmarn_2024_D_valid_obs_fraction.tif",
+  "s2_compositing\\geotiff\\fehmarn_2025_D_obs_count.tif",
+  "s2_compositing\\geotiff\\fehmarn_2025_D_best_doy.tif",
+  "s2_compositing\\geotiff\\fehmarn_2025_D_cloud_dist_m.tif",
+  "s2_compositing\\geotiff\\fehmarn_2025_D_confidence.tif",
+  "s2_compositing\\geotiff\\fehmarn_2025_D_valid_obs_fraction.tif",
+  "s2_compositing\\geotiff\\fehmarn_2026_D_obs_count.tif",
+  "s2_compositing\\geotiff\\fehmarn_2026_D_best_doy.tif",
+  "s2_compositing\\geotiff\\fehmarn_2026_D_cloud_dist_m.tif",
+  "s2_compositing\\geotiff\\fehmarn_2026_D_confidence.tif",
+  "s2_compositing\\geotiff\\fehmarn_2026_D_valid_obs_fraction.tif"
+ ]
+}
