@@ -209,10 +209,10 @@ export const OBS_EN: ObsDict = {
       }
     },
     's2-sites': {
-      name: 'Sentinel-2 yearly analyses of ten sites',
+      name: 'Sentinel-2 yearly analyses of coastal sites',
       short: 'Sentinel-2 sites',
       type: 'Satellite-derived (submerged vegetation)',
-      coverage: 'Ten 20 × 20 km frames from the Kattegat to the Gulf of Finland',
+      coverage: '20 × 20 km frames; shown at present: Fehmarn – Kiel Bight and Puck Bay',
       represents: 'Dark submerged vegetation detected in one late-summer scene a year; not specific to a species.',
       about: {
         origin: 'Copernicus Sentinel-2 L2A (Earth Search, Element 84), analysed by Sea Meadows.',

@@ -3,7 +3,13 @@ import { BalticStats, SiteData, SiteId, Validation } from './data.types';
 
 /** West to east along the salinity gradient: Belt Sea and the Sound, then the Baltic Proper and the gulfs. */
 /** West to east, so the dropdown, the cards and the tables read along the coast. */
-export const SITE_IDS: SiteId[] = ['horsens', 'laeso', 'fehmarn', 'oresund', 'falsterbo', 'karlskrona', 'gryt', 'puck', 'vainameri', 'hanko'];
+/** Every analysed site, west to east (their data stay in assets/data/sites/). */
+export const ALL_SITE_IDS: SiteId[] = ['horsens', 'laeso', 'fehmarn', 'oresund', 'falsterbo', 'karlskrona', 'gryt', 'puck', 'vainameri', 'hanko'];
+/**
+ * The sites shown: those with all their data, including the quality-screened annual mosaic (tools/pipeline/s2_mosaic.mjs).
+ * The others are hidden until their mosaics are made (decision of 2026-12-07); add a site here when it has one.
+ */
+export const SITE_IDS: SiteId[] = ['fehmarn', 'puck'];
 export const YEARS = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
 
 /** Resolves an asset path against `<base href>` so it stays correct under `/sea-meadows/` on GitHub Pages. */

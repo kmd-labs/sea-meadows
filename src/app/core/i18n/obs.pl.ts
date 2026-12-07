@@ -204,10 +204,10 @@ export const OBS_PL: ObsDict = {
       }
     },
     's2-sites': {
-      name: 'Coroczne analizy Sentinel-2 dziesięciu miejsc',
+      name: 'Coroczne analizy Sentinel-2 miejsc przybrzeżnych',
       short: 'Miejsca Sentinel-2',
       type: 'Z obrazów satelitarnych (roślinność podwodna)',
-      coverage: 'Dziesięć ramek 20 × 20 km od Kattegatu po Zatokę Fińską',
+      coverage: 'Ramki 20 × 20 km; obecnie pokazane: Fehmarn – Zatoka Kilońska i Zatoka Pucka',
       represents: 'Ciemna roślinność podwodna wykryta na jednej scenie z końca lata na rok; nie rozróżnia gatunków.',
       about: {
         origin: 'Copernicus Sentinel-2 L2A (Earth Search, Element 84), analiza Sea Meadows.',

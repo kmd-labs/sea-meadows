@@ -90,7 +90,7 @@ export const PL: Dict = {
     holasCharophytes:
       'HELCOM uogólnia rekordy ramienic z lat 2000–2021 do kwadratów 5×5 km przyciętych do głębokości poniżej 10 m. Na północ od Morza Alandzkiego, gdzie woda jest za słodka dla łąk morskich, to ramienice tworzą łąki.',
     subbasins: '17 podakwenów HELCOM 2022; kliknij podakwen, by zobaczyć jego liczby. Ciągła linia w Skagerraku to granica Bałtyku według HELCOM (od Skagen do brzegu Szwecji); morza za nią są wyszarzone.',
-    frames: 'Dziesięć ramek 20×20 km z coroczną analizą Sentinel-2; kliknij ramkę, by ją otworzyć.',
+    frames: 'Ramki 20×20 km z coroczną analizą Sentinel-2; kliknij ramkę, by ją otworzyć.',
     clarity: 'Dno, do którego dotarłoby dość światła, gdyby każdy podakwen osiągnął letni próg przejrzystości HELCOM (głębokość Secchiego).',
     noltei: 'Drobna trawa morska (Zostera noltei), mniejsza krewniaczka trawy tworzącej łąki morskie: rekordy GBIF od 2000 r. (CC0 lub CC BY 4.0, położenie z dokładnością do 1 km). HELCOM nie publikuje mapy tego gatunku.',
     then: 'Kwadraty siatki HELCOM 5×5 km z rekordami łąk morskich (trawy morskiej Zostera marina) sprzed 2000 r. z GBIF, na licencji CC0 lub CC BY 4.0 i z położeniem z dokładnością do 5 km. Przycięte do dna płytszego niż 10 m, które ocenia HOLAS 3, więc obie strony linii są porównywalne. Estonia wygląda na niemal pustą z powodu danych: prawie wszystkie jej dawne rekordy w GBIF mają licencję CC BY-NC, której ta aplikacja nie używa, a reszta ma położenie podane z dokładnością tylko ok. 7 km.',
@@ -183,9 +183,9 @@ export const PL: Dict = {
   numbers: {
     title: 'Łąki w liczbach',
     intro:
-      'Dziesięć ramek 20×20 km od Kattegatu po Zatokę Fińską: ile roślinności dennej Sentinel-2 widzi w każdym sierpniu, ile taka łąka może zatrzymać w osadzie, na ile wynik zgadza się z niezależnymi danymi i ile dna czysta woda oddałaby łąkom.',
+      'Ramki 20×20 km analiz rocznych: ile roślinności dennej Sentinel-2 widzi w każdym sierpniu, ile taka łąka może zatrzymać w osadzie, na ile wynik zgadza się z niezależnymi danymi i ile dna czysta woda oddałaby łąkom.',
     toc: { sites: 'Lokalizacje', budget: 'Wychwyt', validation: 'Weryfikacja', clarity: 'Czysta woda' },
-    sitesTitle: 'Dziesięć lokalizacji rok po roku',
+    sitesTitle: 'Lokalizacje rok po roku',
     sitesIntro:
       'Dno porośnięte roślinnością w strefie analizy każdej ramki, sierpnie 2017–2026. Pełne punkty: sceny wiarygodne, z których liczony jest trend. Puste punkty: sceny mętne lub nietypowe. Pasmo: progi 0,5–0,7.',
     meanHa: 'średnia z lat wiarygodnych',
@@ -750,7 +750,7 @@ export const PL: Dict = {
       observatory: 'początek: kwadraty HOLAS 3 na jednej mapie, z najważniejszymi liczbami i tym, co dane mogą, a czego nie mogą powiedzieć.',
       history: 'dowolne dwa zbiory danych obok siebie z suwakiem między nimi, od zapisów sprzed 2000 r. wobec HOLAS 3 po mapy siedlisk EMODnet.',
       baltic: 'gdzie dno ma warunki dla łąk morskich i ramienic według definicji HELCOM.',
-      sites: 'dziesięć ramek 20×20 km, w których co roku liczymy roślinność dna ze zdjęć Sentinel-2.',
+      sites: 'ramki 20×20 km, w których co roku liczymy roślinność dna ze zdjęć Sentinel-2.',
       numbers: 'wzrost łąk, węgiel, azot i fosfor zakopane w dnie, weryfikacja i scenariusz czystej wody.',
       data: 'każdy zbiór danych z metadanymi, licencją i plikami do pobrania.'
     },

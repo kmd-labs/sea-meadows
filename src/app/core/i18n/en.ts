@@ -90,7 +90,7 @@ export const EN: Dict = {
     holasCharophytes:
       'HELCOM generalises charophyte records from 2000–2021 to 5×5 km squares cut to depths under 10 m. North of the Åland Sea, where the water is too fresh for seagrass, these are the meadows.',
     subbasins: '17 HELCOM sub-basins 2022; click one for its figures. The solid line in the Skagerrak is the limit of the Baltic Sea according to HELCOM (from Skagen to the Swedish coast); the seas beyond it are greyed out.',
-    frames: 'Ten 20×20 km frames with a yearly Sentinel-2 analysis; click one to open it.',
+    frames: '20×20 km frames with a yearly Sentinel-2 analysis; click one to open it.',
     clarity: 'Seabed that would get enough light if each sub-basin reached the HELCOM summer Secchi threshold.',
     noltei: 'Dwarf eelgrass (Zostera noltei), a small relative of seagrass: GBIF records since 2000 (CC0 or CC BY 4.0, located to within 1 km). HELCOM publishes no map of this species.',
     then: 'Squares of the HELCOM 5×5 km grid with GBIF records of seagrass (Zostera marina) from before 2000, licensed CC0 or CC BY 4.0 and located to within 5 km. They are cut to the seabed shallower than 10 m that HOLAS 3 assesses, so both sides of the divider are alike. Estonia looks almost empty for a data reason: nearly all its old GBIF records are licensed CC BY-NC, which this app does not use, and the rest are located only to within about 7 km.',
@@ -183,9 +183,9 @@ export const EN: Dict = {
   numbers: {
     title: 'Meadows in numbers',
     intro:
-      'Ten 20×20 km frames from the Kattegat to the Gulf of Finland: how much seabed vegetation Sentinel-2 finds each August, what such a meadow can lock away in its sediment, how well the result holds up against independent data, and how much more seabed clean water would give to meadows.',
+      'The 20×20 km frames of the yearly analyses: how much seabed vegetation Sentinel-2 finds each August, what such a meadow can lock away in its sediment, how well the result holds up against independent data, and how much more seabed clean water would give to meadows.',
     toc: { sites: 'Sites', budget: 'Capture', validation: 'Validation', clarity: 'Clean water' },
-    sitesTitle: 'Ten sites, year by year',
+    sitesTitle: 'The sites, year by year',
     sitesIntro:
       'Vegetated seabed in the analysis zone of each frame, August 2017–2026. Filled points: reliable scenes, used for the trend. Hollow points: turbid or atypical scenes. Band: thresholds 0.5–0.7.',
     meanHa: 'mean of reliable years',
@@ -750,7 +750,7 @@ export const EN: Dict = {
       observatory: 'the start: HOLAS 3 squares on one map, with key figures and what the data can and cannot say.',
       history: 'any two datasets side by side with a divider between them, from records before 2000 against HOLAS 3 to EMODnet habitat maps.',
       baltic: 'where the seabed has the conditions for seagrass and charophytes in HELCOM’s definitions.',
-      sites: 'ten 20×20 km frames where we measure seabed vegetation each year from Sentinel-2 images.',
+      sites: '20×20 km frames where we measure seabed vegetation each year from Sentinel-2 images.',
       numbers: 'meadow growth, carbon, nitrogen and phosphorus buried in the seabed, the validation and a clean-water scenario.',
       data: 'every dataset with its metadata, licence and downloads.'
     },
