@@ -225,6 +225,23 @@ export const OBS_EN: ObsDict = {
         licence: 'Contains modified Copernicus Sentinel data.'
       }
     },
+    'conditions-grid': {
+      name: 'Conditions for seagrass in squares (Sea Meadows)',
+      short: 'Conditions in squares',
+      type: 'Modelled habitat (conditions), summed per square',
+      coverage: 'HELCOM area',
+      represents: 'Per 80 km square: seabed at 1–8 m and the shares of it with light, salinity above 6 PSU, soft seabed and all four. Conditions, not presence.',
+      about: {
+        origin: 'Sea Meadows, from the HELCOM / Protect Baltic predictors, with the rules of the potential map.',
+        collection: 'Environmental predictors at 250 m.',
+        processing: 'tools/pipeline/conditions_grid.mjs (docs/conditions.md).',
+        temporal: 'Means of the predictors over various periods.',
+        spatial: '80 km squares in ETRS89-LAEA, summed from 250 m cells.',
+        biases: 'A simple threshold model, without biological factors; a square mixes different coasts, and its shares can be high on very little shallow seabed.',
+        quality: 'Its total seabed with all four conditions agrees with the potential map within 0.2%.',
+        licence: 'Derived from HELCOM data (cite HELCOM).'
+      }
+    },
     potential: {
       name: 'Seabed with conditions for seagrass (Sea Meadows model)',
       short: 'Habitat potential',

@@ -13,6 +13,7 @@ export const VIEW_SLUGS: Record<View, string> = {
   history: 'compare',
   observatory: 'observatory',
   baltic: 'potential',
+  conditions: 'conditions',
   sites: 'sites',
   numbers: 'numbers',
   data: 'data'
@@ -24,9 +25,10 @@ const SLUG_VIEWS = Object.fromEntries(Object.entries(VIEW_SLUGS).map(([v, s]) =>
 const basePath = () => new URL(document.baseURI).pathname.replace(/\/?$/, '/');
 
 /**
- * Keeps the address bar in step with the app: the view (and the site of the yearly analyses, and the two datasets of
- * the explorer) is read from the URL at start, written back as the user moves (a new history entry per view, the same
- * entry for a change within it), and the back and forward buttons go between views.
+ * Keeps the address bar in step with the app: the view (and the site of the yearly analyses, the two datasets of the
+ * explorer and the square picked in the conditions view) is read from the URL at start, written back as the user moves
+ * (a new history entry per view, the same entry for a change within it), and the back and forward buttons go between
+ * views.
  */
 @Injectable({ providedIn: 'root' })
 export class ViewUrlService {
@@ -39,20 +41,21 @@ export class ViewUrlService {
     this.read();
     window.addEventListener('popstate', () => this.zone.run(() => this.read()));
     effect(() => {
-      const url = this.urlFor(this.state.view(), this.state.site(), this.explorer.left(), this.explorer.right());
+      const url = this.urlFor(this.state.view(), this.state.site(), this.explorer.left(), this.explorer.right(), this.state.square());
       untracked(() => this.write(url));
     });
   }
 
   /** The address of the current view, for sharing. */
   current(): string {
-    return new URL(this.urlFor(this.state.view(), this.state.site(), this.explorer.left(), this.explorer.right()), location.origin).href;
+    return new URL(this.urlFor(this.state.view(), this.state.site(), this.explorer.left(), this.explorer.right(), this.state.square()), location.origin).href;
   }
 
-  private urlFor(view: View, site: SiteId, left: DatasetId, right: DatasetId): string {
+  private urlFor(view: View, site: SiteId, left: DatasetId, right: DatasetId, square: string | null): string {
     let path = basePath() + VIEW_SLUGS[view] + '/';
     if (view === 'sites') path += site + '/';
     if (view === 'history') path += `?left=${left}&right=${right}`;
+    if (view === 'conditions' && square) path += `?square=${square}`;
     return path;
   }
 
@@ -87,6 +90,10 @@ export class ViewUrlService {
       const r = q.get('right');
       if (ok(l)) this.explorer.left.set(l);
       if (ok(r)) this.explorer.right.set(r);
+    }
+    if (view === 'conditions') {
+      const sq = new URLSearchParams(location.search).get('square');
+      this.state.square.set(sq && /^\d+E\d+N$/.test(sq) ? sq : null);
     }
   }
 }

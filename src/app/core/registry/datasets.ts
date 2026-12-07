@@ -20,6 +20,7 @@ export type DatasetId =
   | 'gbif-noltei'
   | 's2-sites'
   | 'potential'
+  | 'conditions-grid'
   | 'helcom-predictors';
 
 /**
@@ -457,6 +458,35 @@ export const DATASETS: Dataset[] = [
     regions: ['baltic', 'kattegat'],
     downloads: [{ format: 'json', url: 'assets/data/baltic/stats.json' }],
     pipeline: 'tools/pipeline/baltic_model.py'
+  },
+  {
+    id: 'conditions-grid',
+    group: 'other',
+    category: 'model',
+    explorer: false,
+    publisher: 'Sea Meadows, from HELCOM / Protect Baltic predictors',
+    title: 'Conditions for seagrass in 80 km squares (HELCOM HUB AA.J1B7 rules)',
+    taxon: 'Conditions for Zostera marina (HUB …1B7)',
+    assessmentPeriod: null,
+    observationPeriod: 'Predictors of various periods (Secchi depth and salinity means)',
+    years: null,
+    published: null,
+    resolution: '80 km squares, summed from 250 m cells',
+    geometry: 'grid',
+    licence: 'Derived from HELCOM data (“Data can be used freely given that the source (HELCOM) is cited.”)',
+    licenceUrl: null,
+    attribution: 'HELCOM (Protect Baltic predictors); squares by Sea Meadows',
+    retrieved: '2026-12-05',
+    sourceUrl: 'https://metadata.helcom.fi/geonetwork/srv/api/records/d1830d19-ddd7-42c5-a9e7-335a2a7df4d8',
+    metadataUrl: null,
+    status: 'available',
+    render: { kind: 'none' },
+    regions: ['baltic', 'kattegat'],
+    downloads: [
+      { format: 'geojson', url: 'assets/data/conditions/grid.geojson' },
+      { format: 'csv', url: 'assets/data/conditions/grid.geojson', derived: true }
+    ],
+    pipeline: 'tools/pipeline/conditions_grid.mjs'
   },
   {
     id: 'helcom-predictors',

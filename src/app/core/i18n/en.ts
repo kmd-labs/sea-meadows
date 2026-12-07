@@ -23,7 +23,34 @@ export const EN: Dict = {
   appName: 'Sea Meadows',
   loading: 'Loading data…',
   loadError: 'Data could not be loaded.',
-  views: { history: 'Seagrass then and now', baltic: 'Baltic potential', sites: 'Yearly analyses', numbers: 'Meadows in numbers' },
+  views: { history: 'Seagrass then and now', baltic: 'Baltic potential', conditions: 'Conditions in squares', sites: 'Yearly analyses', numbers: 'Meadows in numbers' },
+  squares: {
+    aria: 'Seagrass conditions in squares',
+    legendTitle: 'Seabed with all four conditions, km² per square',
+    zero: 'none',
+    noShallow: 'no seabed at 1–8 m',
+    legendTip:
+      'The four conditions seagrass (Zostera marina) needs in HELCOM’s definitions: seabed 1–8 m deep, light at the bottom (depth no more than 2.5 × the mean Secchi depth), bottom salinity above 6 PSU and soft seabed (sand, mud or coarse sediment). Squares of {km} × {km} km.',
+    hint: 'Click a square to see its conditions as bars: the higher, the better.',
+    headline: 'km² of seabed with all four conditions',
+    ofShallow: 'of {km2} km² at 1–8 m',
+    noShallowHere: 'No seabed at 1–8 m in this square: no room for seagrass.',
+    where: '{sub} · {lat}° N, {lon}° E',
+    bars: { depth: '1–8 m deep', light: 'light', salinity: 'salinity', substrate: 'soft seabed', all: 'all four' },
+    tips: {
+      depth: 'Share of the square’s sea that is 1–8 m deep: the room seagrass has. Most of the Baltic is deeper, so this bar is short almost everywhere.',
+      light: 'Share of the seabed at 1–8 m where light reaches the bottom: depth no more than 2.5 × the mean Secchi depth.',
+      salinity: 'Share of the seabed at 1–8 m where the mean bottom salinity is above 6 PSU; fresher water is too fresh for seagrass.',
+      substrate: 'Share of the seabed at 1–8 m that is soft: sand, mud or coarse sediment rather than rock.',
+      all: 'Share of the seabed at 1–8 m with light, salinity and soft seabed at once.'
+    },
+    axis: '%, higher is better',
+    sharesNote: '1–8 m deep: share of the square’s sea; the others: shares of its seabed at 1–8 m.',
+    chartAria: 'Conditions in this square',
+    clear: 'Clear the square',
+    tip: '{sub}: {km2} km² of seabed with all four conditions',
+    read: 'The colour says how much of a square’s seabed has all four conditions; the bars say which conditions hold it back.'
+  },
   siteAria: 'Site',
   siteLayerAria: 'Map layer',
   siteLayers: { cls: 'Vegetation', rgb: 'Image', chg: 'Change', periods: 'Periods', years: 'Meadow occurrence', mosaic: 'Mosaic', mquality: 'Observation quality', mdate: 'Observation dates' },
@@ -342,6 +369,16 @@ export const EN: Dict = {
     ],
     balticLimits:
       'This maps conditions, not occurrence: a meadow could grow here but need not. The model leaves out wave exposure, ice scour, pressures (pollution, anchoring, dredging) and colonisation history. Secchi depth and salinity come from time-averaged Copernicus reanalyses, and the substrate from a predictive model. A 250 m grid misses narrow coastal strips.',
+    conditionsTitle: 'Conditions in squares',
+    conditionsSteps: [
+      'Squares: the HELCOM area in squares of 80 × 80 km in ETRS89-LAEA (EPSG:3035), the size that comes closest to 100 squares. A square is kept when at least 5% of it is sea and most of that sea lies in the HELCOM area (the Skagerrak is left out); it is named after the HELCOM sub-basin holding most of its water.',
+      'Data: the HELCOM / Protect Baltic predictors at 250 m, as for the Baltic potential map: depth, mean Secchi depth, mean bottom salinity and the predicted substrate classes.',
+      'Conditions, from the HUB fact sheet for seagrass on sand (AA.J1B7): seabed 1–8 m deep; light at the bottom (depth no more than 2.5 × the mean Secchi depth); mean bottom salinity above 6 PSU; soft seabed (the dominant predicted substrate is sand, mud or coarse sediment, not hard).',
+      'Bars: the share of the square’s sea that is 1–8 m deep, and of that seabed the shares with light, with salinity above 6 PSU, with soft seabed and with all of them at once. The higher the bar, the better the conditions.',
+      'Colour: the area of seabed with all four conditions, in km² (under 25, 25–100, 100–300, 300–600, 600 and more); grey where a square has seabed at 1–8 m but none of it with all four, no colour where it has none at 1–8 m.'
+    ],
+    conditionsLimits:
+      'The squares sum up the Baltic potential map (the same data and rules), so they share its limits: they show conditions, not meadows; wave exposure, ice, pressures and colonisation history are left out; Secchi depth and salinity are long-term means and the substrate is a prediction; a 250 m grid misses narrow coastal strips. The bars are shares, so a square with only a little shallow seabed can have tall bars: its colour, the area in km², says how much seabed that is. An 80 km square mixes different coasts.',
     historyTitle: 'Seagrass then and now',
     historySteps: [
       'Now: HELCOM HOLAS 3 (2023), records of seagrass (Zostera marina) from 2000–2021 that HELCOM generalised to 5×5 km squares and cut to seabed shallower than 10 m. For Estonia, HELCOM adds modelled eelgrass.',
@@ -752,6 +789,7 @@ export const EN: Dict = {
       observatory: 'the start: HOLAS 3 squares on one map, with key figures and what the data can and cannot say.',
       history: 'any two datasets side by side with a divider between them, from records before 2000 against HOLAS 3 to EMODnet habitat maps.',
       baltic: 'where the seabed has the conditions for seagrass and charophytes in HELCOM’s definitions.',
+      conditions: 'the Baltic in about 100 squares, each rated for the conditions seagrass needs; a click shows them as bars.',
       sites: '20×20 km frames where we measure seabed vegetation each year from Sentinel-2 images.',
       numbers: 'meadow growth, carbon, nitrogen and phosphorus buried in the seabed, the validation and a clean-water scenario.',
       data: 'every dataset with its metadata, licence and downloads.'

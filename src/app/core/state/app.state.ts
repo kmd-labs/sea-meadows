@@ -1,8 +1,9 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { SiteId } from '../data/data.types';
 
-/** observatory: the landing panel; history: the multi-source explorer (then and now is its first preset); data: open data. */
-export type View = 'observatory' | 'history' | 'baltic' | 'sites' | 'numbers' | 'data';
+/** observatory: the landing panel; history: the multi-source explorer (then and now is its first preset); conditions: the
+ * Baltic in about 100 squares rated for seagrass conditions; data: open data. */
+export type View = 'observatory' | 'history' | 'baltic' | 'conditions' | 'sites' | 'numbers' | 'data';
 /** mosaic, mquality, mdate: the quality-screened annual mosaic, its observation quality and its observation dates. */
 export type SiteLayer = 'cls' | 'rgb' | 'chg' | 'periods' | 'years' | 'mosaic' | 'mquality' | 'mdate';
 /** The entry screen: the choice of look, then of the introduction's form (cards or a scrolling story), then the introduction. */
@@ -30,6 +31,8 @@ export class AppState {
   readonly siteLayer = signal<SiteLayer>('years');
   /** Meadow occurrence: the numbers of years chosen on the bars (the map shows only their seabed); empty = all. */
   readonly yearsSel = signal<number[]>([]);
+  /** The square picked in the conditions view (its id in the grid), or none. */
+  readonly square = signal<string | null>(null);
   /** Layers of the overview maps (the Observatory, the explorer, the yearly analyses): records, frames, sub-basins. */
   private readonly overviewLayers = signal<Record<BalticLayer, boolean>>({
     seagrass: true,

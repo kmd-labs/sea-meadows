@@ -141,6 +141,17 @@
         </footer>
       }
 
+      <!-- ── Conditions in squares ────────────────────────────────────────── -->
+      @case ('conditions') {
+        <footer class="dock-wrap">
+          <div #dock class="dock dock--baltic">
+            <div class="main glass-panel" role="region" [attr.aria-label]="t.squares.aria">
+              <app-conditions-dock />
+            </div>
+          </div>
+        </footer>
+      }
+
       <!-- ── Yearly analyses ──────────────────────────────────────────────── -->
       @case ('sites') {
         @let r = readout();

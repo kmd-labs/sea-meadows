@@ -88,7 +88,28 @@ export interface Dict {
   appName: string;
   loading: string;
   loadError: string;
-  views: { history: string; baltic: string; sites: string; numbers: string };
+  views: { history: string; baltic: string; conditions: string; sites: string; numbers: string };
+  /** The Baltic in about 100 squares rated for seagrass conditions. */
+  squares: {
+    aria: string;
+    legendTitle: string;
+    zero: string;
+    noShallow: string;
+    legendTip: string;
+    hint: string;
+    headline: string;
+    ofShallow: string;
+    noShallowHere: string;
+    where: string;
+    bars: { depth: string; light: string; salinity: string; substrate: string; all: string };
+    tips: { depth: string; light: string; salinity: string; substrate: string; all: string };
+    axis: string;
+    sharesNote: string;
+    chartAria: string;
+    clear: string;
+    tip: string;
+    read: string;
+  };
   siteAria: string;
   siteLayerAria: string;
   siteLayers: { cls: string; rgb: string; chg: string; periods: string; years: string; mosaic: string; mquality: string; mdate: string };
@@ -363,6 +384,9 @@ export interface Dict {
     balticTitle: string;
     balticSteps: string[];
     balticLimits: string;
+    conditionsTitle: string;
+    conditionsSteps: string[];
+    conditionsLimits: string;
     historyTitle: string;
     historySteps: string[];
     historyLimits: string;
@@ -402,7 +426,7 @@ export interface Dict {
     /** The cards in order; their ids pick the map scene (entry.component.ts). */
     slides: PrimerSlide[];
     /** The last card: one line per view of the app. */
-    viewNotes: { observatory: string; history: string; baltic: string; sites: string; numbers: string; data: string };
+    viewNotes: { observatory: string; history: string; baltic: string; conditions: string; sites: string; numbers: string; data: string };
     /** What the map beside the card shows, as a small legend. */
     legend: { now: string; then: string; chara: string; cond: string; fresh: string; sal: string; good: string; notGood: string; pin: string };
     /** The figures drawn in the map's place on two cards (in the map's squares and colours). */

@@ -15,6 +15,7 @@ import {
   Columns2,
   Database,
   Telescope,
+  Grid3x3,
   Layers,
   LucideAngularModule,
   Map as MapIcon,
@@ -203,7 +204,7 @@ export class EntryComponent {
       why: [Sprout, Fish, Waves],
       map: [Layers, ArrowLeftRight, MousePointerClick, CircleHelp]
     } as Partial<Record<PrimerSlide['id'], unknown[]>>,
-    views: { observatory: Telescope, history: Columns2, baltic: MapIcon, sites: Satellite, numbers: ChartColumnBig, data: Database }
+    views: { observatory: Telescope, history: Columns2, baltic: MapIcon, conditions: Grid3x3, sites: Satellite, numbers: ChartColumnBig, data: Database }
   };
   readonly looks = LOOKS;
   readonly formats = FORMATS;
@@ -220,7 +221,7 @@ export class EntryComponent {
   /** The scale and note beside the map, on the cards whose scene has the salinity ground (Atlas only: Midnight keeps
    * its earlier colours, with the fresh north tinted instead). */
   readonly salShown = computed(() => this.step() === 'intro' && !this.look.midnight() && (this.scene().sal ?? 0) >= 1);
-  readonly viewKeys = ['observatory', 'history', 'baltic', 'sites', 'numbers', 'data'] as const;
+  readonly viewKeys = ['observatory', 'history', 'baltic', 'conditions', 'sites', 'numbers', 'data'] as const;
 
   /** Names of the views as the view switcher has them. */
   viewLabel(v: (typeof this.viewKeys)[number]) {

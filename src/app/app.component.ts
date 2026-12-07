@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, DestroyRef, ElementRef, NgZone, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
-import { LucideAngularModule, LucideIconData, Settings, MapIcon, Satellite, Play, Pause, ChartLine, Table2, BookOpen, Library, Layers, ChartColumnBig, MapPin, ChevronLeft, ChevronRight, Gauge, Sprout, CircleHelp, Telescope, Columns2, Database, Share2 } from 'lucide-angular';
+import { LucideAngularModule, LucideIconData, Settings, MapIcon, Satellite, Play, Pause, ChartLine, Table2, BookOpen, Library, Layers, ChartColumnBig, MapPin, ChevronLeft, ChevronRight, Gauge, Sprout, CircleHelp, Telescope, Columns2, Database, Share2, Grid3x3 } from 'lucide-angular';
 import {
   BrandComponent,
   ButtonComponent,
@@ -41,6 +41,7 @@ import { ScrollFadeDirective } from './shared/scroll-fade.directive';
 import { EntryComponent } from './entry/entry.component';
 import { YearLineComponent } from './features/charts/year-line.component';
 import { YearsBarsComponent } from './features/charts/years-bars.component';
+import { ConditionsDockComponent } from './features/conditions/conditions-dock.component';
 import { LookService } from './core/look';
 import { DATASET } from './core/registry/datasets';
 import { DATASET_COLORS, ExplorerService } from './core/explorer/explorer.service';
@@ -71,6 +72,7 @@ const PLAY_MS = 1600;
     EntryComponent,
     YearLineComponent,
     YearsBarsComponent,
+    ConditionsDockComponent,
     NumbersComponent,
     ExplorerDockComponent,
     ObservatoryComponent,
@@ -189,6 +191,7 @@ export class AppComponent implements AfterViewInit {
       { value: 'observatory', label: t.obs.views.observatory, icon: Telescope },
       { value: 'history', label: t.obs.views.explorer, icon: Columns2 },
       { value: 'baltic', label: t.views.baltic, icon: MapIcon },
+      { value: 'conditions', label: t.views.conditions, icon: Grid3x3 },
       { value: 'sites', label: t.views.sites, icon: Satellite },
       { value: 'numbers', label: t.views.numbers, icon: ChartColumnBig },
       { value: 'data', label: t.obs.views.data, icon: Database },
@@ -218,6 +221,12 @@ export class AppComponent implements AfterViewInit {
     const share = { id: 'share', label: t.buttons.share, icon: Share2, iconOnly: true, run: () => this.share() };
     if (v === 'numbers' || v === 'data') return [share];
     if (v === 'observatory') {
+      a.push({ id: 'sources', label: t.buttons.sources, icon: Library, iconOnly: narrow, run: () => this.openInfo('sources') });
+      a.push(share);
+      return a;
+    }
+    if (v === 'conditions') {
+      a.push({ id: 'method', label: t.buttons.method, icon: BookOpen, iconOnly: narrow, run: () => this.openInfo('method-conditions') });
       a.push({ id: 'sources', label: t.buttons.sources, icon: Library, iconOnly: narrow, run: () => this.openInfo('sources') });
       a.push(share);
       return a;
@@ -550,7 +559,8 @@ export class AppComponent implements AfterViewInit {
     const title = computed(() => {
       const t = this.i18n.t();
       const m = t.method;
-      return kind === 'sources' ? t.sources.title : kind === 'method-sites' ? m.siteTitle : kind === 'method-history' ? m.historyTitle : m.balticTitle;
+      if (kind === 'sources') return t.sources.title;
+      return kind === 'method-sites' ? m.siteTitle : kind === 'method-history' ? m.historyTitle : kind === 'method-conditions' ? m.conditionsTitle : m.balticTitle;
     });
     this.popup.open({ id: kind, title, component: InfoComponent, componentInputs: { kind }, size: 'lg', actions: this.closeAction() });
   }

@@ -16,6 +16,8 @@ import { Protocol } from 'pmtiles';
 import { ThemeService, TooltipService } from '@kmd/design-system';
 import { AppState } from '../state/app.state';
 import { DataService, SITE_IDS, assetUrl } from '../data/data.service';
+import { CONDITIONS_URL, SQUARE_BREAKS, SQUARE_NONE, SQUARE_RAMP } from '../data/conditions';
+import { fmt } from '../../shared/format';
 import { SiteData, SiteId } from '../data/data.types';
 import { I18nService } from '../i18n/i18n.service';
 import { CompareOverlay } from './compare-overlay';
@@ -124,6 +126,24 @@ const LIGHT: Basemap = {
   highlight: 'rgba(255, 255, 255, 0.4)'
 };
 
+/** The squares of the conditions view: no fill without seabed at 1–8 m, grey with none of it meeting all four
+ * conditions, else the green class of its area in km² (src/app/core/data/conditions.ts). */
+const squareFill = (dark: boolean) => {
+  const ramp = dark ? SQUARE_RAMP.dark : SQUARE_RAMP.light;
+  const steps: (number | string)[] = [ramp[0]];
+  SQUARE_BREAKS.forEach((b, i) => steps.push(b, ramp[i + 1]));
+  return [
+    'case',
+    ['==', ['get', 'all_pct'], null],
+    'rgba(0, 0, 0, 0)',
+    ['==', ['get', 'all_km2'], 0],
+    dark ? SQUARE_NONE.dark : SQUARE_NONE.light,
+    ['step', ['get', 'all_km2'], ...steps]
+  ] as unknown as string;
+};
+/** Between the squares, a gap in the colour of the sea; the squares without seabed at 1–8 m keep only this outline. */
+const squareLine = (dark: boolean) => (dark ? 'rgba(160, 185, 215, 0.45)' : 'rgba(255, 255, 255, 0.95)');
+
 const DARK: Basemap = {
   land: '#1d2533',
   d0: '#28425e',
@@ -187,6 +207,12 @@ export class MapService {
     effect(() => {
       this.i18n.lang();
       untracked(() => this.updateMarkers());
+    });
+    effect(() => {
+      const id = this.state.square();
+      untracked(() => {
+        if (this.map && this.loaded) this.map.setFilter('conditions-sel', ['==', ['get', 'id'], id ?? '']);
+      });
     });
     effect(() => {
       const x = this.state.compareX();
@@ -325,6 +351,8 @@ export class MapService {
     this.map.setPaintProperty('subbasins-line', 'line-color', c.subbasin);
     this.map.setPaintProperty('focus-mask', 'fill-color', c.land);
     this.map.setPaintProperty('helcom-limit', 'line-color', c.limit);
+    this.map.setPaintProperty('conditions-fill', 'fill-color', squareFill(dark));
+    this.map.setPaintProperty('conditions-line', 'line-color', squareLine(dark));
   }
 
   /** The map cannot zoom out beyond REGION fitted between the header and the dock, nor pan away from it. */
@@ -411,6 +439,20 @@ export class MapService {
     m.addLayer({ id: 'subbasins-fill', type: 'fill', source: 'subbasins', paint: { 'fill-color': '#000', 'fill-opacity': 0 } });
     m.addSource('subbasin-borders', { type: 'geojson', data: assetUrl('assets/data/baltic/subbasin_borders.geojson') });
     m.addLayer({ id: 'subbasins-line', type: 'line', source: 'subbasin-borders', paint: { 'line-color': c.subbasin, 'line-width': 1.2, 'line-dasharray': [3, 2] } });
+
+    // the conditions view: the Baltic in about 100 squares, coloured by the seabed with all four conditions for seagrass
+    const dark = this.theme.mode() === 'dark';
+    m.addSource('conditions', { type: 'geojson', data: assetUrl(CONDITIONS_URL), promoteId: 'id' });
+    m.addLayer({ id: 'conditions-fill', type: 'fill', source: 'conditions', layout: { visibility: 'none' }, paint: { 'fill-color': squareFill(dark), 'fill-opacity': 0.82 } });
+    m.addLayer({ id: 'conditions-line', type: 'line', source: 'conditions', layout: { visibility: 'none' }, paint: { 'line-color': squareLine(dark), 'line-width': 1.5 } });
+    m.addLayer({
+      id: 'conditions-sel',
+      type: 'line',
+      source: 'conditions',
+      filter: ['==', ['get', 'id'], this.state.square() ?? ''],
+      layout: { visibility: 'none', 'line-join': 'round' },
+      paint: { 'line-color': MAP_COLORS.frame, 'line-width': 3 }
+    });
     m.addLayer({
       id: 'helcom-limit',
       type: 'line',
@@ -473,7 +515,27 @@ export class MapService {
       const sid = Number(e.features?.[0]?.properties?.sid);
       if (sid && this.onSubbasin) this.zone.run(() => this.onSubbasin!(sid));
     });
-    for (const layer of ['frames-fill', 'subbasins-fill']) {
+    // a square: picked (again: let go); its name and area on hover
+    m.on('click', 'conditions-fill', (e: MapMouseEvent & { features?: any[] }) => {
+      if (this.state.view() !== 'conditions') return;
+      const id = e.features?.[0]?.properties?.id as string | undefined;
+      if (id) this.zone.run(() => this.state.square.update(cur => (cur === id ? null : id)));
+    });
+    m.on('mousemove', 'conditions-fill', (e: MapMouseEvent & { features?: any[] }) => {
+      const p = e.features?.[0]?.properties;
+      if (!p || this.state.view() !== 'conditions' || (e.originalEvent as PointerEvent).pointerType === 'touch') return;
+      const t = this.i18n.t().squares;
+      const l = this.i18n.lang();
+      const text = p.all_pct === null || p.all_pct === undefined ? `${p.subbasin}: ${t.noShallow}` : t.tip.replace('{sub}', p.subbasin).replace('{km2}', fmt(p.all_km2, 0, l));
+      const r = m.getCanvas().getBoundingClientRect();
+      this.squareTip = true;
+      this.zone.run(() => this.tooltip.show(text, r.left + e.point.x, r.top + e.point.y - 12, 'top', 0));
+    });
+    m.on('mouseleave', 'conditions-fill', () => {
+      this.squareTip = false;
+      this.zone.run(() => this.tooltip.hide());
+    });
+    for (const layer of ['frames-fill', 'subbasins-fill', 'conditions-fill']) {
       m.on('mouseenter', layer, () => (m.getCanvas().style.cursor = 'pointer'));
       m.on('mouseleave', layer, () => (m.getCanvas().style.cursor = ''));
     }
@@ -515,13 +577,22 @@ export class MapService {
     this.setVis('holas-zostera-line', baltic && l.holasZostera);
     this.setVis('holas-zostera-doubt', baltic && l.holasZostera);
     // dwarf eelgrass is another species: kept off the Observatory, where the records of Zostera marina are drawn
-    this.setVis('noltei', l.noltei && v !== 'numbers' && v !== 'data' && v !== 'observatory');
+    this.setVis('noltei', l.noltei && v !== 'numbers' && v !== 'data' && v !== 'observatory' && v !== 'conditions');
     this.setVis('holas-charophytes-fill', baltic && l.holasCharophytes);
     this.setVis('holas-charophytes-line', baltic && l.holasCharophytes);
     this.setVis('subbasins-line', overview && l.subbasins);
     this.setVis('subbasins-fill', overview && l.subbasins);
     this.setVis('frames-fill', overview && l.frames);
-    this.setVis('frames-line', !overview || l.frames);
+    // the yearly analyses always show their frame; the whole-Baltic views when the layer is on
+    this.setVis('frames-line', v === 'sites' || (overview && l.frames));
+    const squares = v === 'conditions';
+    this.setVis('conditions-fill', squares);
+    this.setVis('conditions-line', squares);
+    this.setVis('conditions-sel', squares);
+    if (!squares && this.squareTip) {
+      this.squareTip = false;
+      this.tooltip.hide();
+    }
     this.markers.forEach(mk => (mk.getElement().style.display = overview && l.frames ? '' : 'none'));
     // the (?) goes with the HOLAS 3 squares: then and now, or the potential map with that layer on
     const holas = !!this.explorer.shown()?.ids.includes('holas3') || (baltic && l.holasZostera);
@@ -532,7 +603,7 @@ export class MapService {
   private fly(view: string, site: SiteId, instant = false) {
     if (!this.map || !this.loaded || view === 'numbers' || view === 'data') return;
     const opts = { padding: this.padding(), duration: instant ? 0 : 1400 };
-    if (view === 'baltic' || view === 'history' || view === 'observatory') {
+    if (view === 'baltic' || view === 'history' || view === 'observatory' || view === 'conditions') {
       // the zoom-out limit follows the dock of the view being opened
       this.constrain();
       this.map.fitBounds(window.innerWidth <= 640 ? BALTIC_BOUNDS : REGION, opts);
@@ -585,6 +656,8 @@ export class MapService {
     this.map.setPaintProperty('site-rgb', 'raster-contrast', neutral ? -0.15 : 0);
   }
 
+  /** The tooltip over the squares is up (hidden when the view changes under the cursor). */
+  private squareTip = false;
   private readonly yearsCache = new Map<string, { w: number; h: number; data: Uint8ClampedArray; cls: Uint8Array; refs: number[][] }>();
   private yearsUrl: string | null = null;
   private yearsToken = 0;
