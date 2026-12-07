@@ -1,10 +1,10 @@
-// The Baltic in about 100 squares, each rated for the conditions seagrass (Zostera marina) needs, from the HELCOM /
+// The Baltic in about 200 squares, each rated for the conditions seagrass (Zostera marina) needs, from the HELCOM /
 // Protect Baltic predictors at 250 m and the rules of the app's potential model (baltic_model.py, HELCOM HUB AA.J1B7):
 // seabed at 1–8 m, light (depth ≤ 2.5 × mean Secchi depth), mean bottom salinity > 6 PSU, soft seabed (dominant
 // substrate sand, mud or coarse sediment, not hard). Per square: the share of its seabed at 1–8 m, and of that seabed the
 // shares with enough light, enough salinity, soft substrate and all of them together (higher = better conditions).
 //
-// Usage: node conditions_grid.mjs [target squares, default 100]
+// Usage: node conditions_grid.mjs [target squares, default 200]
 // Raw downloads: data/raw/helcom_pred/ (git-ignored). Output: src/assets/data/conditions/grid.geojson
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,7 +17,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(here, '..', '..');
 const RAW = path.join(ROOT, 'data', 'raw', 'helcom_pred');
 const OUT = path.join(ROOT, 'src', 'assets', 'data', 'conditions');
-const TARGET = Number(process.argv[2] || 100);
+const TARGET = Number(process.argv[2] || 200);
 
 const GP = id => `https://maps.helcom.fi/arcgis/rest/services/MADS/tools/GPServer/getAndCompressDataSource/execute?id=${id}&f=json`;
 const LAYERS = {
@@ -175,15 +175,18 @@ async function main() {
   // the square size whose sea squares come closest to the target number: squares with at least 5% water, most of it
   // in the HELCOM area (the Skagerrak and the Oslofjord are left out, as on the rest of the map); each square takes the
   // sub-basin holding most of its water
-  const squaresFor = sizeKm => {
+  // ox, oy: the grid shifted by whole 5 km blocks (0 … m − 1), east and south
+  const squaresFor = (sizeKm, ox = 0, oy = 0) => {
     const m = sizeKm / 5;
     const sq = new Map();
     for (const [k, b] of blocks) {
       const ix = Math.floor(k / 100000);
       const iy = k % 100000;
-      const key = Math.floor(ix / m) * 100000 + Math.floor(iy / m);
+      const qx = Math.floor((ix + ox) / m);
+      const qy = Math.floor((iy + oy) / m);
+      const key = qx * 100000 + qy;
       let s = sq.get(key);
-      if (!s) sq.set(key, (s = { ix: Math.floor(ix / m), iy: Math.floor(iy / m), water: 0, shallow: 0, light: 0, salinity: 0, substrate: 0, all: 0, votes: new Map() }));
+      if (!s) sq.set(key, (s = { qx, qy, water: 0, shallow: 0, light: 0, salinity: 0, substrate: 0, all: 0, votes: new Map() }));
       for (const f of ['water', 'shallow', 'light', 'salinity', 'substrate', 'all']) s[f] += b[f];
       const sub = blockSub.get(k);
       if (sub && b.water) s.votes.set(sub, (s.votes.get(sub) ?? 0) + b.water);
@@ -197,23 +200,35 @@ async function main() {
       })
       .filter(s => s.water >= 0.05 * cellsPerSquare && s.helcom >= 0.5 * s.water);
   };
-  let best = null;
-  for (let km = 40; km <= 150; km += 5) {
-    const n = squaresFor(km).length;
-    if (!best || Math.abs(n - TARGET) < Math.abs(best.n - TARGET)) best = { km, n };
+  // the size (in 5 km steps) whose unshifted grid comes closest to the target; then, for the three closest sizes, the
+  // shift of the grid (in 5 km blocks) that comes closest of all, the smallest shift first on a tie
+  const sizes = [];
+  for (let km = 40; km <= 150; km += 5) sizes.push({ km, n: squaresFor(km).length });
+  sizes.sort((a, b) => Math.abs(a.n - TARGET) - Math.abs(b.n - TARGET) || a.km - b.km);
+  let best = { ...sizes[0], ox: 0, oy: 0 };
+  for (const { km } of sizes.slice(0, 3)) {
+    const m = km / 5;
+    for (let ox = 0; ox < m; ox++)
+      for (let oy = 0; oy < m; oy++) {
+        const n = squaresFor(km, ox, oy).length;
+        const d = Math.abs(n - TARGET);
+        const bd = Math.abs(best.n - TARGET);
+        if (d < bd || (d === bd && km === best.km && ox + oy < best.ox + best.oy)) best = { km, n, ox, oy };
+      }
   }
   const size = best.km * 1000;
-  const sq = squaresFor(best.km);
-  console.log('square size', best.km, 'km →', sq.length, 'squares');
+  const m = best.km / 5;
+  const sq = squaresFor(best.km, best.ox, best.oy);
+  console.log('square size', best.km, 'km, grid shifted by', best.ox * 5, 'km east and', best.oy * 5, 'km south →', sq.length, 'squares');
 
   const x0 = bx0 * B;
   const yTop = by1 * B;
   const pct = (a, b) => (b ? Math.round((1000 * a) / b) / 10 : null);
   const features = sq
     .map(s => {
-      const xa = x0 + s.ix * size;
+      const xa = x0 + (s.qx * m - best.ox) * B;
       const xb = xa + size;
-      const ya = yTop - (s.iy + 1) * size;
+      const ya = yTop - ((s.qy + 1) * m - best.oy) * B;
       const yb = ya + size;
       // the outline, densified so it bends with the map's projection
       const ring = [];
@@ -251,6 +266,7 @@ async function main() {
     JSON.stringify({
       type: 'FeatureCollection',
       square_km: best.km,
+      shift_km: [best.ox * 5, best.oy * 5],
       rules: { depth_m: [DMIN, DMAX], photic_k: PHOTIC_K, salinity_min_psu: SAL_MIN, soft: 'dominant substrate sand, mud or coarse (not hard)' },
       source: 'HELCOM / Protect Baltic predictors, 250 m (metadata d1830d19-ddd7-42c5-a9e7-335a2a7df4d8)',
       features

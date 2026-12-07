@@ -98,7 +98,7 @@ export class ConditionsDockComponent {
   private readonly dark = computed(() => this.theme.mode() === 'dark');
   readonly none = computed(() => (this.dark() ? SQUARE_NONE.dark : SQUARE_NONE.light));
 
-  /** The classes of seabed with all four conditions: under 25, 25–100, …, 600 and more (km²). */
+  /** The classes of seabed with all four conditions: under 10, 10–50, …, 300 and more (km²). */
   readonly classes = computed(() => {
     const ramp = this.dark() ? SQUARE_RAMP.dark : SQUARE_RAMP.light;
     const l = this.lang();

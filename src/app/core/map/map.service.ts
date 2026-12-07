@@ -448,7 +448,7 @@ export class MapService {
     m.addSource('subbasin-borders', { type: 'geojson', data: assetUrl('assets/data/baltic/subbasin_borders.geojson') });
     m.addLayer({ id: 'subbasins-line', type: 'line', source: 'subbasin-borders', paint: { 'line-color': c.subbasin, 'line-width': 1.2, 'line-dasharray': [3, 2] } });
 
-    // the conditions view: the Baltic in about 100 squares, coloured by the seabed with all four conditions for seagrass
+    // the conditions view: the Baltic in 200 squares, coloured by the seabed with all four conditions for seagrass
     const dark = this.theme.mode() === 'dark';
     m.addSource('conditions', { type: 'geojson', data: assetUrl(CONDITIONS_URL), promoteId: 'id' });
     m.addLayer({ id: 'conditions-fill', type: 'fill', source: 'conditions', layout: { visibility: 'none' }, paint: { 'fill-color': squareFill(dark), 'fill-opacity': 0.82 } });

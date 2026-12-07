@@ -225,15 +225,15 @@ export const OBS_PL: ObsDict = {
       short: 'Warunki w kwadratach',
       type: 'Siedlisko modelowane (warunki), zsumowane na kwadrat',
       coverage: 'Obszar HELCOM',
-      represents: 'Na kwadrat 80 km: dno na głębokości 1–8 m i odsetki tego dna ze światłem, zasoleniem powyżej 6 PSU, miękkim podłożem i wszystkimi czterema warunkami. Warunki, nie obecność.',
+      represents: 'Na kwadrat 55 km: dno na głębokości 1–8 m i odsetki tego dna ze światłem, zasoleniem powyżej 6 PSU, miękkim podłożem i wszystkimi czterema warunkami. Warunki, nie obecność.',
       about: {
         origin: 'Sea Meadows, z predyktorów HELCOM / Protect Baltic, według reguł mapy potencjału.',
         collection: 'Predyktory środowiskowe 250 m.',
         processing: 'tools/pipeline/conditions_grid.mjs (docs/conditions.md).',
         temporal: 'Średnie predyktorów z różnych okresów.',
-        spatial: 'Kwadraty 80 km w ETRS89-LAEA, zsumowane z komórek 250 m.',
+        spatial: '200 kwadratów 55 km w ETRS89-LAEA, zsumowanych z komórek 250 m.',
         biases: 'Prosty model progowy, bez czynników biologicznych; kwadrat łączy różne wybrzeża, a jego odsetki mogą być wysokie przy bardzo małym płytkim dnie.',
-        quality: 'Łączna powierzchnia dna ze wszystkimi czterema warunkami zgadza się z mapą potencjału z dokładnością do 0,2%.',
+        quality: 'Łączna powierzchnia dna ze wszystkimi czterema warunkami zgadza się z mapą potencjału z dokładnością do 0,3%.',
         licence: 'Pochodna danych HELCOM (cytuj HELCOM).'
       }
     },

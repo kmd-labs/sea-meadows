@@ -2,7 +2,7 @@ import { Injectable, computed, signal } from '@angular/core';
 import { SiteId } from '../data/data.types';
 
 /** observatory: the landing panel; history: the multi-source explorer (then and now is its first preset); conditions: the
- * Baltic in about 100 squares rated for seagrass conditions; data: open data. */
+ * Baltic in 200 squares rated for seagrass conditions; data: open data. */
 export type View = 'observatory' | 'history' | 'baltic' | 'conditions' | 'sites' | 'numbers' | 'data';
 /** mosaic, mquality, mdate: the quality-screened annual mosaic, its observation quality and its observation dates. */
 export type SiteLayer = 'cls' | 'rgb' | 'chg' | 'periods' | 'years' | 'mosaic' | 'mquality' | 'mdate';

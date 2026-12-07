@@ -2,7 +2,7 @@ import { Injectable, signal } from '@angular/core';
 import { assetUrl } from './data.service';
 
 /**
- * One square of the conditions grid (tools/pipeline/conditions_grid.mjs): the Baltic in about 100 squares, each rated
+ * One square of the conditions grid (tools/pipeline/conditions_grid.mjs): the Baltic in 200 squares of 55 km, each rated
  * for the conditions seagrass (Zostera marina) needs in the rules of the potential map (HELCOM HUB AA.J1B7).
  */
 export interface ConditionsSquare {
@@ -28,8 +28,8 @@ export interface ConditionsSquare {
 
 export const CONDITIONS_URL = 'assets/data/conditions/grid.geojson';
 
-/** The class limits of the seabed with all four conditions, in km² per square: under 25, 25–100, 100–300, 300–600, 600 and more. */
-export const SQUARE_BREAKS = [25, 100, 300, 600] as const;
+/** The class limits of the seabed with all four conditions, in km² per 55 km square: under 10, 10–50, 50–150, 150–300, 300 and more. */
+export const SQUARE_BREAKS = [10, 50, 150, 300] as const;
 
 /**
  * One green for the classes: light to dark on the light map, dim to bright on the dark one (each checked as an ordered
@@ -50,7 +50,7 @@ export const squareClass = (km2: number) => SQUARE_BREAKS.filter(b => km2 >= b).
 @Injectable({ providedIn: 'root' })
 export class ConditionsService {
   readonly squares = signal<Map<string, ConditionsSquare> | null>(null);
-  readonly squareKm = signal(80);
+  readonly squareKm = signal(55);
   private loading: Promise<void> | null = null;
 
   load(): Promise<void> {

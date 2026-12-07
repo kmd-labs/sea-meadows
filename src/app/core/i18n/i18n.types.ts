@@ -91,7 +91,7 @@ export interface Dict {
   loading: string;
   loadError: string;
   views: { history: string; baltic: string; conditions: string; sites: string; numbers: string };
-  /** The Baltic in about 100 squares rated for seagrass conditions. */
+  /** The Baltic in 200 squares rated for seagrass conditions. */
   squares: {
     aria: string;
     legendTitle: string;
