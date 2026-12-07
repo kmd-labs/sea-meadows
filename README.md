@@ -39,7 +39,10 @@ git submodule update --init
 npm install
 npm start          # http://localhost:4200
 npm run build      # dist/sea-meadows
+npm run build:og   # src/assets/og-image.png: the social preview card (headless Chrome)
 ```
+
+The social preview card (`tools/og/`) is drawn with the entry screen's own map code (`src/app/entry/entry-map.ts`), split like the entry into Atlas and Midnight. After changing it, raise `?v=` on the image URL in `src/index.html` and `app.component.ts` so the social networks fetch it again.
 
 The static data in `src/assets/data/` is committed, so the app runs without the pipeline.
 

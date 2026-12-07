@@ -7,7 +7,7 @@
     "start-devcontainer": "ng serve --host 0.0.0.0",
     "build": "ng build && node tools/spa-paths.mjs",
     "build:gh-pages": "ng build --base-href /sea-meadows/ && node tools/spa-paths.mjs",
-    "build:og": "[ -d src/design-system/node_modules ] || npm ci --prefix src/design-system --silent; node src/design-system/cli/og.mjs",
+    "build:og": "node tools/og/build-og.mjs",
     "watch": "ng build --watch --configuration development",
     "setup:github": "node scripts/setup-github.mjs"
   },

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- The social preview card; build-og.mjs fills in the logo, the map data and the script, and shoots it at 1200 × 630.
+       Colours and type as on the entry screen (src/app/entry/entry.component.scss). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    html, body { width: 1200px; height: 630px; overflow: hidden; }
+    body { position: relative; background: #f5f7fb; font-family: "Inter", sans-serif; -webkit-font-smoothing: antialiased; }
+    canvas { position: absolute; inset: 0; width: 1200px; height: 630px; }
+    /* Midnight: right of the split */
+    .night { position: absolute; inset: 0; background: #060606; clip-path: inset(0 0 0 600px); }
+    #glow { mix-blend-mode: screen; }
+    .divider {
+      position: absolute; top: 0; bottom: 0; left: 600px; width: 1px;
+      background: linear-gradient(rgba(65, 197, 255, 0), rgba(65, 197, 255, 0.85) 30%, rgba(25, 245, 170, 0.85) 70%, rgba(25, 245, 170, 0));
+      box-shadow: 0 0 8px rgba(65, 197, 255, 0.7), 0 0 24px rgba(25, 245, 170, 0.4);
+    }
+    .logo { position: absolute; top: 44px; left: 56px; height: 30px; }
+    /* the title across the split: "Sea" in Atlas's fine ink, "Meadows" as Midnight's neon sign */
+    h1 { position: absolute; top: 34px; left: 0; right: 0; font-size: 84px; line-height: 1; letter-spacing: -0.03em; }
+    .sea { position: absolute; right: 624px; font-weight: 300; color: #0f172a; }
+    .meadows {
+      position: absolute; left: 622px; font-weight: 500; color: #f5f5f5;
+      text-shadow: 0 0 2px rgba(255, 255, 255, 0.9), 0 0 8px rgba(65, 197, 255, 0.95), 0 0 18px rgba(65, 197, 255, 0.8),
+        0 0 36px rgba(101, 170, 255, 0.7), 0 0 72px rgba(25, 245, 170, 0.4);
+    }
+    .kind { font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+    .foot { position: absolute; bottom: 48px; width: 290px; }
+    .foot--paper { left: 56px; }
+    .foot--paper .kind { color: #965000; }
+    .foot--paper p:last-child { margin-top: 12px; font-size: 20px; line-height: 1.4; color: #475569; }
+    .foot--night { right: 56px; text-align: right; }
+    .foot--night .kind { color: #41c5ff; text-shadow: 0 0 10px rgba(65, 197, 255, 0.6); }
+    .keys { margin-top: 14px; display: grid; gap: 8px; justify-items: end; font-size: 17px; color: #bdbdbd; }
+    .keys span { display: inline-flex; align-items: center; gap: 10px; }
+    .keys i { width: 10px; height: 10px; border-radius: 2px; }
+    .url { margin-top: 22px; font-family: "JetBrains Mono", monospace; font-size: 15px; color: #8c8c8c; }
+  </style>
+</head>
+<body>
+  <canvas id="paper"></canvas>
+  <div class="night"><canvas id="night"></canvas><canvas id="glow"></canvas></div>
+  <div class="divider"></div>
+  <img class="logo" alt="KMD" src="{{LOGO}}">
+  <h1><span class="sea">Sea</span><span class="meadows">Meadows</span></h1>
+  <div class="foot foot--paper">
+    <p class="kind">The Baltic Sea</p>
+    <p>Where seagrass grows today, where it was lost, and where it could return.</p>
+  </div>
+  <div class="foot foot--night">
+    <p class="kind">On the map</p>
+    <div class="keys">
+      <span>seagrass today (HELCOM) <i style="background: #19f5aa; box-shadow: 0 0 8px #19f5aa"></i></span>
+      <span>seen before 2000 (GBIF) <i style="background: #4096ff; box-shadow: 0 0 8px #4096ff"></i></span>
+    </div>
+    <p class="url">kmd-labs.github.io/sea-meadows</p>
+  </div>
+  <script>const DATA = {{DATA}};</script>
+  <script>{{SCRIPT}}</script>
+</body>
+</html>

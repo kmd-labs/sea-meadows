@@ -133,6 +133,9 @@ export class AppComponent implements AfterViewInit {
   constructor() {
     this.seo.update({
       title: 'KMD · Sea Meadows',
+      // absolute, as in index.html (tools/og/build-og.mjs makes it; ?v= makes the networks fetch it again)
+      image: 'https://kmd-labs.github.io/sea-meadows/assets/og-image.png?v=2',
+      imageAlt: 'Sea Meadows: the seagrass meadows of the Baltic Sea on one map, half in ink on paper, half glowing at night',
       description:
         'Where could underwater meadows grow in the Baltic Sea, and what can they lock away? A habitat potential map in HELCOM HUB definitions, yearly Sentinel-2 analyses of ten meadow sites from the Kattegat to the Gulf of Finland, their validation, carbon and nutrient burial estimates, a HELCOM water clarity scenario and seagrass meadows then and now.'
     });
