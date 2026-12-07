@@ -158,7 +158,7 @@
                     [icon]="icons.pin"
                     [ariaLabel]="t.siteAria"
                     menuMinWidth="260px"
-                    (valueChange)="state.site.set($event)">
+                    (valueChange)="state.site.set($event); state.yearsSel.set([])">
                   </app-dropdown>
                 </div>
                 <app-switcher
@@ -171,6 +171,7 @@
               </div>
 
               <div class="timeline">
+                @if (state.siteLayer() !== 'years') {
                 <app-button
                   variant="play"
                   [iconOnly]="true"
@@ -180,6 +181,7 @@
                   (btnClick)="togglePlay()">
                   <lucide-icon [img]="state.playing() ? icons.pause : icons.play" [size]="15" aria-hidden="true"></lucide-icon>
                 </app-button>
+                }
                 <div class="year" aria-live="polite">
                   <div class="year__t">{{ state.siteLayer() === 'years' ? (yearsSeen()?.span ?? '') : state.siteLayer() === 'periods' ? '’18–’20 → ’24–’26' : state.siteLayer() === 'chg' ? (state.year() - 1) + '→' + state.year() : state.year() }}</div>
                   <div class="year__sub">
@@ -196,7 +198,15 @@
                 </div>
                 @if (state.siteLayer() === 'years' && yearsSeen(); as ys) {
                   <!-- meadow occurrence shows no single year: hectares by the number of years vegetated instead of the slider -->
-                  <app-years-bars class="timeline__bars" [bars]="ys.bars" [label]="ys.caption + ' · ha'" />
+                  <app-years-bars
+                    class="timeline__bars"
+                    [bars]="ys.bars"
+                    [label]="ys.caption + ' · ha'"
+                    [selected]="state.yearsSel()"
+                    [hint]="t.legend.yearsPick"
+                    [allLabel]="t.legend.yearsAll"
+                    (toggle)="state.toggleYears($event)"
+                    (clear)="state.yearsSel.set([])" />
                 } @else {
                 <div class="timeline__slider" [class.timeline__slider--off]="state.siteLayer() === 'periods'">
                   <app-year-line></app-year-line>

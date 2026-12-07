@@ -28,6 +28,8 @@ export class AppState {
   readonly year = signal<number>(2025);
   /** The yearly analyses open on meadow occurrence: in how many reliable years each pixel was vegetated (the user's choice). */
   readonly siteLayer = signal<SiteLayer>('years');
+  /** Meadow occurrence: the numbers of years chosen on the bars (the map shows only their seabed); empty = all. */
+  readonly yearsSel = signal<number[]>([]);
   /** Layers of the overview maps (the Observatory, the explorer, the yearly analyses): records, frames, sub-basins. */
   private readonly overviewLayers = signal<Record<BalticLayer, boolean>>({
     seagrass: true,
@@ -78,12 +80,18 @@ export class AppState {
   }
 
   /** Switches a layer of the view on screen, or of the named set (e.g. the potential map, before opening it). */
+  /** Adds or removes a number of years from the chosen bars. */
+  toggleYears(k: number) {
+    this.yearsSel.update(s => (s.includes(k) ? s.filter(x => x !== k) : [...s, k].sort((a, b) => a - b)));
+  }
+
   toggleBaltic(layer: BalticLayer, on: boolean, set: 'potential' | 'overview' = this.view() === 'baltic' ? 'potential' : 'overview') {
     (set === 'potential' ? this.potentialLayers : this.overviewLayers).update(s => ({ ...s, [layer]: on }));
   }
 
   openSite(id: SiteId) {
     this.site.set(id);
+    this.yearsSel.set([]);
     this.view.set('sites');
   }
 

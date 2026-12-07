@@ -59,6 +59,8 @@ export const EN: Dict = {
     periodsLoss: 'less often in 2024–2026',
     periodsStable: 'vegetated in both periods',
     yearsCaption: 'years with vegetation (of {n})',
+    yearsPick: 'click bars to show their seabed on the map (several at once)',
+    yearsAll: 'show all',
     yearsTip: 'vegetated in {k} of {n} years: {ha} ha',
     yearsTipNone: 'vegetated in none of the {n} years: {ha} ha',
     zostera: 'Conditions for seagrass',

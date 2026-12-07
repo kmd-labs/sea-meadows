@@ -125,6 +125,9 @@ export interface Dict {
     periodsStable: string;
     /** Years with meadow: under the ramp; {n} = the site's reliable years. */
     yearsCaption: string;
+    /** Under the bars of meadow occurrence: they can be clicked, several at once; and the way back to all. */
+    yearsPick: string;
+    yearsAll: string;
     /** On a swatch: {k} of {n} years, {ha} hectares. */
     yearsTip: string;
     yearsTipNone: string;

@@ -59,6 +59,8 @@ export const PL: Dict = {
     periodsLoss: 'rzadziej w 2024–2026',
     periodsStable: 'porośnięte w obu okresach',
     yearsCaption: 'lat z roślinnością (z {n})',
+    yearsPick: 'kliknij słupki, by pokazać ich dno na mapie (kilka naraz)',
+    yearsAll: 'pokaż wszystkie',
     yearsTip: 'porośnięte w {k} z {n} lat: {ha} ha',
     yearsTipNone: 'nieporośnięte w żadnym z {n} lat: {ha} ha',
     zostera: 'Warunki dla łąk morskich',

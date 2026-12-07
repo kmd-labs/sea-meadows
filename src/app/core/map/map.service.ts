@@ -16,7 +16,7 @@ import { Protocol } from 'pmtiles';
 import { ThemeService, TooltipService } from '@kmd/design-system';
 import { AppState } from '../state/app.state';
 import { DataService, SITE_IDS, assetUrl } from '../data/data.service';
-import { SiteId } from '../data/data.types';
+import { SiteData, SiteId } from '../data/data.types';
 import { I18nService } from '../i18n/i18n.service';
 import { CompareOverlay } from './compare-overlay';
 import { ExplorerService } from '../explorer/explorer.service';
@@ -181,6 +181,7 @@ export class MapService {
       this.state.year();
       this.state.siteLayer();
       this.state.view();
+      this.state.yearsSel();
       untracked(() => this.updateSiteImages());
     });
     effect(() => {
@@ -563,7 +564,17 @@ export class MapService {
     const rgbSrc = this.map.getSource('site-rgb') as ImageSource;
     const ovlSrc = this.map.getSource('site-ovl') as ImageSource;
     if (rgb) rgbSrc.updateImage({ url: this.data.siteAsset(id, rgb), coordinates: s.corners });
-    if (ovl) ovlSrc.updateImage({ url: this.data.siteAsset(id, ovl), coordinates: s.corners });
+    const sel = layer === 'years' ? this.state.yearsSel() : [];
+    const token = ++this.yearsToken;
+    if (ovl && sel.length && s.years_seen) {
+      // only the seabed of the chosen numbers of years (the image is filtered in the browser)
+      void this.yearsFiltered(id, s, sel).then(url => {
+        if (token !== this.yearsToken || !this.map) return;
+        ovlSrc.updateImage({ url, coordinates: s.corners });
+        if (this.yearsUrl && this.yearsUrl !== url) URL.revokeObjectURL(this.yearsUrl);
+        this.yearsUrl = url;
+      });
+    } else if (ovl) ovlSrc.updateImage({ url: this.data.siteAsset(id, ovl), coordinates: s.corners });
     this.setVis('site-rgb', sites && !!rgb);
     this.setVis('site-ovl', sites && !!ovl && layer !== 'rgb' && layer !== 'mosaic');
     this.map.setPaintProperty('site-ovl', 'raster-opacity', layer === 'periods' || layer === 'years' ? 0.95 : 0.9);
@@ -572,6 +583,78 @@ export class MapService {
     this.map.setPaintProperty('site-rgb', 'raster-saturation', neutral ? -1 : 0);
     this.map.setPaintProperty('site-rgb', 'raster-brightness-max', neutral ? 0.72 : 1);
     this.map.setPaintProperty('site-rgb', 'raster-contrast', neutral ? -0.15 : 0);
+  }
+
+  private readonly yearsCache = new Map<string, { w: number; h: number; data: Uint8ClampedArray; cls: Uint8Array; refs: number[][] }>();
+  private yearsUrl: string | null = null;
+  private yearsToken = 0;
+
+  /**
+   * The meadow-occurrence image with only the chosen numbers of years (and the never-vegetated seabed, as context).
+   * Each pixel is read back from a canvas, where translucent colours shift slightly, so it is matched to the nearest
+   * class colour with its opacity (site.json years_seen: bare and colors).
+   */
+  private async yearsFiltered(id: SiteId, s: SiteData, sel: number[]): Promise<string> {
+    let c = this.yearsCache.get(id);
+    if (!c) {
+      const img = new Image();
+      img.src = this.data.siteAsset(id, s.assets.years!);
+      await img.decode();
+      const cv = document.createElement('canvas');
+      cv.width = img.naturalWidth;
+      cv.height = img.naturalHeight;
+      const x = cv.getContext('2d', { willReadFrequently: true })!;
+      x.drawImage(img, 0, 0);
+      const data = x.getImageData(0, 0, cv.width, cv.height).data;
+      const rgba = (h: string, a = 255): number[] => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).concat(h.length >= 9 ? parseInt(h.slice(7, 9), 16) : a);
+      const ys = s.years_seen!;
+      // class 0: the never-vegetated seabed; 1..n: the numbers of years
+      const refs = [rgba(ys.bare, 120), ...ys.colors.map(h => rgba(h))];
+      const cls = new Uint8Array(cv.width * cv.height);
+      for (let i = 0; i < cls.length; i++) {
+        const j = i * 4;
+        if (!data[j + 3]) {
+          cls[i] = 255;
+          continue;
+        }
+        let best = 0;
+        let bd = Infinity;
+        for (let k = 0; k < refs.length; k++) {
+          const r = refs[k];
+          const d = (r[0] - data[j]) ** 2 + (r[1] - data[j + 1]) ** 2 + (r[2] - data[j + 2]) ** 2 + (r[3] - data[j + 3]) ** 2;
+          if (d < bd) {
+            bd = d;
+            best = k;
+          }
+        }
+        cls[i] = best;
+      }
+      c = { w: cv.width, h: cv.height, data, cls, refs };
+      this.yearsCache.set(id, c);
+    }
+    const on = new Set(sel);
+    const out = new Uint8ClampedArray(c.data);
+    for (let i = 0; i < c.cls.length; i++) {
+      const k = c.cls[i];
+      if (k === 255 || k === 0) continue;
+      const j = i * 4;
+      if (!on.has(k)) {
+        out[j + 3] = 0;
+        continue;
+      }
+      // a class picked on purpose is drawn opaque: the rare ones are faint in the full ramp
+      const r = c.refs[k];
+      out[j] = r[0];
+      out[j + 1] = r[1];
+      out[j + 2] = r[2];
+      out[j + 3] = 255;
+    }
+    const cv = document.createElement('canvas');
+    cv.width = c.w;
+    cv.height = c.h;
+    cv.getContext('2d')!.putImageData(new ImageData(out, c.w, c.h), 0, 0);
+    const blob = await new Promise<Blob | null>(r => cv.toBlob(r));
+    return URL.createObjectURL(blob!);
   }
 
   private updateMarkers() {
