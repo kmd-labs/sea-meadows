@@ -221,7 +221,7 @@ export class EntryComponent {
   /** The scale and note beside the map, on the cards whose scene has the salinity ground (Atlas only: Midnight keeps
    * its earlier colours, with the fresh north tinted instead). */
   readonly salShown = computed(() => this.step() === 'intro' && !this.look.midnight() && (this.scene().sal ?? 0) >= 1);
-  readonly viewKeys = ['observatory', 'history', 'baltic', 'conditions', 'sites', 'numbers', 'data'] as const;
+  readonly viewKeys = ['observatory', 'conditions', 'history', 'baltic', 'sites', 'numbers', 'data'] as const;
 
   /** Names of the views as the view switcher has them. */
   viewLabel(v: (typeof this.viewKeys)[number]) {

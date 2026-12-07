@@ -276,6 +276,13 @@
       transform: scale(0.8);
     }
 
+    // today's meadows (HOLAS 3) are outlined squares on the map, apart from the filled conditions
+    &[data-layer="holasZostera"] {
+      background: transparent;
+      border: 2px solid var(--sw);
+      border-radius: 2px;
+    }
+
     &[data-layer="frames"] {
       background: transparent;
       border: 2px solid var(--sw);

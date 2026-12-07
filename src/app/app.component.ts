@@ -189,9 +189,9 @@ export class AppComponent implements AfterViewInit {
     const t = this.i18n.t();
     return [
       { value: 'observatory', label: t.obs.views.observatory, icon: Telescope },
+      { value: 'conditions', label: t.views.conditions, icon: Grid3x3 },
       { value: 'history', label: t.obs.views.explorer, icon: Columns2 },
       { value: 'baltic', label: t.views.baltic, icon: MapIcon },
-      { value: 'conditions', label: t.views.conditions, icon: Grid3x3 },
       { value: 'sites', label: t.views.sites, icon: Satellite },
       { value: 'numbers', label: t.views.numbers, icon: ChartColumnBig },
       { value: 'data', label: t.obs.views.data, icon: Database },

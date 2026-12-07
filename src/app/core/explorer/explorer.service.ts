@@ -23,7 +23,8 @@ import {
 export const DATASET_COLORS: Partial<Record<DatasetId, string>> = {
   'gbif-hist': '#3b7de0',
   'gbif-hist-grid': '#3b7de0',
-  holas3: '#ee7fac',
+  // today's meadows: the green of the Observatory and the introduction's map, in every view
+  holas3: '#009676',
   holas2: '#7b61c9',
   novana: '#287f3c'
 };
@@ -33,7 +34,7 @@ export const meadowColor = (dark: boolean) => (dark ? '#2fcf9f' : '#009676');
 
 const SQUARE_STYLES: Record<'hist' | 'holas3' | 'holas2', SquareStyle> = {
   hist: { color: '#3b7de0', fill: 0.5, line: 1, faintFill: 0.5, faintLine: 1 },
-  holas3: { color: '#ee7fac', fill: 0.6, line: 1, faintFill: 0.15, faintLine: 0.45 },
+  holas3: { color: '#009676', fill: 0.6, line: 1, faintFill: 0.15, faintLine: 0.45 },
   holas2: { color: '#7b61c9', fill: 0.55, line: 1, faintFill: 0.55, faintLine: 1 }
 };
 
@@ -288,7 +289,9 @@ export class ExplorerService {
         }
       : undefined;
     if (render.kind === 'squares') {
-      const style = meadow ? { ...SQUARE_STYLES[render.style], color: meadowColor(dark) } : SQUARE_STYLES[render.style];
+      // HOLAS 3 (today's meadows) is the meadow green everywhere, lighter on the dark map
+      const green = meadow || render.style === 'holas3';
+      const style = green ? { ...SQUARE_STYLES[render.style], color: meadowColor(dark) } : SQUARE_STYLES[render.style];
       return new SquaresRenderer(fc, style, keep);
     }
     return new PointsRenderer(

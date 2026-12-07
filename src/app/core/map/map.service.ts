@@ -21,7 +21,7 @@ import { fmt } from '../../shared/format';
 import { SiteData, SiteId } from '../data/data.types';
 import { I18nService } from '../i18n/i18n.service';
 import { CompareOverlay } from './compare-overlay';
-import { ExplorerService } from '../explorer/explorer.service';
+import { ExplorerService, meadowColor } from '../explorer/explorer.service';
 
 /** MapLibre 6 resolves its worker next to `import.meta.url`; the bundle copies it here (angular.json). */
 const WORKER_ASSET_PATH = 'assets/maplibre/maplibre-gl-worker.mjs';
@@ -66,7 +66,8 @@ export const MAP_COLORS = {
   sav: '#00b894',
   rooted: '#008a17',
   hard: '#968c78',
-  holasZostera: '#ee7fac',
+  /** HELCOM HOLAS 3 Zostera marina, today's meadows: the meadow green of every view (meadowColor on the map) */
+  holasZostera: '#009676',
   holasCharophytes: '#6a4ce2',
   /**
    * Zostera noltei records (GBIF), drawn as points: the species' identification colour, a muted sage. It is a key for
@@ -75,7 +76,7 @@ export const MAP_COLORS = {
   noltei: '#a4b879',
   /** The outline of the Zostera noltei points: dark enough to hold the light sage on the light sea and on the dark one. */
   nolteiEdge: '#2f3a22',
-  /** then and now: records before 2000 (left of the divider); the right side is HOLAS 3 in holasZostera pink */
+  /** then and now: records before 2000 (left of the divider); the right side is HOLAS 3 in the meadow green */
   then: '#3b7de0',
   /** change maps and the period comparison: seabed that became vegetated (green), vegetated in both (blue) */
   gain: '#00b894',
@@ -141,6 +142,8 @@ const squareFill = (dark: boolean) => {
     ['step', ['get', 'all_km2'], ...steps]
   ] as unknown as string;
 };
+/** Under the outlines of the HOLAS 3 squares: keeps them apart from the green of the conditions beneath. */
+const holasCasing = (dark: boolean) => (dark ? 'rgba(8, 18, 31, 0.85)' : 'rgba(255, 255, 255, 0.9)');
 /** Between the squares, a gap in the colour of the sea; the squares without seabed at 1–8 m keep only this outline. */
 const squareLine = (dark: boolean) => (dark ? 'rgba(160, 185, 215, 0.45)' : 'rgba(255, 255, 255, 0.95)');
 
@@ -352,6 +355,8 @@ export class MapService {
     this.map.setPaintProperty('focus-mask', 'fill-color', c.land);
     this.map.setPaintProperty('helcom-limit', 'line-color', c.limit);
     this.map.setPaintProperty('conditions-fill', 'fill-color', squareFill(dark));
+    for (const [id, prop] of [['holas-zostera-fill', 'fill-color'], ['holas-zostera-line', 'line-color'], ['holas-zostera-doubt', 'line-color']] as const) this.map.setPaintProperty(id, prop, meadowColor(dark));
+    this.map.setPaintProperty('holas-zostera-casing', 'line-color', holasCasing(dark));
     this.map.setPaintProperty('conditions-line', 'line-color', squareLine(dark));
   }
 
@@ -419,14 +424,17 @@ export class MapService {
     m.addSource('holas-zostera', { type: 'geojson', data: assetUrl('assets/data/baltic/holas_zostera.geojson') });
     // squares where bottom salinity is below 5 PSU (too fresh for Zostera marina) are kept but drawn dashed and faint
     const doubt: any = ['==', ['get', 'doubtful'], true];
-    m.addLayer({ id: 'holas-zostera-fill', type: 'fill', source: 'holas-zostera', paint: { 'fill-color': MAP_COLORS.holasZostera, 'fill-opacity': ['case', doubt, 0.03, 0.12] } });
-    m.addLayer({ id: 'holas-zostera-line', type: 'line', source: 'holas-zostera', filter: ['!', doubt], paint: { 'line-color': MAP_COLORS.holasZostera, 'line-width': 1.4 } });
+    // green like the conditions for seagrass under them, so drawn as outlines on a light (or dark) casing
+    const meadow = meadowColor(this.theme.mode() === 'dark');
+    m.addLayer({ id: 'holas-zostera-fill', type: 'fill', source: 'holas-zostera', paint: { 'fill-color': meadow, 'fill-opacity': ['case', doubt, 0.03, 0.08] } });
+    m.addLayer({ id: 'holas-zostera-casing', type: 'line', source: 'holas-zostera', filter: ['!', doubt], paint: { 'line-color': holasCasing(this.theme.mode() === 'dark'), 'line-width': 3.4 } });
+    m.addLayer({ id: 'holas-zostera-line', type: 'line', source: 'holas-zostera', filter: ['!', doubt], paint: { 'line-color': meadow, 'line-width': 1.6 } });
     m.addLayer({
       id: 'holas-zostera-doubt',
       type: 'line',
       source: 'holas-zostera',
       filter: doubt,
-      paint: { 'line-color': MAP_COLORS.holasZostera, 'line-width': 1.2, 'line-opacity': 0.55, 'line-dasharray': [1.5, 1.5] }
+      paint: { 'line-color': meadow, 'line-width': 1.2, 'line-opacity': 0.55, 'line-dasharray': [1.5, 1.5] }
     });
     m.addSource('holas-charophytes', { type: 'geojson', data: assetUrl('assets/data/baltic/holas_charophytes.geojson') });
     m.addLayer({ id: 'holas-charophytes-fill', type: 'fill', source: 'holas-charophytes', paint: { 'fill-color': MAP_COLORS.holasCharophytes, 'fill-opacity': 0.1 } });
@@ -574,6 +582,7 @@ export class MapService {
     this.setVis('s2-visible', baltic && l.s2Visible);
     this.setVis('clarity-gain', baltic && l.clarity);
     this.setVis('holas-zostera-fill', baltic && l.holasZostera);
+    this.setVis('holas-zostera-casing', baltic && l.holasZostera);
     this.setVis('holas-zostera-line', baltic && l.holasZostera);
     this.setVis('holas-zostera-doubt', baltic && l.holasZostera);
     // dwarf eelgrass is another species: kept off the Observatory, where the records of Zostera marina are drawn
