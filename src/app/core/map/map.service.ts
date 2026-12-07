@@ -75,7 +75,9 @@ export const MAP_COLORS = {
   nolteiEdge: '#2f3a22',
   /** then and now: records before 2000 (left of the divider); the right side is HOLAS 3 in holasZostera pink */
   then: '#3b7de0',
-  gain: '#257de0',
+  /** change maps and the period comparison: seabed that became vegetated (green), vegetated in both (blue) */
+  gain: '#00b894',
+  stable: '#257de0',
   loss: '#f47230',
   bare: '#decdaa',
   nodata: '#a0a0a0',
@@ -560,6 +562,11 @@ export class MapService {
     this.setVis('site-rgb', sites && !!rgb);
     this.setVis('site-ovl', sites && !!ovl && layer !== 'rgb');
     this.map.setPaintProperty('site-ovl', 'raster-opacity', layer === 'periods' || layer === 'years' ? 0.95 : 0.9);
+    // under meadow occurrence the satellite image turns grey and dimmer, so the sea is neutral and the meadows stand out
+    const neutral = layer === 'years';
+    this.map.setPaintProperty('site-rgb', 'raster-saturation', neutral ? -1 : 0);
+    this.map.setPaintProperty('site-rgb', 'raster-brightness-max', neutral ? 0.72 : 1);
+    this.map.setPaintProperty('site-rgb', 'raster-contrast', neutral ? -0.15 : 0);
   }
 
   private updateMarkers() {

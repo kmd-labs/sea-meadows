@@ -227,7 +227,7 @@
                       @case ('periods') {
                         <span class="readout__item"><i class="sw" [style.background]="c.gain"></i><b class="num">{{ fmt(r.periods.gain, 0, l, true) }}</b> ha</span>
                         <span class="readout__item"><i class="sw" [style.background]="c.loss"></i><b class="num">{{ fmt(-r.periods.loss, 0, l) }}</b> ha</span>
-                        <span class="readout__item"><i class="sw" [style.background]="c.sav"></i><span class="num">{{ fmt(r.periods.stable, 0, l) }}</span> ha</span>
+                        <span class="readout__item"><i class="sw" [style.background]="c.stable"></i><span class="num">{{ fmt(r.periods.stable, 0, l) }}</span> ha</span>
                       }
                       @case ('years') {
                         @if (yearsSeen(); as ys) {
@@ -266,7 +266,7 @@
                       @case ('chg') {
                         <li><i class="sw" [style.background]="c.gain"></i>{{ t.legend.gain }}</li>
                         <li><i class="sw" [style.background]="c.loss"></i>{{ t.legend.loss }}</li>
-                        <li><i class="sw" [style.background]="c.sav"></i>{{ t.legend.stable }}</li>
+                        <li><i class="sw" [style.background]="c.stable"></i>{{ t.legend.stable }}</li>
                         <li><i class="sw" [style.background]="c.bare"></i>{{ t.legend.bare }}</li>
                       }
                       @case ('years') {
@@ -288,7 +288,7 @@
                       @case ('periods') {
                         <li><i class="sw" [style.background]="c.gain"></i>{{ t.legend.periodsGain }}</li>
                         <li><i class="sw" [style.background]="c.loss"></i>{{ t.legend.periodsLoss }}</li>
-                        <li><i class="sw" [style.background]="c.sav"></i>{{ t.legend.periodsStable }}</li>
+                        <li><i class="sw" [style.background]="c.stable"></i>{{ t.legend.periodsStable }}</li>
                       }
                     }
                   </ul>

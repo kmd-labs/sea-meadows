@@ -26,7 +26,7 @@ export const PL: Dict = {
   views: { history: 'Łąki morskie dawniej i dziś', baltic: 'Potencjał Bałtyku', sites: 'Analizy roczne', numbers: 'Łąki w liczbach' },
   siteAria: 'Lokalizacja',
   siteLayerAria: 'Warstwa mapy',
-  siteLayers: { cls: 'Roślinność', rgb: 'Zdjęcie', chg: 'Zmiana', periods: 'Okresy', years: 'Lata z łąką' },
+  siteLayers: { cls: 'Roślinność', rgb: 'Zdjęcie', chg: 'Zmiana', periods: 'Okresy', years: 'Występowanie łąk' },
   balticLayersAria: 'Warstwy mapy Bałtyku',
   mapNotes: {
     kaliningradLabel: 'Dlaczego obwód kaliningradzki wygląda tak dziwnie?',

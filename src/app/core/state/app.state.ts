@@ -1,4 +1,4 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, computed, signal } from '@angular/core';
 import { SiteId } from '../data/data.types';
 
 /** observatory: the landing panel; history: the multi-source explorer (then and now is its first preset); data: open data. */
@@ -25,10 +25,10 @@ export class AppState {
   readonly view = signal<View>('observatory');
   readonly site = signal<SiteId>('puck');
   readonly year = signal<number>(2025);
-  /** The yearly analyses open on the change from the year before (the user's choice). */
-  readonly siteLayer = signal<SiteLayer>('chg');
-  readonly balticLayers = signal<Record<BalticLayer, boolean>>({
-    // seagrass conditions alone by default: the charophyte pair (conditions, observations) is one click away
+  /** The yearly analyses open on meadow occurrence: in how many reliable years each pixel was vegetated (the user's choice). */
+  readonly siteLayer = signal<SiteLayer>('years');
+  /** Layers of the overview maps (the Observatory, the explorer, the yearly analyses): records, frames, sub-basins. */
+  private readonly overviewLayers = signal<Record<BalticLayer, boolean>>({
     seagrass: true,
     rooted: false,
     hard: false,
@@ -40,6 +40,22 @@ export class AppState {
     subbasins: true,
     frames: true
   });
+  /** Layers of the potential map, its own set: it opens on its two main layers, the conditions for seagrass and for
+   * charophytes and other rooted plants; observations, frames and borders are a click away. */
+  private readonly potentialLayers = signal<Record<BalticLayer, boolean>>({
+    seagrass: true,
+    rooted: true,
+    hard: false,
+    s2Visible: false,
+    clarity: false,
+    holasZostera: false,
+    noltei: false,
+    holasCharophytes: false,
+    subbasins: false,
+    frames: false
+  });
+  /** The layers of the view on screen. */
+  readonly balticLayers = computed(() => (this.view() === 'baltic' ? this.potentialLayers() : this.overviewLayers()));
   readonly playing = signal(false);
   /** Section of the "in numbers" view to scroll to when it opens (set by links from the map views). */
   readonly numbersAnchor = signal<string | null>(null);
@@ -60,8 +76,9 @@ export class AppState {
     this.entry.set('intro');
   }
 
-  toggleBaltic(layer: BalticLayer, on: boolean) {
-    this.balticLayers.update(s => ({ ...s, [layer]: on }));
+  /** Switches a layer of the view on screen, or of the named set (e.g. the potential map, before opening it). */
+  toggleBaltic(layer: BalticLayer, on: boolean, set: 'potential' | 'overview' = this.view() === 'baltic' ? 'potential' : 'overview') {
+    (set === 'potential' ? this.potentialLayers : this.overviewLayers).update(s => ({ ...s, [layer]: on }));
   }
 
   openSite(id: SiteId) {

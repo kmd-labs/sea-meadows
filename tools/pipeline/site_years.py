@@ -25,9 +25,13 @@ from PIL import Image
 from common import PUB, WORK, YEARS
 
 PIX_HA = 0.01
-BARE = (222, 205, 170)
-# the ramp's stops: a light lime for one year, an emerald in the middle, a deep blue for every year; each darker than the last
-STOPS = [(222, 242, 120), (32, 178, 120), (24, 60, 130)]
+# dno bez laki w zadnym roku: neutralna, polprzezroczysta szarosc, zeby laki sie wyroznialy (decyzja z 2026-12-07)
+BARE = (185, 192, 199)
+BARE_ALPHA = 120
+# the ramp's stops: a pale sage for one year to the vegetation green for every year, and the opacity rising with them, so
+# the permanent meadows are the most vivid (decision of 2026-12-07; it was lime to deep blue, and the permanent ones were lost)
+STOPS = [(218, 228, 206), (118, 204, 152), (0, 184, 148)]
+ALPHA = (90, 255)
 
 
 def _lin(c):
@@ -66,7 +70,7 @@ def ramp(n):
     """n colours along STOPS (1 year to n years), evenly spaced in OKLab."""
     labs = [_to_oklab(c) for c in STOPS]
     if n == 1:
-        return [STOPS[-1]]
+        return [tuple(STOPS[-1])]
     out = []
     for i in range(n):
         t = i / (n - 1) * (len(labs) - 1)
@@ -76,7 +80,12 @@ def ramp(n):
 
 
 def hexc(c):
-    return "#%02x%02x%02x" % c
+    return "#" + "".join("%02x" % v for v in c)
+
+
+def alphas(n):
+    """Opacity for 1..n years, rising evenly."""
+    return [ALPHA[1]] if n == 1 else [round(ALPHA[0] + (ALPHA[1] - ALPHA[0]) * i / (n - 1)) for i in range(n)]
 
 
 def make(sid):
@@ -94,11 +103,11 @@ def make(sid):
     k = ((st == 1) & seen).sum(0)
     shown = zone & (obs > 0)
 
-    cols = ramp(n)
+    cols = [c + (a,) for c, a in zip(ramp(n), alphas(n))]
     img = np.zeros(zone.shape + (4,), np.uint8)
-    img[shown & (k == 0)] = BARE + (255,)
+    img[shown & (k == 0)] = BARE + (BARE_ALPHA,)
     for i in range(1, n + 1):
-        img[shown & (k == i)] = cols[i - 1] + (255,)
+        img[shown & (k == i)] = cols[i - 1]
     Image.fromarray(img, "RGBA").quantize(colors=16, method=Image.Quantize.FASTOCTREE).save(
         os.path.join(out, "years.png"), optimize=True)
 

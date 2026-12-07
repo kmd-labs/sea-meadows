@@ -218,7 +218,7 @@ export class NumbersComponent implements AfterViewInit {
   }
 
   showClarityLayer() {
-    this.state.toggleBaltic('clarity', true);
+    this.state.toggleBaltic('clarity', true, 'potential');
     this.state.view.set('baltic');
   }
 

@@ -44,7 +44,8 @@ PIX_HA = 0.01
 ZONE_MAX_DEPTH = 10          # m; HELCOM HUB AA.J1B7 (Zostera) występuje do ok. 8 m
 DEPTH_BINS = [(0, 2), (2, 4), (4, 6), (6, 8), (8, 10)]
 
-COL = {"sav": (0, 184, 148), "gain": (37, 125, 224), "loss": (244, 114, 48), "bare": (222, 205, 170), "nodata": (160, 160, 160)}
+# na mapach zmian i porownaniu okresow: przybylo = zielony, porosniete w obu = niebieski (decyzja z 2026-12-07)
+COL = {"sav": (0, 184, 148), "gain": (0, 184, 148), "stable": (37, 125, 224), "loss": (244, 114, 48), "bare": (222, 205, 170), "nodata": (160, 160, 160)}
 
 
 def nanq(stack, q, axis=0):
@@ -257,10 +258,10 @@ def main():
         assets["cls"][y] = save_png(rgba([(c == 0, COL["bare"]), (c == 1, COL["sav"]), (ZONE & (c < 0), COL["nodata"])]), f"cls_{y}.png")
     for key in changes:
         a, b = map(int, key.split("-")); A_, B_ = CLS[a], CLS[b]; both = (A_ >= 0) & (B_ >= 0)
-        assets["chg"][key] = save_png(rgba([(both & (A_ == 0) & (B_ == 0), COL["bare"]), (both & (A_ == 1) & (B_ == 1), COL["sav"]),
+        assets["chg"][key] = save_png(rgba([(both & (A_ == 0) & (B_ == 0), COL["bare"]), (both & (A_ == 1) & (B_ == 1), COL["stable"]),
                                             (both & (A_ == 0) & (B_ == 1), COL["gain"]), (both & (A_ == 1) & (B_ == 0), COL["loss"]),
                                             (ZONE & ~both, COL["nodata"])]), f"chg_{a}_{b}.png")
-    assets["periods"] = save_png(rgba([(zf, COL["bare"]), (zf & (F_E >= 0.66) & (F_L >= 0.66), COL["sav"]),
+    assets["periods"] = save_png(rgba([(zf, COL["bare"]), (zf & (F_E >= 0.66) & (F_L >= 0.66), COL["stable"]),
                                        (zf & (dF >= 0.5), COL["gain"]), (zf & (dF <= -0.5), COL["loss"])]), "periods.png")
 
     np.save(os.path.join(work, "cls.npy"), np.array([CLS[y] for y in YEARS]))

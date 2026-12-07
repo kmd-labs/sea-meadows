@@ -26,7 +26,7 @@ export const EN: Dict = {
   views: { history: 'Seagrass then and now', baltic: 'Baltic potential', sites: 'Yearly analyses', numbers: 'Meadows in numbers' },
   siteAria: 'Site',
   siteLayerAria: 'Map layer',
-  siteLayers: { cls: 'Vegetation', rgb: 'Image', chg: 'Change', periods: 'Periods', years: 'Years with meadow' },
+  siteLayers: { cls: 'Vegetation', rgb: 'Image', chg: 'Change', periods: 'Periods', years: 'Meadow occurrence' },
   balticLayersAria: 'Baltic map layers',
   mapNotes: {
     kaliningradLabel: 'Why does the Kaliningrad Oblast look so odd?',
