@@ -533,13 +533,26 @@ export class EntryComponent {
     if (el && part) el.scrollTo({ top: part.offsetTop, behavior: smooth && !still() ? 'smooth' : 'auto' });
   }
 
-  /** The story's arrows: to the part before or after the one on screen (the cover is part 0). */
+  /** Where the arrows last sent the story, while it is still scrolling there. */
+  private stepTarget: { i: number; until: number } | null = null;
+
+  /** The story's arrows: to the part before or after the one on screen (the cover is part 0). The part on screen is read
+   * from the scroll position (the observer that sets the map's scene may lag behind a smooth scroll), or, while the
+   * story is still scrolling to the last arrow's part, from that part, so quick clicks go on one part each. */
   storyStep(d: number) {
     const el = this.story()?.nativeElement;
     if (!el) return;
-    const i = Math.max(0, Math.min(this.count() - 1, this.index() + d));
-    const part = i === 0 ? null : el.querySelector<HTMLElement>(`.story__card[data-i="${i}"]`)?.closest<HTMLElement>('.story__step');
-    el.scrollTo({ top: part ? part.offsetTop : 0, behavior: still() ? 'auto' : 'smooth' });
+    const step = (i: number) => (i === 0 ? null : el.querySelector<HTMLElement>(`.story__card[data-i="${i}"]`)?.closest<HTMLElement>('.story__step'));
+    let here = 0;
+    const line = el.scrollTop + el.clientHeight / 2;
+    for (let i = 1; i < this.count(); i++) {
+      const s = step(i);
+      if (s && s.offsetTop <= line) here = i;
+    }
+    if (this.stepTarget && Date.now() < this.stepTarget.until) here = this.stepTarget.i;
+    const i = Math.max(0, Math.min(this.count() - 1, here + d));
+    this.stepTarget = { i, until: Date.now() + 900 };
+    el.scrollTo({ top: step(i)?.offsetTop ?? 0, behavior: still() ? 'auto' : 'smooth' });
   }
 
   /** The button on the story's cover: down to its first part. */
