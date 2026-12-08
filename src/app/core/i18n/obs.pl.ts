@@ -227,13 +227,13 @@ export const OBS_PL: ObsDict = {
       coverage: 'Obszar HELCOM',
       represents: 'Na kwadrat 55 km i na podakwen HELCOM: dno na głębokości 1–8 m i odsetki tego dna ze światłem, zasoleniem powyżej 6 PSU, miękkim podłożem i wszystkimi czterema warunkami. Warunki, nie obecność.',
       about: {
-        origin: 'Sea Meadows, z predyktorów HELCOM / Protect Baltic, według reguł mapy potencjału.',
+        origin: 'Sea Meadows, z predyktorów HELCOM / Protect Baltic, według reguł warstw warunków.',
         collection: 'Predyktory środowiskowe 250 m.',
         processing: 'tools/pipeline/conditions_grid.mjs (docs/conditions.md).',
         temporal: 'Średnie predyktorów z różnych okresów.',
         spatial: '200 kwadratów 55 km w ETRS89-LAEA oraz 17 podakwenów HELCOM z 2022 r., zsumowanych z komórek 250 m.',
         biases: 'Prosty model progowy, bez czynników biologicznych; kwadrat łączy różne wybrzeża, a jego odsetki mogą być wysokie przy bardzo małym płytkim dnie.',
-        quality: 'Łączna powierzchnia dna ze wszystkimi czterema warunkami zgadza się z mapą potencjału z dokładnością do 0,3% (kwadraty) i 1,1% (podakweny; każdy podakwen do 4%, Morze Alandzkie 5%).',
+        quality: 'Łączna powierzchnia dna ze wszystkimi czterema warunkami zgadza się z warstwami warunków z dokładnością do 0,3% (kwadraty) i 1,1% (podakweny; każdy podakwen do 4%, Morze Alandzkie 5%).',
         licence: 'Pochodna danych HELCOM (cytuj HELCOM).'
       }
     },
@@ -263,7 +263,7 @@ export const OBS_PL: ObsDict = {
       about: {
         origin: 'HELCOM, projekt Protect Baltic.',
         collection: 'Zebrane z reanaliz Copernicus dla Bałtyku i Baltic Sea Bathymetry Database.',
-        processing: 'Pobierane przez tools/pipeline/helcom_fetch.py; użyte w mapie potencjału.',
+        processing: 'Pobierane przez tools/pipeline/helcom_fetch.py; użyte w warstwach warunków.',
         temporal: 'Różne okresy.',
         spatial: '250 m.',
         biases: 'Warstwy oparte na modelach, z własną niepewnością.',

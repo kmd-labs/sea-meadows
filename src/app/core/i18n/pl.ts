@@ -23,7 +23,7 @@ export const PL: Dict = {
   appName: 'Łąki podwodne',
   loading: 'Wczytywanie danych…',
   loadError: 'Nie udało się wczytać danych.',
-  views: { history: 'Łąki morskie dawniej i dziś', baltic: 'Potencjał Bałtyku', conditions: 'Warunki na obszarach', sites: 'Analizy roczne', numbers: 'Łąki w liczbach' },
+  views: { history: 'Łąki morskie dawniej i dziś', conditions: 'Warunki na obszarach', sites: 'Analizy roczne', numbers: 'Łąki w liczbach' },
   squares: {
     aria: 'Warunki dla łąk morskich na obszarach',
     legendTitle: 'Dno ze wszystkimi czterema warunkami, km² na kwadrat',
@@ -73,7 +73,7 @@ export const PL: Dict = {
     about:
       'Jakość obserwacji satelitarnych. Mozaika to mediana czystych obserwacji Sentinel-2 z 15 lipca – 30 września, po sprawdzeniu każdej sceny pod kątem chmur i ich cieni, odblasku słońca, mętnej lub zakwitniętej wody oraz podejrzanej korekcji atmosferycznej. Wiarygodna: co najmniej trzy dobre obserwacje. Ograniczona widoczność dna: mniej albo ograniczone. Za mało danych optycznych: brak; nigdy nie oznacza braku trawy.'
   },
-  balticLayersAria: 'Warstwy mapy Bałtyku',
+  siteConditionsAria: 'Warstwy warunków',
   mapNotes: {
     kaliningradLabel: 'Dlaczego obwód kaliningradzki wygląda tak dziwnie?',
     kaliningrad:
@@ -265,7 +265,7 @@ export const PL: Dict = {
     lessons:
       'Co pokazuje weryfikacja: metoda wykrywa dno, które ciemnieje względem własnego jasnego stanu. Dobrze śledzi zmienną roślinność na piasku, jak w Zatoce Puckiej, ale gubi łąki gęste co roku: pozostają ciemne i wypadają poza strefę. Tam, gdzie HOLAS 3 pokazuje łąkę morską w całej ramce, liczby roczne opisują zmianę, a nie zasięg łąki.',
     balticTitle: 'Mapa Bałtyku wobec rekordów GBIF',
-    balticIntro: 'Gdzie na mapie potencjału wypada {n} rekordów łąk morskich (Zostera marina) z GBIF (od 2010 r., położenie z dokładnością do 1 km), wobec udziału każdej klasy w powierzchni morza.',
+    balticIntro: 'Gdzie na warstwach warunków wypada {n} rekordów łąk morskich (Zostera marina) z GBIF (od 2010 r., położenie z dokładnością do 1 km), wobec udziału każdej klasy w powierzchni morza.',
     balticRows: {
       zostera: 'Warunki dla łąk morskich',
       rooted: 'Warunki dla roślin zakorzenionych',
@@ -287,7 +287,7 @@ export const PL: Dict = {
       'Łąki morskie nic tu nie zyskują: w tym modelu rosną na 1–8 m tam, gdzie zasolenie przy dnie przekracza 6, a wszędzie tam światło już dziś sięga 8 m. Czystsza woda daje dno ramienicom, rdestnicom i innym roślinom zakorzenionym. Ich tempo zakopywania na Bałtyku jest słabo zmierzone, więc nie podajemy liczby.',
     clarityFactor: 'Secchi ×{k}',
     clarityNote:
-      'Scenariusz: głębokość Secchiego z predyktorów HELCOM pomnożona przez próg / średnią 2016–2021 danego podakwenu (HELCOM 2023, wskaźnik przejrzystości wody), a potem strefa fotyczna i klasy przeliczone jak na mapie potencjału. Progi dla otwartego morza zastosowane przy brzegu, więc wynik jest orientacyjny. Gdzie dokładnie: warstwa mapy „Światło przy przejrzystości HELCOM”.',
+      'Scenariusz: głębokość Secchiego z predyktorów HELCOM pomnożona przez próg / średnią 2016–2021 danego podakwenu (HELCOM 2023, wskaźnik przejrzystości wody), a potem strefa fotyczna i klasy przeliczone jak w warstwach warunków. Progi dla otwartego morza zastosowane przy brzegu, więc wynik jest orientacyjny. Gdzie dokładnie: warstwa mapy „Światło przy przejrzystości HELCOM”.',
     coefTitle: 'Tempo i źródła',
     coefText:
       'Węgiel: Röhr i in. 2016 (Biogeosciences 13:6139), tabela 2: 0,352 t C/ha/rok dla duńskich i 0,052 t C/ha/rok dla fińskich łąk morskich przy sedymentacji 2,02 mm/rok; zakresy dla 0,32–4,20 mm/rok. Azot i fosfor: to samo tempo zakopywania razy stosunek N:C i P:C w osadzie duńskich łąk, 109 i 17 g na 1013 g C (Kindeberg i in. 2018, Front. Mar. Sci. 5:474). Dla porównania Cole i Moksnes (2016) przyjęli 12,3 kg N/ha/rok dla łąk zachodniego wybrzeża Szwecji. CO₂ = C × 44/12.',
@@ -360,7 +360,7 @@ export const PL: Dict = {
     ],
     siteLimits:
       'Sentinel-2 nie odróżni trawy morskiej od innych roślin dennych ani od mat glonów, więc wynik to „roślinność denna” (poziom HUB …1B), a nie gatunek. Jedna scena na rok to migawka: mętna woda albo falowanie zaciemniają dno i zawyżają wynik (takie lata są oznaczone). Brak walidacji terenowej i korekcji atmosferycznej dla wód przybrzeżnych. Miejsce porośnięte przez całą dekadę może wyglądać jak „jasne dno”. Liczby to wskaźnik do porównań w czasie, nie inwentaryzacja.',
-    balticTitle: 'Potencjał Bałtyku (HELCOM HUB)',
+    balticTitle: 'Warstwy warunków dla łąk morskich i ramienic (HELCOM HUB)',
     balticSteps: [
       'Obszar: obszar Konwencji Helsińskiej z Kattegatem, w podziale na 17 podakwenów HELCOM 2022 (level 2). Siatka 250 m w ETRS89-LAEA (EPSG:3035), ta sama co predyktory HELCOM.',
       'Strefa fotyczna (HUB „AA, Baltic photic benthos”): dno nie głębsze niż 2,5 × średnia głębokość Secchiego, zgodnie z zaleceniem karty HUB. Głębokość i Secchi pochodzą z predyktorów HELCOM / Protect Baltic.',
@@ -374,14 +374,14 @@ export const PL: Dict = {
     conditionsTitle: 'Warunki na obszarach',
     conditionsSteps: [
       'Kwadraty: obszar HELCOM w 200 kwadratach 55 × 55 km w ETRS89-LAEA (EPSG:3035): rozmiar (co 5 km) i położenie siatki dobrane tak, by dały 200 kwadratów. Kwadrat zostaje, gdy co najmniej 5% jego powierzchni to morze, a większość tego morza leży w obszarze HELCOM (Skagerrak jest pominięty); nazwę bierze od podakwenu HELCOM, w którym leży większość jego wody.',
-      'Podakweny: te same obliczenia dla 17 podakwenów HELCOM z 2022 r. Każda komórka 250 m liczy się do podakwenu, w którym leży jej środek; komórki przy brzegu, których uproszczone granice podakwenów nie obejmują, liczą się do najbliższego w promieniu 3 km. Dno ze wszystkimi czterema warunkami zgadza się w każdym podakwenie z mapą potencjału Bałtyku z dokładnością do 4% (5% w Morzu Alandzkim).',
-      'Dane: predyktory HELCOM / Protect Baltic w rozdzielczości 250 m, jak dla mapy potencjału Bałtyku: głębokość, średnia głębokość Secchiego, średnie zasolenie przy dnie i przewidywane klasy podłoża.',
+      'Podakweny: te same obliczenia dla 17 podakwenów HELCOM z 2022 r. Każda komórka 250 m liczy się do podakwenu, w którym leży jej środek; komórki przy brzegu, których uproszczone granice podakwenów nie obejmują, liczą się do najbliższego w promieniu 3 km. Dno ze wszystkimi czterema warunkami zgadza się w każdym podakwenie z warstwami warunków (HELCOM HUB) z dokładnością do 4% (5% w Morzu Alandzkim).',
+      'Dane: predyktory HELCOM / Protect Baltic w rozdzielczości 250 m, jak dla warstw warunków (HELCOM HUB): głębokość, średnia głębokość Secchiego, średnie zasolenie przy dnie i przewidywane klasy podłoża.',
       'Warunki z karty HUB dla łąk trawy morskiej na piasku (AA.J1B7): dno na głębokości 1–8 m; światło przy dnie (głębokość nie większa niż 2,5 × średnia głębokość Secchiego); średnie zasolenie przy dnie powyżej 6 PSU; dno miękkie (dominujące przewidywane podłoże to piasek, muł lub osad gruboziarnisty, nie dno twarde).',
       'Słupki: odsetek morza w obszarze o głębokości 1–8 m, a z tego dna odsetki ze światłem, z zasoleniem powyżej 6 PSU, z miękkim podłożem i ze wszystkimi naraz. Im wyższy słupek, tym lepsze warunki.',
       'Kolor: powierzchnia dna ze wszystkimi czterema warunkami w km² (kwadraty: poniżej 10, 10–50, 50–150, 150–300, 300 i więcej; podakweny: poniżej 250, 250–500, 500–1000, 1000–2000, 2000 i więcej); szary, gdy obszar ma dno na 1–8 m, ale żadne nie spełnia wszystkich czterech, bez koloru, gdy nie ma dna na 1–8 m.'
     ],
     conditionsLimits:
-      'Obszary podsumowują mapę potencjału Bałtyku (te same dane i reguły), więc mają te same ograniczenia: pokazują warunki, nie łąki; pomijają falowanie, lód, presje i historię zasiedlenia; Secchi i zasolenie to średnie wieloletnie, a podłoże to predykcja; siatka 250 m nie oddaje wąskich pasów przybrzeżnych. Słupki to odsetki, więc obszar z niewielkim płytkim dnem może mieć wysokie słupki: jego kolor, powierzchnia w km², mówi, ile to dna. Kwadrat 55 km łączy różne wybrzeża, podakwen jeszcze bardziej.',
+      'Obszary podsumowują warstwy warunków (HELCOM HUB; te same dane i reguły), więc mają te same ograniczenia: pokazują warunki, nie łąki; pomijają falowanie, lód, presje i historię zasiedlenia; Secchi i zasolenie to średnie wieloletnie, a podłoże to predykcja; siatka 250 m nie oddaje wąskich pasów przybrzeżnych. Słupki to odsetki, więc obszar z niewielkim płytkim dnem może mieć wysokie słupki: jego kolor, powierzchnia w km², mówi, ile to dna. Kwadrat 55 km łączy różne wybrzeża, podakwen jeszcze bardziej.',
     historyTitle: 'Łąki morskie dawniej i dziś',
     historySteps: [
       'Dziś: HELCOM HOLAS 3 (2023), rekordy łąk morskich (trawy morskiej Zostera marina) z lat 2000–2021, które HELCOM uogólnił do kwadratów 5×5 km i przyciął do dna płytszego niż 10 m. Dla Estonii HELCOM dodaje modelowane łąki.',
@@ -392,15 +392,6 @@ export const PL: Dict = {
     ],
     historyLimits:
       'Rekordy mówią tylko o obecności. Dawnych badań było mniej i obejmowały inne miejsca niż dzisiejszy monitoring, więc mapa pokazuje, gdzie łąki morskie notowano, a nie bilans strat. Kwadrat 5 km oznacza obszar z rekordem, a nie samą łąkę. Estonii nie da się porównać wcale: 150 z jej 165 rekordów sprzed 2000 r. w GBIF ma licencję CC BY-NC (Estońskie Towarzystwo Przyrodników, zielnik Estońskiego Uniwersytetu Przyrodniczego), 14 z pozostałych 15 ma położenie podane z dokładnością tylko ok. 7 km, a jej kwadraty HOLAS 3 obejmują model łąk HELCOM.',
-    s2Title: 'Dno widoczne z orbity (Sentinel-2)',
-    s2Steps: [
-      'Dane: wszystkie zdjęcia Sentinel-2 L2A z sierpnia i września 2022–2026, na których chmury zakrywają mniej niż połowę kafla MGRS (jedno na kafel i dzień), odczytane w 160 m i zliczane na siatce HELCOM 250 m; kafle z tego samego dnia są najpierw łączone, więc każdy dzień liczy się raz.',
-      'Odniesienie: w każdej scenie mediana odbicia w paśmie zielonym i czerwonym bezchmurnego morza głębszego niż 25 m w tym samym kaflu, czyli wody optycznie głębokiej.',
-      'Sygnał dna: zielone co najmniej o 30% powyżej głębokiej wody i rosnące ponad dwa razy bardziej niż czerwone (woda pochłania czerwień, więc światło odbite od dna przez kilka metrów wody jest zielone, a mętność i zamglenie podnoszą oba pasma), na dnie nie głębszym niż 30 m (płycej niż 2 m warunek czerwieni jest pomijany: zostaje tam mało wody, która by ją pochłonęła). Zakwity przy powierzchni (red-edge powyżej czerwieni) i chmury z marginesem 320 m są maskowane.',
-      'Mapa: „widoczne”, gdzie sygnał dna występuje na co najmniej 25% zdjęć, na których piksel był wolny od chmur (minimum czterech takich zdjęć). Jedna klasa. Karta podakwenu porównuje to z modelowaną strefą fotyczną.'
-    ],
-    s2Limits:
-      'To wskaźnik, nie pomiar: mętna woda i fitoplankton pod powierzchnią mogą udawać sygnał dna, a ciemne dno (gęsta roślinność, muł) może go ukryć. Kafle bez głębokiej wody nie mają odniesienia. W rozdzielczości 160–250 m giną wąskie pasy przybrzeżne.',
     terms: [
       { term: 'HELCOM', def: 'Komisja Helsińska, organ Konwencji o ochronie środowiska morskiego obszaru Morza Bałtyckiego.' },
       { term: 'HUB', def: 'HELCOM Underwater Biotope and habitat classification: hierarchiczna klasyfikacja siedlisk dna Bałtyku (strefa, podłoże, struktury biotyczne, dominujące taksony).' },
@@ -790,9 +781,8 @@ export const PL: Dict = {
     viewNotes: {
       observatory: 'początek: kwadraty HOLAS 3 na jednej mapie, z najważniejszymi liczbami i tym, co dane mogą, a czego nie mogą powiedzieć.',
       history: 'dowolne dwa zbiory danych obok siebie z suwakiem między nimi, od zapisów sprzed 2000 r. wobec HOLAS 3 po mapy siedlisk EMODnet.',
-      baltic: 'gdzie dno ma warunki dla łąk morskich i ramienic według definicji HELCOM.',
       conditions: 'Bałtyk w 200 kwadratach albo w 17 podakwenach HELCOM, każdy obszar oceniony pod kątem warunków dla trawy morskiej; kliknięcie pokazuje je na słupkach.',
-      sites: 'ramki 20×20 km, w których co roku liczymy roślinność dna ze zdjęć Sentinel-2.',
+      sites: 'ramki 20×20 km, w których co roku liczymy roślinność dna ze zdjęć Sentinel-2; na zdjęcie można nałożyć warunki dla łąk morskich i dla ramienic według definicji HELCOM.',
       numbers: 'wzrost łąk, węgiel, azot i fosfor zakopane w dnie, weryfikacja i scenariusz czystej wody.',
       data: 'każdy zbiór danych z metadanymi, licencją i plikami do pobrania.'
     },

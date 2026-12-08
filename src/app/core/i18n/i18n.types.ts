@@ -90,7 +90,7 @@ export interface Dict {
   appName: string;
   loading: string;
   loadError: string;
-  views: { history: string; baltic: string; conditions: string; sites: string; numbers: string };
+  views: { history: string; conditions: string; sites: string; numbers: string };
   /** The Baltic in 200 squares rated for seagrass conditions. */
   squares: {
     aria: string;
@@ -134,7 +134,8 @@ export interface Dict {
     datesTo: string;
     about: string;
   };
-  balticLayersAria: string;
+  /** The two conditions layers over the yearly analyses. */
+  siteConditionsAria: string;
   /** Notes pinned on the map: a (?) whose text shows on hover, focus or tap. */
   mapNotes: {
     kaliningradLabel: string;
@@ -394,9 +395,6 @@ export interface Dict {
     historyTitle: string;
     historySteps: string[];
     historyLimits: string;
-    s2Title: string;
-    s2Steps: string[];
-    s2Limits: string;
     terms: { term: string; def: string }[];
   };
   sources: { title: string; items: SourceItem[] };
@@ -430,7 +428,7 @@ export interface Dict {
     /** The cards in order; their ids pick the map scene (entry.component.ts). */
     slides: PrimerSlide[];
     /** The last card: one line per view of the app. */
-    viewNotes: { observatory: string; history: string; baltic: string; conditions: string; sites: string; numbers: string; data: string };
+    viewNotes: { observatory: string; history: string; conditions: string; sites: string; numbers: string; data: string };
     /** What the map beside the card shows, as a small legend. */
     legend: { now: string; then: string; chara: string; cond: string; fresh: string; sal: string; good: string; notGood: string; pin: string };
     /** The figures drawn in the map's place on two cards (in the map's squares and colours). */

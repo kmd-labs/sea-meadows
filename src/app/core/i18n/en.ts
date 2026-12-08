@@ -23,7 +23,7 @@ export const EN: Dict = {
   appName: 'Sea Meadows',
   loading: 'Loading data…',
   loadError: 'Data could not be loaded.',
-  views: { history: 'Seagrass then and now', baltic: 'Baltic potential', conditions: 'Conditions by area', sites: 'Yearly analyses', numbers: 'Meadows in numbers' },
+  views: { history: 'Seagrass then and now', conditions: 'Conditions by area', sites: 'Yearly analyses', numbers: 'Meadows in numbers' },
   squares: {
     aria: 'Seagrass conditions by area',
     legendTitle: 'Seabed with all four conditions, km² per square',
@@ -73,7 +73,7 @@ export const EN: Dict = {
     about:
       'Satellite observation quality. The mosaic is the median of the clear Sentinel-2 observations of 15 July – 30 September, after every scene was screened for clouds and their shadows, sun glint, turbid or bloom-affected water and a suspect atmospheric correction. Reliable: at least three good observations. Limited seabed visibility: fewer, or limited ones. Insufficient optical evidence: none; this is never read as the absence of seagrass.'
   },
-  balticLayersAria: 'Baltic map layers',
+  siteConditionsAria: 'Conditions layers',
   mapNotes: {
     kaliningradLabel: 'Why does the Kaliningrad Oblast look so odd?',
     kaliningrad:
@@ -265,7 +265,7 @@ export const EN: Dict = {
     lessons:
       'What the check shows: the method finds seabed that darkens against its own bright state. It follows changing vegetation on sand well, as in Puck Bay, but it misses meadows that are dense every year: they stay dark and fall outside the zone. Where HOLAS 3 shows seagrass across the whole frame, the yearly numbers describe change, not the extent of the meadow.',
     balticTitle: 'The Baltic map against GBIF records',
-    balticIntro: 'Where {n} GBIF records of seagrass (Zostera marina; since 2010, located to within 1 km) fall on the potential map, against the share of the sea each class covers.',
+    balticIntro: 'Where {n} GBIF records of seagrass (Zostera marina; since 2010, located to within 1 km) fall on the conditions layers, against the share of the sea each class covers.',
     balticRows: {
       zostera: 'Conditions for seagrass',
       rooted: 'Conditions for rooted plants',
@@ -287,7 +287,7 @@ export const EN: Dict = {
       'Seagrass gains nothing here: in this model it grows at 1–8 m where bottom salinity is above 6, and wherever that holds, light already reaches 8 m. Clearer water adds seabed for charophytes, pondweeds and other rooted plants. Their burial rates in the Baltic are poorly measured, so no figure is given.',
     clarityFactor: 'Secchi ×{k}',
     clarityNote:
-      'Scenario: the Secchi depth of the HELCOM predictors multiplied by each sub-basin’s threshold / 2016–2021 average (HELCOM 2023, water clarity core indicator), then the photic zone and classes recomputed as in the potential map. Open-sea thresholds applied to the coast, so the result is indicative only. The map layer “Light at HELCOM water clarity” shows where.',
+      'Scenario: the Secchi depth of the HELCOM predictors multiplied by each sub-basin’s threshold / 2016–2021 average (HELCOM 2023, water clarity core indicator), then the photic zone and classes recomputed as in the conditions layers. Open-sea thresholds applied to the coast, so the result is indicative only. The map layer “Light at HELCOM water clarity” shows where.',
     coefTitle: 'Rates and sources',
     coefText:
       'Carbon: Röhr et al. 2016 (Biogeosciences 13:6139), Table 2: 0.352 t C/ha/yr for Danish and 0.052 t C/ha/yr for Finnish eelgrass meadows at a sediment accumulation of 2.02 mm/yr; ranges for 0.32–4.20 mm/yr. Nitrogen and phosphorus: the same burial times the N:C and P:C of Danish eelgrass sediment, 109 and 17 g per 1013 g C (Kindeberg et al. 2018, Front. Mar. Sci. 5:474). For comparison, Cole & Moksnes (2016) used 12.3 kg N/ha/yr for Swedish west-coast meadows. CO₂ = C × 44/12.',
@@ -360,7 +360,7 @@ export const EN: Dict = {
     ],
     siteLimits:
       'Sentinel-2 cannot tell seagrass from other submerged plants or algal mats, so the result is “submerged vegetation” (HUB level …1B), not a species. One scene per year is a snapshot: turbid water or waves darken the seabed and inflate the result (such years are flagged). No field validation and no atmospheric correction dedicated to coastal waters. A spot vegetated for the whole decade can look like “bright seabed”. Treat the numbers as an indicator for comparisons over time, not an inventory.',
-    balticTitle: 'Baltic potential (HELCOM HUB)',
+    balticTitle: 'The conditions layers for seagrass and charophytes (HELCOM HUB)',
     balticSteps: [
       'Area: the Helsinki Convention area including the Kattegat, divided into the 17 HELCOM sub-basins 2022 (level 2). 250 m grid in ETRS89-LAEA (EPSG:3035), the same grid as the HELCOM predictors.',
       'Photic zone (HUB “AA, Baltic photic benthos”): seabed no deeper than 2.5 × the mean Secchi depth, as the HUB fact sheet advises. Depth and Secchi come from the HELCOM / Protect Baltic predictors.',
@@ -374,14 +374,14 @@ export const EN: Dict = {
     conditionsTitle: 'Conditions by area',
     conditionsSteps: [
       'Squares: the HELCOM area in 200 squares of 55 × 55 km in ETRS89-LAEA (EPSG:3035): the size, in 5 km steps, and the placement of the grid that give 200 squares. A square is kept when at least 5% of it is sea and most of that sea lies in the HELCOM area (the Skagerrak is left out); it is named after the HELCOM sub-basin holding most of its water.',
-      'Sub-basins: the same counts for the 17 HELCOM sub-basins of 2022. Each 250 m cell counts in the sub-basin its centre falls in; cells at the coast that the simplified sub-basin outlines miss count in the nearest one within 3 km. Per sub-basin, the seabed with all four conditions agrees with the Baltic potential map to within 4% (5% in the Åland Sea).',
-      'Data: the HELCOM / Protect Baltic predictors at 250 m, as for the Baltic potential map: depth, mean Secchi depth, mean bottom salinity and the predicted substrate classes.',
+      'Sub-basins: the same counts for the 17 HELCOM sub-basins of 2022. Each 250 m cell counts in the sub-basin its centre falls in; cells at the coast that the simplified sub-basin outlines miss count in the nearest one within 3 km. Per sub-basin, the seabed with all four conditions agrees with the conditions layers (HELCOM HUB) to within 4% (5% in the Åland Sea).',
+      'Data: the HELCOM / Protect Baltic predictors at 250 m, as for the conditions layers (HELCOM HUB): depth, mean Secchi depth, mean bottom salinity and the predicted substrate classes.',
       'Conditions, from the HUB fact sheet for seagrass on sand (AA.J1B7): seabed 1–8 m deep; light at the bottom (depth no more than 2.5 × the mean Secchi depth); mean bottom salinity above 6 PSU; soft seabed (the dominant predicted substrate is sand, mud or coarse sediment, not hard).',
       'Bars: the share of the area’s sea that is 1–8 m deep, and of that seabed the shares with light, with salinity above 6 PSU, with soft seabed and with all of them at once. The higher the bar, the better the conditions.',
       'Colour: the area of seabed with all four conditions, in km² (squares: under 10, 10–50, 50–150, 150–300, 300 and more; sub-basins: under 250, 250–500, 500–1,000, 1,000–2,000, 2,000 and more); grey where an area has seabed at 1–8 m but none of it with all four, no colour where it has none at 1–8 m.'
     ],
     conditionsLimits:
-      'The areas sum up the Baltic potential map (the same data and rules), so they share its limits: they show conditions, not meadows; wave exposure, ice, pressures and colonisation history are left out; Secchi depth and salinity are long-term means and the substrate is a prediction; a 250 m grid misses narrow coastal strips. The bars are shares, so an area with only a little shallow seabed can have tall bars: its colour, the area in km², says how much seabed that is. A 55 km square mixes different coasts, a sub-basin even more.',
+      'The areas sum up the conditions layers (the same data and rules), so they share their limits: they show conditions, not meadows; wave exposure, ice, pressures and colonisation history are left out; Secchi depth and salinity are long-term means and the substrate is a prediction; a 250 m grid misses narrow coastal strips. The bars are shares, so an area with only a little shallow seabed can have tall bars: its colour, the area in km², says how much seabed that is. A 55 km square mixes different coasts, a sub-basin even more.',
     historyTitle: 'Seagrass then and now',
     historySteps: [
       'Now: HELCOM HOLAS 3 (2023), records of seagrass (Zostera marina) from 2000–2021 that HELCOM generalised to 5×5 km squares and cut to seabed shallower than 10 m. For Estonia, HELCOM adds modelled eelgrass.',
@@ -392,15 +392,6 @@ export const EN: Dict = {
     ],
     historyLimits:
       'Records show presence only. Old surveys were fewer and covered other places than today’s monitoring, so the map shows where seagrass was recorded, not a balance of losses. A 5 km square marks an area with a record, not the meadow itself. Estonia cannot be compared at all: 150 of its 165 GBIF records from before 2000 are licensed CC BY-NC (Estonian Naturalists’ Society, Estonian University of Life Sciences herbarium), 14 of the other 15 are located only to within about 7 km, and its HOLAS 3 squares include HELCOM’s model of eelgrass.',
-    s2Title: 'Seabed visible from orbit (Sentinel-2)',
-    s2Steps: [
-      'Data: every Sentinel-2 L2A image from August and September 2022–2026 in which clouds cover less than half of the MGRS tile (one per tile and day), read at 160 m and counted on the HELCOM 250 m grid; tiles of the same day are merged first, so each day counts once.',
-      'Reference: in each scene, the median green and red reflectance of cloud-free sea deeper than 25 m in the same tile, i.e. optically deep water.',
-      'Seabed signal: green at least 30% above deep water, rising more than twice as much as red (water absorbs red, so light reflected by the seabed through a few metres of water is green, while turbidity and haze raise both bands), on seabed no deeper than 30 m (above 2 m the red condition is waived: little water is left there to absorb red). Surface blooms (red-edge above red) and clouds with a 320 m margin are masked.',
-      'Map: “visible” where the seabed signal appears in at least 25% of the images in which the pixel was free of cloud (minimum four such images). One class. The sub-basin card compares this with the modelled photic zone.'
-    ],
-    s2Limits:
-      'An indicator, not a measurement: turbid water and phytoplankton below the surface can mimic a seabed signal, and dark seabed (dense vegetation, mud) can hide it. Tiles without deep water have no reference. At 160–250 m, narrow coastal strips are lost.',
     terms: [
       { term: 'HELCOM', def: 'The Helsinki Commission, governing body of the Convention on the Protection of the Marine Environment of the Baltic Sea Area.' },
       { term: 'HUB', def: 'HELCOM Underwater Biotope and habitat classification: a hierarchical classification of Baltic seabed habitats (zone, substrate, biotic structures, dominant taxa).' },
@@ -790,9 +781,8 @@ export const EN: Dict = {
     viewNotes: {
       observatory: 'the start: HOLAS 3 squares on one map, with key figures and what the data can and cannot say.',
       history: 'any two datasets side by side with a divider between them, from records before 2000 against HOLAS 3 to EMODnet habitat maps.',
-      baltic: 'where the seabed has the conditions for seagrass and charophytes in HELCOM’s definitions.',
       conditions: 'the Baltic in 200 squares or in the 17 HELCOM sub-basins, each rated for the conditions seagrass needs; a click shows them as bars.',
-      sites: '20×20 km frames where we measure seabed vegetation each year from Sentinel-2 images.',
+      sites: '20×20 km frames where we measure seabed vegetation each year from Sentinel-2 images; the conditions for seagrass and for charophytes in HELCOM’s definitions can be laid over the image.',
       numbers: 'meadow growth, carbon, nitrogen and phosphorus buried in the seabed, the validation and a clean-water scenario.',
       data: 'every dataset with its metadata, licence and downloads.'
     },

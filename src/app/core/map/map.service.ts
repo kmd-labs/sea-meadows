@@ -142,8 +142,6 @@ const squareFill = (dark: boolean, kind: AreaKind = 'squares') => {
     ['step', ['get', 'all_km2'], ...steps]
   ] as unknown as string;
 };
-/** Under the outlines of the HOLAS 3 squares: keeps them apart from the green of the conditions beneath. */
-const holasCasing = (dark: boolean) => (dark ? 'rgba(8, 18, 31, 0.85)' : 'rgba(255, 255, 255, 0.9)');
 /** Between the squares, a gap in the colour of the sea; the squares without seabed at 1–8 m keep only this outline. */
 const squareLine = (dark: boolean) => (dark ? 'rgba(160, 185, 215, 0.45)' : 'rgba(255, 255, 255, 0.95)');
 /** The layers of each kind of area: <prefix>-fill, -line, -sel, on the source <prefix>. */
@@ -182,7 +180,6 @@ export class MapService {
   /** The (?) at the Kaliningrad Oblast, whose HOLAS 3 squares look odd. */
   private helpMarker?: Marker;
   private compare?: CompareOverlay;
-  private onSubbasin?: (sid: number) => void;
   private onReady?: () => void;
 
   constructor() {
@@ -194,6 +191,7 @@ export class MapService {
       this.state.view();
       this.state.conditionsBy();
       this.state.balticLayers();
+      this.state.siteConditions();
       this.explorer.shown();
       untracked(() => this.applyVisibility());
     });
@@ -237,8 +235,7 @@ export class MapService {
     });
   }
 
-  init(container: HTMLElement, onSubbasin: (sid: number) => void, onReady?: () => void) {
-    this.onSubbasin = onSubbasin;
+  init(container: HTMLElement, onReady?: () => void) {
     this.onReady = onReady;
     setWorkerUrl(assetUrl(WORKER_ASSET_PATH));
     const protocol = new Protocol();
@@ -374,8 +371,6 @@ export class MapService {
       this.map.setPaintProperty(`${AREA_LAYERS[k]}-fill`, 'fill-color', squareFill(dark, k));
       this.map.setPaintProperty(`${AREA_LAYERS[k]}-line`, 'line-color', squareLine(dark));
     }
-    for (const [id, prop] of [['holas-zostera-fill', 'fill-color'], ['holas-zostera-line', 'line-color'], ['holas-zostera-doubt', 'line-color']] as const) this.map.setPaintProperty(id, prop, meadowColor(dark));
-    this.map.setPaintProperty('holas-zostera-casing', 'line-color', holasCasing(dark));
   }
 
   /** The map cannot zoom out beyond REGION fitted between the header and the dock, nor pan away from it. */
@@ -414,55 +409,7 @@ export class MapService {
       filter: ['==', ['get', 'kind'], 'outside'],
       paint: { 'fill-color': c.land, 'fill-opacity': 0.84, 'fill-antialias': false }
     });
-    // the potential classes as three layers (tools/pipeline/potential_tiles.py), so each can be switched on its own
-    for (const k of ['hard', 'rooted', 'seagrass'] as const) {
-      m.addSource(`potential-${k}`, {
-        type: 'raster',
-        url: 'pmtiles://' + assetUrl(`assets/data/baltic/potential_${k}.pmtiles`),
-        tileSize: 256,
-        attribution: 'HELCOM (Protect Baltic predictors, HOLAS 3, sub-basins 2022)'
-      });
-      m.addLayer({ id: `potential-${k}`, type: 'raster', source: `potential-${k}`, paint: { 'raster-resampling': 'nearest', 'raster-opacity': 0.92 } });
-    }
-    m.addSource('s2-visible', {
-      type: 'raster',
-      url: 'pmtiles://' + assetUrl('assets/data/baltic/s2_visible.pmtiles'),
-      tileSize: 256,
-      attribution: 'Contains modified Copernicus Sentinel data 2022–2026'
-    });
-    m.addLayer({ id: 's2-visible', type: 'raster', source: 's2-visible', layout: { visibility: 'none' }, paint: { 'raster-resampling': 'nearest' } });
-    m.addSource('clarity-gain', {
-      type: 'raster',
-      url: 'pmtiles://' + assetUrl('assets/data/baltic/clarity_gain.pmtiles'),
-      tileSize: 256,
-      attribution: 'HELCOM (HOLAS 3 water clarity thresholds)'
-    });
-    m.addLayer({ id: 'clarity-gain', type: 'raster', source: 'clarity-gain', layout: { visibility: 'none' }, paint: { 'raster-resampling': 'nearest' } });
-
-    m.addSource('holas-zostera', { type: 'geojson', data: assetUrl('assets/data/baltic/holas_zostera.geojson') });
-    // squares where bottom salinity is below 5 PSU (too fresh for Zostera marina) are kept but drawn dashed and faint
-    const doubt: any = ['==', ['get', 'doubtful'], true];
-    // green like the conditions for seagrass under them, so drawn as outlines on a light (or dark) casing
-    const meadow = meadowColor(this.theme.mode() === 'dark');
-    m.addLayer({ id: 'holas-zostera-fill', type: 'fill', source: 'holas-zostera', paint: { 'fill-color': meadow, 'fill-opacity': ['case', doubt, 0.03, 0.08] } });
-    m.addLayer({ id: 'holas-zostera-casing', type: 'line', source: 'holas-zostera', filter: ['!', doubt], paint: { 'line-color': holasCasing(this.theme.mode() === 'dark'), 'line-width': 3.4 } });
-    m.addLayer({ id: 'holas-zostera-line', type: 'line', source: 'holas-zostera', filter: ['!', doubt], paint: { 'line-color': meadow, 'line-width': 1.6 } });
-    m.addLayer({
-      id: 'holas-zostera-doubt',
-      type: 'line',
-      source: 'holas-zostera',
-      filter: doubt,
-      paint: { 'line-color': meadow, 'line-width': 1.2, 'line-opacity': 0.55, 'line-dasharray': [1.5, 1.5] }
-    });
-    m.addSource('holas-charophytes', { type: 'geojson', data: assetUrl('assets/data/baltic/holas_charophytes.geojson') });
-    m.addLayer({ id: 'holas-charophytes-fill', type: 'fill', source: 'holas-charophytes', paint: { 'fill-color': MAP_COLORS.holasCharophytes, 'fill-opacity': 0.1 } });
-    m.addLayer({ id: 'holas-charophytes-line', type: 'line', source: 'holas-charophytes', paint: { 'line-color': MAP_COLORS.holasCharophytes, 'line-width': 1.4, 'line-dasharray': [2, 1.5] } });
-
     // then and now are not WebGL layers: CompareOverlay draws them on two canvases clipped at the divider
-
-    // polygons only for clicking; the drawn lines are the sea borders between sub-basins (none along coasts)
-    m.addSource('subbasins', { type: 'geojson', data: assetUrl('assets/data/baltic/subbasins.geojson') });
-    m.addLayer({ id: 'subbasins-fill', type: 'fill', source: 'subbasins', paint: { 'fill-color': '#000', 'fill-opacity': 0 } });
 
     // the conditions view: the Baltic in 200 squares or in the 17 HELCOM sub-basins, coloured by the seabed with all
     // four conditions for seagrass
@@ -495,6 +442,23 @@ export class MapService {
     for (const id of ['site-rgb', 'site-ovl']) {
       m.addSource(id, { type: 'image', url: this.data.siteAsset('puck', first.assets.rgb['2025']), coordinates: first.corners });
       m.addLayer({ id, type: 'raster', source: id, paint: { 'raster-fade-duration': 0, 'raster-resampling': id === 'site-ovl' ? 'nearest' : 'linear' } });
+    }
+    // the conditions for seagrass and for charophytes and other rooted plants (tools/pipeline/potential_tiles.py), in the
+    // yearly analyses: on the satellite image, under the analysis, so its result stays on top
+    for (const k of ['rooted', 'seagrass'] as const) {
+      m.addSource(`potential-${k}`, {
+        type: 'raster',
+        url: 'pmtiles://' + assetUrl(`assets/data/baltic/potential_${k}.pmtiles`),
+        tileSize: 256,
+        attribution: 'HELCOM (Protect Baltic predictors, sub-basins 2022)'
+      });
+      m.addLayer({
+        id: `potential-${k}`,
+        type: 'raster',
+        source: `potential-${k}`,
+        layout: { visibility: 'none' },
+        paint: { 'raster-resampling': 'nearest', 'raster-opacity': 0.6 }
+      }, 'site-ovl');
     }
 
     const frames = {
@@ -537,12 +501,6 @@ export class MapService {
       if (this.state.balticLayers().frames && m.queryRenderedFeatures(e.point, { layers: ['frames-fill'] }).length) return;
       this.zone.run(() => this.onInspect?.(e.lngLat.lng, e.lngLat.lat, e.point.x, e.point.y));
     });
-    m.on('click', 'subbasins-fill', (e: MapMouseEvent & { features?: any[] }) => {
-      if (this.state.view() !== 'baltic') return;
-      if (m.queryRenderedFeatures(e.point, { layers: ['frames-fill'] }).length) return;
-      const sid = Number(e.features?.[0]?.properties?.sid);
-      if (sid && this.onSubbasin) this.zone.run(() => this.onSubbasin!(sid));
-    });
     // an area: picked (again: let go); its name and area on hover
     for (const k of AREA_KINDS) {
       const fill = `${AREA_LAYERS[k]}-fill`;
@@ -566,7 +524,7 @@ export class MapService {
         this.zone.run(() => this.tooltip.hide());
       });
     }
-    for (const layer of ['frames-fill', 'subbasins-fill', 'conditions-fill', 'conditions-sb-fill']) {
+    for (const layer of ['frames-fill', 'conditions-fill', 'conditions-sb-fill']) {
       m.on('mouseenter', layer, () => (m.getCanvas().style.cursor = 'pointer'));
       m.on('mouseleave', layer, () => (m.getCanvas().style.cursor = ''));
     }
@@ -576,10 +534,10 @@ export class MapService {
     if (this.map?.getLayer(id)) this.map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
   }
 
-  /** The whole-Baltic views: the Observatory, the explorer and the potential map. */
+  /** The whole-Baltic views: the Observatory and the explorer. */
   private overview() {
     const v = this.state.view();
-    return v === 'history' || v === 'baltic' || v === 'observatory';
+    return v === 'history' || v === 'observatory';
   }
 
   /** Fits the map to bounds (a sub-basin, a cluster of records), or back to the whole region with null. */
@@ -594,26 +552,16 @@ export class MapService {
 
   private applyVisibility() {
     if (!this.map || !this.loaded) return;
-    const baltic = this.state.view() === 'baltic';
     const overview = this.overview();
     const l = this.state.balticLayers();
     const v = this.state.view();
     this.compare?.setVisible(v === 'history' || v === 'observatory');
-    this.setVis('potential-seagrass', baltic && l.seagrass);
-    this.setVis('potential-rooted', baltic && l.rooted);
-    this.setVis('potential-hard', baltic && l.hard);
-    this.setVis('s2-visible', baltic && l.s2Visible);
-    this.setVis('clarity-gain', baltic && l.clarity);
-    this.setVis('holas-zostera-fill', baltic && l.holasZostera);
-    this.setVis('holas-zostera-casing', baltic && l.holasZostera);
-    this.setVis('holas-zostera-line', baltic && l.holasZostera);
-    this.setVis('holas-zostera-doubt', baltic && l.holasZostera);
+    // the conditions for seagrass and for charophytes: in the yearly analyses, when switched on
+    const cond = this.state.siteConditions();
+    this.setVis('potential-seagrass', v === 'sites' && cond.seagrass);
+    this.setVis('potential-rooted', v === 'sites' && cond.rooted);
     // dwarf eelgrass is another species: kept off the Observatory, where the records of Zostera marina are drawn
     this.setVis('noltei', l.noltei && v !== 'numbers' && v !== 'data' && v !== 'observatory' && v !== 'conditions');
-    this.setVis('holas-charophytes-fill', baltic && l.holasCharophytes);
-    this.setVis('holas-charophytes-line', baltic && l.holasCharophytes);
-    // the sub-basins are not drawn (kmd-labs/sea-meadows#4); on the potential map a click still opens a sub-basin's figures
-    this.setVis('subbasins-fill', baltic);
     this.setVis('frames-fill', overview && l.frames);
     // the yearly analyses always show their frame; the whole-Baltic views when the layer is on
     this.setVis('frames-line', v === 'sites' || (overview && l.frames));
@@ -625,8 +573,8 @@ export class MapService {
       this.tooltip.hide();
     }
     this.markers.forEach(mk => (mk.getElement().style.display = overview && l.frames ? '' : 'none'));
-    // the (?) goes with the HOLAS 3 squares: then and now, or the potential map with that layer on
-    const holas = !!this.explorer.shown()?.ids.includes('holas3') || (baltic && l.holasZostera);
+    // the (?) goes with the HOLAS 3 squares of the explorer
+    const holas = !!this.explorer.shown()?.ids.includes('holas3');
     if (this.helpMarker) this.helpMarker.getElement().style.display = holas ? '' : 'none';
     this.queueLabels();
   }
@@ -634,7 +582,7 @@ export class MapService {
   private fly(view: string, site: SiteId, instant = false) {
     if (!this.map || !this.loaded || view === 'numbers' || view === 'data') return;
     const opts = { padding: this.padding(), duration: instant ? 0 : 1400 };
-    if (view === 'baltic' || view === 'history' || view === 'observatory' || view === 'conditions') {
+    if (view === 'history' || view === 'observatory' || view === 'conditions') {
       // the zoom-out limit follows the dock of the view being opened
       this.constrain();
       // the Baltic itself fills the room between the header and the dock (the region beyond stays reachable by panning)

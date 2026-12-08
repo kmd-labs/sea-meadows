@@ -108,39 +108,6 @@
         </footer>
       }
 
-      <!-- ── Baltic potential ─────────────────────────────────────────────── -->
-      @case ('baltic') {
-        <footer class="dock-wrap">
-          <div #dock class="dock dock--baltic">
-            <div class="main glass-panel glass-panel--quiet">
-              <div class="chips" role="group" scrollFade [attr.aria-label]="t.balticLayersAria">
-                @for (row of balticToggles(); track row.id) {
-                  <span class="chip" [class.chip--on]="row.on">
-                    <button type="button" class="chip__btn" [attr.aria-pressed]="row.on" (click)="state.toggleBaltic(row.id, !row.on)">
-                      <span class="chip__sw" [attr.data-layer]="row.id" [style.--sw]="row.swatch"></span>
-                      {{ row.label }}
-                    </button>
-                    <app-info-tip [text]="row.hint" />
-                  </span>
-                }
-              </div>
-
-              @if (balticLegend().length) {
-                <ul class="legend">
-                  @for (item of balticLegend(); track item.label) {
-                    <li>
-                      <i class="sw" [class.sw--faint]="item.faint" [class.sw--line]="item.line" [class.sw--dashed]="item.line && item.faint" [class.sw--dot]="item.dot" [style.background]="item.line ? null : item.color" [style.border-color]="item.line ? item.color : null"></i>
-                      {{ item.label }}
-                      @if (item.tip) { <app-info-tip [text]="item.tip" /> }
-                    </li>
-                  }
-                </ul>
-              }
-            </div>
-          </div>
-        </footer>
-      }
-
       <!-- ── Conditions in squares ────────────────────────────────────────── -->
       @case ('conditions') {
         <footer class="dock-wrap">
@@ -171,6 +138,18 @@
                     menuMinWidth="260px"
                     (valueChange)="state.site.set($event); state.yearsSel.set([])">
                   </app-dropdown>
+                </div>
+                <!-- the conditions for seagrass and for charophytes, over the image (from the removed potential map) -->
+                <div class="chips chips--inline" role="group" scrollFade [attr.aria-label]="t.siteConditionsAria">
+                  @for (row of conditionToggles(); track row.id) {
+                    <span class="chip" [class.chip--on]="row.on">
+                      <button type="button" class="chip__btn" [attr.aria-pressed]="row.on" (click)="state.toggleSiteConditions(row.id, !row.on)">
+                        <span class="chip__sw" [style.--sw]="row.swatch"></span>
+                        {{ row.label }}
+                      </button>
+                      <app-info-tip [text]="row.hint" />
+                    </span>
+                  }
                 </div>
                 <app-switcher
                   [options]="layerOptions()"

@@ -4,7 +4,7 @@ The view `/conditions/` ("Conditions by area", in Polish "Warunki na obszarach")
 
 ## Data and rules
 
-- **Data:** the HELCOM / Protect Baltic predictors at 250 m (metadata `d1830d19-ddd7-42c5-a9e7-335a2a7df4d8`): depth, mean Secchi depth, mean bottom salinity and the predicted substrate classes (sand, soft sediment, coarse sediment, hard seabed). These are the data of the Baltic potential map.
+- **Data:** the HELCOM / Protect Baltic predictors at 250 m (metadata `d1830d19-ddd7-42c5-a9e7-335a2a7df4d8`): depth, mean Secchi depth, mean bottom salinity and the predicted substrate classes (sand, soft sediment, coarse sediment, hard seabed). These are the data of the conditions layers of the yearly analyses (formerly the Baltic potential map).
 - **Conditions:** the HUB fact sheet for seagrass on sand (AA.J1B7), as in `baltic_model.py`:
   1. seabed 1–8 m deep;
   2. light at the bottom: depth no more than 2.5 × the mean Secchi depth;
@@ -31,7 +31,7 @@ On the map a square is coloured by `all_km2`: under 10, 10–50, 50–150, 150�
 
 200 squares: 38 have no seabed at 1–8 m; 57 have some, but none of it meets all four conditions; of the 105 with seabed that does, 23 have under 10 km², 24 have 10–50 km², 27 have 50–150 km², 18 have 150–300 km² and 13 have 300 km² or more (the most: 820 km²). Of the 57 grey squares, 56 fail on salinity alone: the Gulf of Bothnia, most of the Gulf of Finland and the Gulf of Riga are too fresh.
 
-Check: the squares add up to 13,198 km² of seabed with all four conditions; the potential map's sub-basins add up to 13,236 km² under the same rules. The difference (0.3%) comes from the squares left out at the edge of the HELCOM area and the counting of 250 m cells by 5 km block.
+Check: the squares add up to 13,198 km² of seabed with all four conditions; the sub-basins of `baltic/stats.json` (the conditions layers) add up to 13,236 km² under the same rules. The difference (0.3%) comes from the squares left out at the edge of the HELCOM area and the counting of 250 m cells by 5 km block.
 
 An earlier version had 102 squares of 80 km (classes under 25, 25–100, 100–300, 300–600, 600 km² and more).
 
@@ -41,7 +41,7 @@ The same counts per HELCOM sub-basin (2022, 17 sub-basins; `src/assets/data/cond
 
 Colour classes, in km² per sub-basin: under 250, 250–500, 500–1,000, 1,000–2,000, 2,000 and more (two or three sub-basins in each; the Bothnian Bay, the Quark and the Bothnian Sea have none, too fresh).
 
-Check against the Baltic potential map (`baltic/stats.json`, the same data and rules, cells assigned by its own sub-basin raster): the sub-basins add up to 13,384 km² of seabed with all four conditions against 13,236 km² (+1.1%). Per sub-basin:
+Check against the conditions layers (`baltic/stats.json`, the same data and rules, cells assigned by its own sub-basin raster): the sub-basins add up to 13,384 km² of seabed with all four conditions against 13,236 km² (+1.1%). Per sub-basin:
 
 | Sub-basin | All four (km²) | Potential map (km²) | Difference |
 | :--- | ---: | ---: | ---: |

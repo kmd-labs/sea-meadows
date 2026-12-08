@@ -100,7 +100,7 @@ export class ObservatoryComponent {
   });
 
   toggleLayer(id: BalticLayer, on: boolean) {
-    this.state.toggleBaltic(id, on, 'overview');
+    this.state.toggleBaltic(id, on);
   }
 
   toggleAria(label: string) {

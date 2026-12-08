@@ -177,7 +177,7 @@
   }
 }
 
-// ── Baltic: layer chips, legend, headline figures ──────────────────────────────
+// ── Layer chips, legend, headline figures ─────────────────────────────────────
 
 .chips {
   display: flex;
@@ -218,6 +218,17 @@
 
   @include respond-to("mobile-landscape") {
     @include one-row;
+  }
+
+  // in a row of controls (the yearly analyses): no pull into the panel's padding; it takes the room between them
+  &--inline {
+    flex: 1 1 auto;
+    margin: 0;
+
+    @include respond-to("mobile") {
+      flex-basis: 100%;
+      order: 3;
+    }
   }
 }
 
@@ -276,24 +287,10 @@
       transform: scale(0.8);
     }
 
-    // today's meadows (HOLAS 3) are outlined squares on the map, apart from the filled conditions
-    &[data-layer="holasZostera"] {
-      background: transparent;
-      border: 2px solid var(--sw);
-      border-radius: 2px;
-    }
-
     &[data-layer="frames"] {
       background: transparent;
       border: 2px solid var(--sw);
       border-radius: 2px;
-    }
-
-    &[data-layer="subbasins"] {
-      height: 0;
-      border-top: 2px dashed currentColor;
-      border-radius: 0;
-      background: none;
     }
   }
 }

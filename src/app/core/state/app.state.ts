@@ -3,21 +3,13 @@ import { SiteId } from '../data/data.types';
 
 /** observatory: the landing panel; history: the multi-source explorer (then and now is its first preset); conditions: the
  * Baltic in 200 squares rated for seagrass conditions; data: open data. */
-export type View = 'observatory' | 'history' | 'baltic' | 'conditions' | 'sites' | 'numbers' | 'data';
+export type View = 'observatory' | 'history' | 'conditions' | 'sites' | 'numbers' | 'data';
 /** mosaic, mquality, mdate: the quality-screened annual mosaic, its observation quality and its observation dates. */
 export type SiteLayer = 'cls' | 'rgb' | 'chg' | 'periods' | 'years' | 'mosaic' | 'mquality' | 'mdate';
 /** The entry screen: the choice of look, then of the introduction's form (cards or a scrolling story), then the introduction. */
 export type EntryStep = 'look' | 'format' | 'intro';
-export type BalticLayer =
-  | 'seagrass'
-  | 'rooted'
-  | 'hard'
-  | 's2Visible'
-  | 'clarity'
-  | 'holasZostera'
-  | 'noltei'
-  | 'holasCharophytes'
-  | 'frames';
+/** Layers of the overview maps that can be switched: dwarf eelgrass records and the frames of the yearly analyses. */
+export type BalticLayer = 'noltei' | 'frames';
 
 /** Single source of truth for what the map shows. */
 @Injectable({ providedIn: 'root' })
@@ -36,33 +28,12 @@ export class AppState {
   readonly conditionsBy = signal<'squares' | 'subbasins'>('squares');
   /** The Observatory panel: expanded (all of it), compact (title, figures, legend) or minimized (a small button). */
   readonly obsPanel = signal<'expanded' | 'compact' | 'minimized'>('compact');
-  /** Layers of the overview maps (the Observatory, the explorer, the yearly analyses): records, frames, sub-basins. */
-  private readonly overviewLayers = signal<Record<BalticLayer, boolean>>({
-    seagrass: true,
-    rooted: false,
-    hard: false,
-    s2Visible: false,
-    clarity: false,
-    holasZostera: true,
-    noltei: true,
-    holasCharophytes: false,
-    frames: true
-  });
-  /** Layers of the potential map, its own set: it opens on its two main layers, the conditions for seagrass and for
-   * charophytes and other rooted plants; observations, frames and borders are a click away. */
-  private readonly potentialLayers = signal<Record<BalticLayer, boolean>>({
-    seagrass: true,
-    rooted: true,
-    hard: false,
-    s2Visible: false,
-    clarity: false,
-    holasZostera: false,
-    noltei: false,
-    holasCharophytes: false,
-    frames: false
-  });
-  /** The layers of the view on screen. */
-  readonly balticLayers = computed(() => (this.view() === 'baltic' ? this.potentialLayers() : this.overviewLayers()));
+  /** Layers of the overview maps (the Observatory, the explorer, the yearly analyses). */
+  private readonly overviewLayers = signal<Record<BalticLayer, boolean>>({ noltei: true, frames: true });
+  /** The layers of the overview maps. */
+  readonly balticLayers = this.overviewLayers.asReadonly();
+  /** The conditions for seagrass and for charophytes and other rooted plants over the yearly analyses (HELCOM rules). */
+  readonly siteConditions = signal<{ seagrass: boolean; rooted: boolean }>({ seagrass: false, rooted: false });
   readonly playing = signal(false);
   /** Section of the "in numbers" view to scroll to when it opens (set by links from the map views). */
   readonly numbersAnchor = signal<string | null>(null);
@@ -83,14 +54,19 @@ export class AppState {
     this.entry.set('intro');
   }
 
-  /** Switches a layer of the view on screen, or of the named set (e.g. the potential map, before opening it). */
   /** Adds or removes a number of years from the chosen bars. */
   toggleYears(k: number) {
     this.yearsSel.update(s => (s.includes(k) ? s.filter(x => x !== k) : [...s, k].sort((a, b) => a - b)));
   }
 
-  toggleBaltic(layer: BalticLayer, on: boolean, set: 'potential' | 'overview' = this.view() === 'baltic' ? 'potential' : 'overview') {
-    (set === 'potential' ? this.potentialLayers : this.overviewLayers).update(s => ({ ...s, [layer]: on }));
+  /** Switches a layer of the overview maps. */
+  toggleBaltic(layer: BalticLayer, on: boolean) {
+    this.overviewLayers.update(s => ({ ...s, [layer]: on }));
+  }
+
+  /** Switches one of the two conditions layers of the yearly analyses. */
+  toggleSiteConditions(layer: 'seagrass' | 'rooted', on: boolean) {
+    this.siteConditions.update(s => ({ ...s, [layer]: on }));
   }
 
   openSite(id: SiteId) {

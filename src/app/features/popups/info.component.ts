@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { I18nService } from '../../core/i18n/i18n.service';
 
-export type InfoKind = 'method-history' | 'method-baltic' | 'method-sites' | 'method-conditions' | 'sources';
+export type InfoKind = 'method-history' | 'method-sites' | 'method-conditions' | 'sources';
 
 /** Method description (per view, with HELCOM terms) or the register of sources and licences. */
 @Component({
@@ -50,22 +50,19 @@ export type InfoKind = 'method-history' | 'method-baltic' | 'method-sites' | 'me
           </dl>
         }
         @default {
-          @let sites = kind() === 'method-sites';
           <ol>
-            @for (step of sites ? t.method.siteSteps : t.method.balticSteps; track $index) {
+            @for (step of t.method.siteSteps; track $index) {
               <li>{{ step }}</li>
             }
           </ol>
-          <p class="limits">{{ sites ? t.method.siteLimits : t.method.balticLimits }}</p>
-          @if (!sites) {
-            <h3>{{ t.method.s2Title }}</h3>
-            <ol>
-              @for (step of t.method.s2Steps; track $index) {
-                <li>{{ step }}</li>
-              }
-            </ol>
-            <p class="limits">{{ t.method.s2Limits }}</p>
-          }
+          <p class="limits">{{ t.method.siteLimits }}</p>
+          <h3>{{ t.method.balticTitle }}</h3>
+          <ol>
+            @for (step of t.method.balticSteps; track $index) {
+              <li>{{ step }}</li>
+            }
+          </ol>
+          <p class="limits">{{ t.method.balticLimits }}</p>
           <h3>{{ t.glossary }}</h3>
           <dl>
             @for (d of t.method.terms; track d.term) {
@@ -81,7 +78,7 @@ export type InfoKind = 'method-history' | 'method-baltic' | 'method-sites' | 'me
 })
 export class InfoComponent {
   readonly i18n = inject(I18nService);
-  readonly kind = input<InfoKind>('method-baltic');
+  readonly kind = input<InfoKind>('method-sites');
 
   /** The site a source lives on, e.g. metadata.helcom.fi. */
   host(url: string) {

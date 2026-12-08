@@ -9,7 +9,7 @@ import { SubbasinStats } from '../../core/data/data.types';
 import { InfoTipComponent } from '../../shared/info-tip.component';
 import { fmt, range } from '../../shared/format';
 
-export type KeyNumbersKind = 'history' | 'baltic' | 'sites';
+export type KeyNumbersKind = 'history' | 'sites';
 
 /** The headline figures of a map view, kept out of the dock: each tile explains itself in an info tip. */
 @Component({
@@ -53,32 +53,6 @@ export type KeyNumbersKind = 'history' | 'baltic' | 'sites';
           <p class="note">{{ k.caveat }}</p>
         }
       }
-      @case ('baltic') {
-        @if (baltic(); as b) {
-          <div class="card">
-            <div class="card__tile">
-              <div class="card__label">{{ t.dock.kpiPhotic }}<app-info-tip [text]="k.tips.photic" /></div>
-              <div class="card__value">{{ fmt(b.photic, 0, l) }} <small>km²</small></div>
-            </div>
-            <div class="card__tile">
-              <div class="card__label"><span class="swatch" [style.background]="c.sav"></span>{{ t.dock.kpiZostera }}<app-info-tip [text]="k.tips.zostera" /></div>
-              <div class="card__value">{{ fmt(b.zostera, 0, l) }} <small>km²</small></div>
-            </div>
-            <div class="card__tile">
-              <div class="card__label"><span class="swatch" [style.background]="c.rooted"></span>{{ t.dock.kpiRooted }}<app-info-tip [text]="k.tips.rooted" /></div>
-              <div class="card__value">{{ fmt(b.rooted, 0, l) }} <small>km²</small></div>
-            </div>
-            <div class="card__tile">
-              <div class="card__label"><span class="swatch" [style.background]="c.s2"></span>{{ t.dock.kpiVisible }}<app-info-tip [text]="k.tips.visible" /></div>
-              <div class="card__value">{{ b.visible === null ? '–' : fmt(b.visible, 0, l) }} <small>km²</small></div>
-            </div>
-            <button type="button" class="card__tile card__tile--wide card__tile--link" (click)="go('clarity')">
-              <span class="card__label"><span class="swatch" [style.background]="c.clarityRooted"></span>{{ t.dock.kpiClarity }}<app-info-tip [text]="k.tips.clarity" /></span>
-              <span class="card__value">{{ b.clarity === null ? '–' : '+' + fmt(b.clarity, 0, l) }} <small>km²</small><span class="arrow">→</span></span>
-            </button>
-          </div>
-        }
-      }
       @case ('sites') {
         @if (site(); as m) {
           <div class="card">
@@ -120,9 +94,6 @@ export type KeyNumbersKind = 'history' | 'baltic' | 'sites';
       }
     }
     <div class="links">
-      @if (kind() === 'baltic') {
-        <button type="button" class="link" (click)="subbasins()?.()">{{ k.subbasins }} →</button>
-      }
       @if (kind() === 'sites') {
         <button type="button" class="link" (click)="go('validation')">{{ k.validation }} →</button>
       }
@@ -137,28 +108,10 @@ export class KeyNumbersComponent {
   private readonly data = inject(DataService);
   private readonly popup = inject(PopupService);
   readonly kind = input<KeyNumbersKind>('history');
-  /** Opens the table of sub-basins (from the Baltic view). */
-  readonly subbasins = input<(() => void) | null>(null);
   readonly c = MAP_COLORS;
   readonly fmt = fmt;
 
   readonly history = computed(() => this.data.baltic()?.then_now ?? null);
-
-  readonly baltic = computed(() => {
-    const b = this.data.baltic();
-    if (!b) return null;
-    const rows = b.subbasins;
-    const sum = (f: (s: SubbasinStats) => number) => rows.reduce((a, s) => a + f(s), 0);
-    const now = sum(s => s.zostera_km2 + s.rooted_km2);
-    const target = b.clarity ? b.clarity.subbasins.reduce((a, r) => a + r.zostera_km2 + r.rooted_km2, 0) : null;
-    return {
-      photic: sum(s => s.photic_km2),
-      zostera: sum(s => s.zostera_km2),
-      rooted: sum(s => s.rooted_km2),
-      visible: b.s2 ? b.s2.visible_km2 : null,
-      clarity: target === null ? null : target - now
-    };
-  });
 
   readonly site = computed(() => {
     const id = this.state.site();

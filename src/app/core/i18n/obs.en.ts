@@ -232,13 +232,13 @@ export const OBS_EN: ObsDict = {
       coverage: 'HELCOM area',
       represents: 'Per 55 km square and per HELCOM sub-basin: seabed at 1–8 m and the shares of it with light, salinity above 6 PSU, soft seabed and all four. Conditions, not presence.',
       about: {
-        origin: 'Sea Meadows, from the HELCOM / Protect Baltic predictors, with the rules of the potential map.',
+        origin: 'Sea Meadows, from the HELCOM / Protect Baltic predictors, with the rules of the conditions layers.',
         collection: 'Environmental predictors at 250 m.',
         processing: 'tools/pipeline/conditions_grid.mjs (docs/conditions.md).',
         temporal: 'Means of the predictors over various periods.',
         spatial: '200 squares of 55 km in ETRS89-LAEA, and the 17 HELCOM sub-basins of 2022, summed from 250 m cells.',
         biases: 'A simple threshold model, without biological factors; a square mixes different coasts, and its shares can be high on very little shallow seabed.',
-        quality: 'The total seabed with all four conditions agrees with the potential map within 0.3% (squares) and 1.1% (sub-basins; each sub-basin within 4%, the Åland Sea 5%).',
+        quality: 'The total seabed with all four conditions agrees with the conditions layers within 0.3% (squares) and 1.1% (sub-basins; each sub-basin within 4%, the Åland Sea 5%).',
         licence: 'Derived from HELCOM data (cite HELCOM).'
       }
     },
@@ -268,7 +268,7 @@ export const OBS_EN: ObsDict = {
       about: {
         origin: 'HELCOM, Protect Baltic project.',
         collection: 'Compiled from Copernicus Baltic reanalyses and the Baltic Sea Bathymetry Database.',
-        processing: 'Downloaded by tools/pipeline/helcom_fetch.py; used for the potential map.',
+        processing: 'Downloaded by tools/pipeline/helcom_fetch.py; used for the conditions layers.',
         temporal: 'Various periods.',
         spatial: '250 m.',
         biases: 'Model-based layers with their own uncertainties.',

@@ -12,14 +12,14 @@ import { DATASET, DatasetId } from '../registry/datasets';
 export const VIEW_SLUGS: Record<View, string> = {
   history: 'compare',
   observatory: 'observatory',
-  baltic: 'potential',
   conditions: 'conditions',
   sites: 'sites',
   numbers: 'numbers',
   data: 'data'
 };
 
-const SLUG_VIEWS = Object.fromEntries(Object.entries(VIEW_SLUGS).map(([v, s]) => [s, v as View])) as Record<string, View>;
+/** The potential map was removed; its two conditions layers are in the yearly analyses, where its old links now go. */
+const SLUG_VIEWS = { ...Object.fromEntries(Object.entries(VIEW_SLUGS).map(([v, s]) => [s, v as View])), potential: 'sites' } as Record<string, View>;
 
 /** The base path, always ending in "/" (from <base href>). */
 const basePath = () => new URL(document.baseURI).pathname.replace(/\/?$/, '/');

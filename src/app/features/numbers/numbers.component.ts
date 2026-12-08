@@ -217,11 +217,6 @@ export class NumbersComponent implements AfterViewInit {
     this.state.view.set('sites');
   }
 
-  showClarityLayer() {
-    this.state.toggleBaltic('clarity', true, 'potential');
-    this.state.view.set('baltic');
-  }
-
   trendText(m: SiteMetrics | null, slope: number, years: number): string {
     const t = this.i18n.t().numbers;
     if (!m || years < 3) return t.noTrend;
