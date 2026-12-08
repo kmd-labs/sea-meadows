@@ -16,7 +16,7 @@ import { Protocol } from 'pmtiles';
 import { ThemeService, TooltipService } from '@kmd/design-system';
 import { AppState } from '../state/app.state';
 import { DataService, SITE_IDS, assetUrl } from '../data/data.service';
-import { CONDITIONS_URL, SQUARE_BREAKS, SQUARE_NONE, SQUARE_RAMP } from '../data/conditions';
+import { AREA_BREAKS, CONDITIONS_URLS, SQUARE_NONE, SQUARE_RAMP, type AreaKind } from '../data/conditions';
 import { fmt } from '../../shared/format';
 import { SiteData, SiteId } from '../data/data.types';
 import { I18nService } from '../i18n/i18n.service';
@@ -127,12 +127,12 @@ const LIGHT: Basemap = {
   highlight: 'rgba(255, 255, 255, 0.4)'
 };
 
-/** The squares of the conditions view: no fill without seabed at 1–8 m, grey with none of it meeting all four
- * conditions, else the green class of its area in km² (src/app/core/data/conditions.ts). */
-const squareFill = (dark: boolean) => {
+/** The areas of the conditions view (squares or sub-basins): no fill without seabed at 1–8 m, grey with none of it
+ * meeting all four conditions, else the green class of its area in km² (src/app/core/data/conditions.ts). */
+const squareFill = (dark: boolean, kind: AreaKind = 'squares') => {
   const ramp = dark ? SQUARE_RAMP.dark : SQUARE_RAMP.light;
   const steps: (number | string)[] = [ramp[0]];
-  SQUARE_BREAKS.forEach((b, i) => steps.push(b, ramp[i + 1]));
+  AREA_BREAKS[kind].forEach((b, i) => steps.push(b, ramp[i + 1]));
   return [
     'case',
     ['==', ['get', 'all_pct'], null],
@@ -146,6 +146,9 @@ const squareFill = (dark: boolean) => {
 const holasCasing = (dark: boolean) => (dark ? 'rgba(8, 18, 31, 0.85)' : 'rgba(255, 255, 255, 0.9)');
 /** Between the squares, a gap in the colour of the sea; the squares without seabed at 1–8 m keep only this outline. */
 const squareLine = (dark: boolean) => (dark ? 'rgba(160, 185, 215, 0.45)' : 'rgba(255, 255, 255, 0.95)');
+/** The layers of each kind of area: <prefix>-fill, -line, -sel, on the source <prefix>. */
+const AREA_LAYERS: Record<AreaKind, string> = { squares: 'conditions', subbasins: 'conditions-sb' };
+const AREA_KINDS: AreaKind[] = ['squares', 'subbasins'];
 
 const DARK: Basemap = {
   land: '#1d2533',
@@ -189,6 +192,7 @@ export class MapService {
     });
     effect(() => {
       this.state.view();
+      this.state.conditionsBy();
       this.state.balticLayers();
       this.explorer.shown();
       untracked(() => this.applyVisibility());
@@ -222,7 +226,7 @@ export class MapService {
     effect(() => {
       const id = this.state.square();
       untracked(() => {
-        if (this.map && this.loaded) this.map.setFilter('conditions-sel', ['==', ['get', 'id'], id ?? '']);
+        if (this.map && this.loaded) for (const k of AREA_KINDS) this.map.setFilter(`${AREA_LAYERS[k]}-sel`, ['==', ['get', 'id'], id ?? '']);
       });
     });
     effect(() => {
@@ -364,13 +368,14 @@ export class MapService {
       this.map.setPaintProperty(hillshade, 'hillshade-shadow-color', c.shadow);
       this.map.setPaintProperty(hillshade, 'hillshade-highlight-color', c.highlight);
     }
-    this.map.setPaintProperty('subbasins-line', 'line-color', c.subbasin);
     this.map.setPaintProperty('focus-mask', 'fill-color', c.land);
     this.map.setPaintProperty('helcom-limit', 'line-color', c.limit);
-    this.map.setPaintProperty('conditions-fill', 'fill-color', squareFill(dark));
+    for (const k of AREA_KINDS) {
+      this.map.setPaintProperty(`${AREA_LAYERS[k]}-fill`, 'fill-color', squareFill(dark, k));
+      this.map.setPaintProperty(`${AREA_LAYERS[k]}-line`, 'line-color', squareLine(dark));
+    }
     for (const [id, prop] of [['holas-zostera-fill', 'fill-color'], ['holas-zostera-line', 'line-color'], ['holas-zostera-doubt', 'line-color']] as const) this.map.setPaintProperty(id, prop, meadowColor(dark));
     this.map.setPaintProperty('holas-zostera-casing', 'line-color', holasCasing(dark));
-    this.map.setPaintProperty('conditions-line', 'line-color', squareLine(dark));
   }
 
   /** The map cannot zoom out beyond REGION fitted between the header and the dock, nor pan away from it. */
@@ -458,22 +463,24 @@ export class MapService {
     // polygons only for clicking; the drawn lines are the sea borders between sub-basins (none along coasts)
     m.addSource('subbasins', { type: 'geojson', data: assetUrl('assets/data/baltic/subbasins.geojson') });
     m.addLayer({ id: 'subbasins-fill', type: 'fill', source: 'subbasins', paint: { 'fill-color': '#000', 'fill-opacity': 0 } });
-    m.addSource('subbasin-borders', { type: 'geojson', data: assetUrl('assets/data/baltic/subbasin_borders.geojson') });
-    m.addLayer({ id: 'subbasins-line', type: 'line', source: 'subbasin-borders', paint: { 'line-color': c.subbasin, 'line-width': 1.2, 'line-dasharray': [3, 2] } });
 
-    // the conditions view: the Baltic in 200 squares, coloured by the seabed with all four conditions for seagrass
+    // the conditions view: the Baltic in 200 squares or in the 17 HELCOM sub-basins, coloured by the seabed with all
+    // four conditions for seagrass
     const dark = this.theme.mode() === 'dark';
-    m.addSource('conditions', { type: 'geojson', data: assetUrl(CONDITIONS_URL), promoteId: 'id' });
-    m.addLayer({ id: 'conditions-fill', type: 'fill', source: 'conditions', layout: { visibility: 'none' }, paint: { 'fill-color': squareFill(dark), 'fill-opacity': 0.82 } });
-    m.addLayer({ id: 'conditions-line', type: 'line', source: 'conditions', layout: { visibility: 'none' }, paint: { 'line-color': squareLine(dark), 'line-width': 1.5 } });
-    m.addLayer({
-      id: 'conditions-sel',
-      type: 'line',
-      source: 'conditions',
-      filter: ['==', ['get', 'id'], this.state.square() ?? ''],
-      layout: { visibility: 'none', 'line-join': 'round' },
-      paint: { 'line-color': MAP_COLORS.frame, 'line-width': 3 }
-    });
+    for (const k of AREA_KINDS) {
+      const id = AREA_LAYERS[k];
+      m.addSource(id, { type: 'geojson', data: assetUrl(CONDITIONS_URLS[k]), promoteId: 'id' });
+      m.addLayer({ id: `${id}-fill`, type: 'fill', source: id, layout: { visibility: 'none' }, paint: { 'fill-color': squareFill(dark, k), 'fill-opacity': 0.82 } });
+      m.addLayer({ id: `${id}-line`, type: 'line', source: id, layout: { visibility: 'none' }, paint: { 'line-color': squareLine(dark), 'line-width': 1.5 } });
+      m.addLayer({
+        id: `${id}-sel`,
+        type: 'line',
+        source: id,
+        filter: ['==', ['get', 'id'], this.state.square() ?? ''],
+        layout: { visibility: 'none', 'line-join': 'round' },
+        paint: { 'line-color': MAP_COLORS.frame, 'line-width': 3 }
+      });
+    }
     m.addLayer({
       id: 'helcom-limit',
       type: 'line',
@@ -536,27 +543,30 @@ export class MapService {
       const sid = Number(e.features?.[0]?.properties?.sid);
       if (sid && this.onSubbasin) this.zone.run(() => this.onSubbasin!(sid));
     });
-    // a square: picked (again: let go); its name and area on hover
-    m.on('click', 'conditions-fill', (e: MapMouseEvent & { features?: any[] }) => {
-      if (this.state.view() !== 'conditions') return;
-      const id = e.features?.[0]?.properties?.id as string | undefined;
-      if (id) this.zone.run(() => this.state.square.update(cur => (cur === id ? null : id)));
-    });
-    m.on('mousemove', 'conditions-fill', (e: MapMouseEvent & { features?: any[] }) => {
-      const p = e.features?.[0]?.properties;
-      if (!p || this.state.view() !== 'conditions' || (e.originalEvent as PointerEvent).pointerType === 'touch') return;
-      const t = this.i18n.t().squares;
-      const l = this.i18n.lang();
-      const text = p.all_pct === null || p.all_pct === undefined ? `${p.subbasin}: ${t.noShallow}` : t.tip.replace('{sub}', p.subbasin).replace('{km2}', fmt(p.all_km2, 0, l));
-      const r = m.getCanvas().getBoundingClientRect();
-      this.squareTip = true;
-      this.zone.run(() => this.tooltip.show(text, r.left + e.point.x, r.top + e.point.y - 12, 'top', 0));
-    });
-    m.on('mouseleave', 'conditions-fill', () => {
-      this.squareTip = false;
-      this.zone.run(() => this.tooltip.hide());
-    });
-    for (const layer of ['frames-fill', 'subbasins-fill', 'conditions-fill']) {
+    // an area: picked (again: let go); its name and area on hover
+    for (const k of AREA_KINDS) {
+      const fill = `${AREA_LAYERS[k]}-fill`;
+      m.on('click', fill, (e: MapMouseEvent & { features?: any[] }) => {
+        if (this.state.view() !== 'conditions') return;
+        const id = e.features?.[0]?.properties?.id as string | undefined;
+        if (id) this.zone.run(() => this.state.square.update(cur => (cur === id ? null : id)));
+      });
+      m.on('mousemove', fill, (e: MapMouseEvent & { features?: any[] }) => {
+        const p = e.features?.[0]?.properties;
+        if (!p || this.state.view() !== 'conditions' || (e.originalEvent as PointerEvent).pointerType === 'touch') return;
+        const t = this.i18n.t().squares;
+        const l = this.i18n.lang();
+        const text = p.all_pct === null || p.all_pct === undefined ? `${p.subbasin}: ${t.noShallow}` : t.tip.replace('{sub}', p.subbasin).replace('{km2}', fmt(p.all_km2, 0, l));
+        const r = m.getCanvas().getBoundingClientRect();
+        this.squareTip = true;
+        this.zone.run(() => this.tooltip.show(text, r.left + e.point.x, r.top + e.point.y - 12, 'top', 0));
+      });
+      m.on('mouseleave', fill, () => {
+        this.squareTip = false;
+        this.zone.run(() => this.tooltip.hide());
+      });
+    }
+    for (const layer of ['frames-fill', 'subbasins-fill', 'conditions-fill', 'conditions-sb-fill']) {
       m.on('mouseenter', layer, () => (m.getCanvas().style.cursor = 'pointer'));
       m.on('mouseleave', layer, () => (m.getCanvas().style.cursor = ''));
     }
@@ -602,15 +612,14 @@ export class MapService {
     this.setVis('noltei', l.noltei && v !== 'numbers' && v !== 'data' && v !== 'observatory' && v !== 'conditions');
     this.setVis('holas-charophytes-fill', baltic && l.holasCharophytes);
     this.setVis('holas-charophytes-line', baltic && l.holasCharophytes);
-    this.setVis('subbasins-line', overview && l.subbasins);
-    this.setVis('subbasins-fill', overview && l.subbasins);
+    // the sub-basins are not drawn (kmd-labs/sea-meadows#4); on the potential map a click still opens a sub-basin's figures
+    this.setVis('subbasins-fill', baltic);
     this.setVis('frames-fill', overview && l.frames);
     // the yearly analyses always show their frame; the whole-Baltic views when the layer is on
     this.setVis('frames-line', v === 'sites' || (overview && l.frames));
     const squares = v === 'conditions';
-    this.setVis('conditions-fill', squares);
-    this.setVis('conditions-line', squares);
-    this.setVis('conditions-sel', squares);
+    const by = this.state.conditionsBy();
+    for (const k of AREA_KINDS) for (const part of ['fill', 'line', 'sel']) this.setVis(`${AREA_LAYERS[k]}-${part}`, squares && by === k);
     if (!squares && this.squareTip) {
       this.squareTip = false;
       this.tooltip.hide();

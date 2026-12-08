@@ -226,19 +226,19 @@ export const OBS_EN: ObsDict = {
       }
     },
     'conditions-grid': {
-      name: 'Conditions for seagrass in squares (Sea Meadows)',
-      short: 'Conditions in squares',
-      type: 'Modelled habitat (conditions), summed per square',
+      name: 'Conditions for seagrass by area (Sea Meadows)',
+      short: 'Conditions by area',
+      type: 'Modelled habitat (conditions), summed per area',
       coverage: 'HELCOM area',
-      represents: 'Per 55 km square: seabed at 1–8 m and the shares of it with light, salinity above 6 PSU, soft seabed and all four. Conditions, not presence.',
+      represents: 'Per 55 km square and per HELCOM sub-basin: seabed at 1–8 m and the shares of it with light, salinity above 6 PSU, soft seabed and all four. Conditions, not presence.',
       about: {
         origin: 'Sea Meadows, from the HELCOM / Protect Baltic predictors, with the rules of the potential map.',
         collection: 'Environmental predictors at 250 m.',
         processing: 'tools/pipeline/conditions_grid.mjs (docs/conditions.md).',
         temporal: 'Means of the predictors over various periods.',
-        spatial: '200 squares of 55 km in ETRS89-LAEA, summed from 250 m cells.',
+        spatial: '200 squares of 55 km in ETRS89-LAEA, and the 17 HELCOM sub-basins of 2022, summed from 250 m cells.',
         biases: 'A simple threshold model, without biological factors; a square mixes different coasts, and its shares can be high on very little shallow seabed.',
-        quality: 'Its total seabed with all four conditions agrees with the potential map within 0.3%.',
+        quality: 'The total seabed with all four conditions agrees with the potential map within 0.3% (squares) and 1.1% (sub-basins; each sub-basin within 4%, the Åland Sea 5%).',
         licence: 'Derived from HELCOM data (cite HELCOM).'
       }
     },
@@ -461,13 +461,11 @@ export const OBS_EN: ObsDict = {
       holas3: 'HOLAS 3 square with Zostera marina',
       holas3Doubt: 'the same, where bottom salinity is below 5 PSU',
       holas3DoubtShort: 'below 5 PSU (doubtful)',
-      subbasins: 'HELCOM sub-basin borders',
       frames: 'Sentinel-2 analysis frames',
       limit: 'Limit of the Baltic (HELCOM)',
       meta: {
         holas3: 'Assessment · HELCOM HOLAS 3 (2023) · 5 km squares · records 2000–2021',
         holas3Doubt: 'Assessment, doubtful: too fresh for seagrass by the HELCOM salinity predictor',
-        subbasins: 'Reference · HELCOM sub-basins 2022 (17)',
         frames: 'Satellite analysis · Sentinel-2 · 20 × 20 km · 2017–2026',
         limit: 'Reference · HELCOM, the Skagerrak line'
       }

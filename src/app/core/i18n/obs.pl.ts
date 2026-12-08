@@ -221,19 +221,19 @@ export const OBS_PL: ObsDict = {
       }
     },
     'conditions-grid': {
-      name: 'Warunki dla traw morskich w kwadratach (Sea Meadows)',
-      short: 'Warunki w kwadratach',
-      type: 'Siedlisko modelowane (warunki), zsumowane na kwadrat',
+      name: 'Warunki dla traw morskich na obszarach (Sea Meadows)',
+      short: 'Warunki na obszarach',
+      type: 'Siedlisko modelowane (warunki), zsumowane na obszar',
       coverage: 'Obszar HELCOM',
-      represents: 'Na kwadrat 55 km: dno na głębokości 1–8 m i odsetki tego dna ze światłem, zasoleniem powyżej 6 PSU, miękkim podłożem i wszystkimi czterema warunkami. Warunki, nie obecność.',
+      represents: 'Na kwadrat 55 km i na podakwen HELCOM: dno na głębokości 1–8 m i odsetki tego dna ze światłem, zasoleniem powyżej 6 PSU, miękkim podłożem i wszystkimi czterema warunkami. Warunki, nie obecność.',
       about: {
         origin: 'Sea Meadows, z predyktorów HELCOM / Protect Baltic, według reguł mapy potencjału.',
         collection: 'Predyktory środowiskowe 250 m.',
         processing: 'tools/pipeline/conditions_grid.mjs (docs/conditions.md).',
         temporal: 'Średnie predyktorów z różnych okresów.',
-        spatial: '200 kwadratów 55 km w ETRS89-LAEA, zsumowanych z komórek 250 m.',
+        spatial: '200 kwadratów 55 km w ETRS89-LAEA oraz 17 podakwenów HELCOM z 2022 r., zsumowanych z komórek 250 m.',
         biases: 'Prosty model progowy, bez czynników biologicznych; kwadrat łączy różne wybrzeża, a jego odsetki mogą być wysokie przy bardzo małym płytkim dnie.',
-        quality: 'Łączna powierzchnia dna ze wszystkimi czterema warunkami zgadza się z mapą potencjału z dokładnością do 0,3%.',
+        quality: 'Łączna powierzchnia dna ze wszystkimi czterema warunkami zgadza się z mapą potencjału z dokładnością do 0,3% (kwadraty) i 1,1% (podakweny; każdy podakwen do 4%, Morze Alandzkie 5%).',
         licence: 'Pochodna danych HELCOM (cytuj HELCOM).'
       }
     },
@@ -455,13 +455,11 @@ export const OBS_PL: ObsDict = {
       holas3: 'kwadrat HOLAS 3 z Zostera marina',
       holas3Doubt: 'to samo, gdzie zasolenie przy dnie jest poniżej 5 PSU',
       holas3DoubtShort: 'poniżej 5 PSU (wątpliwe)',
-      subbasins: 'granice podakwenów HELCOM',
       frames: 'ramki analiz Sentinel-2',
       limit: 'granica Bałtyku (HELCOM)',
       meta: {
         holas3: 'Ocena · HELCOM HOLAS 3 (2023) · kwadraty 5 km · zapisy 2000–2021',
         holas3Doubt: 'Ocena, wątpliwa: według predyktora zasolenia HELCOM woda jest dla trawy morskiej zbyt słodka',
-        subbasins: 'Odniesienie · podakweny HELCOM 2022 (17)',
         frames: 'Analiza satelitarna · Sentinel-2 · 20 × 20 km · 2017–2026',
         limit: 'Odniesienie · HELCOM, linia w Skagerraku'
       }

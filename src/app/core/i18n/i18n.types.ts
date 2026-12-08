@@ -95,9 +95,11 @@ export interface Dict {
   squares: {
     aria: string;
     legendTitle: string;
+    legendTitleSub: string;
     zero: string;
     noShallow: string;
     legendTip: string;
+    legendTipSub: string;
     hint: string;
     headline: string;
     ofShallow: string;
@@ -111,6 +113,8 @@ export interface Dict {
     clear: string;
     tip: string;
     read: string;
+    /** The switch between the kinds of area. */
+    by: { aria: string; squares: string; subbasins: string };
   };
   siteAria: string;
   siteLayerAria: string;
@@ -159,7 +163,6 @@ export interface Dict {
     hard: string;
     holasZostera: string;
     holasCharophytes: string;
-    subbasins: string;
     frames: string;
     s2Visible: string;
     /** The one class of the seabed-visible layer (signal in at least a quarter of the clear images). */
@@ -180,7 +183,6 @@ export interface Dict {
     s2Visible: string;
     holasZostera: string;
     holasCharophytes: string;
-    subbasins: string;
     frames: string;
     clarity: string;
     noltei: string;
@@ -397,7 +399,7 @@ export interface Dict {
     s2Limits: string;
     terms: { term: string; def: string }[];
   };
-  sources: { title: string; intro: string; items: SourceItem[] };
+  sources: { title: string; items: SourceItem[] };
   intro: { baltic: string; sites: string };
   /** The entry screen every visit starts with: the look (as in kmd-labs/watershed), then the primer. */
   entry: {
@@ -447,6 +449,10 @@ export interface Dict {
     start: string;
     next: string;
     prev: string;
+    /** The story's arrows: the group's name and each arrow's. */
+    stepNav: string;
+    prevPart: string;
+    nextPart: string;
     skip: string;
     cta: string;
     /** {i} of {n} */

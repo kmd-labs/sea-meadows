@@ -14,7 +14,9 @@ Karty wprowadzenia pokazują na tej mapie jeszcze trzy warstwy:
 Ekran wyboru wyglądu ma jeszcze "coast": mocno uproszczone linie brzegowe otoczenia (Morze Północne, Skandynawia)
 z kontekstowej batymetrii EMODnet (context_fetch.py), bez brzegów Bałtyku (te rysuje zarys morza).
 
-Użycie:  py tools/pipeline/entry_map.py   (po baltic_model.py i holas_layers.py)
+Użycie:  py tools/pipeline/entry_map.py   (po baltic_model.py i holas_layers.py), potem node tools/pipeline/entry_sea.mjs:
+         suma podakwenów zostawia cienkie szczeliny wzdłuż ich granic, które mapa rysowała jako linie w poprzek morza;
+         entry_sea.mjs liczy zarys "sea" od nowa bez nich (kmd-labs/sea-meadows#4).
 Wynik:   src/assets/data/entry_map.json  {"sea", "fresh": [pierścienie], "now", "doubt", "then", "chara", "cond": [[lon, lat]],
          "sal": {"w", "h", "box": [lon0, lat0, lon1, lat1], "k": 8, "d": base64}, "coast": [linie [[lon, lat]]]}
 """

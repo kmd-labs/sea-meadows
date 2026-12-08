@@ -17,7 +17,6 @@ export type BalticLayer =
   | 'holasZostera'
   | 'noltei'
   | 'holasCharophytes'
-  | 'subbasins'
   | 'frames';
 
 /** Single source of truth for what the map shows. */
@@ -33,6 +32,8 @@ export class AppState {
   readonly yearsSel = signal<number[]>([]);
   /** The square picked in the conditions view (its id in the grid), or none. */
   readonly square = signal<string | null>(null);
+  /** The areas of the conditions view: 55 km squares or the HELCOM sub-basins. */
+  readonly conditionsBy = signal<'squares' | 'subbasins'>('squares');
   /** The Observatory panel: expanded (all of it), compact (title, figures, legend) or minimized (a small button). */
   readonly obsPanel = signal<'expanded' | 'compact' | 'minimized'>('compact');
   /** Layers of the overview maps (the Observatory, the explorer, the yearly analyses): records, frames, sub-basins. */
@@ -45,7 +46,6 @@ export class AppState {
     holasZostera: true,
     noltei: true,
     holasCharophytes: false,
-    subbasins: true,
     frames: true
   });
   /** Layers of the potential map, its own set: it opens on its two main layers, the conditions for seagrass and for
@@ -59,7 +59,6 @@ export class AppState {
     holasZostera: false,
     noltei: false,
     holasCharophytes: false,
-    subbasins: false,
     frames: false
   });
   /** The layers of the view on screen. */

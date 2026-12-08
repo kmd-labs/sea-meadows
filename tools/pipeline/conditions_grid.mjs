@@ -4,8 +4,11 @@
 // substrate sand, mud or coarse sediment, not hard). Per square: the share of its seabed at 1–8 m, and of that seabed the
 // shares with enough light, enough salinity, soft substrate and all of them together (higher = better conditions).
 //
+// The same counts per HELCOM sub-basin (2022, 17 sub-basins) go to subbasins.geojson: each 250 m cell takes the
+// sub-basin its centre falls in, or, where the simplified polygons miss the coast, the nearest one within 3 km.
+//
 // Usage: node conditions_grid.mjs [target squares, default 200]
-// Raw downloads: data/raw/helcom_pred/ (git-ignored). Output: src/assets/data/conditions/grid.geojson
+// Raw downloads: data/raw/helcom_pred/ (git-ignored). Output: src/assets/data/conditions/grid.geojson and subbasins.geojson
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -123,6 +126,61 @@ async function main() {
     if (!b) blocks.set(k, (b = { water: 0, shallow: 0, light: 0, salinity: 0, substrate: 0, all: 0 }));
     return b;
   };
+  // each cell's HELCOM sub-basin: the polygons drawn into the predictor grid (even-odd, by cell centre)
+  const subs = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'assets', 'data', 'baltic', 'subbasins.geojson'), 'utf8'));
+  const lab = new Uint8Array(W * H);
+  subs.features.forEach((ft, k) => {
+    const polys = ft.geometry.type === 'Polygon' ? [ft.geometry.coordinates] : ft.geometry.coordinates;
+    for (const p of polys) {
+      const rings = p.map(r => r.map(c => {
+        const [x, y] = toLL.inverse(c);
+        return [(x - ox) / rx, (y - oy) / ry];
+      }));
+      let r0 = Infinity, r1 = -Infinity;
+      for (const r of rings) for (const [, row] of r) { r0 = Math.min(r0, row); r1 = Math.max(r1, row); }
+      for (let row = Math.max(0, Math.floor(r0)); row <= Math.min(H - 1, Math.ceil(r1)); row++) {
+        const yc = row + 0.5;
+        const xs = [];
+        for (const r of rings) {
+          for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+            const [xi, yi] = r[i];
+            const [xj, yj] = r[j];
+            if (yi > yc !== yj > yc) xs.push(xi + ((yc - yi) * (xj - xi)) / (yj - yi));
+          }
+        }
+        xs.sort((a, b) => a - b);
+        for (let q = 0; q + 1 < xs.length; q += 2) {
+          const c0 = Math.max(0, Math.ceil(xs[q] - 0.5));
+          const c1 = Math.min(W - 1, Math.floor(xs[q + 1] - 0.5));
+          for (let c = c0; c <= c1; c++) lab[row * W + c] = k + 1;
+        }
+      }
+    }
+  });
+  // a water cell the polygons miss takes the nearest sub-basin within 12 cells (3 km), else none
+  const NEAR = 12;
+  const nearest = (row, col) => {
+    for (let d = 1; d <= NEAR; d++) {
+      let best = 0, bd = Infinity;
+      for (let dr = -d; dr <= d; dr++) {
+        for (const dc of Math.abs(dr) === d ? range(-d, d) : [-d, d]) {
+          const r = row + dr, c = col + dc;
+          if (r < 0 || c < 0 || r >= H || c >= W) continue;
+          const l = lab[r * W + c];
+          if (l && dr * dr + dc * dc < bd) { bd = dr * dr + dc * dc; best = l; }
+        }
+      }
+      if (best) return best;
+    }
+    return 0;
+  };
+  function range(a, b) {
+    const out = [];
+    for (let v = a; v <= b; v++) out.push(v);
+    return out;
+  }
+  const perSub = subs.features.map(() => ({ water: 0, shallow: 0, light: 0, salinity: 0, substrate: 0, all: 0 }));
+  let outside = 0, byNearest = 0;
   const STRIP = 200;
   const valid = (k, v) => Number.isFinite(v) && (ND[k] === null || v !== ND[k]) && v > -1e30;
   for (let r0 = 0; r0 < H; r0 += STRIP) {
@@ -139,8 +197,17 @@ async function main() {
         const x = ox + (c + 0.5) * rx;
         const b = blk(x, y);
         b.water++;
+        let l = lab[(r0 + rr) * W + c];
+        if (!l) {
+          l = nearest(r0 + rr, c);
+          if (l) byNearest++;
+          else outside++;
+        }
+        const sb = l ? perSub[l - 1] : null;
+        if (sb) sb.water++;
         if (d < DMIN || d > DMAX) continue;
         b.shallow++;
+        if (sb) sb.shallow++;
         const s = a.secchi[i];
         const light = valid('secchi', s) && d <= PHOTIC_K * s;
         const sal = a.salinity[i];
@@ -159,13 +226,20 @@ async function main() {
         if (salty) b.salinity++;
         if (soft) b.substrate++;
         if (light && salty && soft) b.all++;
+        if (sb) {
+          if (light) sb.light++;
+          if (salty) sb.salinity++;
+          if (soft) sb.substrate++;
+          if (light && salty && soft) sb.all++;
+        }
       }
     }
     if (r0 % 2000 === 0) console.log('rows', r0, '/', H);
   }
 
+  console.log('water cells by the nearest sub-basin', byNearest, ', outside every sub-basin', outside);
+
   // each 5 km block's HELCOM sub-basin (by its centre; null outside the HELCOM area or with the centre on land)
-  const subs = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'assets', 'data', 'baltic', 'subbasins.geojson'), 'utf8'));
   const blockSub = new Map();
   for (const k of blocks.keys()) {
     const [lo, la] = toLL.forward([(Math.floor(k / 100000) + bx0 + 0.5) * B, (by1 - 1 - (k % 100000) + 0.5) * B]);
@@ -273,6 +347,39 @@ async function main() {
     })
   );
   console.log('written', features.length, 'squares of', best.km, 'km');
+
+  // the HELCOM sub-basins with the same fields as the squares (their outlines from baltic/subbasins.geojson)
+  const sbFeatures = subs.features.map((ft, k) => {
+    const v = perSub[k];
+    return {
+      type: 'Feature',
+      properties: {
+        id: `sb-${ft.properties.sid}`,
+        subbasin: ft.properties.name,
+        code: ft.properties.HELCOM_ID ?? null,
+        water_km2: Math.round(v.water * CELL_KM2),
+        shallow_km2: Math.round(v.shallow * CELL_KM2 * 10) / 10,
+        all_km2: Math.round(v.all * CELL_KM2 * 10) / 10,
+        depth_pct: pct(v.shallow, v.water),
+        light_pct: pct(v.light, v.shallow),
+        salinity_pct: pct(v.salinity, v.shallow),
+        substrate_pct: pct(v.substrate, v.shallow),
+        all_pct: pct(v.all, v.shallow)
+      },
+      geometry: ft.geometry
+    };
+  });
+  fs.writeFileSync(
+    path.join(OUT, 'subbasins.geojson'),
+    JSON.stringify({
+      type: 'FeatureCollection',
+      areas: 'HELCOM sub-basins 2022 (17)',
+      rules: { depth_m: [DMIN, DMAX], photic_k: PHOTIC_K, salinity_min_psu: SAL_MIN, soft: 'dominant substrate sand, mud or coarse (not hard)' },
+      source: 'HELCOM / Protect Baltic predictors, 250 m (metadata d1830d19-ddd7-42c5-a9e7-335a2a7df4d8); HELCOM sub-basins 2022',
+      features: sbFeatures
+    })
+  );
+  console.log('written', sbFeatures.length, 'sub-basins');
 }
 
 await main();

@@ -13,12 +13,15 @@ export type InfoKind = 'method-history' | 'method-baltic' | 'method-sites' | 'me
     <div class="doc">
       @switch (kind()) {
         @case ('sources') {
-          <p>{{ t.sources.intro }}</p>
-          <ul class="sources">
+          <!-- each source a card that opens it: its name, its licence or citation, and where it lives -->
+          <ul class="src-cards">
             @for (s of t.sources.items; track s.url) {
               <li>
-                <a [href]="s.url" target="_blank" rel="noopener">{{ s.label }}</a>
-                <span class="lic">{{ s.licence }}</span>
+                <a class="src-card" [href]="s.url" target="_blank" rel="noopener">
+                  <span class="src-card__title">{{ s.label }}</span>
+                  <span class="src-card__lic">{{ s.licence }}</span>
+                  <span class="src-card__host">{{ host(s.url) }} ↗</span>
+                </a>
               </li>
             }
           </ul>
@@ -79,4 +82,13 @@ export type InfoKind = 'method-history' | 'method-baltic' | 'method-sites' | 'me
 export class InfoComponent {
   readonly i18n = inject(I18nService);
   readonly kind = input<InfoKind>('method-baltic');
+
+  /** The site a source lives on, e.g. metadata.helcom.fi. */
+  host(url: string) {
+    try {
+      return new URL(url).hostname.replace(/^www\./, '');
+    } catch {
+      return url;
+    }
+  }
 }

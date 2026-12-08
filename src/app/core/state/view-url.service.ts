@@ -41,21 +41,25 @@ export class ViewUrlService {
     this.read();
     window.addEventListener('popstate', () => this.zone.run(() => this.read()));
     effect(() => {
-      const url = this.urlFor(this.state.view(), this.state.site(), this.explorer.left(), this.explorer.right(), this.state.square());
+      const url = this.urlFor(this.state.view(), this.state.site(), this.explorer.left(), this.explorer.right(), this.state.square(), this.state.conditionsBy());
       untracked(() => this.write(url));
     });
   }
 
   /** The address of the current view, for sharing. */
   current(): string {
-    return new URL(this.urlFor(this.state.view(), this.state.site(), this.explorer.left(), this.explorer.right(), this.state.square()), location.origin).href;
+    return new URL(this.urlFor(this.state.view(), this.state.site(), this.explorer.left(), this.explorer.right(), this.state.square(), this.state.conditionsBy()), location.origin).href;
   }
 
-  private urlFor(view: View, site: SiteId, left: DatasetId, right: DatasetId, square: string | null): string {
+  private urlFor(view: View, site: SiteId, left: DatasetId, right: DatasetId, square: string | null, by: 'squares' | 'subbasins'): string {
     let path = basePath() + VIEW_SLUGS[view] + '/';
     if (view === 'sites') path += site + '/';
     if (view === 'history') path += `?left=${left}&right=${right}`;
-    if (view === 'conditions' && square) path += `?square=${square}`;
+    // the conditions view: the squares (and the one picked), or the HELCOM sub-basins (and the one picked)
+    if (view === 'conditions') {
+      if (by === 'subbasins') path += '?by=subbasins' + (square ? `&area=${square}` : '');
+      else if (square) path += `?square=${square}`;
+    }
     return path;
   }
 
@@ -92,8 +96,11 @@ export class ViewUrlService {
       if (ok(r)) this.explorer.right.set(r);
     }
     if (view === 'conditions') {
-      const sq = new URLSearchParams(location.search).get('square');
-      this.state.square.set(sq && /^\d+E\d+N$/.test(sq) ? sq : null);
+      const q = new URLSearchParams(location.search);
+      const by = q.get('by') === 'subbasins' ? 'subbasins' : 'squares';
+      this.state.conditionsBy.set(by);
+      const sq = by === 'subbasins' ? q.get('area') : q.get('square');
+      this.state.square.set(sq && (by === 'subbasins' ? /^sb-\d+$/ : /^\d+E\d+N$/).test(sq) ? sq : null);
     }
   }
 }

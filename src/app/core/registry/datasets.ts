@@ -465,13 +465,13 @@ export const DATASETS: Dataset[] = [
     category: 'model',
     explorer: false,
     publisher: 'Sea Meadows, from HELCOM / Protect Baltic predictors',
-    title: 'Conditions for seagrass in 55 km squares (HELCOM HUB AA.J1B7 rules)',
+    title: 'Conditions for seagrass by area: 55 km squares and HELCOM sub-basins (HELCOM HUB AA.J1B7 rules)',
     taxon: 'Conditions for Zostera marina (HUB …1B7)',
     assessmentPeriod: null,
     observationPeriod: 'Predictors of various periods (Secchi depth and salinity means)',
     years: null,
     published: null,
-    resolution: '55 km squares, summed from 250 m cells',
+    resolution: '55 km squares and the 17 HELCOM sub-basins, summed from 250 m cells',
     geometry: 'grid',
     licence: 'Derived from HELCOM data (“Data can be used freely given that the source (HELCOM) is cited.”)',
     licenceUrl: null,
@@ -484,7 +484,9 @@ export const DATASETS: Dataset[] = [
     regions: ['baltic', 'kattegat'],
     downloads: [
       { format: 'geojson', url: 'assets/data/conditions/grid.geojson' },
-      { format: 'csv', url: 'assets/data/conditions/grid.geojson', derived: true }
+      { format: 'csv', url: 'assets/data/conditions/grid.geojson', derived: true },
+      { format: 'geojson', url: 'assets/data/conditions/subbasins.geojson' },
+      { format: 'csv', url: 'assets/data/conditions/subbasins.geojson', derived: true }
     ],
     pipeline: 'tools/pipeline/conditions_grid.mjs'
   },

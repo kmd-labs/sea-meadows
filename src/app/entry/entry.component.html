@@ -273,6 +273,15 @@
     </section>
     @if (step() === 'intro') {
       <div class="story-bar" aria-hidden="true"><i [style.transform]="'scaleX(' + storyProgress() + ')'"></i></div>
+      <!-- the previous and the next part of the story (it scrolls up and down) -->
+      <nav class="story-nav" [attr.aria-label]="p.stepNav">
+        <button type="button" class="story-nav__btn" [disabled]="index() <= 0" [attr.aria-label]="p.prevPart" [title]="p.prevPart" (click)="storyStep(-1)">
+          <lucide-icon [img]="icons.up" [size]="18" aria-hidden="true"></lucide-icon>
+        </button>
+        <button type="button" class="story-nav__btn" [disabled]="index() >= count() - 1" [attr.aria-label]="p.nextPart" [title]="p.nextPart" (click)="storyStep(1)">
+          <lucide-icon [img]="icons.down" [size]="18" aria-hidden="true"></lucide-icon>
+        </button>
+      </nav>
     }
 
   <!-- Logotype, the way back to the looks, language and (once a look is chosen) close -->

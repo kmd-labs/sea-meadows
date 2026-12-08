@@ -94,7 +94,6 @@ export class ObservatoryComponent {
       { key: 'holas3', label: t.holas3, meta: t.meta.holas3, sym: 'square', toggle: null },
       { key: 'holas3Doubt', label: t.holas3Doubt, short: t.holas3DoubtShort, meta: t.meta.holas3Doubt, sym: 'faint', toggle: null },
       { key: 'frames', label: t.frames, meta: t.meta.frames, sym: 'frame', toggle: toggle('frames') },
-      { key: 'subbasins', label: t.subbasins, meta: t.meta.subbasins, sym: 'dash', toggle: toggle('subbasins') },
       // labelled on the map itself, so listed only in the expanded legend
       { key: 'limit', label: t.limit, meta: t.meta.limit, sym: 'line', toggle: null, fullOnly: true }
     ];

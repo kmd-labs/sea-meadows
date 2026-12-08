@@ -167,10 +167,9 @@ export interface ObsDict {
       holas3: string;
       holas3Doubt: string;
       holas3DoubtShort: string;
-      subbasins: string;
       frames: string;
       limit: string;
-      meta: { holas3: string; holas3Doubt: string; subbasins: string; frames: string; limit: string };
+      meta: { holas3: string; holas3Doubt: string; frames: string; limit: string };
     };
     mapHint: string;
     limitsTitle: string;

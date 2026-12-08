@@ -38,12 +38,12 @@ export const SOURCES_COMMON: SourceItem[] = [
     url: 'https://indicators.helcom.fi/indicator/water-clarity/'
   },
   {
-    label: 'GBIF occurrences of Zostera marina, 2010–2026, records under CC0 1.0 or CC BY 4.0 (datasets listed in SOURCES.md)',
+    label: 'GBIF occurrences of Zostera marina, 2010–2026, records under CC0 1.0 or CC BY 4.0',
     licence: 'CC0 1.0 / CC BY 4.0, per record',
     url: 'https://www.gbif.org/species/2863967'
   },
   {
-    label: 'GBIF occurrences of Zostera noltei since 2000 and of Zostera marina before 2000, records under CC0 1.0 or CC BY 4.0 (datasets listed in SOURCES.md)',
+    label: 'GBIF occurrences of Zostera noltei since 2000 and of Zostera marina before 2000, records under CC0 1.0 or CC BY 4.0',
     licence: 'CC0 1.0 / CC BY 4.0, per record',
     url: 'https://www.gbif.org/species/2863938'
   },

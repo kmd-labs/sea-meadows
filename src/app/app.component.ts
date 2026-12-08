@@ -458,7 +458,6 @@ export class AppComponent implements AfterViewInit {
       { id: 'hard', label: t.legend.hard, hint: t.layerHints.hard, swatch: MAP_COLORS.hard },
       { id: 's2Visible', label: t.legend.s2Visible, hint: t.layerHints.s2Visible, swatch: MAP_COLORS.s2 },
       { id: 'clarity', label: t.legend.clarity, hint: t.layerHints.clarity, swatch: MAP_COLORS.clarityRooted },
-      { id: 'subbasins', label: t.legend.subbasins, hint: t.layerHints.subbasins, swatch: null },
       { id: 'frames', label: t.legend.frames, hint: t.layerHints.frames, swatch: MAP_COLORS.frame }
     ];
     return rows.map(r => ({ ...r, on: on[r.id] }));

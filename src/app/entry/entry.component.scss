@@ -2175,6 +2175,74 @@ $move: 0.8s cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
 // how far the story has been read
+// the story's arrows: the previous and the next part, in the corner over the map (kmd-labs/sea-meadows#4)
+.story-nav {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  // phones: in the top bar beside the logo, where they cover no text of the cards
+  @include respond-to("mobile") {
+    top: 12px;
+    right: auto;
+    bottom: auto;
+    left: 92px;
+    flex-direction: row;
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid rgba($paper-ink, 0.16);
+    border-radius: 10px;
+    background: rgba($paper-bg, 0.94);
+    box-shadow: 0 2px 10px rgba($paper-ink, 0.12);
+    color: $paper-ink;
+    cursor: pointer;
+    transition: background 0.15s ease, opacity 0.15s ease;
+
+    @include respond-to("mobile") {
+      width: 36px;
+      height: 36px;
+    }
+
+    &:hover:not(:disabled) {
+      background: $paper-bg;
+      border-color: rgba($paper-ink, 0.32);
+    }
+
+    &:focus-visible {
+      outline: 2px solid color("accent");
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+  }
+}
+
+.entry--midnight .story-nav__btn {
+  border-color: rgba($neon-cyan, 0.45);
+  background: rgba($night-bg, 0.88);
+  box-shadow: 0 0 10px rgba($neon-cyan, 0.25);
+  color: $night-ink;
+
+  &:hover:not(:disabled) {
+    background: $night-bg;
+    border-color: rgba($neon-cyan, 0.8);
+  }
+}
+
 .story-bar {
   position: absolute;
   top: 0;
@@ -2230,7 +2298,8 @@ $move: 0.8s cubic-bezier(0.22, 0.8, 0.24, 1);
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  // narrower, upright: the words over the sky at the top of the cover photo, the meadow under them
+  // narrower, upright: the words run down most of the cover, so the ground under them stays solid enough to read all of
+  // them (the buttons, the parts, the sources line); the meadow shows through, stronger towards the foot
   .story__hero {
     align-items: flex-start;
 
@@ -2238,8 +2307,10 @@ $move: 0.8s cubic-bezier(0.22, 0.8, 0.24, 1);
       background: linear-gradient(
         to bottom,
         color("bg-deep") 0%,
-        color-mix(in srgb, #{color("bg-deep")} 86%, transparent) 34%,
-        transparent 64%
+        color-mix(in srgb, #{color("bg-deep")} 90%, transparent) 38%,
+        color-mix(in srgb, #{color("bg-deep")} 84%, transparent) 72%,
+        color-mix(in srgb, #{color("bg-deep")} 62%, transparent) 88%,
+        color-mix(in srgb, #{color("bg-deep")} 30%, transparent) 100%
       );
     }
   }
@@ -2497,8 +2568,9 @@ $move: 0.8s cubic-bezier(0.22, 0.8, 0.24, 1);
   }
 
   .story {
+    // room at the foot for the photo credit, which sits over the bottom of the cover
     &__hero-in {
-      padding: 76px 18px 24px;
+      padding: 76px 18px 96px;
     }
 
     &__credit {

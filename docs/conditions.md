@@ -1,6 +1,6 @@
-# Conditions in squares
+# Conditions by area
 
-The view `/conditions/` divides the Baltic into 200 squares and rates each for the conditions seagrass (*Zostera marina*) needs. A click on a square shows its conditions as bars: the higher the bar, the better the conditions.
+The view `/conditions/` ("Conditions by area", in Polish "Warunki na obszarach") divides the Baltic into areas and rates each for the conditions seagrass (*Zostera marina*) needs. A switch picks the areas: 200 squares of 55 km (the default) or the 17 HELCOM sub-basins, counted the same way. A click on an area shows its conditions as bars: the higher the bar, the better the conditions. The link keeps the choice: `/conditions/?square=<id>` for a square, `/conditions/?by=subbasins&area=sb-<number>` for a sub-basin.
 
 ## Data and rules
 
@@ -35,9 +35,37 @@ Check: the squares add up to 13,198 km² of seabed with all four conditions; the
 
 An earlier version had 102 squares of 80 km (classes under 25, 25–100, 100–300, 300–600, 600 km² and more).
 
+## HELCOM sub-basins
+
+The same counts per HELCOM sub-basin (2022, 17 sub-basins; `src/assets/data/conditions/subbasins.geojson`, written by the same step). Each 250 m cell counts in the sub-basin its centre falls in (the sub-basin outlines of `baltic/subbasins.geojson` drawn into the predictor grid). Cells at the coast that the simplified outlines miss count in the nearest sub-basin within 3 km (44,434 cells, about 2,780 km² of water); cells beyond every sub-basin, in the Skagerrak, count in none (204,898 cells, about 12,800 km² of water).
+
+Colour classes, in km² per sub-basin: under 250, 250–500, 500–1,000, 1,000–2,000, 2,000 and more (two or three sub-basins in each; the Bothnian Bay, the Quark and the Bothnian Sea have none, too fresh).
+
+Check against the Baltic potential map (`baltic/stats.json`, the same data and rules, cells assigned by its own sub-basin raster): the sub-basins add up to 13,384 km² of seabed with all four conditions against 13,236 km² (+1.1%). Per sub-basin:
+
+| Sub-basin | All four (km²) | Potential map (km²) | Difference |
+| :--- | ---: | ---: | ---: |
+| Kattegat | 2,877.3 | 2,848.2 | +1.0% |
+| Great Belt | 2,549.1 | 2,538.0 | +0.4% |
+| The Sound | 238.2 | 240.2 | −0.8% |
+| Kiel Bay | 413.3 | 404.0 | +2.3% |
+| Bay of Mecklenburg | 759.8 | 752.8 | +0.9% |
+| Arkona Basin | 1,855.5 | 1,843.8 | +0.6% |
+| Bornholm Basin | 606.6 | 597.1 | +1.6% |
+| Gdansk Basin | 308.0 | 300.4 | +2.5% |
+| Eastern Gotland Basin | 837.7 | 814.6 | +2.8% |
+| Western Gotland Basin | 1,078.6 | 1,039.2 | +3.8% |
+| Gulf of Riga | 1,232.3 | 1,244.5 | −1.0% |
+| Northern Baltic Proper | 410.6 | 401.9 | +2.2% |
+| Gulf of Finland | 118.5 | 116.8 | +1.5% |
+| Åland Sea | 98.9 | 94.0 | +5.2% |
+| Bothnian Sea, The Quark, Bothnian Bay | 0 | 0 | |
+
+Most of the differences are the coastal cells given to the nearest sub-basin here.
+
 ## Limits
 
-The squares sum up the potential map, so they share its limits: they show conditions, not meadows; wave exposure, ice scour, pressures and colonisation history are left out; Secchi depth and salinity are long-term means and the substrate is a prediction; a 250 m grid misses narrow coastal strips. The bars are shares, so a square with only a little shallow seabed can have tall bars; its colour, the area in km², says how much seabed that is. A 55 km square mixes different coasts.
+The areas sum up the potential map, so they share its limits: they show conditions, not meadows; wave exposure, ice scour, pressures and colonisation history are left out; Secchi depth and salinity are long-term means and the substrate is a prediction; a 250 m grid misses narrow coastal strips. The bars are shares, so a square with only a little shallow seabed can have tall bars; its colour, the area in km², says how much seabed that is. A 55 km square mixes different coasts, a sub-basin even more.
 
 ## Reproduce
 
@@ -46,4 +74,4 @@ cd tools/pipeline && npm install
 node conditions_grid.mjs        # 200 squares; another target: node conditions_grid.mjs 100
 ```
 
-The predictors are downloaded once to `data/raw/helcom_pred/` (git-ignored) through HELCOM's MADS download tool. Output: `src/assets/data/conditions/grid.geojson`.
+The predictors are downloaded once to `data/raw/helcom_pred/` (git-ignored) through HELCOM's MADS download tool. Output: `src/assets/data/conditions/grid.geojson` (squares) and `src/assets/data/conditions/subbasins.geojson` (sub-basins).

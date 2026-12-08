@@ -101,7 +101,6 @@ export class ExplorerDockComponent {
     const on = this.state.balticLayers();
     const rows: { id: BalticLayer; label: string; hint: string; swatch: string | null }[] = [
       { id: 'noltei', label: t.legend.noltei, hint: t.layerHints.noltei, swatch: MAP_COLORS.noltei },
-      { id: 'subbasins', label: t.legend.subbasins, hint: t.layerHints.subbasins, swatch: null },
       { id: 'frames', label: t.legend.frames, hint: t.layerHints.frames, swatch: MAP_COLORS.frame }
     ];
     return rows.map(r => ({ ...r, on: on[r.id] }));

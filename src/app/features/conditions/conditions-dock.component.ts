@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { LucideAngularModule, X } from 'lucide-angular';
-import { ThemeService, TooltipDirective } from '@kmd/design-system';
-import { ConditionsService, SQUARE_BREAKS, SQUARE_NONE, SQUARE_RAMP } from '../../core/data/conditions';
+import { SwitcherComponent, ThemeService, TooltipDirective } from '@kmd/design-system';
+import { AREA_BREAKS, ConditionsService, SQUARE_NONE, SQUARE_RAMP, type AreaKind } from '../../core/data/conditions';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { AppState } from '../../core/state/app.state';
 import { InfoTipComponent } from '../../shared/info-tip.component';
@@ -13,20 +13,22 @@ const BAR_MAX = 64;
 type BarKey = 'depth' | 'light' | 'salinity' | 'substrate' | 'all';
 
 /**
- * The dock of the conditions view: the legend of the squares' colours, and for the square picked on the map its
- * conditions as bars (each 0–100%, the higher the better), with the seabed that has all four in km².
+ * The dock of the conditions view: which areas (55 km squares or the HELCOM sub-basins), the legend of their colours,
+ * and for the area picked on the map its conditions as bars (each 0–100%, the higher the better), with the seabed
+ * that has all four in km².
  */
 @Component({
   selector: 'app-conditions-dock',
   standalone: true,
-  imports: [LucideAngularModule, TooltipDirective, InfoTipComponent],
+  imports: [LucideAngularModule, TooltipDirective, InfoTipComponent, SwitcherComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @let t = i18n.t();
     @let s = t.squares;
     <div class="cd">
       <div class="cd__legend">
-        <p class="cd__title">{{ s.legendTitle }} <app-info-tip [text]="legendTip()" /></p>
+        <app-switcher class="cd__by" [options]="byOptions()" [value]="state.conditionsBy()" size="sm" [ariaLabel]="s.by.aria" (valueChange)="pickBy($event)"></app-switcher>
+        <p class="cd__title">{{ state.conditionsBy() === 'subbasins' ? s.legendTitleSub : s.legendTitle }} <app-info-tip [text]="legendTip()" /></p>
         <ul class="legend">
           @for (c of classes(); track c.label) {
             <li><i class="sw" [style.background]="c.color"></i><span class="num">{{ c.label }}</span></li>
@@ -91,19 +93,35 @@ export class ConditionsDockComponent {
   readonly icons = { x: X };
 
   constructor() {
-    void this.grid.load();
+    void this.grid.load('squares');
+    void this.grid.load('subbasins');
+  }
+
+  readonly byOptions = computed(() => {
+    const b = this.i18n.t().squares.by;
+    return [
+      { value: 'squares' as AreaKind, label: b.squares },
+      { value: 'subbasins' as AreaKind, label: b.subbasins }
+    ];
+  });
+
+  /** Another kind of area: the one picked is let go (its id belongs to the other kind). */
+  pickBy(kind: AreaKind | null | undefined) {
+    if (!kind || kind === this.state.conditionsBy()) return;
+    this.state.square.set(null);
+    this.state.conditionsBy.set(kind);
   }
 
   readonly lang = computed(() => this.i18n.lang());
   private readonly dark = computed(() => this.theme.mode() === 'dark');
   readonly none = computed(() => (this.dark() ? SQUARE_NONE.dark : SQUARE_NONE.light));
 
-  /** The classes of seabed with all four conditions: under 10, 10–50, …, 300 and more (km²). */
+  /** The classes of seabed with all four conditions (km²): for squares under 10, 10–50, …; for sub-basins under 250, … */
   readonly classes = computed(() => {
     const ramp = this.dark() ? SQUARE_RAMP.dark : SQUARE_RAMP.light;
     const l = this.lang();
     const n = (v: number) => fmt(v, 0, l);
-    const b = SQUARE_BREAKS;
+    const b = AREA_BREAKS[this.state.conditionsBy()];
     return ramp.map((color, i) => ({
       color,
       label: i === 0 ? `< ${n(b[0])}` : i === b.length ? `≥ ${n(b[b.length - 1])}` : `${n(b[i - 1])}–${n(b[i])}`
@@ -111,19 +129,22 @@ export class ConditionsDockComponent {
   });
 
   readonly legendTip = computed(() => {
-    const km = String(this.grid.squareKm());
-    return this.i18n.t().squares.legendTip.replaceAll('{km}', km);
+    const t = this.i18n.t().squares;
+    if (this.state.conditionsBy() === 'subbasins') return t.legendTipSub;
+    return t.legendTip.replaceAll('{km}', String(this.grid.squareKm()));
   });
 
   readonly square = computed(() => {
     const id = this.state.square();
-    return id ? (this.grid.squares()?.get(id) ?? null) : null;
+    return id ? (this.grid.sets()[this.state.conditionsBy()]?.get(id) ?? null) : null;
   });
 
   readonly where = computed(() => {
     const q = this.square();
     if (!q) return '';
     const l = this.lang();
+    // a sub-basin is named by itself; a square by its sub-basin and its centre
+    if (q.lat === undefined || q.lon === undefined) return q.subbasin;
     return this.i18n.t().squares.where.replace('{sub}', q.subbasin).replace('{lat}', fmt(q.lat, 2, l)).replace('{lon}', fmt(q.lon, 2, l));
   });
 

@@ -1,4 +1,4 @@
-import { Component, DestroyRef, ElementRef, afterNextRender, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, afterNextRender, afterRenderEffect, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   ArrowLeftRight,
@@ -7,6 +7,7 @@ import {
   ChartColumnBig,
   ChevronDown,
   ChevronLeft,
+  ChevronUp,
   CircleHelp,
   Droplet,
   ExternalLink,
@@ -193,6 +194,7 @@ export class EntryComponent {
     arrow: ArrowRight,
     prev: ChevronLeft,
     down: ChevronDown,
+    up: ChevronUp,
     mode: Palette,
     formats: { cards: GalleryHorizontalEnd, scroll: ScrollText } as Record<IntroFormat, unknown>,
     close: X,
@@ -445,12 +447,14 @@ export class EntryComponent {
       });
     });
     // the story: the part crossing a line across the screen picks the scene (the middle beside the map; lower down where
-    // the map stands above the text, on upright tablets and phones)
-    effect(onCleanup => {
+    // the map stands above the text, on upright tablets and phones). Set up after rendering: opened from the view switcher,
+    // the entry starts on the story, and an observer made before the story was in the document never saw it scroll.
+    afterRenderEffect(onCleanup => {
+      const step = this.step();
       const el = this.story()?.nativeElement;
       const below = this.bp.tablet() && !this.bp.mobileLandscape();
       // observed once the story is on screen (it is in the page, hidden, from the choice of look on)
-      if (!el || this.step() !== 'intro') return;
+      if (!el || step !== 'intro' || !el.isConnected) return;
       const sheet = below && window.innerHeight > window.innerWidth;
       const io = new IntersectionObserver(
         entries => {
@@ -527,6 +531,15 @@ export class EntryComponent {
     const el = this.story()?.nativeElement;
     const part = el?.querySelector<HTMLElement>(`.story__card[data-i="${i}"]`)?.closest<HTMLElement>('.story__step');
     if (el && part) el.scrollTo({ top: part.offsetTop, behavior: smooth && !still() ? 'smooth' : 'auto' });
+  }
+
+  /** The story's arrows: to the part before or after the one on screen (the cover is part 0). */
+  storyStep(d: number) {
+    const el = this.story()?.nativeElement;
+    if (!el) return;
+    const i = Math.max(0, Math.min(this.count() - 1, this.index() + d));
+    const part = i === 0 ? null : el.querySelector<HTMLElement>(`.story__card[data-i="${i}"]`)?.closest<HTMLElement>('.story__step');
+    el.scrollTo({ top: part ? part.offsetTop : 0, behavior: still() ? 'auto' : 'smooth' });
   }
 
   /** The button on the story's cover: down to its first part. */

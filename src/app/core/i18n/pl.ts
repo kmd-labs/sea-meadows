@@ -23,33 +23,37 @@ export const PL: Dict = {
   appName: 'Łąki podwodne',
   loading: 'Wczytywanie danych…',
   loadError: 'Nie udało się wczytać danych.',
-  views: { history: 'Łąki morskie dawniej i dziś', baltic: 'Potencjał Bałtyku', conditions: 'Warunki w kwadratach', sites: 'Analizy roczne', numbers: 'Łąki w liczbach' },
+  views: { history: 'Łąki morskie dawniej i dziś', baltic: 'Potencjał Bałtyku', conditions: 'Warunki na obszarach', sites: 'Analizy roczne', numbers: 'Łąki w liczbach' },
   squares: {
-    aria: 'Warunki dla łąk morskich w kwadratach',
+    aria: 'Warunki dla łąk morskich na obszarach',
     legendTitle: 'Dno ze wszystkimi czterema warunkami, km² na kwadrat',
+    legendTitleSub: 'Dno ze wszystkimi czterema warunkami, km² na podakwen',
     zero: 'brak',
     noShallow: 'brak dna na 1–8 m',
     legendTip:
       'Cztery warunki, których trawa morska (Zostera marina) potrzebuje według definicji HELCOM: dno na głębokości 1–8 m, światło przy dnie (głębokość nie większa niż 2,5 × średnia głębokość Secchiego), zasolenie przy dnie powyżej 6 PSU i dno miękkie (piasek, muł lub osad gruboziarnisty). Kwadraty {km} × {km} km.',
-    hint: 'Kliknij kwadrat, by zobaczyć jego warunki na słupkach: im wyższy, tym lepiej.',
+    legendTipSub:
+      'Cztery warunki, których trawa morska (Zostera marina) potrzebuje według definicji HELCOM: dno na głębokości 1–8 m, światło przy dnie (głębokość nie większa niż 2,5 × średnia głębokość Secchiego), zasolenie przy dnie powyżej 6 PSU i dno miękkie (piasek, muł lub osad gruboziarnisty). 17 podakwenów HELCOM z 2022 r., policzonych z tych samych komórek 250 m co kwadraty.',
+    hint: 'Kliknij obszar, by zobaczyć jego warunki na słupkach: im wyższy, tym lepiej.',
     headline: 'km² dna ze wszystkimi czterema warunkami',
     ofShallow: 'z {km2} km² na głębokości 1–8 m',
-    noShallowHere: 'W tym kwadracie nie ma dna na głębokości 1–8 m: brak miejsca dla trawy morskiej.',
+    noShallowHere: 'W tym obszarze nie ma dna na głębokości 1–8 m: brak miejsca dla trawy morskiej.',
     where: '{sub} · {lat}° N, {lon}° E',
     bars: { depth: 'głębokość 1⁠–⁠8 m', light: 'światło', salinity: 'zasolenie', substrate: 'dno miękkie', all: 'wszystkie cztery' },
     tips: {
-      depth: 'Odsetek morza w kwadracie o głębokości 1–8 m: miejsce, jakie ma trawa morska. Większość Bałtyku jest głębsza, więc ten słupek prawie wszędzie jest niski.',
+      depth: 'Odsetek morza w obszarze o głębokości 1–8 m: miejsce, jakie ma trawa morska. Większość Bałtyku jest głębsza, więc ten słupek prawie wszędzie jest niski.',
       light: 'Odsetek dna na 1–8 m, do którego dociera światło: głębokość nie większa niż 2,5 × średnia głębokość Secchiego.',
       salinity: 'Odsetek dna na 1–8 m, gdzie średnie zasolenie przy dnie przekracza 6 PSU; słodsza woda jest dla trawy morskiej zbyt słodka.',
       substrate: 'Odsetek dna na 1–8 m, które jest miękkie: piasek, muł lub osad gruboziarnisty, a nie skała.',
       all: 'Odsetek dna na 1–8 m, które ma jednocześnie światło, zasolenie i miękkie podłoże.'
     },
     axis: '%, im wyżej, tym lepiej',
-    sharesNote: 'Głębokość 1–8 m: odsetek morza w kwadracie; pozostałe: odsetki jego dna na 1–8 m.',
-    chartAria: 'Warunki w tym kwadracie',
-    clear: 'Odznacz kwadrat',
+    sharesNote: 'Głębokość 1–8 m: odsetek morza w obszarze; pozostałe: odsetki jego dna na 1–8 m.',
+    chartAria: 'Warunki w tym obszarze',
+    clear: 'Odznacz obszar',
     tip: '{sub}: {km2} km² dna ze wszystkimi czterema warunkami',
-    read: 'Kolor mówi, ile dna w kwadracie ma wszystkie cztery warunki; słupki mówią, które warunki je ograniczają.'
+    read: 'Kolor mówi, ile dna w obszarze ma wszystkie cztery warunki; słupki mówią, które warunki je ograniczają.',
+    by: { aria: 'Obszary', squares: 'Kwadraty', subbasins: 'Podakweny HELCOM' }
   },
   siteAria: 'Lokalizacja',
   siteLayerAria: 'Warstwa mapy',
@@ -95,7 +99,6 @@ export const PL: Dict = {
     hard: 'Fotyczne dno twarde',
     holasZostera: 'Łąki morskie obserwowane (HOLAS 3)',
     holasCharophytes: 'Ramienice obserwowane (HOLAS 3)',
-    subbasins: 'Podakweny HELCOM',
     frames: 'Ramki analiz 20×20 km',
     s2Visible: 'Dno widoczne z orbity',
     s2Seen: 'na ≥ 25% czystych zdjęć z sierpnia i września',
@@ -118,7 +121,6 @@ export const PL: Dict = {
       'HELCOM uogólnia rekordy łąk morskich (trawy morskiej Zostera marina) z lat 2000–2021 do kwadratów 5×5 km przyciętych do głębokości poniżej 10 m, więc kwadrat oznacza obszar z rekordem, a nie samą łąkę. Linia przerywana: zasolenie dna poniżej 5 PSU, za słodka woda dla łąk morskich.',
     holasCharophytes:
       'HELCOM uogólnia rekordy ramienic z lat 2000–2021 do kwadratów 5×5 km przyciętych do głębokości poniżej 10 m. Na północ od Morza Alandzkiego, gdzie woda jest za słodka dla łąk morskich, to ramienice tworzą łąki.',
-    subbasins: '17 podakwenów HELCOM 2022; kliknij podakwen, by zobaczyć jego liczby. Ciągła linia w Skagerraku to granica Bałtyku według HELCOM (od Skagen do brzegu Szwecji); morza za nią są wyszarzone.',
     frames: 'Ramki 20×20 km z coroczną analizą Sentinel-2; kliknij ramkę, by ją otworzyć.',
     clarity: 'Dno, do którego dotarłoby dość światła, gdyby każdy podakwen osiągnął letni próg przejrzystości HELCOM (głębokość Secchiego).',
     noltei: 'Drobna trawa morska (Zostera noltei), mniejsza krewniaczka trawy tworzącej łąki morskie: rekordy GBIF od 2000 r. (CC0 lub CC BY 4.0, położenie z dokładnością do 1 km). HELCOM nie publikuje mapy tego gatunku.',
@@ -289,7 +291,7 @@ export const PL: Dict = {
     coefTitle: 'Tempo i źródła',
     coefText:
       'Węgiel: Röhr i in. 2016 (Biogeosciences 13:6139), tabela 2: 0,352 t C/ha/rok dla duńskich i 0,052 t C/ha/rok dla fińskich łąk morskich przy sedymentacji 2,02 mm/rok; zakresy dla 0,32–4,20 mm/rok. Azot i fosfor: to samo tempo zakopywania razy stosunek N:C i P:C w osadzie duńskich łąk, 109 i 17 g na 1013 g C (Kindeberg i in. 2018, Front. Mar. Sci. 5:474). Dla porównania Cole i Moksnes (2016) przyjęli 12,3 kg N/ha/rok dla łąk zachodniego wybrzeża Szwecji. CO₂ = C × 44/12.',
-    gbifCredit: 'Rekordy GBIF pochodzą z {n} zbiorów, tylko rekordy na licencji CC0 lub CC BY 4.0; próbki DNA środowiskowego są pominięte. Lista zbiorów w SOURCES.md.'
+    gbifCredit: 'Rekordy GBIF pochodzą z {n} zbiorów, tylko rekordy na licencji CC0 lub CC BY 4.0; próbki DNA środowiskowego są pominięte.'
   },
   chart: {
     title: 'Powierzchnia roślinności dennej, rok po roku',
@@ -369,16 +371,17 @@ export const PL: Dict = {
     ],
     balticLimits:
       'To mapa warunków, nie występowania: łąka może tu rosnąć, ale nie musi. Model pomija ekspozycję na falowanie, zdzieranie dna przez lód, presje (zanieczyszczenia, kotwiczenie, pogłębianie) i historię zasiedlenia. Secchi i zasolenie pochodzą z reanaliz Copernicus, uśrednione w czasie, a podłoże z modelu predykcyjnego. Rozdzielczość 250 m nie oddaje wąskich pasów przybrzeżnych.',
-    conditionsTitle: 'Warunki w kwadratach',
+    conditionsTitle: 'Warunki na obszarach',
     conditionsSteps: [
       'Kwadraty: obszar HELCOM w 200 kwadratach 55 × 55 km w ETRS89-LAEA (EPSG:3035): rozmiar (co 5 km) i położenie siatki dobrane tak, by dały 200 kwadratów. Kwadrat zostaje, gdy co najmniej 5% jego powierzchni to morze, a większość tego morza leży w obszarze HELCOM (Skagerrak jest pominięty); nazwę bierze od podakwenu HELCOM, w którym leży większość jego wody.',
+      'Podakweny: te same obliczenia dla 17 podakwenów HELCOM z 2022 r. Każda komórka 250 m liczy się do podakwenu, w którym leży jej środek; komórki przy brzegu, których uproszczone granice podakwenów nie obejmują, liczą się do najbliższego w promieniu 3 km. Dno ze wszystkimi czterema warunkami zgadza się w każdym podakwenie z mapą potencjału Bałtyku z dokładnością do 4% (5% w Morzu Alandzkim).',
       'Dane: predyktory HELCOM / Protect Baltic w rozdzielczości 250 m, jak dla mapy potencjału Bałtyku: głębokość, średnia głębokość Secchiego, średnie zasolenie przy dnie i przewidywane klasy podłoża.',
       'Warunki z karty HUB dla łąk trawy morskiej na piasku (AA.J1B7): dno na głębokości 1–8 m; światło przy dnie (głębokość nie większa niż 2,5 × średnia głębokość Secchiego); średnie zasolenie przy dnie powyżej 6 PSU; dno miękkie (dominujące przewidywane podłoże to piasek, muł lub osad gruboziarnisty, nie dno twarde).',
-      'Słupki: odsetek morza w kwadracie o głębokości 1–8 m, a z tego dna odsetki ze światłem, z zasoleniem powyżej 6 PSU, z miękkim podłożem i ze wszystkimi naraz. Im wyższy słupek, tym lepsze warunki.',
-      'Kolor: powierzchnia dna ze wszystkimi czterema warunkami w km² (poniżej 10, 10–50, 50–150, 150–300, 300 i więcej); szary, gdy kwadrat ma dno na 1–8 m, ale żadne nie spełnia wszystkich czterech, bez koloru, gdy nie ma dna na 1–8 m.'
+      'Słupki: odsetek morza w obszarze o głębokości 1–8 m, a z tego dna odsetki ze światłem, z zasoleniem powyżej 6 PSU, z miękkim podłożem i ze wszystkimi naraz. Im wyższy słupek, tym lepsze warunki.',
+      'Kolor: powierzchnia dna ze wszystkimi czterema warunkami w km² (kwadraty: poniżej 10, 10–50, 50–150, 150–300, 300 i więcej; podakweny: poniżej 250, 250–500, 500–1000, 1000–2000, 2000 i więcej); szary, gdy obszar ma dno na 1–8 m, ale żadne nie spełnia wszystkich czterech, bez koloru, gdy nie ma dna na 1–8 m.'
     ],
     conditionsLimits:
-      'Kwadraty podsumowują mapę potencjału Bałtyku (te same dane i reguły), więc mają te same ograniczenia: pokazują warunki, nie łąki; pomijają falowanie, lód, presje i historię zasiedlenia; Secchi i zasolenie to średnie wieloletnie, a podłoże to predykcja; siatka 250 m nie oddaje wąskich pasów przybrzeżnych. Słupki to odsetki, więc kwadrat z niewielkim płytkim dnem może mieć wysokie słupki: jego kolor, powierzchnia w km², mówi, ile to dna. Kwadrat 55 km łączy różne wybrzeża.',
+      'Obszary podsumowują mapę potencjału Bałtyku (te same dane i reguły), więc mają te same ograniczenia: pokazują warunki, nie łąki; pomijają falowanie, lód, presje i historię zasiedlenia; Secchi i zasolenie to średnie wieloletnie, a podłoże to predykcja; siatka 250 m nie oddaje wąskich pasów przybrzeżnych. Słupki to odsetki, więc obszar z niewielkim płytkim dnem może mieć wysokie słupki: jego kolor, powierzchnia w km², mówi, ile to dna. Kwadrat 55 km łączy różne wybrzeża, podakwen jeszcze bardziej.',
     historyTitle: 'Łąki morskie dawniej i dziś',
     historySteps: [
       'Dziś: HELCOM HOLAS 3 (2023), rekordy łąk morskich (trawy morskiej Zostera marina) z lat 2000–2021, które HELCOM uogólnił do kwadratów 5×5 km i przyciął do dna płytszego niż 10 m. Dla Estonii HELCOM dodaje modelowane łąki.',
@@ -411,7 +414,6 @@ export const PL: Dict = {
   },
   sources: {
     title: 'Źródła i licencje',
-    intro: 'Do pipeline’u wchodzą tylko zbiory, których licencja nie wymaga zgody autorów. Pełny rejestr: SOURCES.md w repozytorium.',
     items: SOURCES_COMMON
   },
   intro: {
@@ -789,7 +791,7 @@ export const PL: Dict = {
       observatory: 'początek: kwadraty HOLAS 3 na jednej mapie, z najważniejszymi liczbami i tym, co dane mogą, a czego nie mogą powiedzieć.',
       history: 'dowolne dwa zbiory danych obok siebie z suwakiem między nimi, od zapisów sprzed 2000 r. wobec HOLAS 3 po mapy siedlisk EMODnet.',
       baltic: 'gdzie dno ma warunki dla łąk morskich i ramienic według definicji HELCOM.',
-      conditions: 'Bałtyk w 200 kwadratach, każdy oceniony pod kątem warunków dla trawy morskiej; kliknięcie pokazuje je na słupkach.',
+      conditions: 'Bałtyk w 200 kwadratach albo w 17 podakwenach HELCOM, każdy obszar oceniony pod kątem warunków dla trawy morskiej; kliknięcie pokazuje je na słupkach.',
       sites: 'ramki 20×20 km, w których co roku liczymy roślinność dna ze zdjęć Sentinel-2.',
       numbers: 'wzrost łąk, węgiel, azot i fosfor zakopane w dnie, weryfikacja i scenariusz czystej wody.',
       data: 'każdy zbiór danych z metadanymi, licencją i plikami do pobrania.'
@@ -843,6 +845,9 @@ export const PL: Dict = {
     start: 'Zacznij',
     next: 'Dalej',
     prev: 'Wstecz',
+    stepNav: 'Części opowieści',
+    prevPart: 'Poprzednia część',
+    nextPart: 'Następna część',
     skip: 'Przejdź do mapy',
     cta: 'Zobacz mapę',
     progress: '{i} z {n}',
