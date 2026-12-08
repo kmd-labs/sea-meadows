@@ -534,25 +534,36 @@ export class EntryComponent {
   }
 
   /** Where the arrows last sent the story, while it is still scrolling there. */
-  private stepTarget: { i: number; until: number } | null = null;
+  private stepTarget: { i: number; top: number; at: number } | null = null;
 
-  /** The story's arrows: to the part before or after the one on screen (the cover is part 0). The part on screen is read
-   * from the scroll position (the observer that sets the map's scene may lag behind a smooth scroll), or, while the
-   * story is still scrolling to the last arrow's part, from that part, so quick clicks go on one part each. */
+  /** The story stopped scrolling: the arrows read the part on screen again. */
+  onStoryScrollEnd() {
+    this.stepTarget = null;
+  }
+
+  /** The story's arrows: to the part before or after the one on screen (the cover is part 0). The arrows bring a part
+   * to the top, so the part on screen is the last one whose top is at or above the top of the story; "back" from inside
+   * a part goes first to its top. Until the story has got to the last arrow's part, that part counts, so quick clicks go
+   * on one part each however slow the page is (the map's scene, set by an observer, may lag behind a smooth scroll). */
   storyStep(d: number) {
     const el = this.story()?.nativeElement;
     if (!el) return;
-    const step = (i: number) => (i === 0 ? null : el.querySelector<HTMLElement>(`.story__card[data-i="${i}"]`)?.closest<HTMLElement>('.story__step'));
-    let here = 0;
-    const line = el.scrollTop + el.clientHeight / 2;
-    for (let i = 1; i < this.count(); i++) {
-      const s = step(i);
-      if (s && s.offsetTop <= line) here = i;
+    const n = this.count();
+    const topOf = (i: number) =>
+      i === 0 ? 0 : (el.querySelector<HTMLElement>(`.story__card[data-i="${i}"]`)?.closest<HTMLElement>('.story__step')?.offsetTop ?? 0);
+    const max = el.scrollHeight - el.clientHeight;
+    const t = this.stepTarget;
+    let i: number;
+    if (t && Date.now() - t.at < 4000 && Math.abs(el.scrollTop - t.top) > 2) i = t.i + d;
+    else {
+      let here = 0;
+      for (let k = 1; k < n; k++) if (Math.min(max, topOf(k)) <= el.scrollTop + 4) here = k;
+      i = d < 0 && el.scrollTop - Math.min(max, topOf(here)) > 4 ? here : here + d;
     }
-    if (this.stepTarget && Date.now() < this.stepTarget.until) here = this.stepTarget.i;
-    const i = Math.max(0, Math.min(this.count() - 1, here + d));
-    this.stepTarget = { i, until: Date.now() + 900 };
-    el.scrollTo({ top: step(i)?.offsetTop ?? 0, behavior: still() ? 'auto' : 'smooth' });
+    i = Math.max(0, Math.min(n - 1, i));
+    const top = Math.min(max, topOf(i));
+    this.stepTarget = { i, top, at: Date.now() };
+    el.scrollTo({ top, behavior: still() ? 'auto' : 'smooth' });
   }
 
   /** The button on the story's cover: down to its first part. */

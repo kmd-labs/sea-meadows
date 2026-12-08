@@ -195,7 +195,7 @@
 
     <!-- Step 3, as a story: one page that scrolls over the map; the part crossing the screen sets the map's scene -->
     @let c = p.slides[0];
-    <section #story class="story" [inert]="step() !== 'intro'" [attr.aria-label]="c.title" (scroll)="onStoryScroll()">
+    <section #story class="story" [inert]="step() !== 'intro'" [attr.aria-label]="c.title" (scroll)="onStoryScroll()" (scrollend)="onStoryScrollEnd()">
       <header class="story__card story__hero" data-i="0">
         <img
           class="story__photo"
