@@ -195,7 +195,7 @@
 
     <!-- Step 3, as a story: one page that scrolls over the map; the part crossing the screen sets the map's scene -->
     @let c = p.slides[0];
-    <section #story class="story" [inert]="step() !== 'intro'" [attr.aria-label]="c.title" (scroll)="onStoryScroll()" (scrollend)="onStoryScrollEnd()">
+    <section #story class="story" [inert]="step() !== 'intro'" [attr.aria-label]="c.title" (scroll)="onStoryScroll()" (scrollend)="onStoryScrollEnd()" (wheel)="onStoryScrollEnd()" (touchstart)="onStoryScrollEnd()" (pointerdown)="onStoryScrollEnd()" (keydown)="onStoryScrollEnd()">
       <header class="story__card story__hero" data-i="0">
         <img
           class="story__photo"
@@ -275,10 +275,10 @@
       <div class="story-bar" aria-hidden="true"><i [style.transform]="'scaleX(' + storyProgress() + ')'"></i></div>
       <!-- the previous and the next part of the story (it scrolls up and down) -->
       <nav class="story-nav" [attr.aria-label]="p.stepNav">
-        <button type="button" class="story-nav__btn" [disabled]="index() <= 0" [attr.aria-label]="p.prevPart" [title]="p.prevPart" (click)="storyStep(-1)">
+        <button type="button" class="story-nav__btn" [disabled]="partAt() <= 0" [attr.aria-label]="p.prevPart" [title]="p.prevPart" (click)="storyStep(-1)">
           <lucide-icon [img]="icons.up" [size]="18" aria-hidden="true"></lucide-icon>
         </button>
-        <button type="button" class="story-nav__btn" [disabled]="index() >= count() - 1" [attr.aria-label]="p.nextPart" [title]="p.nextPart" (click)="storyStep(1)">
+        <button type="button" class="story-nav__btn" [disabled]="partAt() >= count() - 1" [attr.aria-label]="p.nextPart" [title]="p.nextPart" (click)="storyStep(1)">
           <lucide-icon [img]="icons.down" [size]="18" aria-hidden="true"></lucide-icon>
         </button>
       </nav>

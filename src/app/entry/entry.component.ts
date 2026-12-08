@@ -533,12 +533,16 @@ export class EntryComponent {
     if (el && part) el.scrollTo({ top: part.offsetTop, behavior: smooth && !still() ? 'smooth' : 'auto' });
   }
 
-  /** Where the arrows last sent the story, while it is still scrolling there. */
-  private stepTarget: { i: number; top: number; at: number } | null = null;
+  /** Where the arrows last sent the story, while it is still scrolling there (however long a busy page takes). */
+  private stepTarget: { i: number; top: number } | null = null;
+  private readonly stepTo = signal<number | null>(null);
+  /** The part the arrows count from: the one they are going to, or the one on screen. */
+  readonly partAt = computed(() => this.stepTo() ?? this.index());
 
-  /** The story stopped scrolling: the arrows read the part on screen again. */
+  /** The story stopped scrolling, or the reader scrolls it: the arrows read the part on screen again. */
   onStoryScrollEnd() {
     this.stepTarget = null;
+    this.stepTo.set(null);
   }
 
   /** The story's arrows: to the part before or after the one on screen (the cover is part 0). The arrows bring a part
@@ -554,7 +558,7 @@ export class EntryComponent {
     const max = el.scrollHeight - el.clientHeight;
     const t = this.stepTarget;
     let i: number;
-    if (t && Date.now() - t.at < 4000 && Math.abs(el.scrollTop - t.top) > 2) i = t.i + d;
+    if (t && Math.abs(el.scrollTop - t.top) > 2) i = t.i + d;
     else {
       let here = 0;
       for (let k = 1; k < n; k++) if (Math.min(max, topOf(k)) <= el.scrollTop + 4) here = k;
@@ -562,7 +566,8 @@ export class EntryComponent {
     }
     i = Math.max(0, Math.min(n - 1, i));
     const top = Math.min(max, topOf(i));
-    this.stepTarget = { i, top, at: Date.now() };
+    this.stepTarget = { i, top };
+    this.stepTo.set(Math.abs(el.scrollTop - top) > 2 ? i : null);
     el.scrollTo({ top, behavior: still() ? 'auto' : 'smooth' });
   }
 
