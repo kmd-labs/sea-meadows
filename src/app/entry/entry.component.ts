@@ -469,6 +469,7 @@ export class EntryComponent {
     this.destroyRef.onDestroy(() => {
       resize.disconnect();
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(this.stepFrame);
       clearTimeout(dipTimer);
     });
   }
@@ -533,22 +534,24 @@ export class EntryComponent {
     if (el && part) el.scrollTo({ top: part.offsetTop, behavior: smooth && !still() ? 'smooth' : 'auto' });
   }
 
-  /** Where the arrows last sent the story, while it is still scrolling there (however long a busy page takes). */
-  private stepTarget: { i: number; top: number } | null = null;
+  /** Where the arrows are taking the story, while they scroll it there. */
   private readonly stepTo = signal<number | null>(null);
+  private stepTop = 0;
+  private stepFrame = 0;
   /** The part the arrows count from: the one they are going to, or the one on screen. */
   readonly partAt = computed(() => this.stepTo() ?? this.index());
 
-  /** The story stopped scrolling, or the reader scrolls it: the arrows read the part on screen again. */
-  onStoryScrollEnd() {
-    this.stepTarget = null;
+  /** The reader scrolls the story (wheel, touch, keys, the scroll bar): the arrows let go of it. */
+  stopStoryStep() {
+    cancelAnimationFrame(this.stepFrame);
     this.stepTo.set(null);
   }
 
   /** The story's arrows: to the part before or after the one on screen (the cover is part 0). The arrows bring a part
    * to the top, so the part on screen is the last one whose top is at or above the top of the story; "back" from inside
-   * a part goes first to its top. Until the story has got to the last arrow's part, that part counts, so quick clicks go
-   * on one part each however slow the page is (the map's scene, set by an observer, may lag behind a smooth scroll). */
+   * a part goes first to its top. While the arrows are still scrolling, the part they are going to counts, so quick clicks
+   * go on one part each. The arrows scroll the story themselves, frame by frame: a browser's smooth scroll that a busy
+   * page has not yet started can land after a later one. */
   storyStep(d: number) {
     const el = this.story()?.nativeElement;
     if (!el) return;
@@ -556,19 +559,34 @@ export class EntryComponent {
     const topOf = (i: number) =>
       i === 0 ? 0 : (el.querySelector<HTMLElement>(`.story__card[data-i="${i}"]`)?.closest<HTMLElement>('.story__step')?.offsetTop ?? 0);
     const max = el.scrollHeight - el.clientHeight;
-    const t = this.stepTarget;
+    const going = this.stepTo();
     let i: number;
-    if (t && Math.abs(el.scrollTop - t.top) > 2) i = t.i + d;
+    if (going !== null) i = going + d;
     else {
       let here = 0;
       for (let k = 1; k < n; k++) if (Math.min(max, topOf(k)) <= el.scrollTop + 4) here = k;
       i = d < 0 && el.scrollTop - Math.min(max, topOf(here)) > 4 ? here : here + d;
     }
     i = Math.max(0, Math.min(n - 1, i));
-    const top = Math.min(max, topOf(i));
-    this.stepTarget = { i, top };
-    this.stepTo.set(Math.abs(el.scrollTop - top) > 2 ? i : null);
-    el.scrollTo({ top, behavior: still() ? 'auto' : 'smooth' });
+    this.stepTop = Math.min(max, topOf(i));
+    cancelAnimationFrame(this.stepFrame);
+    if (still()) {
+      el.scrollTop = this.stepTop;
+      return;
+    }
+    this.stepTo.set(i);
+    const from = el.scrollTop;
+    const ms = Math.min(800, 300 + Math.abs(this.stepTop - from) * 0.2);
+    let t0 = 0;
+    const frame = (now: number) => {
+      t0 ||= now;
+      const p = Math.min(1, (now - t0) / ms);
+      const e = p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2;
+      el.scrollTop = from + (this.stepTop - from) * e;
+      if (p < 1) this.stepFrame = requestAnimationFrame(frame);
+      else this.stepTo.set(null);
+    };
+    this.stepFrame = requestAnimationFrame(frame);
   }
 
   /** The button on the story's cover: down to its first part. */
