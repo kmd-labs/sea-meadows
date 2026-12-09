@@ -469,17 +469,6 @@ export const PL: Dict = {
         source: 'Boström i in. 2014'
       },
       {
-        id: 'europe',
-        kicker: 'Europa',
-        title: 'Łąki wzdłuż wybrzeży Europy',
-        text: [
-          'Łąki trawy morskiej zanotowano wzdłuż większości wybrzeży Europy, od północnej Norwegii po Morze Śródziemne i Czarne. Na mapie każdy kwadrat 20 km ma co najmniej jeden zapis łąki trawy morskiej przekazany do EMODnet, dowolnego gatunku: na przykład zostery na północy i posydonii na Morzu Śródziemnym.',
-          'To zestawienie badań z wielu lat i różnymi metodami, a nie pełna inwentaryzacja: puste wybrzeże często oznacza brak przekazanych badań, a nie brak łąk. Puste są tu na przykład wybrzeża Estonii i Finlandii, choć dane HELCOM na kolejnych kartach notują tam łąki.'
-        ],
-        fact: { value: '1915', label: 'kwadratów 20 km z zapisem łąki trawy morskiej (EMODnet, 2025)' },
-        source: 'EMODnet Seabed Habitats 2025; ląd: Natural Earth'
-      },
-      {
         id: 'chara',
         kicker: 'Ramienice',
         title: 'Łąki z glonów, które wyglądają jak rośliny',
@@ -826,10 +815,6 @@ export const PL: Dict = {
       fin: 'płetwa grzbietowa',
       pouch: 'kieszeń lęgowa samca z zarodkami',
       caption: 'Iglicznia (Syngnathus typhle), samiec; szkic, nie w skali'
-    },
-    europe: {
-      legend: 'kwadrat 20 km z co najmniej jednym zapisem łąki trawy morskiej',
-      note: 'EMODnet Seabed Habitats, Seagrass cover (EOV) 2025: zestawienie zapisów z wielu lat; wszystkie gatunki traw morskich. Puste wybrzeża to często luki w danych, a nie brak łąk.'
     },
     mapLabels: {
       puck: 'Zatoka Pucka',

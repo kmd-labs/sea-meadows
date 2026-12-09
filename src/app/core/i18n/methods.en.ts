@@ -110,16 +110,6 @@ export const METHODS_EN: MethodsDict = {
         limits: 'A gridded, partly interpolated surface: coarse where surveys are sparse and in narrow coastal strips.'
       },
       {
-        name: 'Story map: records of seagrass beds along Europe’s coasts',
-        kind: 'observed',
-        producer: 'EMODnet Seabed Habitats, Seagrass cover (EOV) 2025, processed by Sea Meadows; land from Natural Earth 1:50m',
-        period: 'Mixed survey dates (compiled records; many carry no date)',
-        coverage: 'Europe from Portugal to the Black Sea and northern Norway',
-        resolution: '20 km squares, read from the provider’s map service at 1 km per pixel',
-        processing: 'Points with status “Present” (about 14,000 others, mostly absences, left out) and all mapped seagrass polygons, drawn by EMODnet’s WMS in EPSG:3035; a square counts when any pixel in it is drawn (tools/pipeline/europe_seagrass.mjs).',
-        limits: 'Only what was shared with EMODnet: empty coasts are often gaps in data (Estonia and Finland, for example). A point symbol can light a neighbouring square. Squares mark records of seagrass beds of any species, not meadow area.'
-      },
-      {
         name: 'Story map: chlorophyll-a status by sub-basin',
         kind: 'interpretation',
         producer: 'HELCOM, HOLAS 3 eutrophication assessment (as reported in State of the Baltic Sea 2023)',

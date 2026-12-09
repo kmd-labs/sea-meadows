@@ -110,16 +110,6 @@ export const METHODS_PL: MethodsDict = {
         limits: 'Powierzchnia siatkowa, częściowo interpolowana: zgrubna tam, gdzie pomiarów jest mało, i w wąskich pasach przybrzeżnych.'
       },
       {
-        name: 'Mapa opowieści: zapisy łąk trawy morskiej u wybrzeży Europy',
-        kind: 'observed',
-        producer: 'EMODnet Seabed Habitats, Seagrass cover (EOV) 2025, przetworzone przez Sea Meadows; ląd z Natural Earth 1:50m',
-        period: 'Różne daty badań (zestawienie zapisów; wiele bez daty)',
-        coverage: 'Europa od Portugalii po Morze Czarne i północną Norwegię',
-        resolution: 'kwadraty 20 km, odczytane z serwisu mapowego dostawcy przy 1 km na piksel',
-        processing: 'Punkty ze statusem „Present” (ok. 14 tys. pozostałych, głównie zapisów braku, pominięto) i wszystkie zmapowane poligony łąk, narysowane przez WMS EMODnet w EPSG:3035; kwadrat się liczy, gdy narysowano w nim choć jeden piksel (tools/pipeline/europe_seagrass.mjs).',
-        limits: 'Tylko to, co przekazano do EMODnet: puste wybrzeża to często luki w danych (np. Estonia i Finlandia). Symbol punktu może zaświecić sąsiedni kwadrat. Kwadraty oznaczają zapisy łąk dowolnego gatunku traw morskich, nie powierzchnię łąk.'
-      },
-      {
         name: 'Mapa opowieści: stan chlorofilu a w podakwenach',
         kind: 'interpretation',
         producer: 'HELCOM, ocena eutrofizacji HOLAS 3 (jak podano w State of the Baltic Sea 2023)',

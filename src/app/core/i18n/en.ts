@@ -469,17 +469,6 @@ export const EN: Dict = {
         source: 'Boström et al. 2014'
       },
       {
-        id: 'europe',
-        kicker: 'Europe',
-        title: 'Meadows along Europe’s coasts',
-        text: [
-          'Seagrass beds have been recorded along most of Europe’s coasts, from northern Norway to the Mediterranean and the Black Sea. On the map, each square of 20 km holds at least one record of a seagrass bed shared with EMODnet, of any seagrass species: eelgrass in the north, for example, and Posidonia in the Mediterranean.',
-          'It is a compilation of surveys of many dates and methods, not a complete inventory: an empty coast often means no shared survey rather than no meadow. The coasts of Estonia and Finland, for example, are empty here, while HELCOM’s data on the following cards record seagrass there.'
-        ],
-        fact: { value: '1,915', label: 'squares of 20 km with a record of a seagrass bed (EMODnet, 2025)' },
-        source: 'EMODnet Seabed Habitats 2025; land: Natural Earth'
-      },
-      {
         id: 'chara',
         kicker: 'Charophytes',
         title: 'Meadows of algae that look like plants',
@@ -826,10 +815,6 @@ export const EN: Dict = {
       fin: 'dorsal fin',
       pouch: 'the male’s brood pouch, with the embryos',
       caption: 'Broad-nosed pipefish (Syngnathus typhle), male; a sketch, not to scale'
-    },
-    europe: {
-      legend: 'a 20 km square with at least one record of a seagrass bed',
-      note: 'EMODnet Seabed Habitats, Seagrass cover (EOV) 2025: compiled records of many dates; all seagrass species. Empty coasts are often gaps in data, not an absence of meadows.'
     },
     mapLabels: {
       puck: 'Puck Bay',

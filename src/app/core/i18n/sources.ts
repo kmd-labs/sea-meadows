@@ -87,15 +87,5 @@ export const SOURCES_COMMON: SourceItem[] = [
     label: 'Kanstinger et al. (2018): What is left? Macrophyte meadows and Atlantic herring (Clupea harengus) spawning sites in the Greifswalder Bodden, Baltic Sea',
     licence: 'Estuarine, Coastal and Shelf Science 201: 72–81',
     url: 'https://doi.org/10.1016/j.ecss.2016.03.004'
-  },
-  {
-    label: 'EMODnet Seabed Habitats (2025): Seagrass cover (Essential Ocean Variable) in Europe and the Caribbean, version 2025 (the story’s map of Europe)',
-    licence: 'CC BY 4.0 (European subset)',
-    url: 'https://emodnet.ec.europa.eu/en/seabed-habitats'
-  },
-  {
-    label: 'Natural Earth: Land, 1:50m (the land of the story’s map of Europe)',
-    licence: 'Public domain',
-    url: 'https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/'
   }
 ];
