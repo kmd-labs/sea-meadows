@@ -17,6 +17,14 @@
     gap: 10px;
   }
 
+  // on a phone the empty chart waits off screen until an area is picked
+  @include respond-to("mobile") {
+    .bars--ghost,
+    .axis--ghost {
+      display: none;
+    }
+  }
+
   &__title {
     display: flex;
     align-items: center;

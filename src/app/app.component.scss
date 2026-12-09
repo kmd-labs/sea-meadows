@@ -634,6 +634,12 @@
 .timeline__bars {
   flex: 1;
   min-width: 0;
+
+  // on a phone the bars get their own full row: beside the period they were about 14 px wide, too narrow to tap
+  @include respond-to("mobile") {
+    order: 5;
+    flex-basis: 100%;
+  }
 }
 
 // the observation dates of the annual mosaic, 1 June to 31 October (tools/pipeline/s2_mosaic.mjs)

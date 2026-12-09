@@ -58,7 +58,8 @@ type BarKey = 'depth' | 'light' | 'salinity' | 'substrate' | 'all';
         } @else {
           <p class="cd__hint">{{ s.hint }}</p>
         }
-        <!-- before a square is picked, the chart's empty frame: the dock keeps its height, so the map fits beside it -->
+        <!-- before a square is picked, the chart's empty frame: the dock keeps its height, so the map fits beside it (not on
+             phones, where it would take half the screen before anything is picked) -->
         <div class="bars" [class.bars--ghost]="!square()" role="list" [attr.aria-label]="s.chartAria" [attr.aria-hidden]="square() ? null : true">
           @for (b of bars(); track b.key) {
             <div
@@ -78,7 +79,7 @@ type BarKey = 'depth' | 'light' | 'salinity' | 'substrate' | 'all';
             </div>
           }
         </div>
-        <p class="axis">{{ s.axis }} <app-info-tip [text]="s.sharesNote" /></p>
+        <p class="axis" [class.axis--ghost]="!square()">{{ s.axis }} <app-info-tip [text]="s.sharesNote" /></p>
       </div>
     </div>
   `,

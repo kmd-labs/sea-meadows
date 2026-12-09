@@ -294,9 +294,17 @@ export class MapService {
   /** Keeps the fitted area clear of the header and of the dock, whose height depends on the view and screen. */
   private padding() {
     const mobile = window.innerWidth <= 640;
+    // a phone on its side: little height, so less room is kept around the map
+    const low = window.innerHeight <= 500;
     const dock = document.querySelector('.dock')?.getBoundingClientRect().height ?? (mobile ? 260 : 220);
-    const side = mobile ? 12 : 48;
-    return { top: mobile ? 60 : 76, bottom: Math.round(dock + 28), left: side, right: side };
+    const side = mobile ? 12 : low ? 24 : 48;
+    const top = mobile || low ? 60 : 76;
+    let bottom = Math.round(dock + (low ? 12 : 28));
+    // a dock taller than the screen allows (a phone on its side) would leave the map no room at all, and MapLibre then
+    // cannot fit it: the map keeps at least a third of the height and lies partly under the (frosted) dock instead
+    const room = Math.max(120, Math.round(window.innerHeight * 0.34));
+    if (window.innerHeight - top - bottom < room) bottom = Math.max(12, window.innerHeight - top - room);
+    return { top, bottom, left: side, right: side };
   }
 
   private buildStyle(dark: boolean): StyleSpecification {

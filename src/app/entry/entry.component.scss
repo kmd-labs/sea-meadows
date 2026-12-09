@@ -2568,8 +2568,12 @@ $move: 0.8s cubic-bezier(0.22, 0.8, 0.24, 1);
   }
 
   .story {
-    // room at the foot for the photo credit, which sits over the bottom of the cover
+    // room at the foot for the photo credit, which sits over the bottom of the cover; the full width of the phone (the
+    // 60vw cap of narrower desktops left the words a column of three or four per line)
     &__hero-in {
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
       padding: 76px 18px 96px;
     }
 

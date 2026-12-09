@@ -77,7 +77,8 @@
 
 <!-- interpretation, set apart from the data above: what the pair allows, and what an empty map does not mean -->
 <section class="read" [attr.data-level]="cmp.level" [attr.aria-label]="e.readTitle">
-  <p class="read__title">{{ e.readTitle }}</p>
+  <!-- on phones the permanent note moves into a tip here, so the map keeps more of the screen -->
+  <p class="read__title">{{ e.readTitle }} <app-info-tip class="read__note-tip" [text]="o.note" /></p>
   <div class="read__body">
     <p class="read__verdict">
       <span class="cmp" [attr.data-level]="cmp.level">{{ cmp.label }}</span>
