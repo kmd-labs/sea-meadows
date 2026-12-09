@@ -38,7 +38,7 @@ export const METHODS_EN: MethodsDict = {
     },
     examples: {
       observed: 'On this site: GBIF records before 2000, HELCOM HOLAS II and HOLAS 3 squares, NOVANA transects, EMODnet seagrass records, dwarf eelgrass records.',
-      interpretation: 'On this site: the yearly Sentinel-2 analyses (vegetation, change, periods, meadow occurrence, mosaics), their validation, chlorophyll status in the story.',
+      interpretation: 'On this site: the yearly Sentinel-2 analyses (underwater vegetation, change, periods, vegetation occurrence, mosaics), their validation, chlorophyll status in the story.',
       modelled: 'On this site: conditions for seagrass and for charophytes, conditions by area, EUSeaMap 2025, the HELCOM predictors, the clearer-water scenario and the burial estimates.'
     },
     rules: [
@@ -78,7 +78,7 @@ export const METHODS_EN: MethodsDict = {
     },
     extra: [
       {
-        name: 'Yearly analyses: vegetation, change, periods, meadow occurrence',
+        name: 'Yearly analyses: underwater vegetation, change, periods, vegetation occurrence',
         kind: 'interpretation',
         producer: 'Sea Meadows, from Copernicus Sentinel-2 L2A (Earth Search archive)',
         period: '2017–2026, one late-summer scene a year',
@@ -87,7 +87,7 @@ export const METHODS_EN: MethodsDict = {
         processing:
           'Each pixel is compared with its own brightest state in 2017–2026; at least 40% darker counts as vegetated (threshold 0.6, range 0.5–0.7 shown); turbid and atypical scenes are flagged and left out of trends (tools/pipeline/site_analysis.py).',
         limits:
-          'Not specific to a species; turbid water, waves and sun glint can darken the seabed; a meadow that is dense every year has no bright state and may be missed; under clouds the counts are lower bounds; no field validation by this project.'
+          'Not specific to a species; turbid water, waves and sun glint can darken the seabed; vegetation that is dense every year has no bright state and may be missed; under clouds the counts are lower bounds; no field validation by this project.'
       },
       {
         name: 'Yearly analyses: annual mosaic and observation quality',
@@ -108,6 +108,16 @@ export const METHODS_EN: MethodsDict = {
         resolution: '1/16 arc-minute grid (about 115 m)',
         processing: 'Drawn as shaded relief; used for the depth rules of the yearly analyses (tools/pipeline/basemap.py).',
         limits: 'A gridded, partly interpolated surface: coarse where surveys are sparse and in narrow coastal strips.'
+      },
+      {
+        name: 'Story map: records of seagrass beds along Europe’s coasts',
+        kind: 'observed',
+        producer: 'EMODnet Seabed Habitats, Seagrass cover (EOV) 2025, processed by Sea Meadows; land from Natural Earth 1:50m',
+        period: 'Mixed survey dates (compiled records; many carry no date)',
+        coverage: 'Europe from Portugal to the Black Sea and northern Norway',
+        resolution: '20 km squares, read from the provider’s map service at 1 km per pixel',
+        processing: 'Points with status “Present” (about 14,000 others, mostly absences, left out) and all mapped seagrass polygons, drawn by EMODnet’s WMS in EPSG:3035; a square counts when any pixel in it is drawn (tools/pipeline/europe_seagrass.mjs).',
+        limits: 'Only what was shared with EMODnet: empty coasts are often gaps in data (Estonia and Finland, for example). A point symbol can light a neighbouring square. Squares mark records of seagrass beds of any species, not meadow area.'
       },
       {
         name: 'Story map: chlorophyll-a status by sub-basin',

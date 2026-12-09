@@ -15,7 +15,7 @@ export interface YearsBar {
 }
 
 /**
- * Meadow occurrence as bars: hectares of seabed vegetated in 1, 2, … n of the reliable years, each bar in the colour of
+ * Vegetation occurrence as bars: hectares of seabed vegetated in 1, 2, … n of the reliable years, each bar in the colour of
  * its class on the map. Replaces the year slider on that layer (it shows no single year).
  */
 @Component({

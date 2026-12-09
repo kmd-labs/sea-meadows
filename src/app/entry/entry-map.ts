@@ -56,6 +56,17 @@ export interface Scene {
   viz?: Viz;
   /** A sketch of the broad-nosed pipefish in the map's place, with its labels. */
   fish?: { snout: string; rings: string; fin: string; pouch: string; caption: string };
+  /** Europe instead of the Baltic: the squares with records of seagrass beds (EMODnet), with a legend and a note. */
+  europe?: { legend: string; note: string };
+}
+
+/** Seagrass along Europe's coasts (assets/data/europe_seagrass.json, tools/pipeline/europe_seagrass.mjs): km from the
+ * south-west corner of an EPSG:3035 box; cells are [column, row] of cellKm squares, land rings are [x, y] points. */
+export interface EuropeData {
+  size: [number, number];
+  cellKm: number;
+  cells: [number, number][];
+  land: [number, number][][];
 }
 
 /** Grids of squares, the map's own unit, side by side: each lights `cells` squares (and `half` more, faintly, for a
@@ -195,6 +206,7 @@ export class EntryMap {
   private readonly box: [number, number, number, number];
   private readonly sal: { paper: HTMLCanvasElement; box: [number, number, number, number] } | null;
   private subbasins: { name: string; rings: Float64Array[] }[] = [];
+  private europeData: EuropeData | null = null;
 
   constructor(
     d: EntryMapData,
@@ -218,6 +230,11 @@ export class EntryMap {
       }
     this.box = b;
     this.sal = d.sal ? this.salinity(d.sal) : null;
+  }
+
+  /** Seagrass along Europe's coasts, for the card about Europe (loaded separately; optional). */
+  setEurope(d: EuropeData) {
+    this.europeData = d;
   }
 
   /** HELCOM sub-basins, for the scenes that colour them by status (loaded separately; optional). */
@@ -298,12 +315,108 @@ export class EntryMap {
       this.pipefish(nx, gx, place, scene.fish, NIGHT);
       return;
     }
+    if (scene.europe) {
+      // until the data are in, the place stays empty (the card's words already say what is coming)
+      if (this.europeData) {
+        this.europe(px, null, place, scene.europe, this.europeData, PAPER);
+        this.europe(nx, gx, place, scene.europe, this.europeData, NIGHT);
+      }
+      return;
+    }
     const f = scene.focus ? this.fitBox(place, scene.focus) : whole;
     // dots grow with the map, within limits (larger in a closer look, where a square is several pixels wide)
     const r = Math.min(scene.focus ? 4.6 : 2.6, Math.max(1.1, f.k / 7000));
     this.paper(px, f, r, scene);
     this.night(nx, gx, f, r, scene);
     if (scene.focus) for (const x of [px, nx, gx]) this.fade(x, place);
+  }
+
+  /**
+   * Europe in the map's place: the land in the map's look, and the 20 km squares with records of seagrass beds in the
+   * meadows' colour (glowing in Midnight); a legend line and a note on the data under it. The edges fade, as a zoom.
+   */
+  private europe(
+    x: CanvasRenderingContext2D,
+    g: CanvasRenderingContext2D | null,
+    p: { x: number; y: number; w: number; h: number },
+    lb: NonNullable<Scene['europe']>,
+    d: EuropeData,
+    c: typeof PAPER | typeof NIGHT
+  ) {
+    const night = c === NIGHT;
+    const [W, H] = d.size;
+    const textH = 50;
+    // inside the Baltic's place: the part of the canvas that is always on screen (the canvas itself is offset and scaled
+    // under the story, so the screen's edges are not its own)
+    const room = { x: p.x, y: p.y, w: p.w, h: p.h - textH };
+    const k = Math.min(room.w / W, room.h / H);
+    const ox = room.x + (room.w - W * k) / 2;
+    const oy = room.y + (room.h - H * k) / 2;
+    const X = (v: number) => ox + v * k;
+    const Y = (v: number) => oy + (H - v) * k;
+    const frame = { x: ox, y: oy, w: W * k, h: H * k };
+    x.save();
+    x.fillStyle = c.sea;
+    x.fillRect(frame.x, frame.y, frame.w, frame.h);
+    const land = new Path2D();
+    for (const r of d.land) {
+      r.forEach(([a, b], i) => (i ? land.lineTo(X(a), Y(b)) : land.moveTo(X(a), Y(b))));
+      land.closePath();
+    }
+    x.fillStyle = night ? 'rgba(88, 196, 255, 0.07)' : '#f5f7fb';
+    x.fill(land, 'evenodd');
+    x.strokeStyle = c.coast;
+    x.lineWidth = 0.7;
+    x.lineJoin = 'round';
+    x.stroke(land);
+    const s = Math.max(1.6, d.cellKm * k);
+    const cells = new Path2D();
+    for (const [i, j] of d.cells) cells.rect(X(i * d.cellKm), Y((j + 1) * d.cellKm), s, s);
+    x.fillStyle = `rgba(${c.now}, ${night ? 0.9 : 0.92})`;
+    x.fill(cells);
+    x.restore();
+    this.fade(x, frame);
+    if (g) {
+      g.globalCompositeOperation = 'lighter';
+      g.shadowColor = `rgba(${NIGHT.nowGlow}, 0.9)`;
+      g.shadowBlur = Math.max(4, s * 2);
+      g.fillStyle = `rgba(${NIGHT.nowGlow}, 0.7)`;
+      g.fill(cells);
+      g.shadowBlur = 0;
+      g.shadowColor = 'transparent';
+      g.globalCompositeOperation = 'source-over';
+      this.fade(g, frame);
+    }
+    // the legend line and the note, under the map, wrapped to its width
+    const ink = night ? 'rgba(232, 241, 255, 0.86)' : 'rgba(31, 42, 58, 0.86)';
+    const dim = night ? 'rgba(232, 241, 255, 0.66)' : 'rgba(31, 42, 58, 0.62)';
+    let ty = frame.y + frame.h + 16;
+    const lx = frame.x + 4;
+    x.fillStyle = `rgba(${c.now}, 0.95)`;
+    x.fillRect(lx, ty - 9, 9, 9);
+    x.textAlign = 'left';
+    const maxW = Math.max(160, frame.w - 8);
+    // words wrapped to a width; returns the baseline of the last line
+    const wrap = (text: string, x0: number, y0: number, width: number) => {
+      let line = '';
+      let y = y0;
+      for (const w of text.split(' ')) {
+        const t = line ? line + ' ' + w : w;
+        if (x.measureText(t).width > width && line) {
+          x.fillText(line, x0, y);
+          y += 15;
+          line = w;
+        } else line = t;
+      }
+      if (line) x.fillText(line, x0, y);
+      return y;
+    };
+    x.font = `500 12px ${this.font}`;
+    x.fillStyle = ink;
+    ty = wrap(lb.legend, lx + 15, ty, maxW - 15);
+    x.font = `400 11px ${this.font}`;
+    x.fillStyle = dim;
+    wrap(lb.note, lx, ty + 15, maxW);
   }
 
   /** A box of degrees fitted into the map's place, centred. */

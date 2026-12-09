@@ -38,7 +38,7 @@ import { FORMATS, IntroFormat, LOOKS, Look, LookService } from '../core/look';
 import { AppState } from '../core/state/app.state';
 import { assetUrl } from '../core/data/data.service';
 import { ScrollFadeDirective } from '../shared/scroll-fade.directive';
-import { EntryMap, EntryMapData, Insets, SAL_RAMP, SCENE_ALL, Scene, salGradient, salPos } from './entry-map';
+import { EntryMap, EntryMapData, EuropeData, Insets, SAL_RAMP, SCENE_ALL, Scene, salGradient, salPos } from './entry-map';
 import { IntroFigureComponent, PHOTOS } from './intro-figure.component';
 
 /** The entry map, fetched once per visit. */
@@ -97,6 +97,8 @@ const RESTORE_PINS: { at: [number, number]; n: string }[] = [
 const SCENES: Record<PrimerSlide['id'], (t: Dict['primer']) => Scene> = {
   cover: () => SCENE_ALL,
   what: () => ({ now: 1, then: 0, chara: 0, cond: 0, fresh: 0 }),
+  // Europe: the squares with records of seagrass beds along its coasts (EMODnet), in the map's place
+  europe: t => ({ now: 0, then: 0, chara: 0, cond: 0, fresh: 0, europe: t.europe }),
   chara: () => ({ now: 0.25, then: 0, chara: 1, cond: 0, fresh: 0 }),
   needs: () => ({ now: 1, then: 0, chara: 0, cond: 1, fresh: 0 }),
   north: t => ({
@@ -432,6 +434,14 @@ export class EntryComponent {
             .then(fc => {
               map?.setSubbasins(fc);
               if (untracked(this.scene).status) draw();
+            })
+            .catch(() => undefined);
+          // seagrass along Europe's coasts, for the card about Europe (the map works without it)
+          fetch(assetUrl('assets/data/europe_seagrass.json'))
+            .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+            .then((e: EuropeData) => {
+              map?.setEurope(e);
+              if (untracked(this.scene).europe) draw();
             })
             .catch(() => undefined);
           resize.observe(this.stage().nativeElement);

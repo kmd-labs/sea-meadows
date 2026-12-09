@@ -53,7 +53,7 @@ export interface PrimerMore {
 }
 
 export interface PrimerSlide {
-  id: 'cover' | 'what' | 'chara' | 'needs' | 'north' | 'why' | 'loss' | 'pressures' | 'recovery' | 'restore' | 'choice' | 'curio1' | 'curio2' | 'curio3' | 'curio4' | 'map';
+  id: 'cover' | 'what' | 'europe' | 'chara' | 'needs' | 'north' | 'why' | 'loss' | 'pressures' | 'recovery' | 'restore' | 'choice' | 'curio1' | 'curio2' | 'curio3' | 'curio4' | 'map';
   kicker: string;
   title: string;
   text: string[];
@@ -152,9 +152,9 @@ export interface Dict {
     periodsGain: string;
     periodsLoss: string;
     periodsStable: string;
-    /** Years with meadow: under the ramp; {n} = the site's reliable years. */
+    /** Vegetation occurrence: under the ramp; {n} = the site's reliable years. */
     yearsCaption: string;
-    /** Under the bars of meadow occurrence: they can be clicked, several at once; and the way back to all. */
+    /** Under the bars of vegetation occurrence: they can be clicked, several at once; and the way back to all. */
     yearsPick: string;
     yearsAll: string;
     /** On a swatch: {k} of {n} years, {ha} hectares. */
@@ -438,6 +438,8 @@ export interface Dict {
     viz: { floor: string; carbon: string; shareNote: string; past: string; today: string; areaNote: string };
     /** The drawing of the pipefish beside its card. */
     fish: { snout: string; rings: string; fin: string; pouch: string; caption: string };
+    /** The map of seagrass records along Europe's coasts: its legend line and its note on the data. */
+    europe: { legend: string; note: string };
     /** Names written on the entry map. */
     /** Names on the intro's map; `gulf` marks the too fresh eastern Gulf of Finland and `east` its easternmost meadow. */
     mapLabels: { puck: string; north: string; gulf: string; seen: string; east: string; laeso: string; kaliningrad: string };

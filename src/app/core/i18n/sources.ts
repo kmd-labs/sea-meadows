@@ -79,7 +79,7 @@ export const SOURCES_COMMON: SourceItem[] = [
     url: 'https://doi.org/10.1073/pnas.0905620106'
   },
   {
-    label: 'Węsławski et al. (2013): Habitat modelling limitations – Puck Bay, Baltic Sea – a case study (Puck Bay eelgrass area in the 1950s, 1987 after Kruk-Dowgiałło 1991, and 2009)',
+    label: 'Węsławski et al. (2013): Habitat modelling limitations – Puck Bay, Baltic Sea – a case study (inner Puck Bay 104.8 km²; a habitat map with about 3.2 km² of eelgrass beds)',
     licence: 'Oceanologia 55: 167–183',
     url: 'https://doi.org/10.5697/oc.55-1.167'
   },
@@ -87,5 +87,15 @@ export const SOURCES_COMMON: SourceItem[] = [
     label: 'Kanstinger et al. (2018): What is left? Macrophyte meadows and Atlantic herring (Clupea harengus) spawning sites in the Greifswalder Bodden, Baltic Sea',
     licence: 'Estuarine, Coastal and Shelf Science 201: 72–81',
     url: 'https://doi.org/10.1016/j.ecss.2016.03.004'
+  },
+  {
+    label: 'EMODnet Seabed Habitats (2025): Seagrass cover (Essential Ocean Variable) in Europe and the Caribbean, version 2025 (the story’s map of Europe)',
+    licence: 'CC BY 4.0 (European subset)',
+    url: 'https://emodnet.ec.europa.eu/en/seabed-habitats'
+  },
+  {
+    label: 'Natural Earth: Land, 1:50m (the land of the story’s map of Europe)',
+    licence: 'Public domain',
+    url: 'https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/'
   }
 ];

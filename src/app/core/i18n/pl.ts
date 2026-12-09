@@ -58,7 +58,7 @@ export const PL: Dict = {
   },
   siteAria: 'Lokalizacja',
   siteLayerAria: 'Warstwa mapy',
-  siteLayers: { cls: 'Roślinność', rgb: 'Zdjęcie', chg: 'Zmiana', periods: 'Okresy', years: 'Występowanie łąk', mosaic: 'Mozaika', mquality: 'Jakość obserwacji', mdate: 'Daty obserwacji' },
+  siteLayers: { cls: 'Roślinność', rgb: 'Zdjęcie', chg: 'Zmiana', periods: 'Okresy', years: 'Występowanie roślinności', mosaic: 'Mozaika', mquality: 'Jakość obserwacji', mdate: 'Daty obserwacji' },
   mosaic: {
     none: 'brak jeszcze mozaiki dla tego roku',
     scenes: 'sceny: {good} dobrych, {limited} ograniczonych, {unsuitable} nieprzydatnych',
@@ -129,11 +129,11 @@ export const PL: Dict = {
     now: 'HELCOM HOLAS 3: rekordy łąk morskich z lat 2000–2021, uogólnione przez HELCOM do tych samych kwadratów 5×5 km i przycięte do głębokości poniżej 10 m. Kwadrat oznacza obszar z rekordem, a nie samą łąkę. Dla Estonii HELCOM dodał model miejsc, gdzie łąki są prawdopodobne, więc kwadraty są tam gęstsze, niż dałyby same rekordy.',
     doubtful: 'Zasolenie przy dnie poniżej 5 PSU to za słodka woda dla łąk morskich. Te kwadraty HOLAS 3, głównie w zalewach, to najpewniej skutek uogólnienia do 5 km, więc są narysowane blado.',
     years:
-      'Ile lat w każdym miejscu ramki dno było porośnięte, liczone z lat wiarygodnych (bez scen mętnych i nietypowych, tych samych co w trendzie). Skala jest własna dla ramki: od 1 do liczby jej lat wiarygodnych. Gdzie chmury zasłoniły dno w którymś roku, liczba jest dolną granicą. Metoda wskazuje dno co najmniej o 40% ciemniejsze niż jego najjaśniejszy stan z lat 2017–2026, więc miejsce porośnięte w każdym roku nie ma jasnego stanu, z którym można je porównać: najwyższe liczby są rzadkie, a stała, gęsta łąka może nie być widoczna wcale. Ta warstwa pokazuje przede wszystkim, gdzie roślinność pojawia się i znika.'
+      'Ile lat w każdym miejscu ramki dno było porośnięte, liczone z lat wiarygodnych (bez scen mętnych i nietypowych, tych samych co w trendzie). Skala jest własna dla ramki: od 1 do liczby jej lat wiarygodnych. Gdzie chmury zasłoniły dno w którymś roku, liczba jest dolną granicą. Metoda wskazuje dno co najmniej o 40% ciemniejsze niż jego najjaśniejszy stan z lat 2017–2026, więc miejsce porośnięte w każdym roku nie ma jasnego stanu, z którym można je porównać: najwyższe liczby są rzadkie, a roślinność gęsta co roku może nie być widoczna wcale. Ta warstwa pokazuje przede wszystkim, gdzie roślinność pojawia się i znika.'
   },
   readout: {
     vegetation: 'Roślinność, szacunek satelitarny',
-    estimateTip: 'Szacunek z jednej sceny Sentinel-2: dno co najmniej o 40% ciemniejsze od swojego jasnego stanu (próg 0,6), przeliczone na całą strefę analizy; w nawiasie zakres przy progach 0,5–0,7. Roślinność denna dowolnego gatunku (zostera, inne rośliny zakorzenione albo glony), nie zmapowana powierzchnia łąk; mętna woda może ją zawyżać, a łąka gęsta co roku może zostać pominięta. Sprawdzona wobec HELCOM HOLAS 3 i zapisów GBIF, nie wobec badań terenowych.',
+    estimateTip: 'Szacunek z jednej sceny Sentinel-2: dno co najmniej o 40% ciemniejsze od swojego jasnego stanu (próg 0,6), przeliczone na całą strefę analizy; w nawiasie zakres przy progach 0,5–0,7. Roślinność denna dowolnego gatunku (zostera, inne rośliny zakorzenione albo glony), nie zmapowana powierzchnia łąk; mętna woda może ją zawyżać, a roślinność gęsta co roku może zostać pominięta. Sprawdzona wobec HELCOM HOLAS 3 i zapisów GBIF, nie wobec badań terenowych.',
     ofZone: 'strefy',
     scene: 'Scena',
     quality: 'Jakość',
@@ -229,7 +229,7 @@ export const PL: Dict = {
     budgetTitle: 'Ile ta roślinność mogłaby zakopać w ciągu roku: szacunek poglądowy',
     budgetIntro:
       'Nie zmierzono w tych miejscach. Powierzchnię wykrytej roślinności (gatunek nieznany: zostera, inne rośliny zakorzenione albo glony) mnoży się przez stawki zakopywania zmierzone na łąkach zostery gdzie indziej, tak jakby cała była zosterą. Węgiel organiczny (jako CO₂), azot i fosfor zakopywane w osadzie łąki. Tempo pochodzi z badań bałtyckich łąk morskich: łąki duńskie dla akwenów od Kattegatu po Zatokę Meklemburską, łąki fińskie od Basenu Arkońskiego na wschód. Kropka: wartość środkowa. Linia: zakres od wolnej do szybkiej sedymentacji.',
-    basisDetected: 'łąka wykryta przez Sentinel-2 (średnia z lat wiarygodnych)',
+    basisDetected: 'roślinność podwodna wykryta przez Sentinel-2 (średnia z lat wiarygodnych)',
     basisPotential: 'całe dno z warunkami dla łąk morskich w ramce',
     co2: 'CO₂',
     n: 'Azot',
@@ -242,7 +242,7 @@ export const PL: Dict = {
     caveat:
       'Zakopanie w osadzie to magazyn w dnie, a nie zmniejszenie ładunku, który trafia do morza: część tych biogenów i tak osiadłaby gdzie indziej, a żadna łąka nie zastąpi ograniczenia dopływu biogenów u źródła. Dla skali: Race For The Baltic chce do 2030 r. ograniczyć dopływ fosforu do Bałtyku o 500 t rocznie. Traktuj liczby jako rząd wielkości.',
     noPotential: 'brak dna z warunkami dla łąk morskich (zasolenie przy dnie poniżej 6 PSU)',
-    validationTitle: 'Czy mapa pokazuje prawdziwe łąki?',
+    validationTitle: 'Czy wykryta roślinność podwodna zgadza się z niezależnymi danymi?',
     validationIntro:
       'Sentinel-2 widzi światło, nie rośliny. Każdą ramkę porównujemy z danymi, których metoda nie używała: obserwacjami łąk morskich HELCOM HOLAS 3 (rekordy 2000–2021 uogólnione do kwadratów 5 km, w rastrze 1 km) i rekordami trawy morskiej Zostera marina z GBIF (CC0 lub CC BY, od 2010 r., położenie z dokładnością do 100 m). „Roślinność” oznacza tu dno porośnięte w co najmniej połowie lat wiarygodnych.',
     cols: {
@@ -265,7 +265,7 @@ export const PL: Dict = {
     },
     verdict: { good: 'potwierdzone', partial: 'częściowo', weak: 'niepotwierdzone', unverified: 'brak odniesienia' },
     lessons:
-      'Co pokazuje weryfikacja: metoda wykrywa dno, które ciemnieje względem własnego jasnego stanu. Dobrze śledzi zmienną roślinność na piasku, jak w Zatoce Puckiej, ale gubi łąki gęste co roku: pozostają ciemne i wypadają poza strefę. Tam, gdzie HOLAS 3 pokazuje łąkę morską w całej ramce, liczby roczne opisują zmianę, a nie zasięg łąki.',
+      'Co pokazuje weryfikacja: metoda wykrywa dno, które ciemnieje względem własnego jasnego stanu. Dobrze śledzi zmienną roślinność na piasku, jak w Zatoce Puckiej, ale gubi roślinność gęstą co roku: pozostaje ciemna i wypada poza strefę. Tam, gdzie HOLAS 3 pokazuje łąkę morską w całej ramce, liczby roczne opisują zmianę, a nie zasięg łąki.',
     balticTitle: 'Mapa Bałtyku wobec rekordów GBIF',
     balticIntro: 'Gdzie na warstwach warunków wypada {n} rekordów łąk morskich (Zostera marina) z GBIF (od 2010 r., położenie z dokładnością do 1 km), wobec udziału każdej klasy w powierzchni morza.',
     balticRows: {
@@ -467,6 +467,17 @@ export const PL: Dict = {
         ],
         fact: { value: '800–1600 lat', label: 'tyle mogą mieć klony trawy morskiej w szkierach Finlandii' },
         source: 'Boström i in. 2014'
+      },
+      {
+        id: 'europe',
+        kicker: 'Europa',
+        title: 'Łąki wzdłuż wybrzeży Europy',
+        text: [
+          'Łąki trawy morskiej zanotowano wzdłuż większości wybrzeży Europy, od północnej Norwegii po Morze Śródziemne i Czarne. Na mapie każdy kwadrat 20 km ma co najmniej jeden zapis łąki trawy morskiej przekazany do EMODnet, dowolnego gatunku: na przykład zostery na północy i posydonii na Morzu Śródziemnym.',
+          'To zestawienie badań z wielu lat i różnymi metodami, a nie pełna inwentaryzacja: puste wybrzeże często oznacza brak przekazanych badań, a nie brak łąk. Puste są tu na przykład wybrzeża Estonii i Finlandii, choć dane HELCOM na kolejnych kartach notują tam łąki.'
+        ],
+        fact: { value: '1915', label: 'kwadratów 20 km z zapisem łąki trawy morskiej (EMODnet, 2025)' },
+        source: 'EMODnet Seabed Habitats 2025; ląd: Natural Earth'
       },
       {
         id: 'chara',
@@ -815,6 +826,10 @@ export const PL: Dict = {
       fin: 'płetwa grzbietowa',
       pouch: 'kieszeń lęgowa samca z zarodkami',
       caption: 'Iglicznia (Syngnathus typhle), samiec; szkic, nie w skali'
+    },
+    europe: {
+      legend: 'kwadrat 20 km z co najmniej jednym zapisem łąki trawy morskiej',
+      note: 'EMODnet Seabed Habitats, Seagrass cover (EOV) 2025: zestawienie zapisów z wielu lat; wszystkie gatunki traw morskich. Puste wybrzeża to często luki w danych, a nie brak łąk.'
     },
     mapLabels: {
       puck: 'Zatoka Pucka',

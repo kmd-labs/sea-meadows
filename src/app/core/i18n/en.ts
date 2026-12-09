@@ -58,7 +58,7 @@ export const EN: Dict = {
   },
   siteAria: 'Site',
   siteLayerAria: 'Map layer',
-  siteLayers: { cls: 'Vegetation', rgb: 'Image', chg: 'Change', periods: 'Periods', years: 'Meadow occurrence', mosaic: 'Mosaic', mquality: 'Observation quality', mdate: 'Observation dates' },
+  siteLayers: { cls: 'Vegetation', rgb: 'Image', chg: 'Change', periods: 'Periods', years: 'Vegetation occurrence', mosaic: 'Mosaic', mquality: 'Observation quality', mdate: 'Observation dates' },
   mosaic: {
     none: 'no mosaic for this year yet',
     scenes: '{good} good, {limited} limited, {unsuitable} unsuitable scenes',
@@ -129,11 +129,11 @@ export const EN: Dict = {
     now: 'HELCOM HOLAS 3: records of seagrass from 2000–2021, generalised by HELCOM to the same 5×5 km squares and cut to depths under 10 m. A square marks an area with records, not the meadow itself. For Estonia, HELCOM added a model of where eelgrass is likely, so the squares there are denser than records alone would give.',
     doubtful: 'Bottom salinity below 5 PSU is too fresh for seagrass. These HOLAS 3 squares, mostly in lagoons, are most likely an effect of the 5 km generalisation, so they are drawn faint.',
     years:
-      'How many years each place in the frame was vegetated, counted over the reliable years (no turbid or atypical scenes, the same as in the trend). The scale is the frame’s own: from 1 to the number of its reliable years. Where clouds hid the seabed in some year, the count is a lower bound. The method finds seabed at least 40% darker than its brightest state in 2017–2026, so a place vegetated in every year has no bright state to compare with: the highest counts are rare, and a permanent dense meadow may not show at all. Above all, this layer shows where vegetation comes and goes.'
+      'How many years each place in the frame was vegetated, counted over the reliable years (no turbid or atypical scenes, the same as in the trend). The scale is the frame’s own: from 1 to the number of its reliable years. Where clouds hid the seabed in some year, the count is a lower bound. The method finds seabed at least 40% darker than its brightest state in 2017–2026, so a place vegetated in every year has no bright state to compare with: the highest counts are rare, and vegetation that is dense every year may not show at all. Above all, this layer shows where vegetation comes and goes.'
   },
   readout: {
     vegetation: 'Vegetation, satellite estimate',
-    estimateTip: 'An estimate from one Sentinel-2 scene: seabed at least 40% darker than its own bright state (threshold 0.6), scaled to the whole analysis zone; in brackets the range at thresholds 0.5–0.7. Submerged vegetation of any species (eelgrass, other rooted plants or algae), not mapped meadow area; turbid water can inflate it and a meadow dense every year can be missed. Checked against HELCOM HOLAS 3 and GBIF records, not against field surveys.',
+    estimateTip: 'An estimate from one Sentinel-2 scene: seabed at least 40% darker than its own bright state (threshold 0.6), scaled to the whole analysis zone; in brackets the range at thresholds 0.5–0.7. Submerged vegetation of any species (eelgrass, other rooted plants or algae), not mapped meadow area; turbid water can inflate it and vegetation that is dense every year can be missed. Checked against HELCOM HOLAS 3 and GBIF records, not against field surveys.',
     ofZone: 'of zone',
     scene: 'Scene',
     quality: 'Quality',
@@ -229,7 +229,7 @@ export const EN: Dict = {
     budgetTitle: 'What this vegetation could bury each year: an illustrative estimate',
     budgetIntro:
       'Not measured at these sites. The area of detected vegetation (species unknown: eelgrass, other rooted plants or algae) is multiplied by burial rates measured in eelgrass meadows elsewhere, as if all of it were eelgrass. Organic carbon (as CO₂), nitrogen and phosphorus buried in meadow sediment. Rates come from Baltic eelgrass studies: Danish meadows for the Kattegat to the Bay of Mecklenburg, Finnish meadows from the Arkona Basin eastwards. Dot: central estimate. Line: range from slow to fast sediment accumulation.',
-    basisDetected: 'meadow found by Sentinel-2 (mean of reliable years)',
+    basisDetected: 'underwater vegetation detected by Sentinel-2 (mean of reliable years)',
     basisPotential: 'all seabed with conditions for seagrass in the frame',
     co2: 'CO₂',
     n: 'Nitrogen',
@@ -242,7 +242,7 @@ export const EN: Dict = {
     caveat:
       'Burial is storage in the seabed, not a cut in the loads reaching the sea: part of these nutrients would settle elsewhere anyway, and no meadow replaces cutting nutrient inputs at their source. For scale, Race For The Baltic aims to reduce phosphorus inflow to the Baltic by 500 t a year by 2030. Treat the figures as an order of magnitude.',
     noPotential: 'no seabed with conditions for seagrass (bottom salinity below 6 PSU)',
-    validationTitle: 'Does the map show real meadows?',
+    validationTitle: 'Does the detected underwater vegetation match independent data?',
     validationIntro:
       'Sentinel-2 sees light, not plants. Each frame is checked against data the method never used: HELCOM HOLAS 3 seagrass observations (records 2000–2021 generalised to 5 km squares, on a 1 km raster) and GBIF records of seagrass (Zostera marina; CC0 or CC BY, since 2010, located to within 100 m). Here “vegetation” means vegetated in at least half of the reliable years.',
     cols: {
@@ -265,7 +265,7 @@ export const EN: Dict = {
     },
     verdict: { good: 'confirmed', partial: 'partly confirmed', weak: 'not confirmed', unverified: 'no reference' },
     lessons:
-      'What the check shows: the method finds seabed that darkens against its own bright state. It follows changing vegetation on sand well, as in Puck Bay, but it misses meadows that are dense every year: they stay dark and fall outside the zone. Where HOLAS 3 shows seagrass across the whole frame, the yearly numbers describe change, not the extent of the meadow.',
+      'What the check shows: the method finds seabed that darkens against its own bright state. It follows changing vegetation on sand well, as in Puck Bay, but it misses vegetation that is dense every year: it stays dark and falls outside the zone. Where HOLAS 3 shows seagrass across the whole frame, the yearly numbers describe change, not the extent of the meadow.',
     balticTitle: 'The Baltic map against GBIF records',
     balticIntro: 'Where {n} GBIF records of seagrass (Zostera marina; since 2010, located to within 1 km) fall on the conditions layers, against the share of the sea each class covers.',
     balticRows: {
@@ -467,6 +467,17 @@ export const EN: Dict = {
         ],
         fact: { value: '800–1600 years', label: 'the age seagrass clones can reach in the Finnish archipelago' },
         source: 'Boström et al. 2014'
+      },
+      {
+        id: 'europe',
+        kicker: 'Europe',
+        title: 'Meadows along Europe’s coasts',
+        text: [
+          'Seagrass beds have been recorded along most of Europe’s coasts, from northern Norway to the Mediterranean and the Black Sea. On the map, each square of 20 km holds at least one record of a seagrass bed shared with EMODnet, of any seagrass species: eelgrass in the north, for example, and Posidonia in the Mediterranean.',
+          'It is a compilation of surveys of many dates and methods, not a complete inventory: an empty coast often means no shared survey rather than no meadow. The coasts of Estonia and Finland, for example, are empty here, while HELCOM’s data on the following cards record seagrass there.'
+        ],
+        fact: { value: '1,915', label: 'squares of 20 km with a record of a seagrass bed (EMODnet, 2025)' },
+        source: 'EMODnet Seabed Habitats 2025; land: Natural Earth'
       },
       {
         id: 'chara',
@@ -815,6 +826,10 @@ export const EN: Dict = {
       fin: 'dorsal fin',
       pouch: 'the male’s brood pouch, with the embryos',
       caption: 'Broad-nosed pipefish (Syngnathus typhle), male; a sketch, not to scale'
+    },
+    europe: {
+      legend: 'a 20 km square with at least one record of a seagrass bed',
+      note: 'EMODnet Seabed Habitats, Seagrass cover (EOV) 2025: compiled records of many dates; all seagrass species. Empty coasts are often gaps in data, not an absence of meadows.'
     },
     mapLabels: {
       puck: 'Puck Bay',

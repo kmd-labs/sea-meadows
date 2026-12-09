@@ -637,7 +637,7 @@ export class MapService {
     this.setVis('site-rgb', sites && !!rgb);
     this.setVis('site-ovl', sites && !!ovl && layer !== 'rgb' && layer !== 'mosaic');
     this.map.setPaintProperty('site-ovl', 'raster-opacity', layer === 'periods' || layer === 'years' ? 0.95 : 0.9);
-    // under meadow occurrence the satellite image turns grey and dimmer, so the sea is neutral and the meadows stand out
+    // under vegetation occurrence the satellite image turns grey and dimmer, so the sea is neutral and the vegetation stands out
     const neutral = layer === 'years';
     this.map.setPaintProperty('site-rgb', 'raster-saturation', neutral ? -1 : 0);
     this.map.setPaintProperty('site-rgb', 'raster-brightness-max', neutral ? 0.72 : 1);

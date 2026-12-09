@@ -38,7 +38,7 @@ export const METHODS_PL: MethodsDict = {
     },
     examples: {
       observed: 'Na tej stronie: zapisy GBIF sprzed 2000 r., kwadraty HELCOM HOLAS II i HOLAS 3, transekty NOVANA, zapisy łąk EMODnet, zapisy drobnej trawy morskiej.',
-      interpretation: 'Na tej stronie: coroczne analizy Sentinel-2 (roślinność, zmiana, okresy, występowanie łąk, mozaiki), ich weryfikacja, stan chlorofilu w opowieści.',
+      interpretation: 'Na tej stronie: coroczne analizy Sentinel-2 (roślinność podwodna, zmiana, okresy, występowanie roślinności, mozaiki), ich weryfikacja, stan chlorofilu w opowieści.',
       modelled: 'Na tej stronie: warunki dla łąk morskich i ramienic, warunki na obszarach, EUSeaMap 2025, predyktory HELCOM, scenariusz czystszej wody i szacunki zakopywania.'
     },
     rules: [
@@ -78,7 +78,7 @@ export const METHODS_PL: MethodsDict = {
     },
     extra: [
       {
-        name: 'Analizy roczne: roślinność, zmiana, okresy, występowanie łąk',
+        name: 'Analizy roczne: roślinność podwodna, zmiana, okresy, występowanie roślinności',
         kind: 'interpretation',
         producer: 'Sea Meadows, ze zdjęć Copernicus Sentinel-2 L2A (archiwum Earth Search)',
         period: '2017–2026, jedna scena z późnego lata na rok',
@@ -87,7 +87,7 @@ export const METHODS_PL: MethodsDict = {
         processing:
           'Każdy piksel porównuje się z jego najjaśniejszym stanem z lat 2017–2026; co najmniej o 40% ciemniejszy liczy się jako porośnięty (próg 0,6, pokazany zakres 0,5–0,7); sceny mętne i nietypowe są oznaczane i pomijane w trendach (tools/pipeline/site_analysis.py).',
         limits:
-          'Nie rozpoznaje gatunku; mętna woda, fale i odblaski słońca przyciemniają dno; łąka gęsta co roku nie ma jasnego stanu i może zostać pominięta; pod chmurami liczby są dolnym oszacowaniem; projekt nie prowadzi walidacji terenowej.'
+          'Nie rozpoznaje gatunku; mętna woda, fale i odblaski słońca przyciemniają dno; roślinność gęsta co roku nie ma jasnego stanu i może zostać pominięta; pod chmurami liczby są dolnym oszacowaniem; projekt nie prowadzi walidacji terenowej.'
       },
       {
         name: 'Analizy roczne: mozaika roczna i jakość obserwacji',
@@ -108,6 +108,16 @@ export const METHODS_PL: MethodsDict = {
         resolution: 'siatka 1/16 minuty kątowej (ok. 115 m)',
         processing: 'Rysowana jako cieniowana rzeźba dna; używana w regułach głębokości analiz rocznych (tools/pipeline/basemap.py).',
         limits: 'Powierzchnia siatkowa, częściowo interpolowana: zgrubna tam, gdzie pomiarów jest mało, i w wąskich pasach przybrzeżnych.'
+      },
+      {
+        name: 'Mapa opowieści: zapisy łąk trawy morskiej u wybrzeży Europy',
+        kind: 'observed',
+        producer: 'EMODnet Seabed Habitats, Seagrass cover (EOV) 2025, przetworzone przez Sea Meadows; ląd z Natural Earth 1:50m',
+        period: 'Różne daty badań (zestawienie zapisów; wiele bez daty)',
+        coverage: 'Europa od Portugalii po Morze Czarne i północną Norwegię',
+        resolution: 'kwadraty 20 km, odczytane z serwisu mapowego dostawcy przy 1 km na piksel',
+        processing: 'Punkty ze statusem „Present” (ok. 14 tys. pozostałych, głównie zapisów braku, pominięto) i wszystkie zmapowane poligony łąk, narysowane przez WMS EMODnet w EPSG:3035; kwadrat się liczy, gdy narysowano w nim choć jeden piksel (tools/pipeline/europe_seagrass.mjs).',
+        limits: 'Tylko to, co przekazano do EMODnet: puste wybrzeża to często luki w danych (np. Estonia i Finlandia). Symbol punktu może zaświecić sąsiedni kwadrat. Kwadraty oznaczają zapisy łąk dowolnego gatunku traw morskich, nie powierzchnię łąk.'
       },
       {
         name: 'Mapa opowieści: stan chlorofilu a w podakwenach',

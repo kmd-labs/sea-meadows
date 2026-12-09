@@ -18,9 +18,9 @@ export class AppState {
   readonly view = signal<View>('observatory');
   readonly site = signal<SiteId>('puck');
   readonly year = signal<number>(2025);
-  /** The yearly analyses open on meadow occurrence: in how many reliable years each pixel was vegetated (the user's choice). */
+  /** The yearly analyses open on vegetation occurrence: in how many reliable years each pixel was vegetated (the user's choice). */
   readonly siteLayer = signal<SiteLayer>('years');
-  /** Meadow occurrence: the numbers of years chosen on the bars (the map shows only their seabed); empty = all. */
+  /** Vegetation occurrence: the numbers of years chosen on the bars (the map shows only their seabed); empty = all. */
   readonly yearsSel = signal<number[]>([]);
   /** The square picked in the conditions view (its id in the grid), or none. */
   readonly square = signal<string | null>(null);

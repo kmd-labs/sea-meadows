@@ -36,6 +36,15 @@ Status: **verified** = the cited source says it; **corrected** = the site was ch
 | "What meadows lack most is light" | A single-cause framing. | "one of the main pressures", other factors named. |
 | Methods text pointing to the removed map layer "Light at HELCOM water clarity" | The layer no longer exists. | Removed. |
 
+## Added after the review
+
+- **Story card "Europe" (2026-12-09).** 20 km squares with records of seagrass beds in EMODnet Seabed Habitats'
+  Seagrass cover (EOV) 2025, from its WMS (`tools/pipeline/europe_seagrass.mjs`): points limited to status "Present",
+  polygons all used. Labelled as compiled records of any seagrass species with data gaps, not as an inventory. The
+  count on the card (1,915 squares) is typed in the dictionaries; update it if the step is rerun.
+- **Sentinel-2 wording (2026-12-09).** The yearly analyses are named detections of underwater vegetation everywhere
+  ("vegetation occurrence", "underwater vegetation detected by Sentinel-2"), never of seagrass or meadows.
+
 ## Still needs the project owner or scientific partners
 
 1. **Burial ranges (`src/app/core/budget/budget.ts`).** The low and high carbon rates (west 0.056–0.539, east
