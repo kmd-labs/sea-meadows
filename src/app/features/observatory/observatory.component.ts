@@ -3,7 +3,8 @@ import { LucideAngularModule, ChevronDown, ChevronUp, Minus, Telescope } from 'l
 import { BreakpointService, ThemeService } from '@kmd/design-system';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { AppState, BalticLayer } from '../../core/state/app.state';
-import { SITE_IDS, YEARS } from '../../core/data/data.service';
+import { DataService, SITE_IDS, YEARS } from '../../core/data/data.service';
+import { siteMetrics } from '../../core/budget/site-metrics';
 import { DATASET_COLORS, ExplorerService, meadowColor } from '../../core/explorer/explorer.service';
 import { MAP_COLORS } from '../../core/map/map.service';
 import { fmt } from '../../shared/format';
@@ -41,6 +42,7 @@ interface LegendItem {
 export class ObservatoryComponent {
   readonly i18n = inject(I18nService);
   readonly state = inject(AppState);
+  private readonly data = inject(DataService);
   readonly explorer = inject(ExplorerService);
   readonly bp = inject(BreakpointService);
   private readonly theme = inject(ThemeService);
@@ -81,9 +83,22 @@ export class ObservatoryComponent {
             shared: fmt(h.in_holas3, 0, l)
           }
         : null,
-      satellite: { value: String(SITE_IDS.length), note: this.fill(n.satellite.note, { a: YEARS[0], b: YEARS[YEARS.length - 1] }) }
+      satellite: { value: String(SITE_IDS.length), note: this.fill(n.satellite.note, { a: YEARS[0], b: YEARS[YEARS.length - 1] }), estimate: this.satelliteEstimate() }
     };
   });
+
+  /** Submerged vegetation in all frames, summed over the frames' means of reliable years: a satellite estimate with its
+   * threshold range, never meadow area. Null until every frame's data are in. */
+  private satelliteEstimate(): string | null {
+    const sites = this.data.sites();
+    const v = this.data.validation();
+    if (!v || SITE_IDS.some(id => !sites[id] || !v.sites[id])) return null;
+    const m = SITE_IDS.map(id => siteMetrics(sites[id]!, v.sites[id]!));
+    const sum = (f: (x: (typeof m)[number]) => number) => m.reduce((a, x) => a + f(x), 0);
+    const l = this.i18n.lang();
+    const r = (x: number) => fmt(Math.round(x / 10) * 10, 0, l);
+    return this.fill(this.i18n.t().obs.observatory.numbers.satellite.estimate, { ha: r(sum(x => x.meanHa)), lo: r(sum(x => x.meanLo)), hi: r(sum(x => x.meanHi)), n: SITE_IDS.length });
+  }
 
   /** Every layer drawn on this map; the borders and the frames can be switched off from here. */
   readonly layers = computed<LegendItem[]>(() => {

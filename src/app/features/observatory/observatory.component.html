@@ -81,6 +81,7 @@
       <p class="ev__kind">{{ n.satellite.kind }}</p>
       <p class="ev__src">{{ n.satellite.source }}</p>
       <p class="ev__val"><b class="num">{{ ev.satellite.value }}</b> <span class="ev__unit">{{ n.satellite.unit }}</span></p>
+      @if (ev.satellite.estimate; as est) { <p class="ev__est">{{ est }}</p> }
       <p class="ev__note">{{ ev.satellite.note }}</p>
     </section>
   </div>

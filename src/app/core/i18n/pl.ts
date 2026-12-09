@@ -132,7 +132,8 @@ export const PL: Dict = {
       'Ile lat w każdym miejscu ramki dno było porośnięte, liczone z lat wiarygodnych (bez scen mętnych i nietypowych, tych samych co w trendzie). Skala jest własna dla ramki: od 1 do liczby jej lat wiarygodnych. Gdzie chmury zasłoniły dno w którymś roku, liczba jest dolną granicą. Metoda wskazuje dno co najmniej o 40% ciemniejsze niż jego najjaśniejszy stan z lat 2017–2026, więc miejsce porośnięte w każdym roku nie ma jasnego stanu, z którym można je porównać: najwyższe liczby są rzadkie, a stała, gęsta łąka może nie być widoczna wcale. Ta warstwa pokazuje przede wszystkim, gdzie roślinność pojawia się i znika.'
   },
   readout: {
-    vegetation: 'Roślinność',
+    vegetation: 'Roślinność, szacunek satelitarny',
+    estimateTip: 'Szacunek z jednej sceny Sentinel-2: dno co najmniej o 40% ciemniejsze od swojego jasnego stanu (próg 0,6), przeliczone na całą strefę analizy; w nawiasie zakres przy progach 0,5–0,7. Roślinność denna dowolnego gatunku (zostera, inne rośliny zakorzenione albo glony), nie zmapowana powierzchnia łąk; mętna woda może ją zawyżać, a łąka gęsta co roku może zostać pominięta. Sprawdzona wobec HELCOM HOLAS 3 i zapisów GBIF, nie wobec badań terenowych.',
     ofZone: 'strefy',
     scene: 'Scena',
     quality: 'Jakość',
@@ -172,7 +173,7 @@ export const PL: Dict = {
     handle: 'Przeciągnij, by porównać dawniej i dziś'
   },
   dock: {
-    chart: 'Dno z roślinnością',
+    chart: 'Dno z roślinnością (szacunek satelitarny)',
     budget: 'Zakopywane rocznie (szacunek)',
     kpiPhotic: 'Dno fotyczne',
     kpiZostera: 'Warunki dla łąk morskich',
@@ -207,7 +208,7 @@ export const PL: Dict = {
       rooted: 'Reszta fotycznego dna miękkiego: warunki dla ramienic, rdestnic i innych roślin zakorzenionych (HUB …1B), bez ograniczenia zasolenia.',
       visible: 'Dno, którego odbite światło widać na co najmniej 25% czystych zdjęć Sentinel-2 z sierpnia i września 2022–2026.',
       clarity: 'Dodatkowe dno z warunkami dla łąk, gdyby każdy podakwen osiągnął letni próg przejrzystości HELCOM. Kliknij, by zobaczyć scenariusz.',
-      meanHa: 'Dno porośnięte w strefie analizy przy progu 0,6, średnio z lat wiarygodnych 2017–2026.',
+      meanHa: 'Szacunek satelitarny: dno porośnięte w strefie analizy przy progu 0,6, średnio z lat wiarygodnych 2017–2026. Roślinność denna dowolnego gatunku, nie zmapowana powierzchnia łąk.',
       budget: 'Szacunek poglądowy, nie pomiar: węgiel organiczny (jako CO₂), azot i fosfor, które roślinność wykryta przez Sentinel-2 zakopywałaby w osadzie w ciągu roku, gdyby robiła to w tempie zmierzonym na łąkach zostery. Tempo środkowe; pod spodem zakres od wolnej do szybkiej sedymentacji.',
       verdict: 'Na ile roślinność wykryta przez Sentinel-2 zgadza się z danymi, których metoda nie używała: HELCOM HOLAS 3 i rekordami GBIF.'
     }
@@ -220,7 +221,7 @@ export const PL: Dict = {
     sitesTitle: 'Lokalizacje rok po roku',
     sitesIntro:
       'Dno porośnięte roślinnością w strefie analizy każdej ramki, sierpnie 2017–2026. Pełne punkty: sceny wiarygodne, z których liczony jest trend. Puste punkty: sceny mętne lub nietypowe. Pasmo: progi 0,5–0,7.',
-    meanHa: 'średnia z lat wiarygodnych',
+    meanHa: 'szacunek satelitarny, średnia z lat wiarygodnych',
     trend: 'trend {slope} pp/rok',
     noTrend: 'za mało wiarygodnych lat na trend',
     zone: 'strefa {ha} ha',
@@ -295,7 +296,7 @@ export const PL: Dict = {
     gbifCredit: 'Rekordy GBIF pochodzą z {n} zbiorów, tylko rekordy na licencji CC0 lub CC BY 4.0; próbki DNA środowiskowego są pominięte.'
   },
   chart: {
-    title: 'Powierzchnia roślinności dennej, rok po roku',
+    title: 'Roślinność denna oszacowana z Sentinel-2, rok po roku',
     yAxis: 'ha',
     band: 'pasmo: progi 0,5–0,7',
     weak: 'pusty punkt: słabsza scena, poza trendem',

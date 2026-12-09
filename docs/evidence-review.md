@@ -73,6 +73,7 @@ Status: **verified** = the cited source says it; **corrected** = the site was ch
 - The CO₂, nitrogen and phosphorus figures for the yearly analysis frames, and the "if seagrass grew on all the new
   seabed" figure of the clearer-water scenario.
 - Any Puck Bay recovery figure (16 → 48 km²).
-- The Sentinel-2 vegetation areas as meadow area: they are an indicator of change in dark submerged vegetation, not an
-  inventory of eelgrass.
+- The Sentinel-2 vegetation areas as meadow area. Since 2026-12-09 they are shown everywhere as a satellite estimate
+  of submerged vegetation with the threshold range (0.5–0.7), including a total in the Observatory; they can be quoted
+  that way, with the range and the words "submerged vegetation of any species", but not as eelgrass meadow area.
 - The conditions layers and "Conditions by area" as seagrass distribution: they are potential habitat.

@@ -132,7 +132,8 @@ export const EN: Dict = {
       'How many years each place in the frame was vegetated, counted over the reliable years (no turbid or atypical scenes, the same as in the trend). The scale is the frame’s own: from 1 to the number of its reliable years. Where clouds hid the seabed in some year, the count is a lower bound. The method finds seabed at least 40% darker than its brightest state in 2017–2026, so a place vegetated in every year has no bright state to compare with: the highest counts are rare, and a permanent dense meadow may not show at all. Above all, this layer shows where vegetation comes and goes.'
   },
   readout: {
-    vegetation: 'Vegetation',
+    vegetation: 'Vegetation, satellite estimate',
+    estimateTip: 'An estimate from one Sentinel-2 scene: seabed at least 40% darker than its own bright state (threshold 0.6), scaled to the whole analysis zone; in brackets the range at thresholds 0.5–0.7. Submerged vegetation of any species (eelgrass, other rooted plants or algae), not mapped meadow area; turbid water can inflate it and a meadow dense every year can be missed. Checked against HELCOM HOLAS 3 and GBIF records, not against field surveys.',
     ofZone: 'of zone',
     scene: 'Scene',
     quality: 'Quality',
@@ -172,7 +173,7 @@ export const EN: Dict = {
     handle: 'Drag to compare then and now'
   },
   dock: {
-    chart: 'Vegetated seabed',
+    chart: 'Vegetated seabed (satellite estimate)',
     budget: 'Burial a year (estimate)',
     kpiPhotic: 'Photic seabed',
     kpiZostera: 'Conditions for seagrass',
@@ -207,7 +208,7 @@ export const EN: Dict = {
       rooted: 'The rest of the photic soft seabed: conditions for charophytes, pondweeds and other rooted plants (HUB …1B), with no salinity limit.',
       visible: 'Seabed whose reflected light shows in at least 25% of the clear Sentinel-2 images from August and September 2022–2026.',
       clarity: 'Extra seabed with conditions for meadows if each sub-basin reached the HELCOM summer Secchi threshold. Click for the scenario.',
-      meanHa: 'Vegetated seabed in the analysis zone at threshold 0.6, averaged over the reliable years 2017–2026.',
+      meanHa: 'A satellite estimate: vegetated seabed in the analysis zone at threshold 0.6, averaged over the reliable years 2017–2026. Submerged vegetation of any species, not mapped meadow area.',
       budget: 'An illustrative estimate, not a measurement: organic carbon (as CO₂), nitrogen and phosphorus that the vegetation found by Sentinel-2 would bury in its sediment a year if it buried at the rates measured in eelgrass meadows. Central rate; below it, the range from slow to fast sediment accumulation.',
       verdict: 'How well the vegetation found by Sentinel-2 matches data the method never used: HELCOM HOLAS 3 and GBIF records.'
     }
@@ -220,7 +221,7 @@ export const EN: Dict = {
     sitesTitle: 'The sites, year by year',
     sitesIntro:
       'Vegetated seabed in the analysis zone of each frame, August 2017–2026. Filled points: reliable scenes, used for the trend. Hollow points: turbid or atypical scenes. Band: thresholds 0.5–0.7.',
-    meanHa: 'mean of reliable years',
+    meanHa: 'satellite estimate, mean of reliable years',
     trend: 'trend {slope} pp/yr',
     noTrend: 'too few reliable years for a trend',
     zone: 'zone {ha} ha',
@@ -295,7 +296,7 @@ export const EN: Dict = {
     gbifCredit: 'GBIF records come from {n} datasets, records under CC0 or CC BY 4.0 only; environmental DNA samples are left out.'
   },
   chart: {
-    title: 'Area of submerged vegetation, year by year',
+    title: 'Submerged vegetation estimated from Sentinel-2, year by year',
     yAxis: 'ha',
     band: 'band: thresholds 0.5–0.7',
     weak: 'hollow point: weaker scene, left out of the trend',

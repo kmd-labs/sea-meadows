@@ -158,7 +158,7 @@ export interface ObsDict {
     numbers: {
       records: { kind: string; source: string; unit: string; note: string };
       assessment: { kind: string; source: string; unit: string; holas3: string; holas2: string; shared: string; only3: string; only2: string; note: string };
-      satellite: { kind: string; source: string; unit: string; note: string };
+      satellite: { kind: string; source: string; unit: string; note: string; estimate: string };
     };
     /** Every layer on the Observatory's map: name, then kind of evidence, source, period and unit. */
     legend: {

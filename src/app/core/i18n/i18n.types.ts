@@ -195,6 +195,8 @@ export interface Dict {
   };
   readout: {
     vegetation: string;
+    /** What the satellite estimate of vegetated area is and is not. */
+    estimateTip: string;
     ofZone: string;
     scene: string;
     quality: string;

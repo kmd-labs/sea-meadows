@@ -453,7 +453,7 @@ export const OBS_EN: ObsDict = {
         only2: 'only in HOLAS II',
         note: 'The two assessments share most of their data, so they are not two independent snapshots.'
       },
-      satellite: { kind: 'Satellite analysis', source: 'Sentinel-2, 20 × 20 km frames', unit: 'frames', note: 'one analysis a year, {a}–{b}; submerged vegetation, not a species' }
+      satellite: { kind: 'Satellite analysis', source: 'Sentinel-2, 20 × 20 km frames', unit: 'frames', note: 'one analysis a year, {a}–{b}; submerged vegetation, not a species', estimate: '≈ {ha} ha of submerged vegetation in the {n} frames: a satellite estimate (mean of reliable years; {lo}–{hi} ha by threshold), not meadow area' }
     },
     legend: {
       title: 'On the map',

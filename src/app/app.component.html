@@ -257,7 +257,8 @@
                         @if (r.yr; as y) {
                           <span class="readout__item">
                             {{ t.readout.vegetation }} <b class="num">{{ fmt(y.sav_ha, 0, l) }}</b> ha
-                            <span class="dim">· {{ fmt(y.sav_pct, 1, l) }}% {{ t.readout.ofZone }}</span>
+                            <span class="dim">({{ fmt(y.sav_lo, 0, l) }}–{{ fmt(y.sav_hi, 0, l) }}) · {{ fmt(y.sav_pct, 1, l) }}% {{ t.readout.ofZone }}</span>
+                            <app-info-tip [text]="t.readout.estimateTip" />
                           </span>
                           @if (y.quality !== 'good') {
                             <span class="flag">{{ t.quality[y.quality] }}</span>

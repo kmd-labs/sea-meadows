@@ -447,7 +447,7 @@ export const OBS_PL: ObsDict = {
         only2: 'tylko w HOLAS II',
         note: 'Obie oceny dzielą większość danych, więc nie są dwoma niezależnymi obrazami.'
       },
-      satellite: { kind: 'Analiza satelitarna', source: 'Sentinel-2, ramki 20 × 20 km', unit: 'ramki', note: 'analiza co rok, {a}–{b}; roślinność podwodna, nie gatunek' }
+      satellite: { kind: 'Analiza satelitarna', source: 'Sentinel-2, ramki 20 × 20 km', unit: 'ramki', note: 'analiza co rok, {a}–{b}; roślinność podwodna, nie gatunek', estimate: '≈ {ha} ha roślinności dennej w {n} ramkach: szacunek satelitarny (średnia z lat wiarygodnych; {lo}–{hi} ha zależnie od progu), nie powierzchnia łąk' }
     },
     legend: {
       title: 'Na mapie',
