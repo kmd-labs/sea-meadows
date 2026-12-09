@@ -123,5 +123,9 @@
       </ul>
     </div>
   }
-  <p class="note" role="note">{{ o.note }}</p>
+  <p class="note" role="note">
+    {{ o.note }}
+    <!-- the page on what each layer is, where it comes from and its limits -->
+    <button type="button" class="note__link" (click)="state.view.set('methods')">{{ i18n.t().methods.link }} →</button>
+  </p>
 }

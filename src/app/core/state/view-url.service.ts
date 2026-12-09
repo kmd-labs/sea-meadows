@@ -15,7 +15,8 @@ export const VIEW_SLUGS: Record<View, string> = {
   conditions: 'conditions',
   sites: 'sites',
   numbers: 'numbers',
-  data: 'data'
+  data: 'data',
+  methods: 'methods'
 };
 
 /** The potential map was removed; its two conditions layers are in the yearly analyses, where its old links now go. */

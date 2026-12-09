@@ -485,7 +485,7 @@ export class IntroFigureComponent {
     const f = this.i18n.t().primer.figures.recovery;
     const lang = this.i18n.lang();
     const y = (v: number) => 140 - v * 1.04;
-    // before 1950 meadows covered "most of the seabed" of the 103 km² lagoon: drawn as an open bar, without a number
+    // before 1950 meadows covered "most of the seabed" of the lagoon (about 105 km²): drawn as an open bar, without a number
     const vals: [number, string, string, number, boolean][] = [
       [90, f.most, THEN, 0.22, true],
       [16, `${fmt(16, 0, lang)} km²`, SAV, 0.9, false],

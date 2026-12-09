@@ -569,7 +569,7 @@ export class MapService {
     this.setVis('potential-seagrass', v === 'sites' && cond.seagrass);
     this.setVis('potential-rooted', v === 'sites' && cond.rooted);
     // dwarf eelgrass is another species: kept off the Observatory, where the records of Zostera marina are drawn
-    this.setVis('noltei', l.noltei && v !== 'numbers' && v !== 'data' && v !== 'observatory' && v !== 'conditions');
+    this.setVis('noltei', l.noltei && v !== 'numbers' && v !== 'data' && v !== 'methods' && v !== 'observatory' && v !== 'conditions');
     this.setVis('frames-fill', overview && l.frames);
     // the yearly analyses always show their frame; the whole-Baltic views when the layer is on
     this.setVis('frames-line', v === 'sites' || (overview && l.frames));
@@ -588,7 +588,7 @@ export class MapService {
   }
 
   private fly(view: string, site: SiteId, instant = false) {
-    if (!this.map || !this.loaded || view === 'numbers' || view === 'data') return;
+    if (!this.map || !this.loaded || view === 'numbers' || view === 'data' || view === 'methods') return;
     const opts = { padding: this.padding(), duration: instant ? 0 : 1400 };
     if (view === 'history' || view === 'observatory' || view === 'conditions') {
       // the zoom-out limit follows the dock of the view being opened

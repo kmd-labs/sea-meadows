@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, DestroyRef, ElementRef, NgZone, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
-import { LucideAngularModule, LucideIconData, Settings, MapIcon, Satellite, Play, Pause, ChartLine, Table2, BookOpen, Library, Layers, ChartColumnBig, MapPin, ChevronLeft, ChevronRight, Gauge, Sprout, CircleHelp, Telescope, Columns2, Database, Share2, Grid3x3 } from 'lucide-angular';
+import { LucideAngularModule, LucideIconData, Settings, MapIcon, Satellite, Play, Pause, ChartLine, Table2, BookOpen, Library, Layers, ChartColumnBig, MapPin, ChevronLeft, ChevronRight, Gauge, Sprout, CircleHelp, Telescope, Columns2, Database, Share2, Grid3x3, FileText } from 'lucide-angular';
 import {
   BrandComponent,
   ButtonComponent,
@@ -49,6 +49,7 @@ import { ExplorerDockComponent } from './features/explorer/explorer-dock.compone
 import { ObsPopups } from './features/explorer/obs-popups.service';
 import { ObservatoryComponent } from './features/observatory/observatory.component';
 import { OpenDataComponent } from './features/open-data/open-data.component';
+import { MethodsComponent } from './features/methods/methods.component';
 import { ViewUrlService } from './core/state/view-url.service';
 
 const PLAY_MS = 1600;
@@ -76,7 +77,8 @@ const PLAY_MS = 1600;
     NumbersComponent,
     ExplorerDockComponent,
     ObservatoryComponent,
-    OpenDataComponent
+    OpenDataComponent,
+    MethodsComponent
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
@@ -198,6 +200,7 @@ export class AppComponent implements AfterViewInit {
       { value: 'sites', label: t.views.sites, icon: Satellite },
       { value: 'numbers', label: t.views.numbers, icon: ChartColumnBig },
       { value: 'data', label: t.obs.views.data, icon: Database },
+      { value: 'methods', label: t.methods.view, icon: FileText },
       { value: 'intro', label: t.primer.view, icon: Sprout },
       { value: 'guide', label: t.primer.guideView, icon: CircleHelp }
     ];
@@ -222,7 +225,7 @@ export class AppComponent implements AfterViewInit {
     const a: { id: string; label: string; icon: LucideIconData; iconOnly: boolean; run: () => void }[] = [];
     // every view can be shared: its own URL
     const share = { id: 'share', label: t.buttons.share, icon: Share2, iconOnly: true, run: () => this.share() };
-    if (v === 'numbers' || v === 'data') return [share];
+    if (v === 'numbers' || v === 'data' || v === 'methods') return [share];
     if (v === 'observatory') {
       a.push({ id: 'sources', label: t.buttons.sources, icon: Library, iconOnly: narrow, run: () => this.openInfo('sources') });
       a.push(share);

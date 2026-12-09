@@ -1,3 +1,4 @@
+import { MethodsDict } from './methods.types';
 import { ObsDict } from './obs.types';
 
 export type Lang = 'en' | 'pl';
@@ -428,7 +429,7 @@ export interface Dict {
     /** The cards in order; their ids pick the map scene (entry.component.ts). */
     slides: PrimerSlide[];
     /** The last card: one line per view of the app. */
-    viewNotes: { observatory: string; history: string; conditions: string; sites: string; numbers: string; data: string };
+    viewNotes: { observatory: string; history: string; methods: string; conditions: string; sites: string; numbers: string; data: string };
     /** What the map beside the card shows, as a small legend. */
     legend: { now: string; then: string; chara: string; cond: string; fresh: string; sal: string; good: string; notGood: string; pin: string };
     /** The figures drawn in the map's place on two cards (in the map's squares and colours). */
@@ -479,4 +480,6 @@ export interface Dict {
   };
   /** The Baltic Seagrass Observatory: landing panel, multi-source explorer, area profiles, open data. */
   obs: ObsDict;
+  /** The "Data & methods" page. */
+  methods: MethodsDict;
 }

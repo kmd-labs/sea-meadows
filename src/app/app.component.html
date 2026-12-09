@@ -1,7 +1,7 @@
 @let t = i18n.t();
 @let l = i18n.lang();
 
-<main class="viewport" [class.viewport--numbers]="state.view() === 'numbers' || state.view() === 'data'">
+<main class="viewport" [class.viewport--numbers]="state.view() === 'numbers' || state.view() === 'data' || state.view() === 'methods'">
   <!-- the app, inert while the entry screen is over it -->
   <div class="app" [inert]="state.entry() !== null">
   <app-splash></app-splash>
@@ -340,6 +340,11 @@
       <!-- ── Open data ────────────────────────────────────────────────────── -->
       @case ('data') {
         <app-open-data></app-open-data>
+      }
+
+      <!-- ── Data & methods ───────────────────────────────────────────────── -->
+      @case ('methods') {
+        <app-methods></app-methods>
       }
     }
   }

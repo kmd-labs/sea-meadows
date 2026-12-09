@@ -1,6 +1,7 @@
 import { Dict } from './i18n.types';
 import { SOURCES_COMMON } from './sources';
 import { OBS_PL } from './obs.pl';
+import { METHODS_PL } from './methods.pl';
 
 export const PL: Dict = {
   htmlLang: 'pl',
@@ -31,9 +32,9 @@ export const PL: Dict = {
     zero: 'brak',
     noShallow: 'brak dna na 1–8 m',
     legendTip:
-      'Cztery warunki, których trawa morska (Zostera marina) potrzebuje według definicji HELCOM: dno na głębokości 1–8 m, światło przy dnie (głębokość nie większa niż 2,5 × średnia głębokość Secchiego), zasolenie przy dnie powyżej 6 PSU i dno miękkie (piasek, muł lub osad gruboziarnisty). Kwadraty {km} × {km} km.',
+      'Cztery warunki, których trawa morska (Zostera marina) potrzebuje według definicji HELCOM: dno na głębokości 1–8 m, światło przy dnie (głębokość nie większa niż 2,5 × średnia głębokość Secchiego), zasolenie przy dnie powyżej 6 PSU i dno miękkie (piasek, muł lub osad gruboziarnisty). Kwadraty {km} × {km} km. Modelowane potencjalne siedlisko, nie zaobserwowane łąki.',
     legendTipSub:
-      'Cztery warunki, których trawa morska (Zostera marina) potrzebuje według definicji HELCOM: dno na głębokości 1–8 m, światło przy dnie (głębokość nie większa niż 2,5 × średnia głębokość Secchiego), zasolenie przy dnie powyżej 6 PSU i dno miękkie (piasek, muł lub osad gruboziarnisty). 17 podakwenów HELCOM z 2022 r., policzonych z tych samych komórek 250 m co kwadraty.',
+      'Cztery warunki, których trawa morska (Zostera marina) potrzebuje według definicji HELCOM: dno na głębokości 1–8 m, światło przy dnie (głębokość nie większa niż 2,5 × średnia głębokość Secchiego), zasolenie przy dnie powyżej 6 PSU i dno miękkie (piasek, muł lub osad gruboziarnisty). 17 podakwenów HELCOM z 2022 r., policzonych z tych samych komórek 250 m co kwadraty. Modelowane potencjalne siedlisko, nie zaobserwowane łąki.',
     hint: 'Kliknij obszar, by zobaczyć jego warunki na słupkach: im wyższy, tym lepiej.',
     headline: 'km² dna ze wszystkimi czterema warunkami',
     ofShallow: 'z {km2} km² na głębokości 1–8 m',
@@ -94,8 +95,8 @@ export const PL: Dict = {
     yearsAll: 'pokaż wszystkie',
     yearsTip: 'porośnięte w {k} z {n} lat: {ha} ha',
     yearsTipNone: 'nieporośnięte w żadnym z {n} lat: {ha} ha',
-    zostera: 'Warunki dla łąk morskich',
-    rooted: 'Warunki dla ramienic',
+    zostera: 'Warunki dla łąk morskich (model)',
+    rooted: 'Warunki dla ramienic (model)',
     hard: 'Fotyczne dno twarde',
     holasZostera: 'Łąki morskie obserwowane (HOLAS 3)',
     holasCharophytes: 'Ramienice obserwowane (HOLAS 3)',
@@ -172,7 +173,7 @@ export const PL: Dict = {
   },
   dock: {
     chart: 'Dno z roślinnością',
-    budget: 'Zakopywane rocznie',
+    budget: 'Zakopywane rocznie (szacunek)',
     kpiPhotic: 'Dno fotyczne',
     kpiZostera: 'Warunki dla łąk morskich',
     kpiRooted: 'Warunki dla ramienic i roślin zakorzenionych',
@@ -189,12 +190,12 @@ export const PL: Dict = {
     validation: 'Jak działa weryfikacja',
     thenSquares: 'Kwadraty z rekordami sprzed 2000 r.',
     nowSquares: 'Kwadraty z łąkami morskimi w HOLAS 3',
-    still: 'Dawne kwadraty z łąkami także dziś',
+    still: 'Dawne kwadraty obecne też w HOLAS 3 (2000–2021)',
     records: 'Rekordy sprzed 2000 r.',
     oldest: 'Najstarszy rekord',
     ofThen: 'z {n}',
     caveat: 'Rekordy mówią tylko o obecności: brak nowego rekordu w kwadracie nie dowodzi, że łąka zniknęła, a dawne badania obejmowały inne miejsca niż dzisiejszy monitoring. Estonii nie da się porównać: jej dawne rekordy nie mają otwartej licencji, a kwadraty HOLAS 3 obejmują model.',
-    budgetNote: 'CO₂, azot i fosfor zakopywane w osadzie rocznie; {r}.',
+    budgetNote: 'Szacunek poglądowy, nie pomiar: wykryta roślinność (gatunek nieznany) razy stawki zakopywania łąk zostery z literatury; {r}.',
     tips: {
       thenSquares: 'Kwadraty siatki HELCOM 5×5 km z co najmniej jednym rekordem łąk morskich sprzed 2000 r. z GBIF, przycięte do dna ocenianego przez HOLAS 3 (płytszego niż 10 m).',
       nowSquares: 'Kwadraty z łąkami morskimi w HELCOM HOLAS 3 (rekordy 2000–2021), łącznie z bladymi, w wodzie za słodkiej dla łąk morskich.',
@@ -207,14 +208,14 @@ export const PL: Dict = {
       visible: 'Dno, którego odbite światło widać na co najmniej 25% czystych zdjęć Sentinel-2 z sierpnia i września 2022–2026.',
       clarity: 'Dodatkowe dno z warunkami dla łąk, gdyby każdy podakwen osiągnął letni próg przejrzystości HELCOM. Kliknij, by zobaczyć scenariusz.',
       meanHa: 'Dno porośnięte w strefie analizy przy progu 0,6, średnio z lat wiarygodnych 2017–2026.',
-      budget: 'Węgiel organiczny (jako CO₂), azot i fosfor, które roślinność wykryta przez Sentinel-2 zakopuje w osadzie w ciągu roku. Tempo środkowe; pod spodem zakres od wolnej do szybkiej sedymentacji.',
+      budget: 'Szacunek poglądowy, nie pomiar: węgiel organiczny (jako CO₂), azot i fosfor, które roślinność wykryta przez Sentinel-2 zakopywałaby w osadzie w ciągu roku, gdyby robiła to w tempie zmierzonym na łąkach zostery. Tempo środkowe; pod spodem zakres od wolnej do szybkiej sedymentacji.',
       verdict: 'Na ile roślinność wykryta przez Sentinel-2 zgadza się z danymi, których metoda nie używała: HELCOM HOLAS 3 i rekordami GBIF.'
     }
   },
   numbers: {
     title: 'Łąki w liczbach',
     intro:
-      'Ramki 20×20 km analiz rocznych: ile roślinności dennej Sentinel-2 widzi w każdym sierpniu, ile taka łąka może zatrzymać w osadzie, na ile wynik zgadza się z niezależnymi danymi i ile dna czysta woda oddałaby łąkom.',
+      'Ramki 20×20 km analiz rocznych: ile roślinności dennej Sentinel-2 widzi w każdym sierpniu, poglądowy szacunek, ile mogłaby zakopać w osadzie, na ile wynik zgadza się z niezależnymi danymi i ile dna dostałoby dość światła przy celach przejrzystości wody HELCOM (scenariusz modelowy).',
     toc: { sites: 'Lokalizacje', budget: 'Wychwyt', validation: 'Weryfikacja', clarity: 'Czysta woda' },
     sitesTitle: 'Lokalizacje rok po roku',
     sitesIntro:
@@ -224,9 +225,9 @@ export const PL: Dict = {
     noTrend: 'za mało wiarygodnych lat na trend',
     zone: 'strefa {ha} ha',
     showOnMap: 'Pokaż na mapie',
-    budgetTitle: 'Ile te łąki mogą zatrzymać w ciągu roku',
+    budgetTitle: 'Ile ta roślinność mogłaby zakopać w ciągu roku: szacunek poglądowy',
     budgetIntro:
-      'Węgiel organiczny (jako CO₂), azot i fosfor zakopywane w osadzie łąki. Tempo pochodzi z badań bałtyckich łąk morskich: łąki duńskie dla akwenów od Kattegatu po Zatokę Meklemburską, łąki fińskie od Basenu Arkońskiego na wschód. Kropka: wartość środkowa. Linia: zakres od wolnej do szybkiej sedymentacji.',
+      'Nie zmierzono w tych miejscach. Powierzchnię wykrytej roślinności (gatunek nieznany: zostera, inne rośliny zakorzenione albo glony) mnoży się przez stawki zakopywania zmierzone na łąkach zostery gdzie indziej, tak jakby cała była zosterą. Węgiel organiczny (jako CO₂), azot i fosfor zakopywane w osadzie łąki. Tempo pochodzi z badań bałtyckich łąk morskich: łąki duńskie dla akwenów od Kattegatu po Zatokę Meklemburską, łąki fińskie od Basenu Arkońskiego na wschód. Kropka: wartość środkowa. Linia: zakres od wolnej do szybkiej sedymentacji.',
     basisDetected: 'łąka wykryta przez Sentinel-2 (średnia z lat wiarygodnych)',
     basisPotential: 'całe dno z warunkami dla łąk morskich w ramce',
     co2: 'CO₂',
@@ -238,7 +239,7 @@ export const PL: Dict = {
     perHa: 'Na hektar łąki rocznie. Zachód: {wco2} t CO₂, {wn} kg N, {wp} kg P. Wschód: {eco2} t CO₂, {en} kg N, {ep} kg P.',
     region: { west: 'stawki zakopywania z łąk duńskich', east: 'stawki zakopywania z łąk fińskich' },
     caveat:
-      'Zakopanie w osadzie to magazyn w dnie, a nie zmniejszenie ładunku, który trafia do morza: część tych biogenów i tak osiadłaby gdzie indziej. Dla skali: Race For The Baltic chce do 2030 r. ograniczyć dopływ fosforu o 500 t rocznie. Traktuj liczby jako rząd wielkości.',
+      'Zakopanie w osadzie to magazyn w dnie, a nie zmniejszenie ładunku, który trafia do morza: część tych biogenów i tak osiadłaby gdzie indziej, a żadna łąka nie zastąpi ograniczenia dopływu biogenów u źródła. Dla skali: Race For The Baltic chce do 2030 r. ograniczyć dopływ fosforu do Bałtyku o 500 t rocznie. Traktuj liczby jako rząd wielkości.',
     noPotential: 'brak dna z warunkami dla łąk morskich (zasolenie przy dnie poniżej 6 PSU)',
     validationTitle: 'Czy mapa pokazuje prawdziwe łąki?',
     validationIntro:
@@ -275,22 +276,22 @@ export const PL: Dict = {
     },
     balticRecords: 'rekordów',
     balticArea: 'powierzchni morza',
-    clarityTitle: 'Czysta woda to więcej łąk',
+    clarityTitle: 'Czystsza woda: więcej dna z dość światła (scenariusz)',
     clarityIntro:
-      'HELCOM wyznacza dla każdego akwenu otwartego morza letnią głębokość Secchiego oznaczającą dobry stan; w latach 2016–2021 spełnił ją tylko Kattegat. Gdyby każdy podakwen osiągnął swój próg, światło sięgałoby głębiej. Słupki: dno z warunkami dla łąk (łąki morskie i rośliny zakorzenione) teraz i przy progu.',
+      'HELCOM wyznacza dla każdego akwenu otwartego morza letnią głębokość Secchiego oznaczającą dobry stan; w latach 2016–2021 spełnił ją tylko Kattegat. W tym scenariuszu modelowym każdy podakwen osiąga swój próg, więc światło sięga głębiej; pokazuje to, gdzie warunki pozwalałyby na łąki, a nie, że łąki by tam wyrosły. Słupki: dno z warunkami dla łąk (łąki morskie i rośliny zakorzenione) teraz i przy progu.',
     clarityNow: 'teraz',
     clarityTarget: 'przy progu HELCOM',
     clarityTotal: 'Cały Bałtyk: {now} → {target} km² dna z warunkami dla łąk (+{pct}%)',
     clarityZostera: 'w tym warunki dla łąk morskich: {now} → {target} km²',
-    clarityCapture: 'Gdyby całe nowe dno porosła łąka morska, zakopywałaby ok. {co2} t CO₂, {n} t N i {p} t P rocznie (tempo środkowe).',
+    clarityCapture: 'Hipotetyczna górna granica, nie prognoza: gdyby całe nowe dno porosła łąka morska, zakopywałaby ok. {co2} t CO₂, {n} t N i {p} t P rocznie (tempo środkowe).',
     clarityNoZostera:
       'Łąki morskie nic tu nie zyskują: w tym modelu rosną na 1–8 m tam, gdzie zasolenie przy dnie przekracza 6, a wszędzie tam światło już dziś sięga 8 m. Czystsza woda daje dno ramienicom, rdestnicom i innym roślinom zakorzenionym. Ich tempo zakopywania na Bałtyku jest słabo zmierzone, więc nie podajemy liczby.',
     clarityFactor: 'Secchi ×{k}',
     clarityNote:
-      'Scenariusz: głębokość Secchiego z predyktorów HELCOM pomnożona przez próg / średnią 2016–2021 danego podakwenu (HELCOM 2023, wskaźnik przejrzystości wody), a potem strefa fotyczna i klasy przeliczone jak w warstwach warunków. Progi dla otwartego morza zastosowane przy brzegu, więc wynik jest orientacyjny. Gdzie dokładnie: warstwa mapy „Światło przy przejrzystości HELCOM”.',
+      'Scenariusz: głębokość Secchiego z predyktorów HELCOM pomnożona przez próg / średnią 2016–2021 danego podakwenu (HELCOM 2023, wskaźnik przejrzystości wody), a potem strefa fotyczna i klasy przeliczone jak w warstwach warunków. Progi dla otwartego morza zastosowane przy brzegu, więc wynik jest orientacyjny.',
     coefTitle: 'Tempo i źródła',
     coefText:
-      'Węgiel: Röhr i in. 2016 (Biogeosciences 13:6139), tabela 2: 0,352 t C/ha/rok dla duńskich i 0,052 t C/ha/rok dla fińskich łąk morskich przy sedymentacji 2,02 mm/rok; zakresy dla 0,32–4,20 mm/rok. Azot i fosfor: to samo tempo zakopywania razy stosunek N:C i P:C w osadzie duńskich łąk, 109 i 17 g na 1013 g C (Kindeberg i in. 2018, Front. Mar. Sci. 5:474). Dla porównania Cole i Moksnes (2016) przyjęli 12,3 kg N/ha/rok dla łąk zachodniego wybrzeża Szwecji. CO₂ = C × 44/12.',
+      'Węgiel: Röhr i in. 2016 (Biogeosciences 13:6139), tabela 2: 0,352 t C/ha/rok dla duńskich i 0,052 t C/ha/rok dla fińskich łąk morskich przy sedymentacji 2,02 mm/rok. Zakresy to własne przeskalowanie tej strony według sum regionalnych z artykułu dla 0,32 i 4,20 mm/rok: artykuł podaje stawki na hektar tylko dla 2,02 mm/rok. Azot i fosfor: to samo tempo zakopywania razy stosunek N:C i P:C w osadzie duńskich łąk, wyliczony tu ze średnich zasobów w wierzchnich 10 cm, 109 i 17 g na 1013 g C (Kindeberg i in. 2018, Front. Mar. Sci. 5:474; mediany są niższe). Dla porównania Cole i Moksnes (2016) zmierzyli 12,3 kg N/ha/rok akumulacji netto na jednej odtworzonej łące na zachodnim wybrzeżu Szwecji. CO₂ = C × 44/12.',
     gbifCredit: 'Rekordy GBIF pochodzą z {n} zbiorów, tylko rekordy na licencji CC0 lub CC BY 4.0; próbki DNA środowiskowego są pominięte.'
   },
   chart: {
@@ -363,7 +364,7 @@ export const PL: Dict = {
     balticTitle: 'Warstwy warunków dla łąk morskich i ramienic (HELCOM HUB)',
     balticSteps: [
       'Obszar: obszar Konwencji Helsińskiej z Kattegatem, w podziale na 17 podakwenów HELCOM 2022 (level 2). Siatka 250 m w ETRS89-LAEA (EPSG:3035), ta sama co predyktory HELCOM.',
-      'Strefa fotyczna (HUB „AA, Baltic photic benthos”): dno nie głębsze niż 2,5 × średnia głębokość Secchiego, zgodnie z zaleceniem karty HUB. Głębokość i Secchi pochodzą z predyktorów HELCOM / Protect Baltic.',
+      'Strefa fotyczna (HUB „AA, Baltic photic benthos”): dno nie głębsze niż 2,5 × średnia głębokość Secchiego, zgodnie z zaleceniem karty HUB „AA” (raport techniczny HUB przyjmuje × 2 dla poziomu 1% światła, co dałoby płytszą strefę). Głębokość i Secchi pochodzą z predyktorów HELCOM / Protect Baltic.',
       'Podłoże: klasa dominująca z predykcji HELCOM, czyli piasek (HUB J), osad miękki lub muł (H), osad gruboziarnisty (I) albo dno twarde (A).',
       'Warunki dla łąk morskich (trawa morska Zostera marina; biotopy HUB …1B7, np. AA.J1B7): fotyczne dno miękkie, zasolenie przy dnie powyżej 6 PSU i głębokość 1–8 m. To progi z karty biotopu AA.J1B7.',
       'Warunki dla roślin zakorzenionych (HUB …1B, m.in. rdestnice, ramienice, Zannichellia, Ruppia): pozostałe fotyczne dno miękkie, bez ograniczenia zasolenia.',
@@ -395,9 +396,9 @@ export const PL: Dict = {
     terms: [
       { term: 'HELCOM', def: 'Komisja Helsińska, organ Konwencji o ochronie środowiska morskiego obszaru Morza Bałtyckiego.' },
       { term: 'HUB', def: 'HELCOM Underwater Biotope and habitat classification: hierarchiczna klasyfikacja siedlisk dna Bałtyku (strefa, podłoże, struktury biotyczne, dominujące taksony).' },
-      { term: 'AA', def: 'Bałtycka strefa fotyczna: dno, do którego dociera dość światła do fotosyntezy. HUB zaleca wyznaczać ją jako 2,5 × głębokość Secchiego.' },
+      { term: 'AA', def: 'Bałtycka strefa fotyczna: dno, do którego dociera dość światła do fotosyntezy. Karta HUB „AA” zaleca wyznaczać ją jako 2,5 × głębokość Secchiego (raport techniczny HUB przyjmuje × 2 dla poziomu 1% światła).' },
       { term: 'AA.J1B', def: 'Fotyczny piasek z roślinami zakorzenionymi (w tym ramienicami) pokrywającymi co najmniej 10% dna.' },
-      { term: 'AA.J1B7', def: 'Fotyczny piasek z łąką morską, zdominowany przez trawę morską Zostera marina (co najmniej 50% biowolumenu roślin); zasolenie > 6 PSU, głębokość 1–8 m. Na Czerwonej Liście HELCOM: bliski zagrożenia (NT).' },
+      { term: 'AA.J1B7', def: 'Fotyczny piasek z łąką morską, zdominowany przez trawę morską Zostera marina (co najmniej 50% biowolumenu roślin); zasolenie > 6 PSU, głębokość od 1 do ok. 8 m. Na Czerwonej Liście HELCOM: bliski zagrożenia (2013), narażony (2025).' },
       { term: 'Podakweny HELCOM', def: 'Podział Bałtyku na 17 jednostek oceny (scale 2) używany w raportach HOLAS.' },
       { term: 'HOLAS 3', def: 'Trzecia holistyczna ocena stanu Bałtyku (2023), obejmująca lata 2016–2021; jej mapy łąk morskich i ramienic korzystają z rekordów z lat 2000–2021.' },
       { term: 'Głębokość Secchiego', def: 'Głębokość, na której znika biały krążek opuszczany do wody; miara przejrzystości.' }
@@ -507,10 +508,11 @@ export const PL: Dict = {
         kicker: 'Znaczenie',
         title: 'Dlaczego są ważne',
         text: [
-          'Gdy łąka znika, oddaje to, co zgromadziła: na zachodnim wybrzeżu Szwecji z każdego hektara utraconej łąki uwolniło się z osadu ok. 60 t węgla i 6,6 t azotu.'
+          'Te funkcje są opisane w literaturze naukowej; ta strona nie mierzy ich na pokazanych łąkach.',
+          'Gdy łąka znika, może oddać to, co zgromadziła: na zachodnim wybrzeżu Szwecji utrata zostery uwolniła według szacunków ok. 60 t węgla i 6,6 t azotu z hektara, gdy niechroniony osad uległ rozmyciu.'
         ],
         points: [
-          { title: 'Magazyn węgla', text: 'Zajmują ok. 0,1–0,2% dna oceanów, a według szacunków zakopują ok. 10% węgla organicznego, który co roku trafia do osadów morskich.' },
+          { title: 'Magazyn węgla', text: 'Zajmują mniej niż 0,2% powierzchni oceanów, a według szacunków zakopują ok. 10% węgla organicznego zakopywanego co roku w oceanach.' },
           { title: 'Żłobek dla ryb', text: 'Śledź przykleja ikrę do roślin dna, a młode ryby chowają się między liśćmi przed drapieżnikami.' },
           { title: 'Czystsza woda', text: 'Liście wyhamowują fale i prądy, korzenie wiążą piasek, a łąka zatrzymuje w dnie azot i fosfor.' }
         ],
@@ -555,41 +557,41 @@ export const PL: Dict = {
         kicker: 'Straty',
         title: 'Jak łąki znikały',
         text: [
-          'Przed latami 50. łąki pokrywały większość dna wewnętrznej Zatoki Puckiej (cała ma ok. 103 km²); w 1987 r. zostało ich 16 km². W Danii w latach 30. choroba trawy morskiej zniszczyła ogromną część łąk; dziś model daje im ok. 2200 km² możliwego zasięgu wobec ok. 7000 km² dawniej.',
-          'Łąki schodzą też płycej: na otwartych wybrzeżach Danii sięgały średnio do 7 m (1880–1930), a dziś do 4,3–5,4 m. Na świecie od 1879 r. zniknęło blisko 30% znanych łąk.'
+          'Według opisów sprzed lat 50. łąki pokrywały większość dna wewnętrznej Zatoki Puckiej (ok. 105 km²), a w 1987 r. ok. 16 km²; badanie modelowe z 2025 r. szacuje utratę pokrycia zostery w Zatoce Puckiej od 1957 r. na 84–99%. W Danii w latach 30. choroba trawy morskiej zniszczyła ogromną część łąk; dziś model daje im ok. 2200 km² możliwego zasięgu wobec ok. 7000 km² dawniej.',
+          'Łąki schodzą też płycej: na otwartych wybrzeżach Danii sięgały średnio do 7 m w latach 1880–1930, a w latach 1989–2010 do 4,3–5,4 m. Na świecie od 1879 r. zniknęło 29% znanej powierzchni łąk.'
         ],
-        fact: { value: '−84%', label: 'łąk w wewnętrznej Zatoce Puckiej od lat 50. do 1987 r.' },
-        source: 'Węsławski i in. 2013; Staehr i in. 2019; Boström i in. 2014; Waycott i in. 2009'
+        fact: { value: '84–99%', label: 'pokrycia zostery w Zatoce Puckiej utracone od 1957 r., według modelu siedlisk' },
+        source: 'Jankowska 2017; Janowski i in. 2025; Staehr i in. 2019; Boström i in. 2014; Waycott i in. 2009'
       },
       {
         id: 'pressures',
         kicker: 'Zagrożenia',
         title: 'Chronione na papierze',
         text: [
-          'Łąkom najbardziej brakuje światła. Azot i fosfor z pól i ścieków karmią glony, które mącą wodę i zarastają liście. W ocenie HELCOM za lata 2016–2021 chlorofil, miara zakwitów, był w dobrym stanie tylko w Kattegacie i Zatoce Kilońskiej.',
-          'Do tego dno rozrywają trałowanie denne, pogłębianie, kotwice i śruby łodzi. Obszary chronione zajmują ok. 16,5% Bałtyku (cel to 30%), ale w wielu z nich brakuje działań, które naprawdę chroniłyby dno.'
+          'Brak światła uchodzi za jedną z głównych presji na bałtyckie łąki. Azot i fosfor z pól i ścieków karmią fitoplankton i glony porastające liście, które mącą wodę i zacieniają rośliny. W ocenie HELCOM za lata 2016–2021 chlorofil, miara zakwitów, był w dobrym stanie na otwartym morzu tylko w Kattegacie i Zatoce Kilońskiej.',
+          'Eutrofizacja nie jest jedynym czynnikiem: o tym, gdzie rosną łąki, decydują też głębokość, osad, fale i lód, zasolenie, temperatura i wyjadanie. Do tego dno rozrywają trałowanie denne, pogłębianie, kotwice i śruby łodzi. Obszary chronione zajmują ok. 16,5% Bałtyku (cel to 30%), ale w wielu z nich brakuje działań, które naprawdę chroniłyby dno.'
         ],
         fact: { value: '16,5%', label: 'Bałtyku w obszarach chronionych; cel na 2030 r. to 30%' },
-        source: 'HELCOM, State of the Baltic Sea 2023'
+        source: 'HELCOM, State of the Baltic Sea 2023; wskaźnik HELCOM chlorofil a 2023'
       },
       {
         id: 'recovery',
         kicker: 'Powrót',
         title: 'Jak łąki wracają',
         text: [
-          'Najpierw trzeba usunąć przyczynę. W Zatoce Puckiej, gdy woda stała się czystsza, łąki odrosły same: w 2009 r. było ich znów ok. 48 km². Taki powrót wymaga pobliskiej łąki, z której przyjdą kłącza i nasiona, oraz spokojnego dna.',
-          'W latach 2012–2014 widziano nowe stanowiska, ale badanie z 2025 r. wskazuje na duży ubytek względem 1957 r., więc dzisiejsza powierzchnia łąk jest niepewna.',
-          'Gdzie łąki zniknęły całkiem, nurkowie sadzą pędy z łąk-dawców. W światowym przeglądzie 1786 prób przetrwało ok. 37%; lepiej wypadały duże nasadzenia, miejsca bez dawnych zagrożeń i bliskość zdrowych łąk.'
+          'Łąka może wrócić tylko tam, gdzie osłabło to, co spowodowało jej zanik, a naturalny powrót wymaga pobliskiej łąki, z której przyjdą kłącza i nasiona, oraz spokojnego dna.',
+          'Zatoka Pucka pokazuje, jak niepewny jest powrót. Dla 2009 r. podaje się ok. 48 km² zostery wobec ok. 16 km² w 1987 r., ale obie liczby są z drugiej ręki; mapa siedlisk z 2013 r. daje ok. 3 km² łąk zostery, a badanie modelowe z 2025 r. wskazuje utratę 84–99% pokrycia z 1957 r. Czy i w jakim stopniu łąki wróciły po latach 80., nie jest rozstrzygnięte, a nic tu nie pokazuje, co spowodowało zmiany.',
+          'Gdzie łąki zniknęły całkiem, nurkowie sadzą pędy z łąk-dawców. Posadzenie to jeszcze nie odtworzenie: sukces to rośliny, które przeżywają, rozrastają się i trwają latami. W światowym przeglądzie 1786 prób nasadzeń przetrwało szacunkowo 37%; lepiej wypadały duże nasadzenia, miejsca bez dawnych zagrożeń i bliskość zdrowych łąk.'
         ],
-        fact: { value: '16 → 48 km²', label: 'łąki w Zatoce Puckiej w 1987 i w 2009 r.' },
-        source: 'Węsławski i in. 2013; Jankowska, doktorat IO PAN; Remote Sensing 2025, 17: 3725; van Katwijk i in. 2016'
+        fact: { value: '37%', label: 'z 1786 prób nasadzeń trawy morskiej na świecie przetrwało' },
+        source: 'Jankowska 2017; Boström i in. 2014; Węsławski i in. 2013; Janowski i in. 2025; van Katwijk i in. 2016'
       },
       {
         id: 'restore',
         kicker: 'Odtwarzanie',
         title: 'Kto przywraca łąki',
         text: [
-          'Wokół Bałtyku instytuty badawcze, fundacje, organizacje pozarządowe i wolontariusze sadzą zosterę tam, gdzie zniknęła. Najczęściej przenoszą pędy ręcznie, jeden po drugim, ze zdrowej łąki dawczej; wysiew nasion na razie słabo się sprawdza: w duńskich próbach przepadło do 99,9% nasion. Każdy projekt poniżej prowadzi do swojej strony.'
+          'Wokół Bałtyku instytuty badawcze, fundacje, organizacje pozarządowe i wolontariusze sadzą zosterę tam, gdzie zniknęła. Najczęściej przenoszą pędy ręcznie, jeden po drugim, ze zdrowej łąki dawczej; wysiew nasion na razie słabo się sprawdza: w próbach wysiewu przepadało do 99,9% nasion. Każdy projekt poniżej prowadzi do swojej strony.'
         ],
         points: [
           {
@@ -604,7 +606,7 @@ export const PL: Dict = {
           },
           {
             title: 'Uniwersytet Południowej Danii',
-            text: 'W fiordzie Horsens posadzono 14 400 pędów na 51 × 78 m; po dwóch latach łąka była około 70 razy gęstsza. W fiordzie Vejle 84 000 pędów trafiło na 3,4 ha.',
+            text: 'W fiordzie Horsens posadzono 14 400 pędów na 51 × 78 m; po dwóch latach na poletku było ok. 70 razy więcej pędów, a powierzchnia porośnięta wzrosła z 768 do 1282 m² (komunikat uczelni, 2022). W fiordzie Vejle 84 000 pędów trafiło na 3,43 ha.',
             url: 'https://www.sdu.dk/da/nyheder/forskningsnyheder/endelig-breder-aalegraesset-sig'
           },
           {
@@ -624,7 +626,7 @@ export const PL: Dict = {
           },
           {
             title: 'Fundacja Johna Nurminena, Metsähallitus i Helsinki',
-            text: 'Zostera posadzona w latach 2024–2025 przy Lauttasaari, w naturalnym osadzie i na nawiezionym piasku, pierwsza taka próba w Finlandii; pierwsze wyniki są ostrożnie pozytywne.',
+            text: 'Zostera posadzona w latach 2024–2025 przy Lauttasaari, w naturalnym osadzie i na nawiezionym piasku, pierwsza taka próba w Finlandii; pierwsze wyniki opisano jako ostrożnie pozytywne, a długoterminowe zadomowienie nie jest jeszcze znane.',
             url: 'https://www.hel.fi/fi/uutiset/vedenalaisia-niittyja-helsingin-edustalle'
           },
           {
@@ -725,7 +727,7 @@ export const PL: Dict = {
         title: 'Roślina, która wróciła do morza',
         text: [
           'Trawa morska pochodzi od roślin lądowych, które wróciły do morza. Zachowała kwiaty i nasiona, ale straciła część lądowego wyposażenia: w jej genomie brakuje genów aparatów szparkowych, którymi rośliny lądowe wymieniają gazy.',
-          'Genom trawy morskiej odczytano w 2016 r., jako pierwszy genom morskiej rośliny kwiatowej.'
+          'Genom trawy morskiej odczytano w 2016 r.: według wiedzy autorów to pierwsza w pełni zsekwencjonowana morska roślina kwiatowa.'
         ],
         fact: { value: '2016', label: 'rok, w którym odczytano genom trawy morskiej, pierwszej morskiej rośliny kwiatowej' },
         source: 'Olsen i in. 2016'
@@ -783,11 +785,12 @@ export const PL: Dict = {
       history: 'dowolne dwa zbiory danych obok siebie z suwakiem między nimi, od zapisów sprzed 2000 r. wobec HOLAS 3 po mapy siedlisk EMODnet.',
       conditions: 'Bałtyk w 200 kwadratach albo w 17 podakwenach HELCOM, każdy obszar oceniony pod kątem warunków dla trawy morskiej; kliknięcie pokazuje je na słupkach.',
       sites: 'ramki 20×20 km, w których co roku liczymy roślinność dna ze zdjęć Sentinel-2; na zdjęcie można nałożyć warunki dla łąk morskich i dla ramienic według definicji HELCOM.',
-      numbers: 'wzrost łąk, węgiel, azot i fosfor zakopane w dnie, weryfikacja i scenariusz czystej wody.',
-      data: 'każdy zbiór danych z metadanymi, licencją i plikami do pobrania.'
+      numbers: 'powierzchnia roślinności rok po roku, poglądowe szacunki zakopywania węgla, azotu i fosforu, weryfikacja i scenariusz czystszej wody.',
+      data: 'każdy zbiór danych z metadanymi, licencją i plikami do pobrania.',
+      methods: 'jakiego rodzaju informacją jest każda warstwa, skąd pochodzi, jakie ma ograniczenia, oraz bibliografia.'
     },
     legend: {
-      now: 'łąki morskie dziś (HOLAS 3)',
+      now: 'zapisy łąk morskich 2000–2021 (HOLAS 3)',
       then: 'rekordy sprzed 2000 r. (GBIF)',
       chara: 'ramienice (HOLAS 3)',
       cond: 'dno z warunkami dla łąk (model)',
@@ -798,9 +801,9 @@ export const PL: Dict = {
       pin: 'miejsce projektu, numer jak na liście (nr 4 sadzi wokół całej Danii)'
     },
     viz: {
-      floor: 'Dno oceanów: trawy morskie zajmują ok. 0,1–0,2%',
-      carbon: 'Węgiel organiczny zakopywany co roku w osadach morskich: ok. 10% pod trawami',
-      shareNote: 'Jeden kwadrat = 0,1%, po 1000 w każdym bloku (Fourqurean i in. 2012)',
+      floor: 'Powierzchnia oceanów: trawy morskie zajmują mniej niż 0,2%',
+      carbon: 'Węgiel organiczny zakopywany co roku w oceanach: ok. 10% pod trawami',
+      shareNote: 'Jeden kwadrat = 0,1%, po 1000 w każdym bloku (Fourqurean i in. 2012, za Duarte i in. 2005 dla 10%)',
       past: 'Zostera w wodach Danii dawniej: ok. 7000 km²',
       today: 'Możliwy zasięg dziś według modelu: ok. 2200 km²',
       areaNote: 'Jeden kwadrat = 5 × 5 km, kwadrat map HELCOM (Staehr i in. 2019)'
@@ -816,8 +819,8 @@ export const PL: Dict = {
       puck: 'Zatoka Pucka',
       north: 'za słodko dla trawy morskiej',
       gulf: 'za słodko',
-      seen: 'najdalej na północ: łąka przy Raumie, 61,0° N',
-      east: 'najdalej na wschód: 26,6° E',
+      seen: 'najdalej na północ: zapis przy Raumie, 61,0° N',
+      east: 'najdalej na wschód: kwadrat HOLAS 3, 26,6° E',
       laeso: 'Læsø',
       kaliningrad: 'obwód kaliningradzki'
     },
@@ -892,13 +895,13 @@ export const PL: Dict = {
       },
       loss: {
         caption: 'Do jakiej głębokości sięgają łąki na otwartych wybrzeżach Danii (Boström i in. 2014).',
-        aria: 'W latach 1880–1930 łąki sięgały średnio 7 m, dziś 4,3–5,4 m.',
+        aria: 'W latach 1880–1930 łąki sięgały średnio 7 m, w latach 1989–2010 4,3–5,4 m.',
         then: '1880–1930',
-        now: 'dziś'
+        now: '1989–2010'
       },
       recovery: {
-        caption: 'Łąki w wewnętrznej Zatoce Puckiej (103 km²). Przed latami 50. porastały większość dna; 1987 r.: Kruk-Dowgiałło 1991; 2009 r.: Węsławski i in. 2013.',
-        aria: 'Łąki w wewnętrznej Zatoce Puckiej: przed latami 50. większość dna, 16 km² w 1987 r., ok. 48 km² w 2009 r.',
+        caption: 'Zostera w wewnętrznej Zatoce Puckiej (ok. 105 km²) według danych z drugiej ręki: większość dna przed latami 50. i ok. 16 km² w 1987 r. (Jankowska 2017), ok. 48 km² w 2009 r. (Boström i in. 2014, informacja ustna). Inne szacunki są dużo niższe: traktuj jako niepewne.',
+        aria: 'Zostera w wewnętrznej Zatoce Puckiej według opisów: większość dna przed latami 50., 16 km² w 1987 r., ok. 48 km² w 2009 r.; inne szacunki są dużo niższe.',
         years: ['przed 1950', '1987', '2009'],
         most: 'większość dna'
       }
@@ -912,14 +915,17 @@ export const PL: Dict = {
       { text: 'Boström C. i in. 2014. Distribution, structure and function of Nordic eelgrass (Zostera marina) ecosystems. Aquatic Conservation 24: 410–434', url: 'https://doi.org/10.1002/aqc.2424' },
       { text: 'Duarte C.M. 1991. Seagrass depth limits. Aquatic Botany 40: 363–377', url: 'https://doi.org/10.1016/0304-3770(91)90081-F' },
       { text: 'Fourqurean J.W. i in. 2012. Seagrass ecosystems as a globally significant carbon stock. Nature Geoscience 5: 505–509', url: 'https://doi.org/10.1038/ngeo1477' },
-      { text: 'Jankowska E.K. Structure and functioning of the benthic communities associated with macrophytes meadows in the Gulf of Gdańsk. Praca doktorska, IO PAN', url: 'https://www.vliz.be/imisdocs/publications/300397.pdf' },
+      { text: 'Jankowska E.K. 2017. Structure and functioning of the benthic communities associated with macrophytes meadows in the Gulf of Gdańsk. Praca doktorska, IO PAN', url: 'https://www.vliz.be/imisdocs/publications/300397.pdf' },
       { text: 'Kanstinger P. i in. 2018. What is left? Macrophyte meadows and Atlantic herring spawning sites in the Greifswalder Bodden. Estuarine, Coastal and Shelf Science 201: 72–81', url: 'https://doi.org/10.1016/j.ecss.2016.03.004' },
       { text: 'Moksnes P.-O. i in. 2021. Major impacts and societal costs of seagrass loss on sediment carbon and nitrogen stocks. Ecosphere 12: e03658', url: 'https://doi.org/10.1002/ecs2.3658' },
-      { text: 'Predictive Benthic Habitat Mapping Reveals Significant Loss of Zostera marina in the Puck Lagoon, Baltic Sea, over Six Decades. Remote Sensing 17: 3725', url: 'https://doi.org/10.3390/rs17223725' },
+      { text: 'Janowski Ł. i in. 2025. Predictive benthic habitat mapping reveals significant loss of Zostera marina in the Puck Lagoon, Baltic Sea, over six decades. Remote Sensing 17: 3725', url: 'https://doi.org/10.3390/rs17223725' },
       { text: 'Staehr P.A. i in. 2019. Habitat model of eelgrass in Danish coastal waters. Frontiers in Marine Science 6: 175', url: 'https://doi.org/10.3389/fmars.2019.00175' },
       { text: 'van Katwijk M.M. i in. 2016. Global analysis of seagrass restoration: the importance of large-scale planting. Journal of Applied Ecology 53: 567–578', url: 'https://doi.org/10.1111/1365-2664.12562' },
       { text: 'Waycott M. i in. 2009. Accelerating loss of seagrasses across the globe threatens coastal ecosystems. PNAS 106: 12377–12381', url: 'https://doi.org/10.1073/pnas.0905620106' },
       { text: 'Węsławski J.M. i in. 2013. Habitat modelling limitations – Puck Bay, Baltic Sea – a case study. Oceanologia 55: 167–183', url: 'https://doi.org/10.5697/oc.55-1.167' },
+      { text: 'Kruk-Dowgiałło L. 1991. Long-term changes in the structure of underwater meadows of the Puck Lagoon. Acta Ichthyologica et Piscatoria 21 (Suppl.): 77–84', url: 'https://doi.org/10.3750/aip1991.21.s.09' },
+      { text: 'Govers L.L. i in. 2022. Adaptive intertidal seed-based seagrass restoration in the Dutch Wadden Sea. PLOS ONE 17: e0262845', url: 'https://doi.org/10.1371/journal.pone.0262845' },
+      { text: 'HELCOM 2023. Chlorophyll-a. HELCOM core indicator report', url: 'https://indicators.helcom.fi/wp-content/uploads/2023/04/Chlorophyll_a_Final_April_2023-1.pdf' },
       { text: 'HELCOM 2023. State of the Baltic Sea. Third HELCOM holistic assessment 2016–2021 (HOLAS 3)', url: 'https://helcom.fi/post_type_publ/holas3_sobs/' },
       { text: 'Olsen J.L. i in. 2016. The genome of the seagrass Zostera marina reveals angiosperm adaptation to the sea. Nature 530: 331–335', url: 'https://doi.org/10.1038/nature16548' },
       { text: 'HELCOM Red List of Baltic Sea species: Syngnathus typhle (broad-nosed pipefish)', url: 'https://helcom.fi/wp-content/uploads/2019/08/HELCOM-Red-List-Syngnathus-typhle.pdf' },
@@ -927,5 +933,6 @@ export const PL: Dict = {
       { text: 'HELCOM Map and Data Service: HOLAS 3, HELCOM HUB, Red List', url: 'https://maps.helcom.fi/website/mapservice/' }
     ]
   },
-  obs: OBS_PL
+  obs: OBS_PL,
+  methods: METHODS_PL
 };

@@ -1,6 +1,7 @@
 import { Dict } from './i18n.types';
 import { SOURCES_COMMON } from './sources';
 import { OBS_EN } from './obs.en';
+import { METHODS_EN } from './methods.en';
 
 export const EN: Dict = {
   htmlLang: 'en',
@@ -31,9 +32,9 @@ export const EN: Dict = {
     zero: 'none',
     noShallow: 'no seabed at 1–8 m',
     legendTip:
-      'The four conditions seagrass (Zostera marina) needs in HELCOM’s definitions: seabed 1–8 m deep, light at the bottom (depth no more than 2.5 × the mean Secchi depth), bottom salinity above 6 PSU and soft seabed (sand, mud or coarse sediment). Squares of {km} × {km} km.',
+      'The four conditions seagrass (Zostera marina) needs in HELCOM’s definitions: seabed 1–8 m deep, light at the bottom (depth no more than 2.5 × the mean Secchi depth), bottom salinity above 6 PSU and soft seabed (sand, mud or coarse sediment). Squares of {km} × {km} km. Modelled potential habitat, not observed meadows.',
     legendTipSub:
-      'The four conditions seagrass (Zostera marina) needs in HELCOM’s definitions: seabed 1–8 m deep, light at the bottom (depth no more than 2.5 × the mean Secchi depth), bottom salinity above 6 PSU and soft seabed (sand, mud or coarse sediment). The 17 HELCOM sub-basins of 2022, counted from the same 250 m cells as the squares.',
+      'The four conditions seagrass (Zostera marina) needs in HELCOM’s definitions: seabed 1–8 m deep, light at the bottom (depth no more than 2.5 × the mean Secchi depth), bottom salinity above 6 PSU and soft seabed (sand, mud or coarse sediment). The 17 HELCOM sub-basins of 2022, counted from the same 250 m cells as the squares. Modelled potential habitat, not observed meadows.',
     hint: 'Click an area to see its conditions as bars: the higher, the better.',
     headline: 'km² of seabed with all four conditions',
     ofShallow: 'of {km2} km² at 1–8 m',
@@ -94,8 +95,8 @@ export const EN: Dict = {
     yearsAll: 'show all',
     yearsTip: 'vegetated in {k} of {n} years: {ha} ha',
     yearsTipNone: 'vegetated in none of the {n} years: {ha} ha',
-    zostera: 'Conditions for seagrass',
-    rooted: 'Conditions for charophytes',
+    zostera: 'Conditions for seagrass (model)',
+    rooted: 'Conditions for charophytes (model)',
     hard: 'Photic hard seabed',
     holasZostera: 'Seagrass observed (HOLAS 3)',
     holasCharophytes: 'Charophytes observed (HOLAS 3)',
@@ -172,7 +173,7 @@ export const EN: Dict = {
   },
   dock: {
     chart: 'Vegetated seabed',
-    budget: 'Locked away a year',
+    budget: 'Burial a year (estimate)',
     kpiPhotic: 'Photic seabed',
     kpiZostera: 'Conditions for seagrass',
     kpiRooted: 'Conditions for charophytes and rooted plants',
@@ -189,12 +190,12 @@ export const EN: Dict = {
     validation: 'How the check works',
     thenSquares: 'Squares with records before 2000',
     nowSquares: 'Squares with seagrass in HOLAS 3',
-    still: 'Old squares with seagrass today',
+    still: 'Old squares also in HOLAS 3 (2000–2021)',
     records: 'Records before 2000',
     oldest: 'Oldest record',
     ofThen: 'of {n}',
     caveat: 'Records show presence only: a square without a recent record is no proof of loss, and old surveys covered other places than today’s monitoring. Estonia cannot be compared: its old records are not openly licensed, and its HOLAS 3 squares include a model.',
-    budgetNote: 'CO₂, nitrogen and phosphorus buried in the sediment a year; {r}.',
+    budgetNote: 'Illustrative estimate, not measured here: the detected vegetation (species unknown) times burial rates of eelgrass meadows from the literature; {r}.',
     tips: {
       thenSquares: 'Squares of the HELCOM 5×5 km grid with at least one GBIF record of seagrass from before 2000, cut to the seabed HOLAS 3 assesses (shallower than 10 m).',
       nowSquares: 'Squares with seagrass in HELCOM HOLAS 3 (records 2000–2021), including the faint ones in water too fresh for seagrass.',
@@ -207,14 +208,14 @@ export const EN: Dict = {
       visible: 'Seabed whose reflected light shows in at least 25% of the clear Sentinel-2 images from August and September 2022–2026.',
       clarity: 'Extra seabed with conditions for meadows if each sub-basin reached the HELCOM summer Secchi threshold. Click for the scenario.',
       meanHa: 'Vegetated seabed in the analysis zone at threshold 0.6, averaged over the reliable years 2017–2026.',
-      budget: 'Organic carbon (as CO₂), nitrogen and phosphorus that the vegetation found by Sentinel-2 buries in its sediment a year. Central rate; below it, the range from slow to fast sediment accumulation.',
+      budget: 'An illustrative estimate, not a measurement: organic carbon (as CO₂), nitrogen and phosphorus that the vegetation found by Sentinel-2 would bury in its sediment a year if it buried at the rates measured in eelgrass meadows. Central rate; below it, the range from slow to fast sediment accumulation.',
       verdict: 'How well the vegetation found by Sentinel-2 matches data the method never used: HELCOM HOLAS 3 and GBIF records.'
     }
   },
   numbers: {
     title: 'Meadows in numbers',
     intro:
-      'The 20×20 km frames of the yearly analyses: how much seabed vegetation Sentinel-2 finds each August, what such a meadow can lock away in its sediment, how well the result holds up against independent data, and how much more seabed clean water would give to meadows.',
+      'The 20×20 km frames of the yearly analyses: how much seabed vegetation Sentinel-2 finds each August, an illustrative estimate of what it could bury in its sediment, how well the result holds up against independent data, and how much more seabed would get enough light at HELCOM’s water-clarity targets (a model scenario).',
     toc: { sites: 'Sites', budget: 'Capture', validation: 'Validation', clarity: 'Clean water' },
     sitesTitle: 'The sites, year by year',
     sitesIntro:
@@ -224,9 +225,9 @@ export const EN: Dict = {
     noTrend: 'too few reliable years for a trend',
     zone: 'zone {ha} ha',
     showOnMap: 'Show on map',
-    budgetTitle: 'What these meadows can lock away each year',
+    budgetTitle: 'What this vegetation could bury each year: an illustrative estimate',
     budgetIntro:
-      'Organic carbon (as CO₂), nitrogen and phosphorus buried in meadow sediment. Rates come from Baltic eelgrass studies: Danish meadows for the Kattegat to the Bay of Mecklenburg, Finnish meadows from the Arkona Basin eastwards. Dot: central estimate. Line: range from slow to fast sediment accumulation.',
+      'Not measured at these sites. The area of detected vegetation (species unknown: eelgrass, other rooted plants or algae) is multiplied by burial rates measured in eelgrass meadows elsewhere, as if all of it were eelgrass. Organic carbon (as CO₂), nitrogen and phosphorus buried in meadow sediment. Rates come from Baltic eelgrass studies: Danish meadows for the Kattegat to the Bay of Mecklenburg, Finnish meadows from the Arkona Basin eastwards. Dot: central estimate. Line: range from slow to fast sediment accumulation.',
     basisDetected: 'meadow found by Sentinel-2 (mean of reliable years)',
     basisPotential: 'all seabed with conditions for seagrass in the frame',
     co2: 'CO₂',
@@ -238,7 +239,7 @@ export const EN: Dict = {
     perHa: 'Per hectare of meadow a year. West: {wco2} t CO₂, {wn} kg N, {wp} kg P. East: {eco2} t CO₂, {en} kg N, {ep} kg P.',
     region: { west: 'burial rates of Danish meadows', east: 'burial rates of Finnish meadows' },
     caveat:
-      'Burial is storage in the seabed, not a cut in the loads reaching the sea: part of these nutrients would settle elsewhere anyway. For scale, Race For The Baltic aims to cut phosphorus inputs by 500 t a year by 2030. Treat the figures as an order of magnitude.',
+      'Burial is storage in the seabed, not a cut in the loads reaching the sea: part of these nutrients would settle elsewhere anyway, and no meadow replaces cutting nutrient inputs at their source. For scale, Race For The Baltic aims to reduce phosphorus inflow to the Baltic by 500 t a year by 2030. Treat the figures as an order of magnitude.',
     noPotential: 'no seabed with conditions for seagrass (bottom salinity below 6 PSU)',
     validationTitle: 'Does the map show real meadows?',
     validationIntro:
@@ -275,22 +276,22 @@ export const EN: Dict = {
     },
     balticRecords: 'records',
     balticArea: 'of the sea area',
-    clarityTitle: 'Clean water means more meadow',
+    clarityTitle: 'Clearer water: more seabed with enough light (a scenario)',
     clarityIntro:
-      'HELCOM sets the summer Secchi depth of good status for each open-sea area; in 2016–2021 only the Kattegat met it. If each sub-basin reached its threshold, light would reach deeper. Bars: seabed with conditions for meadows (seagrass and rooted plants) now and at the threshold.',
+      'HELCOM sets the summer Secchi depth of good status for each open-sea area; in 2016–2021 only the Kattegat met it. In this model scenario each sub-basin reaches its threshold, so light reaches deeper; it shows where the conditions would allow meadows, not that meadows would grow there. Bars: seabed with conditions for meadows (seagrass and rooted plants) now and at the threshold.',
     clarityNow: 'now',
     clarityTarget: 'at the HELCOM threshold',
     clarityTotal: 'Whole Baltic: {now} → {target} km² of seabed with conditions for meadows (+{pct}%)',
     clarityZostera: 'of which conditions for seagrass: {now} → {target} km²',
-    clarityCapture: 'If seagrass grew on all the new seabed, it would bury about {co2} t CO₂, {n} t N and {p} t P a year (central rates).',
+    clarityCapture: 'A hypothetical upper bound, not a forecast: if seagrass grew on all the new seabed, it would bury about {co2} t CO₂, {n} t N and {p} t P a year (central rates).',
     clarityNoZostera:
       'Seagrass gains nothing here: in this model it grows at 1–8 m where bottom salinity is above 6, and wherever that holds, light already reaches 8 m. Clearer water adds seabed for charophytes, pondweeds and other rooted plants. Their burial rates in the Baltic are poorly measured, so no figure is given.',
     clarityFactor: 'Secchi ×{k}',
     clarityNote:
-      'Scenario: the Secchi depth of the HELCOM predictors multiplied by each sub-basin’s threshold / 2016–2021 average (HELCOM 2023, water clarity core indicator), then the photic zone and classes recomputed as in the conditions layers. Open-sea thresholds applied to the coast, so the result is indicative only. The map layer “Light at HELCOM water clarity” shows where.',
+      'Scenario: the Secchi depth of the HELCOM predictors multiplied by each sub-basin’s threshold / 2016–2021 average (HELCOM 2023, water clarity core indicator), then the photic zone and classes recomputed as in the conditions layers. Open-sea thresholds applied to the coast, so the result is indicative only.',
     coefTitle: 'Rates and sources',
     coefText:
-      'Carbon: Röhr et al. 2016 (Biogeosciences 13:6139), Table 2: 0.352 t C/ha/yr for Danish and 0.052 t C/ha/yr for Finnish eelgrass meadows at a sediment accumulation of 2.02 mm/yr; ranges for 0.32–4.20 mm/yr. Nitrogen and phosphorus: the same burial times the N:C and P:C of Danish eelgrass sediment, 109 and 17 g per 1013 g C (Kindeberg et al. 2018, Front. Mar. Sci. 5:474). For comparison, Cole & Moksnes (2016) used 12.3 kg N/ha/yr for Swedish west-coast meadows. CO₂ = C × 44/12.',
+      'Carbon: Röhr et al. 2016 (Biogeosciences 13:6139), Table 2: 0.352 t C/ha/yr for Danish and 0.052 t C/ha/yr for Finnish eelgrass meadows at a sediment accumulation of 2.02 mm/yr. The ranges are this site’s own scaling with the paper’s regional totals at 0.32 and 4.20 mm/yr: the paper gives per-hectare rates only at 2.02 mm/yr. Nitrogen and phosphorus: the same burial times the N:C and P:C of Danish eelgrass sediment, derived here from the mean stocks in the top 10 cm, 109 and 17 g per 1013 g C (Kindeberg et al. 2018, Front. Mar. Sci. 5:474; the medians are lower). For comparison, Cole & Moksnes (2016) measured 12.3 kg N/ha/yr net accumulation in one restored bed on the Swedish west coast. CO₂ = C × 44/12.',
     gbifCredit: 'GBIF records come from {n} datasets, records under CC0 or CC BY 4.0 only; environmental DNA samples are left out.'
   },
   chart: {
@@ -363,7 +364,7 @@ export const EN: Dict = {
     balticTitle: 'The conditions layers for seagrass and charophytes (HELCOM HUB)',
     balticSteps: [
       'Area: the Helsinki Convention area including the Kattegat, divided into the 17 HELCOM sub-basins 2022 (level 2). 250 m grid in ETRS89-LAEA (EPSG:3035), the same grid as the HELCOM predictors.',
-      'Photic zone (HUB “AA, Baltic photic benthos”): seabed no deeper than 2.5 × the mean Secchi depth, as the HUB fact sheet advises. Depth and Secchi come from the HELCOM / Protect Baltic predictors.',
+      'Photic zone (HUB “AA, Baltic photic benthos”): seabed no deeper than 2.5 × the mean Secchi depth, as the HUB sheet for AA advises (the HUB technical report uses × 2 for the 1% light level, which would give a shallower zone). Depth and Secchi come from the HELCOM / Protect Baltic predictors.',
       'Substrate: the dominant class of the HELCOM substrate predictions, i.e. sand (HUB J), soft or muddy sediment (H), coarse sediment (I) or hard seabed (A).',
       'Conditions for seagrass (Zostera marina; HUB biotopes …1B7, e.g. AA.J1B7): photic soft seabed, bottom salinity above 6 PSU and depth 1–8 m. These thresholds come from the AA.J1B7 fact sheet.',
       'Conditions for rooted plants (HUB …1B, e.g. pondweeds, charophytes, Zannichellia, Ruppia): the remaining photic soft seabed, no salinity limit.',
@@ -395,9 +396,9 @@ export const EN: Dict = {
     terms: [
       { term: 'HELCOM', def: 'The Helsinki Commission, governing body of the Convention on the Protection of the Marine Environment of the Baltic Sea Area.' },
       { term: 'HUB', def: 'HELCOM Underwater Biotope and habitat classification: a hierarchical classification of Baltic seabed habitats (zone, substrate, biotic structures, dominant taxa).' },
-      { term: 'AA', def: 'Baltic photic zone: seabed reached by enough light for photosynthesis. HUB advises mapping it as 2.5 × Secchi depth.' },
+      { term: 'AA', def: 'Baltic photic zone: seabed reached by enough light for photosynthesis. The HUB sheet for AA advises mapping it as 2.5 × Secchi depth (the HUB technical report uses × 2 for the 1% light level).' },
       { term: 'AA.J1B', def: 'Photic sand with rooted plants (including charophytes) covering at least 10% of the seabed.' },
-      { term: 'AA.J1B7', def: 'Photic sand dominated by seagrass, the eelgrass Zostera marina (at least 50% of plant biovolume); salinity > 6 PSU, depth 1–8 m. HELCOM Red List: Near Threatened (NT).' },
+      { term: 'AA.J1B7', def: 'Photic sand dominated by seagrass, the eelgrass Zostera marina (at least 50% of plant biovolume); salinity > 6 PSU, depth from 1 to about 8 m. HELCOM Red List: Near Threatened (2013), Vulnerable (2025).' },
       { term: 'HELCOM sub-basins', def: 'Division of the Baltic Sea into 17 assessment units (scale 2) used in the HOLAS assessments.' },
       { term: 'HOLAS 3', def: 'Third holistic assessment of the Baltic Sea (2023), covering 2016–2021; its maps of seagrass and charophytes use records from 2000–2021.' },
       { term: 'Secchi depth', def: 'Depth at which a white disc lowered into the water disappears from view; a measure of water clarity.' }
@@ -507,10 +508,11 @@ export const EN: Dict = {
         kicker: 'Why it matters',
         title: 'Why they matter',
         text: [
-          'When a meadow disappears it gives back what it stored: on the Swedish west coast each hectare of lost meadow released about 60 t of carbon and 6.6 t of nitrogen from the sediment.'
+          'These functions are documented in the scientific literature; this site does not measure them at the meadows it shows.',
+          'When a meadow disappears it can give back what it stored: on the Swedish west coast, eelgrass loss is estimated to have released about 60 t of carbon and 6.6 t of nitrogen per hectare, as the unprotected sediment eroded.'
         ],
         points: [
-          { title: 'A carbon store', text: 'They cover about 0.1–0.2% of the ocean floor, yet are estimated to bury about 10% of the organic carbon that settles in marine sediments each year.' },
+          { title: 'A carbon store', text: 'They cover less than 0.2% of the ocean area, yet are estimated to bury roughly 10% of the organic carbon buried in the oceans each year.' },
           { title: 'A nursery for fish', text: 'Herring glue their eggs to plants on the seabed, and young fish hide among the leaves from predators.' },
           { title: 'Clearer water', text: 'The leaves slow waves and currents, the roots bind the sand, and the meadow locks nitrogen and phosphorus into the seabed.' }
         ],
@@ -555,41 +557,41 @@ export const EN: Dict = {
         kicker: 'Losses',
         title: 'How the meadows disappeared',
         text: [
-          'Before the 1950s meadows covered most of the seabed of inner Puck Bay (about 103 km² in all); by 1987 16 km² were left. In Denmark a seagrass disease destroyed a large part of the meadows in the 1930s; today a model gives them about 2,200 km² of possible range against about 7,000 km² in the past.',
-          'Meadows also end shallower: on Denmark’s open coasts they reached 7 m on average (1880–1930), today 4.3–5.4 m. Worldwide, close to 30% of known seagrass has disappeared since 1879.'
+          'Before the 1950s meadows are reported to have covered most of the seabed of inner Puck Bay (about 105 km²), and about 16 km² in 1987; a 2025 model-based study puts the loss of eelgrass cover in the Puck Lagoon since 1957 at 84–99%. In Denmark a seagrass disease destroyed a large part of the meadows in the 1930s; today a model gives them about 2,200 km² of possible range against about 7,000 km² in the past.',
+          'Meadows also end shallower: on Denmark’s open coasts they reached 7 m on average in 1880–1930, and 4.3–5.4 m in 1989–2010. Worldwide, 29% of the known seagrass area has disappeared since 1879.'
         ],
-        fact: { value: '−84%', label: 'of the meadows in inner Puck Bay from the 1950s to 1987' },
-        source: 'Węsławski et al. 2013; Staehr et al. 2019; Boström et al. 2014; Waycott et al. 2009'
+        fact: { value: '84–99%', label: 'of eelgrass cover lost in the Puck Lagoon since 1957, by a habitat model' },
+        source: 'Jankowska 2017; Janowski et al. 2025; Staehr et al. 2019; Boström et al. 2014; Waycott et al. 2009'
       },
       {
         id: 'pressures',
         kicker: 'Threats',
         title: 'Protected on paper',
         text: [
-          'What meadows lack most is light. Nitrogen and phosphorus from fields and sewage feed algae that cloud the water and overgrow the leaves. In HELCOM’s assessment of 2016–2021, chlorophyll, the measure of blooms, was in good status only in the Kattegat and Kiel Bay.',
-          'On top of that, bottom trawling, dredging, anchors and propellers tear up the seabed. Protected areas cover about 16.5% of the Baltic (the target is 30%), but many lack measures that would really protect the seabed.'
+          'Lack of light is considered one of the main pressures on Baltic meadows. Nitrogen and phosphorus from fields and sewage feed phytoplankton and epiphytes that cloud the water and overgrow the leaves. In HELCOM’s assessment of 2016–2021, chlorophyll, the measure of blooms, was in good status in the open sea only in the Kattegat and Kiel Bay.',
+          'Eutrophication is not the only factor: depth, sediment, waves and ice, salinity, temperature and grazing also decide where meadows grow. And bottom trawling, dredging, anchors and propellers tear up the seabed. Protected areas cover about 16.5% of the Baltic (the target is 30%), but many lack measures that would really protect the seabed.'
         ],
         fact: { value: '16.5%', label: 'of the Baltic in protected areas; the 2030 target is 30%' },
-        source: 'HELCOM, State of the Baltic Sea 2023'
+        source: 'HELCOM, State of the Baltic Sea 2023; HELCOM chlorophyll-a indicator 2023'
       },
       {
         id: 'recovery',
         kicker: 'Recovery',
         title: 'How meadows come back',
         text: [
-          'First the cause has to go. In Puck Bay, once the water became cleaner, the meadows grew back on their own: by 2009 there were about 48 km² again. Such a return needs a meadow nearby to send rhizomes and seeds, and a calm seabed.',
-          'New sites were seen in 2012–2014, but a 2025 study points to a large loss since 1957, so today’s meadow area is uncertain.',
-          'Where meadows are gone entirely, divers plant shoots from donor meadows. In a worldwide review of 1,786 trials about 37% survived; large plantings, sites freed of past threats and healthy meadows nearby did better.'
+          'A meadow can come back only where what drove the loss has eased, and a natural return needs a meadow nearby to send rhizomes and seeds, and a calm seabed.',
+          'Puck Bay shows how uncertain recovery is. About 48 km² of eelgrass is reported for 2009, up from about 16 km² in 1987, but both figures are second-hand; a 2013 habitat map gives about 3 km² of eelgrass beds, and a 2025 model-based study finds 84–99% of the 1957 cover lost. Whether the meadows came back after the 1980s, and how far, is not settled, and nothing here shows what caused the changes.',
+          'Where meadows are gone entirely, divers plant shoots from donor meadows. Planting is not yet restoration: success means plants that survive, spread and persist for years. In a worldwide review of 1,786 planting trials an estimated 37% survived; large plantings, sites freed of past threats and healthy meadows nearby did better.'
         ],
-        fact: { value: '16 → 48 km²', label: 'of meadows in Puck Bay in 1987 and in 2009' },
-        source: 'Węsławski et al. 2013; Jankowska, PhD thesis, IO PAN; Remote Sensing 2025, 17: 3725; van Katwijk et al. 2016'
+        fact: { value: '37%', label: 'of 1,786 seagrass planting trials worldwide that survived' },
+        source: 'Jankowska 2017; Boström et al. 2014; Węsławski et al. 2013; Janowski et al. 2025; van Katwijk et al. 2016'
       },
       {
         id: 'restore',
         kicker: 'Restoration',
         title: 'Who brings meadows back',
         text: [
-          'Around the Baltic, research institutes, foundations, NGOs and volunteers plant eelgrass where it has gone. Most move shoots by hand, one at a time, from a healthy donor meadow; seeding has so far worked poorly: in Danish trials up to 99.9% of the seeds were lost. Each project below links to its own page.'
+          'Around the Baltic, research institutes, foundations, NGOs and volunteers plant eelgrass where it has gone. Most move shoots by hand, one at a time, from a healthy donor meadow; seeding has so far worked poorly: in seeding trials up to 99.9% of the seeds have been lost. Each project below links to its own page.'
         ],
         points: [
           {
@@ -604,7 +606,7 @@ export const EN: Dict = {
           },
           {
             title: 'University of Southern Denmark',
-            text: 'In Horsens Fjord 14,400 shoots were planted on 51 × 78 m; two years later the meadow was about 70 times denser. In Vejle Fjord 84,000 shoots went on 3.4 ha.',
+            text: 'In Horsens Fjord 14,400 shoots were planted on 51 × 78 m; two years later the plot held about 70 times as many shoots and the vegetated area had grown from 768 to 1,282 m² (university news, 2022). In Vejle Fjord 84,000 shoots went on 3.43 ha.',
             url: 'https://www.sdu.dk/da/nyheder/forskningsnyheder/endelig-breder-aalegraesset-sig'
           },
           {
@@ -624,7 +626,7 @@ export const EN: Dict = {
           },
           {
             title: 'John Nurminen Foundation, Metsähallitus and Helsinki',
-            text: 'Eelgrass planted in 2024–2025 off Lauttasaari, in natural sediment and on imported sand, the first such trial in Finland; the first results are cautiously positive.',
+            text: 'Eelgrass planted in 2024–2025 off Lauttasaari, in natural sediment and on imported sand, the first such trial in Finland; early results are described as cautiously positive, and long-term establishment is not yet known.',
             url: 'https://www.hel.fi/fi/uutiset/vedenalaisia-niittyja-helsingin-edustalle'
           },
           {
@@ -725,7 +727,7 @@ export const EN: Dict = {
         title: 'The plant that returned to the sea',
         text: [
           'Seagrass descends from land plants that went back to the sea. It kept its flowers and seeds but lost part of its land equipment: its genome lacks the genes for stomata, the pores through which land plants exchange gases.',
-          'The genome of eelgrass was read in 2016, the first of a marine flowering plant.'
+          'The genome of eelgrass was read in 2016: the first marine flowering plant to be fully sequenced, to its authors’ knowledge.'
         ],
         fact: { value: '2016', label: 'the year the eelgrass genome was read, the first of a marine flowering plant' },
         source: 'Olsen et al. 2016'
@@ -783,11 +785,12 @@ export const EN: Dict = {
       history: 'any two datasets side by side with a divider between them, from records before 2000 against HOLAS 3 to EMODnet habitat maps.',
       conditions: 'the Baltic in 200 squares or in the 17 HELCOM sub-basins, each rated for the conditions seagrass needs; a click shows them as bars.',
       sites: '20×20 km frames where we measure seabed vegetation each year from Sentinel-2 images; the conditions for seagrass and for charophytes in HELCOM’s definitions can be laid over the image.',
-      numbers: 'meadow growth, carbon, nitrogen and phosphorus buried in the seabed, the validation and a clean-water scenario.',
-      data: 'every dataset with its metadata, licence and downloads.'
+      numbers: 'vegetated area year by year, illustrative estimates of carbon, nitrogen and phosphorus burial, the validation and a clearer-water scenario.',
+      data: 'every dataset with its metadata, licence and downloads.',
+      methods: 'what kind of information each layer is, where it comes from, its limitations, and the references.'
     },
     legend: {
-      now: 'seagrass today (HOLAS 3)',
+      now: 'seagrass records 2000–2021 (HOLAS 3)',
       then: 'records before 2000 (GBIF)',
       chara: 'charophytes (HOLAS 3)',
       cond: 'seabed with conditions for seagrass (model)',
@@ -798,9 +801,9 @@ export const EN: Dict = {
       pin: 'project site, numbered as in the list (no. 4 plants all around Denmark)'
     },
     viz: {
-      floor: 'The ocean floor: seagrass covers about 0.1–0.2%',
-      carbon: 'Organic carbon buried in marine sediments each year: about 10% under seagrass',
-      shareNote: 'One square = 0.1%, 1,000 in each block (Fourqurean et al. 2012)',
+      floor: 'The ocean area: seagrass covers less than 0.2%',
+      carbon: 'Organic carbon buried in the oceans each year: roughly 10% under seagrass',
+      shareNote: 'One square = 0.1%, 1,000 in each block (Fourqurean et al. 2012, quoting Duarte et al. 2005 for the 10%)',
       past: 'Eelgrass in Danish waters in the past: about 7,000 km²',
       today: 'Possible range today, by a model: about 2,200 km²',
       areaNote: 'One square = 5 × 5 km, the square of HELCOM’s maps (Staehr et al. 2019)'
@@ -816,8 +819,8 @@ export const EN: Dict = {
       puck: 'Puck Bay',
       north: 'too fresh for seagrass',
       gulf: 'too fresh',
-      seen: 'northernmost meadow: near Rauma, 61.0° N',
-      east: 'easternmost meadow: 26.6° E',
+      seen: 'northernmost seagrass record: near Rauma, 61.0° N',
+      east: 'easternmost HOLAS 3 square: 26.6° E',
       laeso: 'Læsø',
       kaliningrad: 'Kaliningrad Oblast'
     },
@@ -892,13 +895,13 @@ export const EN: Dict = {
       },
       loss: {
         caption: 'How deep meadows reach on Denmark’s open coasts (Boström et al. 2014).',
-        aria: 'In 1880–1930 meadows reached 7 m on average, today 4.3–5.4 m.',
+        aria: 'In 1880–1930 meadows reached 7 m on average, in 1989–2010 4.3–5.4 m.',
         then: '1880–1930',
-        now: 'today'
+        now: '1989–2010'
       },
       recovery: {
-        caption: 'Meadows in inner Puck Bay (103 km²). Before the 1950s they covered most of the seabed; 1987: Kruk-Dowgiałło 1991; 2009: Węsławski et al. 2013.',
-        aria: 'Meadows in inner Puck Bay: most of the seabed before the 1950s, 16 km² in 1987, about 48 km² in 2009.',
+        caption: 'Eelgrass in inner Puck Bay (about 105 km²) as reported second-hand: most of the seabed before the 1950s and about 16 km² in 1987 (Jankowska 2017), about 48 km² in 2009 (Boström et al. 2014, a personal communication). Other estimates are far lower: treat as uncertain.',
+        aria: 'Eelgrass in inner Puck Bay, as reported: most of the seabed before the 1950s, 16 km² in 1987, about 48 km² in 2009; other estimates are far lower.',
         years: ['before 1950', '1987', '2009'],
         most: 'most of it'
       }
@@ -912,14 +915,17 @@ export const EN: Dict = {
       { text: 'Boström C. et al. 2014. Distribution, structure and function of Nordic eelgrass (Zostera marina) ecosystems. Aquatic Conservation 24: 410–434', url: 'https://doi.org/10.1002/aqc.2424' },
       { text: 'Duarte C.M. 1991. Seagrass depth limits. Aquatic Botany 40: 363–377', url: 'https://doi.org/10.1016/0304-3770(91)90081-F' },
       { text: 'Fourqurean J.W. et al. 2012. Seagrass ecosystems as a globally significant carbon stock. Nature Geoscience 5: 505–509', url: 'https://doi.org/10.1038/ngeo1477' },
-      { text: 'Jankowska E.K. Structure and functioning of the benthic communities associated with macrophytes meadows in the Gulf of Gdańsk. PhD thesis, IO PAN', url: 'https://www.vliz.be/imisdocs/publications/300397.pdf' },
+      { text: 'Jankowska E.K. 2017. Structure and functioning of the benthic communities associated with macrophytes meadows in the Gulf of Gdańsk. PhD thesis, IO PAN', url: 'https://www.vliz.be/imisdocs/publications/300397.pdf' },
       { text: 'Kanstinger P. et al. 2018. What is left? Macrophyte meadows and Atlantic herring spawning sites in the Greifswalder Bodden. Estuarine, Coastal and Shelf Science 201: 72–81', url: 'https://doi.org/10.1016/j.ecss.2016.03.004' },
       { text: 'Moksnes P.-O. et al. 2021. Major impacts and societal costs of seagrass loss on sediment carbon and nitrogen stocks. Ecosphere 12: e03658', url: 'https://doi.org/10.1002/ecs2.3658' },
-      { text: 'Predictive Benthic Habitat Mapping Reveals Significant Loss of Zostera marina in the Puck Lagoon, Baltic Sea, over Six Decades. Remote Sensing 17: 3725', url: 'https://doi.org/10.3390/rs17223725' },
+      { text: 'Janowski Ł. et al. 2025. Predictive benthic habitat mapping reveals significant loss of Zostera marina in the Puck Lagoon, Baltic Sea, over six decades. Remote Sensing 17: 3725', url: 'https://doi.org/10.3390/rs17223725' },
       { text: 'Staehr P.A. et al. 2019. Habitat model of eelgrass in Danish coastal waters. Frontiers in Marine Science 6: 175', url: 'https://doi.org/10.3389/fmars.2019.00175' },
       { text: 'van Katwijk M.M. et al. 2016. Global analysis of seagrass restoration: the importance of large-scale planting. Journal of Applied Ecology 53: 567–578', url: 'https://doi.org/10.1111/1365-2664.12562' },
       { text: 'Waycott M. et al. 2009. Accelerating loss of seagrasses across the globe threatens coastal ecosystems. PNAS 106: 12377–12381', url: 'https://doi.org/10.1073/pnas.0905620106' },
       { text: 'Węsławski J.M. et al. 2013. Habitat modelling limitations – Puck Bay, Baltic Sea – a case study. Oceanologia 55: 167–183', url: 'https://doi.org/10.5697/oc.55-1.167' },
+      { text: 'Kruk-Dowgiałło L. 1991. Long-term changes in the structure of underwater meadows of the Puck Lagoon. Acta Ichthyologica et Piscatoria 21 (Suppl.): 77–84', url: 'https://doi.org/10.3750/aip1991.21.s.09' },
+      { text: 'Govers L.L. et al. 2022. Adaptive intertidal seed-based seagrass restoration in the Dutch Wadden Sea. PLOS ONE 17: e0262845', url: 'https://doi.org/10.1371/journal.pone.0262845' },
+      { text: 'HELCOM 2023. Chlorophyll-a. HELCOM core indicator report', url: 'https://indicators.helcom.fi/wp-content/uploads/2023/04/Chlorophyll_a_Final_April_2023-1.pdf' },
       { text: 'HELCOM 2023. State of the Baltic Sea. Third HELCOM holistic assessment 2016–2021 (HOLAS 3)', url: 'https://helcom.fi/post_type_publ/holas3_sobs/' },
       { text: 'Olsen J.L. et al. 2016. The genome of the seagrass Zostera marina reveals angiosperm adaptation to the sea. Nature 530: 331–335', url: 'https://doi.org/10.1038/nature16548' },
       { text: 'HELCOM Red List of Baltic Sea species: Syngnathus typhle (broad-nosed pipefish)', url: 'https://helcom.fi/wp-content/uploads/2019/08/HELCOM-Red-List-Syngnathus-typhle.pdf' },
@@ -927,5 +933,6 @@ export const EN: Dict = {
       { text: 'HELCOM Map and Data Service: HOLAS 3, HELCOM HUB, Red List', url: 'https://maps.helcom.fi/website/mapservice/' }
     ]
   },
-  obs: OBS_EN
+  obs: OBS_EN,
+  methods: METHODS_EN
 };

@@ -1,0 +1,163 @@
+@let m = i18n.t().methods;
+
+<div class="sheet glass-panel glass-panel--quiet" role="region" [attr.aria-label]="m.title">
+  <div class="sheet__inner">
+    <header class="hero">
+      <p class="kicker">{{ m.kicker }}</p>
+      <h1 class="hero__title">{{ m.title }}</h1>
+      <p class="hero__intro">{{ m.intro }}</p>
+      <nav class="toc" [attr.aria-label]="m.title">
+        @for (k of ['status', 'kinds', 'layers', 'limits', 'benefits', 'restoration', 'refs']; track k) {
+          <button type="button" class="toc__btn" (click)="go(k)">{{ $any(m.toc)[k] }}</button>
+        }
+      </nav>
+    </header>
+
+    <!-- the scientific status of the site -->
+    <section class="sec status" id="m-status">
+      <h2 class="sec__title">{{ m.status.title }}</h2>
+      @for (p of m.status.text; track $index) { <p class="sec__lead">{{ p }}</p> }
+    </section>
+
+    <!-- observed evidence, interpretation, modelled or potential distribution -->
+    <section class="sec" id="m-kinds">
+      <h2 class="sec__title">{{ m.kinds.title }}</h2>
+      <p class="sec__lead">{{ m.kinds.intro }}</p>
+      <div class="kinds">
+        @for (k of kinds; track k) {
+          <article class="kind" [attr.data-kind]="k">
+            <h3 class="kind__name"><i class="kind__mark" aria-hidden="true"></i>{{ m.kinds.names[k] }}</h3>
+            <p class="kind__def">{{ m.kinds.defs[k] }}</p>
+            <p class="kind__ex">{{ m.kinds.examples[k] }}</p>
+          </article>
+        }
+      </div>
+      <ul class="rules">
+        @for (r of m.kinds.rules; track $index) { <li>{{ r }}</li> }
+      </ul>
+    </section>
+
+    <!-- every layer: where it comes from and what limits it -->
+    <section class="sec" id="m-layers">
+      <h2 class="sec__title">{{ m.layers.title }}</h2>
+      <p class="sec__lead">{{ m.layers.intro }}</p>
+      @for (g of rows(); track g.kind) {
+        <h3 class="sub" [attr.data-kind]="g.kind"><i class="kind__mark" aria-hidden="true"></i>{{ m.kinds.names[g.kind] }}</h3>
+        <div class="layers">
+          @for (r of g.rows; track r.id) {
+            <article class="layer">
+              <h4 class="layer__name">
+                @if (r.url) {
+                  <a [href]="r.url" target="_blank" rel="noopener">{{ r.name }} <lucide-icon [img]="icons.ext" [size]="11" aria-hidden="true"></lucide-icon></a>
+                } @else {
+                  {{ r.name }}
+                }
+              </h4>
+              @if (r.represents) { <p class="layer__rep">{{ r.represents }}</p> }
+              @if (r.kindNote) { <p class="layer__note">{{ r.kindNote }}</p> }
+              <dl class="meta">
+                <div><dt>{{ m.layers.cols.producer }}</dt><dd>{{ r.producer }}</dd></div>
+                <div><dt>{{ m.layers.cols.period }}</dt><dd>{{ r.period }}</dd></div>
+                <div><dt>{{ m.layers.cols.coverage }}</dt><dd>{{ r.coverage }}</dd></div>
+                <div><dt>{{ m.layers.cols.resolution }}</dt><dd>{{ r.resolution }}</dd></div>
+                <div class="wide"><dt>{{ m.layers.cols.processing }}</dt><dd>{{ r.processing }}</dd></div>
+                <div class="wide"><dt>{{ m.layers.cols.limits }}</dt><dd>{{ r.limits }}</dd></div>
+                @if (r.retrieved) { <div><dt>{{ m.layers.cols.retrieved }}</dt><dd class="num">{{ r.retrieved }}</dd></div> }
+              </dl>
+            </article>
+          }
+        </div>
+      }
+      <p class="sec__lead dim">{{ m.layers.more }}</p>
+    </section>
+
+    <!-- limitations and uncertainty -->
+    <section class="sec" id="m-limits">
+      <h2 class="sec__title">{{ m.limits.title }}</h2>
+      <p class="sec__lead">{{ m.limits.intro }}</p>
+      <dl class="limits">
+        @for (it of m.limits.items; track it.title) {
+          <div><dt>{{ it.title }}</dt><dd>{{ it.text }}</dd></div>
+        }
+      </dl>
+      <p class="callout">{{ m.limits.inventory }}</p>
+    </section>
+
+    <!-- ecosystem functions: documented in the literature, measured here? -->
+    <section class="sec" id="m-benefits">
+      <h2 class="sec__title">{{ m.benefits.title }}</h2>
+      <p class="sec__lead">{{ m.benefits.intro }}</p>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead>
+            <tr><th scope="col">{{ m.benefits.cols.fn }}</th><th scope="col">{{ m.benefits.cols.literature }}</th><th scope="col">{{ m.benefits.cols.here }}</th><th scope="col">{{ m.benefits.cols.sources }}</th></tr>
+          </thead>
+          <tbody>
+            @for (r of m.benefits.rows; track r.fn) {
+              <tr><th scope="row">{{ r.fn }}</th><td>{{ r.literature }}</td><td>{{ r.here }}</td><td class="dim">{{ r.sources }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <ul class="rules">
+        @for (r of m.benefits.rules; track $index) { <li>{{ r }}</li> }
+      </ul>
+    </section>
+
+    <!-- restoration: what each project actually reports -->
+    <section class="sec" id="m-restoration">
+      <h2 class="sec__title">{{ m.restoration.title }}</h2>
+      <p class="sec__lead">{{ m.restoration.intro }}</p>
+      <h3 class="sub">{{ m.restoration.stagesTitle }}</h3>
+      <ol class="stages">
+        @for (s of m.restoration.stages; track s.name) { <li><b>{{ s.name }}</b> {{ s.def }}</li> }
+      </ol>
+      <p class="sec__lead">{{ m.restoration.tableIntro }}</p>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead>
+            <tr><th scope="col">{{ m.restoration.cols.project }}</th><th scope="col">{{ m.restoration.cols.reported }}</th><th scope="col">{{ m.restoration.cols.stage }}</th><th scope="col">{{ m.restoration.cols.details }}</th></tr>
+          </thead>
+          <tbody>
+            @for (r of m.restoration.rows; track r.project) {
+              <tr><th scope="row">{{ r.project }}</th><td>{{ r.reported }}</td><td>{{ r.stage }}</td><td class="dim">{{ r.details }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="callout">{{ m.restoration.note }}</p>
+    </section>
+
+    <!-- references and data provenance -->
+    <section class="sec sec--last" id="m-refs">
+      <h2 class="sec__title">{{ m.refs.title }}</h2>
+      <p class="sec__lead">{{ m.refs.intro }}</p>
+      <h3 class="sub">{{ m.refs.literature }}</h3>
+      <ol class="refs">
+        @for (r of m.refs.items; track r.title) {
+          <li>
+            <span class="ref__cite">{{ r.who }} ({{ r.year }}). {{ r.title }}. <i>{{ r.venue }}</i>.</span>
+            @if (r.doi) {
+              <a class="ref__link" [href]="doiUrl(r.doi)" target="_blank" rel="noopener">doi:{{ r.doi }}</a>
+            } @else if (r.url) {
+              <a class="ref__link" [href]="r.url" target="_blank" rel="noopener">{{ r.url }}</a>
+            }
+            @if (r.accessed) { <span class="dim"> · {{ m.refs.accessed }} {{ r.accessed }}</span> }
+            <span class="ref__sup"><b>{{ m.refs.supports }}</b> {{ r.supports }}</span>
+          </li>
+        }
+      </ol>
+      <h3 class="sub">{{ m.refs.data }}</h3>
+      <ol class="refs">
+        @for (r of dataRefs(); track r.title) {
+          <li>
+            <span class="ref__cite">{{ r.who }} ({{ r.year }}). {{ r.title }}.</span>
+            <a class="ref__link" [href]="r.url" target="_blank" rel="noopener">{{ r.url }}</a>
+            <span class="dim"> · {{ m.refs.accessed }} {{ r.accessed }}</span>
+            <span class="ref__sup"><b>{{ m.refs.supports }}</b> {{ m.refs.dataSupports }} {{ r.supports }}</span>
+          </li>
+        }
+      </ol>
+    </section>
+  </div>
+</div>

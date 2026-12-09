@@ -3,7 +3,7 @@ import { SiteId } from '../data/data.types';
 
 /** observatory: the landing panel; history: the multi-source explorer (then and now is its first preset); conditions: the
  * Baltic in 200 squares rated for seagrass conditions; data: open data. */
-export type View = 'observatory' | 'history' | 'conditions' | 'sites' | 'numbers' | 'data';
+export type View = 'observatory' | 'history' | 'conditions' | 'sites' | 'numbers' | 'data' | 'methods';
 /** mosaic, mquality, mdate: the quality-screened annual mosaic, its observation quality and its observation dates. */
 export type SiteLayer = 'cls' | 'rgb' | 'chg' | 'periods' | 'years' | 'mosaic' | 'mquality' | 'mdate';
 /** The entry screen: the choice of look, then of the introduction's form (cards or a scrolling story), then the introduction. */

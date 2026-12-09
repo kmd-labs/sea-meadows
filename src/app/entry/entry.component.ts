@@ -15,6 +15,7 @@ import {
   GalleryHorizontalEnd,
   Columns2,
   Database,
+  FileText,
   Telescope,
   Grid3x3,
   Layers,
@@ -206,7 +207,7 @@ export class EntryComponent {
       why: [Sprout, Fish, Waves],
       map: [Layers, ArrowLeftRight, MousePointerClick, CircleHelp]
     } as Partial<Record<PrimerSlide['id'], unknown[]>>,
-    views: { observatory: Telescope, history: Columns2, conditions: Grid3x3, sites: Satellite, numbers: ChartColumnBig, data: Database }
+    views: { observatory: Telescope, history: Columns2, conditions: Grid3x3, sites: Satellite, numbers: ChartColumnBig, data: Database, methods: FileText }
   };
   readonly looks = LOOKS;
   readonly formats = FORMATS;
@@ -223,12 +224,12 @@ export class EntryComponent {
   /** The scale and note beside the map, on the cards whose scene has the salinity ground (Atlas only: Midnight keeps
    * its earlier colours, with the fresh north tinted instead). */
   readonly salShown = computed(() => this.step() === 'intro' && !this.look.midnight() && (this.scene().sal ?? 0) >= 1);
-  readonly viewKeys = ['observatory', 'conditions', 'history', 'sites', 'numbers', 'data'] as const;
+  readonly viewKeys = ['observatory', 'conditions', 'history', 'sites', 'numbers', 'data', 'methods'] as const;
 
   /** Names of the views as the view switcher has them. */
   viewLabel(v: (typeof this.viewKeys)[number]) {
     const t = this.i18n.t();
-    return v === 'observatory' ? t.obs.views.observatory : v === 'history' ? t.obs.views.explorer : v === 'data' ? t.obs.views.data : t.views[v];
+    return v === 'observatory' ? t.obs.views.observatory : v === 'history' ? t.obs.views.explorer : v === 'data' ? t.obs.views.data : v === 'methods' ? t.methods.view : t.views[v];
   }
   readonly step = computed(() => this.state.entry() ?? 'intro');
 
